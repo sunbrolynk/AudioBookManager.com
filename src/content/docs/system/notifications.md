@@ -20,12 +20,12 @@ Top to bottom:
 
 - **Needs attention** appears only when something is open. These are things that stay until they are resolved, such as a book that failed to download or a new ABM version. Each has one button: **Search again** queues a search for that book, and **What's new** opens the Updates page. Others open the page they are about, or the task for one that can be resumed. The **x** on a row dismisses it.
 - **Running** lists work in progress right now: tasks, downloads and conversions, with progress and time left where known. Click a row to go to it.
-- **Recent** is the newest notifications first, with a count of how many are unread. Clicking one opens what it is about and marks it read. A row also has buttons to mark it read or unread and to delete it.
+- **Recent** is the newest notifications first, with a count of how many are unread. Clicking one opens what it is about and marks it read. A failed import, download, Audible download or conversion opens its log on [Log Files](/system/logs/) with the failing line marked. A task's notification opens that task on [Tasks](/system/tasks/), expanded and marked, even when it is on another page of the list. A row also has buttons to mark it read or unread and to delete it. On a phone, swiping a row to the left deletes it too. Deleting a notification does not ask first.
 - **Load older** shows more of the history. When there is nothing older, the panel says so.
 
 When all three are empty, the panel says you are all caught up.
 
-The footer has **Mark all read** and a link to the [Activity Log](/system/activity-log/). The menu next to the panel title has **Clear all**, which asks first. It removes every notification except the ones that still need attention. Those stay until you resolve or dismiss them.
+The footer has **Mark all read** and a link to the [Activity Log](/system/activity-log/). **Clear all** is in the menu next to the panel title, or a button at the top of the phone sheet. It removes every notification straight away, except the ones that still need attention. Those stay until you resolve or dismiss them.
 
 ## What is not recorded
 
