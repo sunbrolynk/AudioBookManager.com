@@ -87,7 +87,7 @@ After Add, a "Delete the other copies?" dialog lists the hidden copies of the bo
 - Each row shows the cover, title, author and series, and how sure the match is as a percentage, such as "95% match". Each row keeps every match its title, author and series searches find. The folder details have **Find a match** or **Change match** to search by hand. The search lists Libex's best matches for what you typed first, then the books its title, author and series searches find, each book once, 50 at a time. More load as you scroll, or with **Load more**, until there are no more.
 - When the files have no ASIN or runtime to confirm the edition, the folder details say so.
 - **Rescan** picks up folders added since the scan and keeps your choices.
-- A folder whose files lead into a system folder is left out of the scan results. A scan or a **Rescan** tells you how many folders it left out, and the scan's entry on System > Tasks gives the count too. When the scan goes on to its results, the count is recorded in the [Notification Center](/en-au/system/notifications/). A folder whose files link to another ordinary folder is still offered.
+- A folder whose files lead into a system folder is left out of the scan results. A scan or a **Rescan** records how many folders it left out in the [Notification Center](/en-au/system/notifications/), and the scan's entry on System > Tasks gives the count too. A folder whose files link to another ordinary folder is still offered.
 
 An ASIN found in a comment or description is only a hint. It counts as a match only when the title also agrees with the folder name. Only the dedicated ASIN tag counts on its own.
 

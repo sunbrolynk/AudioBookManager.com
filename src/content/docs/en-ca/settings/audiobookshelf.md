@@ -7,11 +7,11 @@ Audiobookshelf (ABS) is the server you listen from. Connect ABM to it under **Se
 
 ## Connection
 
-- **Enable:** lets ABM use the server. When you save with this on, ABM checks the server first and refuses to save if an error-level check fails, and the page shows the reasons. A connection saved with this off is not checked.
+- **Enable:** lets ABM use the server. When you save with this on, ABM checks the server first and refuses to save if an error-level check fails, and the reason shows under the connection settings. A connection saved with this off is not checked.
 - **Server address:** where your ABS server answers, for example `http://192.168.1.20:13378`. When ABS runs on the same machine as ABM, use that machine's LAN address, or the container name or IP when both run in Docker.
 - **API key:** an API key from an admin user in ABS.
 - **Verify TLS certificate:** on by default. If your server uses a certificate from your own authority, give the path to its CA bundle in **CA bundle path** instead of turning verification off. Leave the path blank to use the system's certificates.
-- **Test:** runs the checks against what is on screen without saving anything.
+- **Test:** runs the checks against what is on screen without saving anything. Their results are recorded in the [Notification Center](/en-ca/system/notifications/). An address or key the server refuses shows its reason beside **Test**.
 - **Disconnect:** asks you to confirm, then removes the saved address, the key and every root folder pairing.
 
 ## Libraries

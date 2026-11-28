@@ -18,7 +18,7 @@ A locked cover is served from ABM's own store, not from an Audible address. That
 
 ## Undoing it
 
-The book's cover can be reset to the automatic one, which unlocks it. It comes back as the newest automatic cover from your last refresh, and ABM rewrites `cover.jpg` to match. If `cover.jpg` can't be written, ABM shows a warning, and the cover still changes. After that a refresh may replace it again.
+The book's cover can be reset to the automatic one, which unlocks it. It comes back as the newest automatic cover from your last refresh, and ABM rewrites `cover.jpg` to match. If `cover.jpg` can't be written, a warning is recorded in the [Notification Center](/system/notifications/), and the cover still changes. After that a refresh may replace it again.
 
 A book ABM has no automatic cover for yet can't be reset. ABM tells you to refresh it first and keeps your cover.
 
