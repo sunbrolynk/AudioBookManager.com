@@ -7,7 +7,7 @@ Audiobookshelf (ABS) is the server you listen from. Connect ABM to it under **Se
 
 ## Connection
 
-- **Enable:** lets ABM use the server. When you save with this on, ABM checks the server first and refuses to save if an error-level check fails, and the reason shows under the connection settings. Once the save goes through, ABM sets the [Audiobookshelf settings it relies on](#settings-abm-keeps-in-audiobookshelf). A connection saved with this off is not checked, and its settings are left alone.
+- **Enable:** lets ABM use the server. When you save with this on, ABM checks the server first and refuses to save if an error-level check fails. Once the save goes through, ABM sets the [Audiobookshelf settings it relies on](#settings-abm-keeps-in-audiobookshelf). A connection saved with this off is not checked, and its settings are left alone.
 - **Server address:** where your ABS server answers, for example `http://192.168.1.20:13378`. When ABS runs on the same machine as ABM, use that machine's LAN address, or the container name or IP when both run in Docker.
 - **API key:** an API key from an admin user in ABS.
 - **Verify TLS certificate:** on by default. If your server uses a certificate from your own authority, give the path to its CA bundle in **CA bundle path** instead of turning verification off. Leave the path blank to use the system's certificates.
@@ -48,6 +48,8 @@ A save is also refused when:
 - the server address, Verify TLS, the CA bundle, the API key or the pairings changed while the save was checking, for example from another browser tab, a **Disconnect** or a root folder being deleted. Reload the page and save again.
 
 A refused save changes nothing: the connection and the pairings stay as they were.
+
+A refused save tells you why. A refusal about the connection is shown with the connection settings: a failed check, an unsafe address, a wrong or missing API key, a key that has to be entered again after the address changed, or a change made elsewhere while the save was checking. A refusal about a pairing is shown with that root folder, or with the Libraries section when it isn't about one root folder. Any other failure is recorded in the [Notification Center](/en-ca/system/notifications/).
 
 To check a pairing, ABM sends each sampled book's ASIN and title to your Audiobookshelf server as a search. File paths are never sent. The pairing check changes nothing in Audiobookshelf.
 
