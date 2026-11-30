@@ -77,7 +77,7 @@ Title, description, authors, narrators and similar fields come from the metadata
 
 ## A book shows Missing Files
 
-The book was downloaded but its files are not where ABM looks. Check the mount and permissions, then run **Refresh & Scan**. A scan leaves a book untouched when its folder cannot be read, and the task shows as Partial with the reason.
+The book was downloaded but its files are not where ABM looks. Check the mount and permissions, then run **Refresh & Scan**. A scan leaves a book untouched when its folder cannot be read, and the task shows as **Completed with errors** and lists the reason.
 
 ## Imports stop with "Files left by an interrupted import"
 
