@@ -58,3 +58,7 @@ Yes, under 768px wide. See [Phone use](/en-au/phone/).
 ## Can ABM use more than one Audible account?
 
 Yes. Each account keeps its own library. See [Audible](/en-au/audible/).
+
+## What if a book isn't in Libex?
+
+Search, ASIN lookup and Add New can't find a book Audible has delisted unless Local Storage holds a copy of it. See [Add New](/en-au/using/add-new/#a-book-libex-doesnt-have).

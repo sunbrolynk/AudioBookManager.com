@@ -93,6 +93,8 @@ In an author tag, a name that carries a role after a dash or in parentheses, suc
 
 A reader named in brackets in a folder or file name, such as `The Ashen Court (Read by Tobias Quill)` or `The Ashen Court [Narrated by Tobias Quill]`, is read as the narrator, and the bracket is left out of the title. A book folder named `Title by Author` keeps a "by" that belongs to the title, so `Bound by Salt by Maren Ashcombe` is the book Bound by Salt by Maren Ashcombe.
 
+A lookup never finds a delisted Audible book, with the default Built-in source or with Hosted or Self-hosted. With [Local Storage](/en-gb/settings/metadata/#local-storage) on, a copy of the book ABM has saved is still offered, but only you can accept it. See [Add New](/en-gb/using/add-new/#a-book-libex-doesnt-have).
+
 ## Joining, splitting and adding
 
 - Join rows that are one book split across folders. Join refuses a hidden copy ("Hidden copies can't be joined.") and a kept copy while other formats of it are still hidden, since those copies would be left behind. The joined row's match is only a suggestion: it counts under **Needs a look** and starts unticked until you confirm it or pick another. Its runtime is the parts' total only when every part has one, and it keeps an ASIN only when every part gives the same. Join is only for the parts of one book: leave two formats of one book as separate rows, since joining them adds both runtimes. Join and split wait while a rescan runs. A lookup that finishes after you join or split its row is only a suggestion too. Split them again from the folder details. A split asks first and says what happens: each file becomes a row of its own, whatever the folder matched to is discarded, and nothing on disk is touched.
