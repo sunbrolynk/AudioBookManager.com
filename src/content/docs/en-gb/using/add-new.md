@@ -30,4 +30,4 @@ A search that gets no answer from the metadata source fails with an error rather
 
 ## A book Libex doesn't have
 
-If a book was sold on Audible and has since been delisted, ABM can't find it. You can request it for Libex's database with its [Missing book (delisted from Audible)](https://github.com/LibexHQ/Libex/issues/new?template=missing-book.yml) form. To check first whether Libex already has it, open `https://libexdb.com/db/book/<ASIN>?region=<xx>`. Books that were never on Audible (no Audible ASIN) can't be added at the moment.
+A book that has been delisted from Audible is still found when Libex or Local Storage has it. It comes back marked **Delisted?**; see [Your metadata, your control](/en-gb/metadata/control/). If ABM can't find a delisted book, Libex doesn't have it yet. Check `https://libexdb.com/db/book/<ASIN>?region=<xx>` first, then request it with Libex's [Missing book (delisted from Audible)](https://github.com/LibexHQ/Libex/issues/new?template=missing-book.yml) form. Books that were never on Audible (no Audible ASIN) can't be added at the moment.
