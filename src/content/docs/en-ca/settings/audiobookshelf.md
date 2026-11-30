@@ -92,7 +92,7 @@ ABM writes your books' files, covers and metadata itself, so it needs Audiobooks
 
 Settings that already match are left as they are, and so is everything else in Audiobookshelf. This only happens when the version and account checks pass. If one of them fails, ABM doesn't touch the settings.
 
-Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as an error that names it.
+Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as an error that names it. If Audiobookshelf stops answering partway through, the check shows that error, along with any warnings for what ABM had already changed. If it took a change but ABM couldn't read the settings back, a warning lists the settings ABM sent, with their old and new values, and the Activity Log gets a warning entry for them, so check those settings in Audiobookshelf.
 
 Every change goes to the [Activity Log](/en-ca/system/activity-log/) with its old and new value. Changes made when you save are logged as information. A change the automatic check has to make means a setting was changed in Audiobookshelf after ABM set it, so it is logged as a warning and also shows as a warning on [System > Status](/en-ca/system/status/), listing what ABM set back. That warning goes away at the next check that finds nothing to change.
 
