@@ -3,9 +3,13 @@ title: Allmänt
 description: Värd, säkerhet, proxy, loggning och säkerhetskopior.
 ---
 
-**Settings > General** har sektioner för Host, Security, Proxy, Logging och Backups. Security har [en egen sida](/sv/settings/security/).
+**Settings > General** har sektioner för Host, Security, Logging och Backups. Security har [en egen sida](/sv/settings/security/).
 
 ## Värd (Host)
+
+:::caution[Rekommenderas inte]
+Jag rekommenderar inte att ABM exponeras mot internet, samma råd som Servarr-apparna ger. Nå det utifrån via ett VPN som WireGuard eller Tailscale. Om du ändå kör det bakom en proxy finns allt i [Omvänd proxy](/sv/guides/reverse-proxy/).
+:::
 
 | Inställning | Standard | Effekt |
 |---|---|---|

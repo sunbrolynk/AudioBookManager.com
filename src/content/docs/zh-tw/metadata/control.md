@@ -47,13 +47,11 @@ ABM 可以把書名、演出者、專輯演出者、專輯、類型、年份、�
 
 ABM 對一本書知道的所有東西，都會留在 `/config` 裡 ABM 自己的 SQLite 資料庫，包括你之後移除的書。備份那個資料夾，紀錄就備份好了。書一旦加進來，中繼資料就不再依賴連得到來源。
 
-:::caution[後續版本推出]
-預計推出專屬的 **Local Metadata Library**：一份選用的副本，保存 ABM 查過的所有資訊，即使書離開了你的書庫也還在，有自己的排程備份和 SQLite 下載。
-:::
+使用 Built-in 來源時顯示的 **Settings > Metadata** 裡的 **Local Storage** 區塊，是可選的本機副本（保存 ABM 查過的所有內容）的預覽，尚未接通。
 
 ## 重新整理排程
 
 - Discover 有自己的排程。請看〈[探索設定](/zh-tw/settings/discover/)〉。
 - Audible 書庫有自己的同步排程。請看〈[Audible 設定](/zh-tw/settings/audible/)〉。
 - 書庫掃描可以每 N 小時執行一次，也可以在檔案變動時執行。請看〈[媒體管理](/zh-tw/settings/media-management/)〉。
-- 重新整理時要不要寫入附屬檔案和標籤，由 **Create on Refresh** 和 **Write Tags on Refresh** 控制。
+- 重新整理時要不要寫入附屬檔案和標籤，由 **Create on Refresh** 和 **Write Audio Tags on Refresh** 控制。

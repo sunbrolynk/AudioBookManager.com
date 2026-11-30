@@ -19,6 +19,10 @@ To recover:
 
 ## Everyone is asked to sign in behind a reverse proxy
 
+:::caution[Not recommended]
+I don't recommend putting ABM on the internet, the same advice the Servarr apps give. Reach it from outside through a VPN such as WireGuard or Tailscale. If you proxy it anyway, the guide is here: [Reverse proxy](/guides/reverse-proxy/).
+:::
+
 Without `TRUSTED_PROXIES`, a request that carries forwarding headers is never treated as local, so it has to sign in. This is on purpose.
 
 1. Set `TRUSTED_PROXIES` to your proxy's address, for example `172.20.0.5`. A proxy on the same host needs `127.0.0.1`.
@@ -31,6 +35,18 @@ The app log says which it is:
 - "... is in TRUSTED_PROXIES but didn't name a client address": configure the proxy to send `X-Forwarded-For` or `X-Real-IP`.
 
 The opposite case: a proxy that sends no forwarding headers looks like a local client. ABM notices, makes that address sign in and shows a Reverse Proxy warning on System > Status. Make the proxy send `X-Forwarded-For`, or set Authentication Required to Enabled. If the address isn't a proxy, clear it under Settings > General > Security. See [Security](/settings/security/#reverse-proxies).
+
+## A script, app or tool gets 401 from the API
+
+Every API call needs the API key, including from your own network and when signed in. A login token or the local-address setting no longer gets a tool in. Give it the key from **Settings > General > Security**, as `X-Api-Key` or `?apikey=`, then test with `GET /api/system/status`. Prowlarr and other tools already using the key are unaffected.
+
+## A page stays blank or shows errors after updating
+
+Reload the tab. An open page from before the update does not have the API key yet. A Library Import page left open from before the update can't save its changes until you reload it. If you proxy ABM, also pass `/initialize.json`, `/media-cover/`, `/backup/` and `/logfile`. See [Reverse proxy](/guides/reverse-proxy/).
+
+## My calendar subscription stopped updating
+
+The subscribe URL now carries the API key. Copy it again from the Calendar page and resubscribe. Regenerating the key also makes the old URL stop working.
 
 ## Changes are refused from the browser
 
@@ -46,10 +62,10 @@ Raise `MAX_REQUEST_BODY_BYTES`. A reverse proxy can also enforce a lower limit a
 
 ## The metadata source is unavailable
 
-Adds, searches, refreshes and Discover need Libex. When ABM can't get an answer, a book search fails with "Libex search failed" and an author or series search with "Libex could not be reached; try again shortly", instead of showing an empty list. Causes: Libex is down, or ABM's connection can't reach it.
+Adds, searches, refreshes and Discover need the metadata source. When ABM can't get an answer, the error names the source and the real reason, for example that the VPN is down, instead of showing an empty list. Causes: the source is down, or ABM's connection can't reach it. A refresh, import or sync over many items stops when the source can't be reached or refuses ABM, with one notification per kind of outage, and a single timeout only skips that item.
 
 1. Check the [ABM status page](https://status.audiobookmanager.com) and the [Libex status page](https://status.libexdb.com) to see whether it is down for everyone.
-2. Check that the container can reach the internet, and that the proxy under **Settings > General > Proxy** is right if you use one.
+2. Check that the container can reach the internet, and that a connection is chosen under **Settings > Network**, and that the proxy there is right if you use one.
 3. Try again after a minute.
 4. You can still add and import books by hand meanwhile.
 
@@ -69,19 +85,21 @@ See the `.abmstage` section above.
 
 ## Downloads finish but never import
 
-Add a remote path mapping, or make ABM and the client see the folder at the same path. An unreadable subfolder blocks the whole download until its permissions are fixed. See [Download Clients](/settings/download-clients/).
+Add a remote path mapping, or make ABM and the client see the folder at the same path. An unreadable subfolder blocks the whole download until its permissions are fixed. ABM checks such a download again every cycle, so it imports once the path works. **Test** on a qBittorrent, Deluge, Transmission or rTorrent client can suggest the mapping it needs. A SABnzbd or NZBGet download that says other downloads share its folder needs the client set to save each download in its own job folder. A SABnzbd client that shows as unhealthy and refuses grabs is usually missing ABM's category; add it in SABnzbd under **Config > Categories**. See [Download Clients](/settings/download-clients/).
 
 ## Docker cannot reach the metadata source or indexers
 
-Check DNS and the proxy setting before anything else. In Docker, ABM can only reach Libex and your indexers if the container can reach the internet.
+Check DNS and that a connection is chosen under **Settings > Network** before anything else. In Docker, ABM can only reach Libex and your indexers if the container can reach the internet.
 
 ## Audible downloads fail with "throttled"
 
 Audible is refusing download licences for the account. This isn't an ownership problem, and the book is still yours.
 
-ABM holds attempts for that account for 48 hours, and the error shows when the hold ends. Nothing is sent to Audible in the meantime. Wait it out, or sign the account in again on the Audible settings page to start fresh.
+If the error says to sign in to the account again, the account still uses an old device registration that Audible refuses licences to. Waiting won't fix it. On **Settings > Audible**, use Re-authenticate (Sign in again on a phone) on that account. Signing in again keeps its Audible library and your downloaded books, so don't delete the account and add it back. The account also shows a warning there until you do.
 
-Running diagnostics during the hold sends nothing either. The download test just reports the hold.
+If the error says to try again later, the account is up to date and Audible is throttling it for now. ABM holds attempts for that account for 48 hours, and the error shows when the hold ends. Nothing is sent to Audible in the meantime. Wait it out, or sign the account in again to start fresh.
+
+Either way, the account's other downloads still waiting for a licence stop without asking Audible again. Running diagnostics sends nothing either. The download test just reports it.
 
 ## Audible says "invalid redirect URL"
 

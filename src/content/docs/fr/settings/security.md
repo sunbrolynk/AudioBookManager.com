@@ -21,9 +21,13 @@ Les deux modes d'**Authentication Required** que tu vas utiliser :
 - **Enabled** : tout le monde se connecte, ton LAN compris.
 - **Disabled for Local Addresses** (enregistré comme `local_disabled`) : une requête qui vient d'une adresse locale saute la connexion. Le loopback, les plages privées, le link-local et l'IPv6 unique-local comptent comme locaux. **Local Networks** en ajoute d'autres et ne les remplace jamais.
 
-Sur une installation toute neuve, les requêtes sont refusées tant que la configuration initiale n'est pas terminée.
+Sur une installation toute neuve, les requêtes sont refusées tant que le compte n'est pas créé dans l'[assistant de configuration](/fr/getting-started/first-run-setup/). Son étape Account présélectionne **Enabled**, donc une nouvelle installation exige la connexion depuis toutes les adresses. Une installation existante garde son réglage.
 
 ## Reverse proxies
+
+:::caution[Déconseillé]
+Je déconseille d'exposer ABM sur internet, comme le conseillent aussi les applications Servarr. Pour y accéder de l'extérieur, passe par un VPN comme WireGuard ou Tailscale. Si tu passes quand même par un proxy, le [Reverse proxy](/fr/guides/reverse-proxy/) t'explique comment.
+:::
 
 Derrière un proxy, définis `TRUSTED_PROXIES` pour qu'ABM sache à quels en-têtes de transfert se fier. Une requête qui porte des en-têtes de transfert depuis une adresse absente de cette liste n'est jamais locale et doit se connecter. C'est voulu. Voir [Reverse proxy](/fr/guides/reverse-proxy/).
 

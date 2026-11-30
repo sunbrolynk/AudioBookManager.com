@@ -16,6 +16,8 @@ Hver bok er en oversiktsrad, en plakat eller en tabellinje (visningsbryteren lig
 
 Åpne en bok for å se detaljsiden: filer, metadata, historikk, kvaliteten ABM målte, og handlinger som Refresh & Scan og redigeringsdialogen (se under). Se [Sidefiler](/nb/using/sidecars/).
 
+Detaljsiden kan også skrive én enkelt fil (OPF, NFO eller metadata.json), lydtaggene, det innebygde omslaget eller **Write All**. På mobil ligger de i Actions-arket under **Write to folder and files**.
+
 Kan du Sonarr: en bok er en episode, en serie er sesong og serie i ett, og en forfatter er en måte å gruppere begge på. Forskjellen er at én bok kan høre til flere serier, og ABM bruker hovedserien (den laveste plasseringen) når den må velge.
 
 ## Serier
@@ -27,6 +29,12 @@ Kan du Sonarr: en bok er en episode, en serie er sesong og serie i ett, og en fo
 **Library > Authors** viser forfattere, som Overview eller Posters. En forfatterside viser katalogen deres gruppert etter serie, med antall nedlastede og totalt for hver serie, pluss kvalitetsprofil, sjangre og vurdering. **Refresh Catalog** henter den på nytt, og **Search Author** søker etter de ønskede bøkene deres. **Monitor New Books** virker på samme måte som for en serie, og en forfatter starter på None.
 
 Å slette en serie eller forfatter blir avvist så lenge den fortsatt har bøker i biblioteket. Fjern bøkene først.
+
+## Tilbake til en liste
+
+Når du går tilbake fra en bok-, serie- eller forfatterside, står **Books**, **Series**, **Authors** og **Audible Library** der du forlot dem, med det du åpnet på samme sted. Det virker i alle visninger og på telefon. En liste du åpner fra menyen eller laster inn på nytt, starter øverst.
+
+Ctrl+H og Ctrl+E hopper til toppen og bunnen av Books-listen i alle visninger. Trykk `?` for å se alle hurtigtaster.
 
 ## Arv av kvalitetsprofil
 
@@ -40,10 +48,11 @@ Redigeringsdialogen på en bok endrer ABMs egne innstillinger for den, ikke meta
 - **Quality Profile** (No Change når du redigerer flere)
 - **Path**, for én bok (med en knapp som regner den ut på nytt), eller **Root Folder** for et utvalg
 - **Tags**
-- **Write to Directories**: cover.jpg, desc.txt, reader.txt og en OPF (avkrysningsboksen heter "metadata.opf"; fila får navn etter den første lydfila i boka, for eksempel `Dune.opf`, eller `title.opf` når det ikke finnes lyd)
-- **Write to Audio Files**: skriv metadatatagger
+- **Audiobookshelf**: boksen **Write All** huker av alle boksene under, så én lagring skriver alle filene Audiobookshelf leser
+- **Write to Directories**: cover.jpg, desc.txt, reader.txt, en OPF, en NFO og metadata.json. OPF og NFO er oppkalt etter bokens første lydfil (for eksempel `Dune.opf`), eller etter boken hvis det ikke er lyd
+- **Write to Audio Files**: **Write audio tags** og **Embed cover art**, som skriver omslaget inn i lydfilene
 
-Den samme dialogen åpnes for serier og forfattere og gjelder hver av bøkene deres. Skrivevalgene kjører når du lagrer.
+Den samme dialogen åpnes for serier og forfattere og gjelder hver av bøkene deres. Skrivevalgene kjører når du lagrer. For hver bok skrives først mappefilene, så taggene, så det innebygde omslaget. En fil boken ikke har noe til (ingen beskrivelse, ingen forteller, inget omslag) hoppes over og regnes ikke som en feil. For én bok eller et utvalg av bøker ser du en advarsel når du lagrer. For en serie eller en forfatter hoppes den stille over. For en serie eller en forfatter viser oppgavens logg hver overhoppede eller mislykkede filskriving.
 
 ## Tagger
 
@@ -51,4 +60,4 @@ Bøker, forfattere og serier kan ha tagger. Tagger styrer indekserere, varsler, 
 
 ## Utvalg
 
-Velg rader for å gjøre noe med flere samtidig: overvåke, søke, tagge, gi nytt navn, slette. På telefon, se [Bruk på telefon](/nb/phone/).
+Velg rader for å gjøre noe med flere samtidig: overvåke, søke, tagge, gi nytt navn, slette. Organize viser først en forhåndsvisning av hver flytting og omdøping, se [Book Naming](/nb/settings/media-management/#book-naming). På telefon, se [Bruk på telefon](/nb/phone/).

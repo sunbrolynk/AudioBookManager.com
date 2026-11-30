@@ -6,7 +6,9 @@ description: How ABM behaves on screens narrower than 768px.
 Below 768px wide ABM uses phone layouts. From 768px to 1023px the sidebar shrinks to icons, and from 1024px up you get the full sidebar.
 
 ![The Dashboard on a phone](../../assets/docs/phone-dashboard.jpg)
+
 ![The Books page on a phone in poster view](../../assets/docs/phone-library.jpg)
+
 ![The Books page on a phone in overview view](../../assets/docs/phone-library-overview.jpg)
 
 ## Navigation
@@ -33,7 +35,7 @@ Pull down at the top of a page to refresh it.
 
 - On Library Import's results page, the title is Match Audiobooks. It gets smaller below 390 pixels wide and wraps to two lines below 360, so it shows in full.
 - The **...** sheet has three groups. Selection holds Select all ready, Deselect unmatched and Join rows. Sort holds the sort choices. Scan holds Rescan for new folders.
-- The bar at the bottom keeps the count of selected folders, Deselect all, Add and Delete. Delete asks you to type `delete` first. A row with no audio only offers Delete. Joining is covered under Joining, splitting and adding in Library Import.
+- The bar at the bottom keeps the count of selected folders, Deselect all, Add and Delete. Delete asks you to type `delete` first. A row with no audio only offers Delete. A hidden copy's row and details say which format was kept instead, and its details have **Import this one instead** to keep it in place of that one. See [Picking a copy](/library-import/#picking-a-copy). Joining is covered under Joining, splitting and adding in Library Import.
 
 ## Selection
 
@@ -41,10 +43,12 @@ In selection mode, tapping a row selects it. The selection bar replaces the bott
 
 ## Book, series and author pages
 
-A book page has Search, Interactive, Import (Convert once it has files) and Refresh at the top, with Edit and an Actions sheet next to them, and Overview, Files, Chapters and History tabs below. On a series page, tapping a book you don't own opens its actions.
+A book page has Search, Interactive, Import (Convert once it has files) and Refresh at the top, with Edit and an Actions sheet next to them, and Overview, Files, Chapters and History tabs below. The Overview tab lists the authors, narrators and, when the book has them, translators. On a series page, tapping a book you don't own opens its actions.
 
 ![A book's page on a phone](../../assets/docs/phone-book.jpg)
+
 ![A series page on a phone](../../assets/docs/phone-series-detail.jpg)
+
 ![An author's page on a phone](../../assets/docs/phone-author.jpg)
 
 ## Other pages
@@ -52,11 +56,13 @@ A book page has Search, Interactive, Import (Convert once it has files) and Refr
 - Calendar is a day-by-day list. The view picker sets the period. Agenda is not offered.
 - Conversions has Queue and History tabs. Pause queue is an icon in the top bar beside the plus button. Tap a job for its progress and source files, and a failed job has Retry on its row.
 - Add New opens a sheet with the book's cover. When the book is in a series, **Add whole series** adds every book in it.
-- Dashboard cards stack in one column.
+- The Dashboard shows the totals in a grid, with New, Wanted and Coming tabs below it and a short summary of series completion and your most-heard narrator.
 - Dialogs open as sheets from the bottom of the screen.
 
 ![Discover on a phone](../../assets/docs/phone-discover.jpg)
+
 ![Wanted, Missing on a phone](../../assets/docs/phone-wanted.jpg)
+
 ![System, Tasks on a phone](../../assets/docs/phone-system-tasks.jpg)
 
 ## Settings
@@ -66,7 +72,9 @@ Settings is a grouped list: Library, Sources and App. Each row is a link with th
 In Log Files, **Live** and **Refresh** are in the top bar, and with Live on the log keeps scrolling to the newest line.
 
 ![The Profiles settings page on a phone](../../assets/docs/phone-settings-profiles.jpg)
+
 ![System, Status on a phone](../../assets/docs/phone-system-status.jpg)
+
 ![The Books page on a phone with the light theme](../../assets/docs/phone-library-light.jpg)
 
 ## Import Workbench
@@ -74,5 +82,6 @@ In Log Files, **Live** and **Refresh** are in the top bar, and with Live on the 
 ![The Import Workbench on a phone](../../assets/docs/phone-workbench.jpg)
 
 - A summary card shows how many folders are ready. Tap it to open the legend and filter the list.
-- A row of status chips under it filters the list. Tap a folder to open it as its own screen.
-- The bottom bar shows how many are selected, the Add and Delete buttons, and says why Add is blocked.
+- A row of status chips under it filters the list, the same as Filter. **Hidden** is among them while there are hidden copies of a book kept in another format, and **All** leaves those out. See [Copies in several formats](/library-import/#copies-in-several-formats). Tap a folder to open it as its own screen.
+- In join mode, tapping a hidden copy, or a kept copy while other formats of it are still hidden, marks nothing and says why above the Join button.
+- The bottom bar shows how many are selected, the Add and Delete buttons, and says why Add is blocked. Add's count leaves out hidden copies. After Add, a sheet asks whether to delete the hidden copies of the books just added or keep their files.

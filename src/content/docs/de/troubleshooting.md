@@ -19,6 +19,10 @@ So stellst du das wieder her:
 
 ## Hinter einem Reverse Proxy muss sich jeder anmelden
 
+:::caution[Nicht empfohlen]
+Ich empfehle nicht, ABM ins Internet zu stellen, das raten auch die Servarr-Apps. Von außen kommst du über ein VPN wie WireGuard oder Tailscale dran. Wenn du es trotzdem über einen Proxy machst, steht alles in der Anleitung [Reverse Proxy](/de/guides/reverse-proxy/).
+:::
+
 Ohne `TRUSTED_PROXIES` wird eine Anfrage mit Forwarding-Headern nie als lokal behandelt, sie muss sich also anmelden. Das ist Absicht.
 
 1. Setz `TRUSTED_PROXIES` auf die Adresse deines Proxys, zum Beispiel `172.20.0.5`. Ein Proxy auf demselben Host braucht `127.0.0.1`.
@@ -31,6 +35,10 @@ Im App-Log steht, was davon zutrifft:
 - "... is in TRUSTED_PROXIES but didn't name a client address": Konfigurier den Proxy so, dass er `X-Forwarded-For` oder `X-Real-IP` schickt.
 
 Der umgekehrte Fall: Ein Proxy, der keine Forwarding-Header schickt, sieht aus wie ein lokaler Client, also kommt alles über ihn ohne Anmeldung durch. Stell Authentication Required auf Enabled.
+
+## Eine Seite bleibt nach einem Update leer oder zeigt Fehler
+
+Lad den Tab neu. Eine Seite, die schon vor dem Update offen war, hat den API-Key noch nicht. Eine Library-Import-Seite, die von vor dem Update noch offen ist, kann ihre Änderungen erst speichern, wenn du sie neu lädst. Wenn ABM hinter einem Proxy läuft, reich auch `/initialize.json`, `/media-cover/`, `/backup/` und `/logfile` durch. Siehe [Reverse Proxy](/de/guides/reverse-proxy/).
 
 ## Änderungen aus dem Browser werden abgelehnt
 
@@ -46,10 +54,10 @@ Erhöh `MAX_REQUEST_BODY_BYTES`. Auch ein Reverse Proxy kann ein niedrigeres Lim
 
 ## Die Metadatenquelle ist nicht erreichbar
 
-Hinzufügen, Suchen, Aktualisieren und Discover brauchen Libex. Bekommt ABM keine Antwort, schlägt eine Buchsuche mit "Libex search failed" fehl und eine Autoren- oder Serien-Suche mit "Libex could not be reached; try again shortly", statt eine leere Liste zu zeigen. Ursachen: Libex ist down, oder die Verbindung von ABM erreicht es nicht.
+Hinzufügen, Suchen, Aktualisieren und Discover brauchen die Metadatenquelle. Bekommt ABM keine Antwort, nennt die Fehlermeldung die Quelle und den wahren Grund, zum Beispiel dass das VPN down ist, statt eine leere Liste zu zeigen. Ursachen: Die Quelle ist down, oder die Verbindung von ABM erreicht sie nicht. Ein Aktualisieren, Import oder Sync über viele Einträge hält an, wenn die Quelle nicht erreichbar ist oder ABM ablehnt, mit einer Benachrichtigung pro Art von Ausfall, und ein einzelnes Timeout überspringt nur diesen Eintrag.
 
 1. Schau auf die [ABM-Statusseite](https://status.audiobookmanager.com) und die [Libex-Statusseite](https://status.libexdb.com), ob es für alle down ist.
-2. Prüf, ob der Container ins Internet kommt, und ob der Proxy unter **Settings > General > Proxy** stimmt, falls du einen nutzt.
+2. Prüf, ob der Container ins Internet kommt, und ob der Proxy unter **Settings > Network** stimmt, falls du einen nutzt.
 3. Versuch es nach einer Minute noch mal.
 4. In der Zwischenzeit kannst du Bücher weiter von Hand hinzufügen und importieren.
 

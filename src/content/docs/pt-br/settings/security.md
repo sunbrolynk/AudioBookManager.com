@@ -21,9 +21,13 @@ Os dois modos de **Authentication Required** que você vai usar:
 - **Enabled**: todo mundo faz login, inclusive a sua LAN.
 - **Disabled for Local Addresses** (guardado como `local_disabled`): uma requisição vinda de um endereço local pula o login. Loopback, as faixas privadas, link-local e IPv6 unique-local contam como locais. **Local Networks** adiciona outras e nunca substitui essas.
 
-Numa instalação nova, as requisições são recusadas até a configuração inicial terminar.
+Numa instalação nova, as requisições são recusadas até a conta ser criada no [assistente de configuração](/pt-br/getting-started/first-run-setup/). O passo Account dele pré-seleciona **Enabled**, então uma instalação nova exige login de qualquer endereço. Uma instalação existente mantém a sua configuração.
 
 ## Proxies reversos
+
+:::caution[Não recomendado]
+Eu não recomendo expor o ABM à internet, o mesmo conselho dos apps Servarr. Para acessar de fora, use uma VPN como WireGuard ou Tailscale. Se mesmo assim você usar um proxy, o [Proxy reverso](/pt-br/guides/reverse-proxy/) explica como.
+:::
 
 Atrás de um proxy, defina `TRUSTED_PROXIES` para o ABM saber em quais cabeçalhos de encaminhamento acreditar. Uma requisição com cabeçalhos de encaminhamento vinda de um endereço fora dessa lista nunca é local e precisa fazer login. Isso é de propósito. Veja [Proxy reverso](/pt-br/guides/reverse-proxy/).
 

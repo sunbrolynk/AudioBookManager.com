@@ -19,6 +19,10 @@ Para recuperarlo:
 
 ## A todo el mundo le pide iniciar sesión detrás de un proxy inverso
 
+:::caution[No recomendado]
+No recomiendo exponer ABM a internet, el mismo consejo que dan las apps Servarr. Para entrar desde fuera, usa una VPN como WireGuard o Tailscale. Si lo pones tras un proxy de todos modos, la [Proxy inverso](/es/guides/reverse-proxy/) lo explica.
+:::
+
 Sin `TRUSTED_PROXIES`, una petición que lleva cabeceras de reenvío nunca se trata como local, así que tiene que iniciar sesión. Es a propósito.
 
 1. Pon en `TRUSTED_PROXIES` la dirección de tu proxy, por ejemplo `172.20.0.5`. Un proxy en el mismo host necesita `127.0.0.1`.
@@ -31,6 +35,10 @@ El registro de la aplicación te dice cuál es el caso:
 - "... is in TRUSTED_PROXIES but didn't name a client address": configura el proxy para que envíe `X-Forwarded-For` o `X-Real-IP`.
 
 El caso contrario: un proxy que no envía cabeceras de reenvío parece un cliente local, así que todo lo que pasa por él se salta el inicio de sesión. Pon Authentication Required en Enabled.
+
+## Una página se queda en blanco o muestra errores tras actualizar
+
+Recarga la pestaña. Una página abierta desde antes de la actualización todavía no tiene la clave de API. Una página de Library Import que quedó abierta desde antes de la actualización no puede guardar sus cambios hasta que la recargues. Si ABM está detrás de un proxy, deja pasar también `/initialize.json`, `/media-cover/`, `/backup/` y `/logfile`. Consulta [Proxy inverso](/es/guides/reverse-proxy/).
 
 ## El navegador rechaza los cambios
 
@@ -46,10 +54,10 @@ Sube `MAX_REQUEST_BODY_BYTES`. Un proxy inverso también puede imponer un límit
 
 ## La fuente de metadatos no está disponible
 
-Añadir, buscar, actualizar y Discover necesitan Libex. Si ABM no recibe respuesta, una búsqueda de libros falla con "Libex search failed" y una búsqueda de autores o series con "Libex could not be reached; try again shortly", en lugar de mostrar una lista vacía. Causas: Libex está caído, o la conexión de ABM no llega hasta él.
+Añadir, buscar, actualizar y Discover necesitan la fuente de metadatos. Cuando ABM no obtiene respuesta, el error nombra la fuente y el motivo real, por ejemplo que la VPN está caída, en vez de mostrar una lista vacía. Causas: la fuente está caída, o la conexión de ABM no llega a ella. Una actualización, importación o sincronización de muchos elementos se detiene cuando no se llega a la fuente o rechaza a ABM, con una notificación por tipo de caída, y un solo timeout solo salta ese elemento.
 
 1. Mira la [página de estado de ABM](https://status.audiobookmanager.com) y la [página de estado de Libex](https://status.libexdb.com) para ver si está caído para todos.
-2. Comprueba que el contenedor tiene salida a internet y que el proxy de **Settings > General > Proxy** está bien, si usas uno.
+2. Comprueba que el contenedor tiene salida a internet y que el proxy de **Settings > Network** está bien, si usas uno.
 3. Vuelve a intentarlo pasado un minuto.
 4. Mientras tanto puedes seguir añadiendo e importando libros a mano.
 

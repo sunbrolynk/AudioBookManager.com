@@ -47,13 +47,11 @@ ABM은 제목, 아티스트, 앨범 아티스트, 앨범, 장르, 연도, 코멘
 
 ABM이 책에 대해 알게 된 모든 건, 나중에 지운 책까지 포함해서 `/config` 안의 ABM 자체 SQLite 데이터베이스에 남아요. 그 폴더를 백업하면 기록도 백업돼요. 책이 일단 들어오면 메타데이터는 소스에 연결되는지와 상관없어요.
 
-:::caution[이후 릴리스에서 추가돼요]
-전용 **Local Metadata Library**를 계획하고 있어요. ABM이 지금까지 조회한 모든 정보를 책이 라이브러리에서 사라진 뒤에도 남겨 두는 선택형 사본이고, 자체 예약 백업과 SQLite 다운로드가 있어요.
-:::
+Built-in 소스에서 보이는 **Settings > Metadata**의 **Local Storage** 섹션은 ABM이 조회한 모든 것을 선택적으로 로컬에 보관하는 사본의 미리보기입니다. 아직 연결되지 않았습니다.
 
 ## 새로 고침 일정
 
 - Discover는 일정이 따로 있어요. [Discover 설정](/ko/settings/discover/)을 보세요.
 - Audible 라이브러리도 동기화 일정이 따로 있어요. [Audible 설정](/ko/settings/audible/)을 보세요.
 - 라이브러리 스캔은 N시간마다, 그리고 파일이 바뀔 때 돌릴 수 있어요. [미디어 관리](/ko/settings/media-management/)를 보세요.
-- 새로 고침 때 사이드카와 태그를 쓸지는 **Create on Refresh**와 **Write Tags on Refresh**로 정해요.
+- 새로 고침 때 사이드카와 태그를 쓸지는 **Create on Refresh**와 **Write Audio Tags on Refresh**로 정해요.

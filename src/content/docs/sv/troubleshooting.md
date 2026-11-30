@@ -19,6 +19,10 @@ Så återställer du:
 
 ## Alla ombeds logga in bakom en omvänd proxy
 
+:::caution[Rekommenderas inte]
+Jag rekommenderar inte att ABM exponeras mot internet, samma råd som Servarr-apparna ger. Nå det utifrån via ett VPN som WireGuard eller Tailscale. Om du ändå kör det bakom en proxy finns allt i [Omvänd proxy](/sv/guides/reverse-proxy/).
+:::
+
 Utan `TRUSTED_PROXIES` behandlas ett anrop som har forwarding-headers aldrig som lokalt, så det måste logga in. Det är med flit.
 
 1. Sätt `TRUSTED_PROXIES` till din proxys adress, till exempel `172.20.0.5`. En proxy på samma värd behöver `127.0.0.1`.
@@ -31,6 +35,10 @@ Apploggen säger vilket det är:
 - "... is in TRUSTED_PROXIES but didn't name a client address": ställ in proxyn så att den skickar `X-Forwarded-For` eller `X-Real-IP`.
 
 Det omvända fallet: en proxy som inte skickar några forwarding-headers ser ut som en lokal klient, så allt som går genom den slipper logga in. Sätt Authentication Required till Enabled.
+
+## En sida förblir tom eller visar fel efter en uppdatering
+
+Ladda om fliken. En sida som var öppen från före uppdateringen har inte API-nyckeln än. En Library Import-sida som är öppen sedan före uppdateringen kan inte spara sina ändringar förrän du laddar om den. Om ABM ligger bakom en proxy, släpp även igenom `/initialize.json`, `/media-cover/`, `/backup/` och `/logfile`. Se [Omvänd proxy](/sv/guides/reverse-proxy/).
 
 ## Ändringar från webbläsaren nekas
 
@@ -46,10 +54,10 @@ Höj `MAX_REQUEST_BODY_BYTES`. En omvänd proxy kan också ha en lägre gräns o
 
 ## Metadatakällan är inte tillgänglig
 
-Att lägga till, söka, uppdatera och Discover behöver Libex. Får ABM inget svar misslyckas en boksökning med "Libex search failed" och en sökning efter författare eller serier med "Libex could not be reached; try again shortly", i stället för att visa en tom lista. Orsaker: Libex är nere, eller så når ABM:s anslutning det inte.
+Att lägga till, söka, uppdatera och Discover behöver metadatakällan. När ABM inte får något svar nämner felet källan och den verkliga orsaken, till exempel att VPN:en ligger nere, i stället för att visa en tom lista. Orsaker: källan ligger nere, eller ABM:s anslutning når den inte. En uppdatering, import eller synk över många poster stannar när källan inte går att nå eller vägrar ABM, med en avisering per sorts avbrott, och en enskild timeout hoppar bara över den posten.
 
 1. Kolla [ABM:s statussida](https://status.audiobookmanager.com) och [Libex statussida](https://status.libexdb.com) för att se om det är nere för alla.
-2. Kontrollera att containern når internet och att proxyn under **Settings > General > Proxy** stämmer, om du använder en.
+2. Kontrollera att containern når internet och att proxyn under **Settings > Network** stämmer, om du använder en.
 3. Försök igen efter en minut.
 4. Under tiden kan du fortfarande lägga till och importera böcker för hand.
 

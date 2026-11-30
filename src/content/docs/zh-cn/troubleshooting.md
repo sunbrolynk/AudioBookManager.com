@@ -19,6 +19,10 @@ description: 最可能遇到的问题和解决办法。
 
 ## 放在反向代理后面，所有人都被要求登录
 
+:::caution[不推荐]
+我不建议把 ABM 暴露到互联网上，Servarr 系列应用也是同样的建议。从外面访问请用 WireGuard 或 Tailscale 这类 VPN。如果你还是要用代理，请看[反向代理](/zh-cn/guides/reverse-proxy/)。
+:::
+
 没有设置 `TRUSTED_PROXIES` 时，带有转发头的请求永远不会被当成本地请求，所以必须登录。这是故意的。
 
 1. 把 `TRUSTED_PROXIES` 设为你代理的地址，比如 `172.20.0.5`。代理和 ABM 在同一台主机上时要设 `127.0.0.1`。
@@ -31,6 +35,10 @@ description: 最可能遇到的问题和解决办法。
 - “... is in TRUSTED_PROXIES but didn't name a client address”：配置代理发送 `X-Forwarded-For` 或 `X-Real-IP`。
 
 反过来的情况：不发送任何转发头的代理看起来像一个本地客户端，所以经过它的所有请求都会跳过登录。这时请把 Authentication Required 设为 Enabled。
+
+## 更新后页面一片空白或报错
+
+刷新标签页。更新前就打开的页面还没有 API 密钥。更新前就开着的 Library Import 页面要刷新后才能保存修改。如果 ABM 在代理后面，也要放行 `/initialize.json`, `/media-cover/`, `/backup/` 和 `/logfile`。参见[反向代理](/zh-cn/guides/reverse-proxy/)。
 
 ## 浏览器里的修改被拒绝
 
@@ -46,10 +54,10 @@ Content-Security-Policy 响应头只允许 HTTPS 的封面图片。到浏览器�
 
 ## 元数据源不可用
 
-添加、搜索、刷新和 Discover 都需要 Libex。ABM 得不到响应时，书籍搜索会以 "Libex search failed" 失败，作者或系列搜索会以 "Libex could not be reached; try again shortly" 失败，而不是显示空列表。原因：Libex 宕机了，或者 ABM 的连接够不到它。
+添加、搜索、刷新和 Discover 都需要元数据来源。ABM 得不到回应时，错误信息会写明来源和真正的原因，比如 VPN 断了，而不是显示空列表。原因：来源宕机，或 ABM 的连接够不到它。来源连不上或拒绝 ABM 时，对大量条目的刷新、导入或同步会停下来，每种故障只发一条通知，单次超时只跳过那一个条目。
 
 1. 看看 [ABM 状态页](https://status.audiobookmanager.com)和 [Libex 状态页](https://status.libexdb.com)，确认是不是对所有人都宕机了。
-2. 检查容器能不能上网；如果你用了代理，检查 **Settings > General > Proxy** 里的设置对不对。
+2. 检查容器能不能上网；如果你用了代理，检查 **Settings > Network** 里的设置对不对。
 3. 过一分钟再试。
 4. 这期间你仍然可以手动添加和导入书籍。
 

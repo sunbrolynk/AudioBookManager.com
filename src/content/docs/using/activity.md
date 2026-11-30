@@ -5,15 +5,21 @@ description: The queue, history and blocklist.
 
 ## Queue
 
-What your download clients are working on. Row actions include **Grab now**, **Import Now**, **Manual Import** and **Retry Now**, and **Configure remote path mapping** when a finished download sits in a path ABM cannot see.
+What your download clients are working on. Row actions include **Grab now**, **Import Now**, **Manual Import** and **Retry Now**, and **Configure remote path mapping** when a finished download sits in a path ABM cannot see. Such a download also gets **Import Now** and **Manual Import**, to use once the path is fixed. **Configure remote path mapping** opens the remote path mappings in [Download Clients](/settings/download-clients/#remote-path-mappings). When no saved mapping covers the download's path and ABM can work one out, the mapping form opens filled in with it. When a saved mapping already covers the path, correct that one.
 
 **Check for Imports** in the toolbar checks every completed download for something to import, or only the selected rows when some are selected. A row's **Import Now** imports just that row, and the result says how many of the ones you picked were not ready. A failed import, remove, retry or grab shows a toast with the server's reason.
+
+While a library scan is reading a book, **Manual Import** to that book is refused because it is being scanned. Try again in a moment. **Check for Imports** and the automatic import leave that download for the next pass and don't count it as a failure.
+
+If a library scan is reading that book at the moment, **Manual Import** is refused with HTTP 409 instead of failing. Try again once the scan moves on.
 
 Removing a row, from the row, a selection, a phone action sheet or the details view, always asks first. The confirmation can also remove the download from its client, and add the release to the blocklist (only when it is removed from the client). A manual Remove ignores seed goals. When the removal also deletes the files, you type `delete` to confirm. The default for **Remove from download client** follows **Queue Page Remove Action** in the download client's settings: dismiss from ABM only, remove from the client and keep files, or remove from the client and delete files. See [Download Clients](/settings/download-clients/).
 
 ## History
 
-Grabs, imports, failures and upgrades. A failed grab says which clients were tried.
+Grabs, imports, failures, upgrades, deletes, renames and Organize moves. A failed grab says which clients were tried.
+
+The filter has All, Grabbed, Imported, Failed, Deleted, Renamed, Organized and Ignored. Imported includes upgrades and files added to a book. Failed includes an import refused because the folder belongs to another book, and a step after adding or importing a book that failed, such as writing a sidecar.
 
 ![Activity, History: grabs and imports with the book, author, series and date](../../../assets/docs/activity-history.jpg)
 

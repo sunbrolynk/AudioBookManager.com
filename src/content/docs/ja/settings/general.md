@@ -3,9 +3,13 @@ title: 一般
 description: ホスト、セキュリティ、プロキシ、ログ、バックアップ。
 ---
 
-**Settings > General** には Host、Security、Proxy、Logging、Backups のセクションがあります。Security には[専用のページ](/ja/settings/security/)があります。
+**Settings > General** には Host、Security、Logging、Backups のセクションがあります。Security には[専用のページ](/ja/settings/security/)があります。
 
 ## ホスト（Host）
+
+:::caution[おすすめしません]
+ABM をインターネットに公開することはおすすめしません。Servarr の各アプリも同じ方針です。外から使うときは、WireGuard や Tailscale などの VPN を使ってください。それでもプロキシを使うなら、[リバースプロキシ](/ja/guides/reverse-proxy/)を見てください。
+:::
 
 | 設定 | デフォルト | 効果 |
 |---|---|---|

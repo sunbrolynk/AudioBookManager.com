@@ -3,9 +3,13 @@ title: Загальні
 description: Хост, безпека, проксі, журнали та резервні копії.
 ---
 
-**Settings > General** має розділи Host, Security, Proxy, Logging і Backups. Security має [окрему сторінку](/uk/settings/security/).
+**Settings > General** має розділи Host, Security, Logging і Backups. Security має [окрему сторінку](/uk/settings/security/).
 
 ## Хост (Host)
+
+:::caution[Не рекомендується]
+Я не раджу виставляти ABM в інтернет, так само радять застосунки Servarr. Ззовні заходь через VPN, наприклад WireGuard або Tailscale. Якщо все одно використовуєш проксі, це описано в [Зворотний проксі](/uk/guides/reverse-proxy/).
+:::
 
 | Параметр | За замовчуванням | Що робить |
 |---|---|---|

@@ -19,6 +19,10 @@ Pour récupérer :
 
 ## Tout le monde doit se connecter derrière un reverse proxy
 
+:::caution[Déconseillé]
+Je déconseille d'exposer ABM sur internet, comme le conseillent aussi les applications Servarr. Pour y accéder de l'extérieur, passe par un VPN comme WireGuard ou Tailscale. Si tu passes quand même par un proxy, le [Reverse proxy](/fr/guides/reverse-proxy/) t'explique comment.
+:::
+
 Sans `TRUSTED_PROXIES`, une requête qui porte des en-têtes de transfert n'est jamais considérée comme locale, donc elle doit se connecter. C'est voulu.
 
 1. Mets l'adresse de ton proxy dans `TRUSTED_PROXIES`, par exemple `172.20.0.5`. Un proxy sur la même machine a besoin de `127.0.0.1`.
@@ -31,6 +35,10 @@ Le journal de l'app dit de quel cas il s'agit :
 - « ... is in TRUSTED_PROXIES but didn't name a client address » : configure le proxy pour qu'il envoie `X-Forwarded-For` ou `X-Real-IP`.
 
 Le cas inverse : un proxy qui n'envoie aucun en-tête de transfert ressemble à un client local, donc tout ce qui passe par lui saute la connexion. Règle Authentication Required sur Enabled.
+
+## Une page reste blanche ou affiche des erreurs après une mise à jour
+
+Recharge l'onglet. Une page ouverte depuis avant la mise à jour n'a pas encore la clé d'API. Une page Library Import restée ouverte depuis avant la mise à jour ne peut pas enregistrer ses modifications tant que tu ne la recharges pas. Si ABM est derrière un proxy, laisse aussi passer `/initialize.json`, `/media-cover/`, `/backup/` et `/logfile`. Voir [Reverse proxy](/fr/guides/reverse-proxy/).
 
 ## Les modifications sont refusées depuis le navigateur
 
@@ -46,10 +54,10 @@ Augmente `MAX_REQUEST_BODY_BYTES`. Un reverse proxy peut aussi imposer une limit
 
 ## La source de métadonnées est indisponible
 
-Ajouter, chercher, actualiser et Discover ont besoin de Libex. Quand ABM n'obtient pas de réponse, une recherche de livres échoue avec "Libex search failed" et une recherche d'auteurs ou de séries avec "Libex could not be reached; try again shortly", au lieu d'afficher une liste vide. Causes : Libex est en panne, ou la connexion d'ABM ne l'atteint pas.
+Les ajouts, recherches, actualisations et Discover ont besoin de la source de métadonnées. Quand ABM n'obtient pas de réponse, l'erreur nomme la source et la vraie raison, par exemple que le VPN est coupé, au lieu d'afficher une liste vide. Causes : la source est en panne, ou la connexion d'ABM ne l'atteint pas. Une actualisation, un import ou une synchro sur beaucoup d'éléments s'arrête quand la source est injoignable ou refuse ABM, avec une notification par type de panne, et un simple délai dépassé ne saute que cet élément.
 
 1. Regarde la [page d'état d'ABM](https://status.audiobookmanager.com) et la [page d'état de Libex](https://status.libexdb.com) pour voir si c'est en panne pour tout le monde.
-2. Vérifie que le conteneur a accès à Internet, et que le proxy sous **Settings > General > Proxy** est bon si tu en utilises un.
+2. Vérifie que le conteneur a accès à Internet, et que le proxy sous **Settings > Network** est bon si tu en utilises un.
 3. Réessaie au bout d'une minute.
 4. Tu peux continuer à ajouter et importer des livres à la main en attendant.
 

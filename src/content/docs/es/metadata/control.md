@@ -47,13 +47,11 @@ Las etiquetas son tuyas. Las etiquetas automáticas las ponen según reglas (gé
 
 Todo lo que ABM aprende sobre un libro se queda en su propia base de datos SQLite en `/config`, incluidos los libros que quites después. Haz copia de seguridad de esa carpeta y tendrás copia del registro. Una vez que un libro está dentro, los metadatos no dependen de que se pueda llegar a la fuente.
 
-:::caution[Llega en una versión posterior]
-Está prevista una **Local Metadata Library** propia: una copia opcional de todo lo que ABM ha consultado, que se conserva aunque un libro salga de tu biblioteca, con sus propias copias de seguridad programadas y una descarga en SQLite.
-:::
+La sección **Local Storage** de **Settings > Metadata**, que sale con la fuente Built-in, es una vista previa de una copia local opcional de todo lo que ABM ha consultado. Aún no está conectada.
 
 ## Programación de actualizaciones
 
 - Discover tiene su propia programación. Consulta [Ajustes de Discover](/es/settings/discover/).
 - La biblioteca de Audible tiene su propia programación de sincronización. Consulta [Ajustes de Audible](/es/settings/audible/).
 - Un escaneo de la biblioteca puede ejecutarse cada N horas y cuando cambian los archivos. Consulta [Media Management](/es/settings/media-management/).
-- La escritura de archivos auxiliares y etiquetas al actualizar se controla con **Create on Refresh** y **Write Tags on Refresh**.
+- La escritura de archivos auxiliares y etiquetas al actualizar se controla con **Create on Refresh** y **Write Audio Tags on Refresh**.

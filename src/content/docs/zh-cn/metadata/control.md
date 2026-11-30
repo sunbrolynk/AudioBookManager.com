@@ -47,13 +47,11 @@ ABM 可以把标题、艺术家、专辑艺术家、专辑、类型、年份、�
 
 ABM 了解到的关于一本书的一切，都留在 `/config` 里 ABM 自己的 SQLite 数据库中，包括你后来删掉的书。备份那个文件夹，记录也就备份了。书一旦进了书库，元数据就不再依赖元数据源能不能连上。
 
-:::caution[后续版本推出]
-计划推出专门的 **Local Metadata Library**：一份可选的副本，保存 ABM 查过的所有信息，即使书离开了你的库也还在，有自己的定时备份和 SQLite 下载。
-:::
+使用 Built-in 来源时显示的 **Settings > Metadata** 里的 **Local Storage** 部分，是可选的本地副本（保存 ABM 查过的所有内容）的预览，尚未接通。
 
 ## 刷新计划
 
 - Discover 有自己的计划。见 [Discover 设置](/zh-cn/settings/discover/)。
 - Audible 书库有自己的同步计划。见 [Audible 设置](/zh-cn/settings/audible/)。
 - 书库扫描可以每 N 小时运行一次，也可以在文件变化时运行。见 [媒体管理](/zh-cn/settings/media-management/)。
-- 刷新时是否写入附属文件和标签，由 **Create on Refresh** 和 **Write Tags on Refresh** 控制。
+- 刷新时是否写入附属文件和标签，由 **Create on Refresh** 和 **Write Audio Tags on Refresh** 控制。

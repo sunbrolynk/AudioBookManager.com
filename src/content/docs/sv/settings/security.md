@@ -21,9 +21,13 @@ De två lägena för **Authentication Required** som du kommer att använda:
 - **Enabled**: alla loggar in, även på ditt LAN.
 - **Disabled for Local Addresses** (sparas som `local_disabled`): ett anrop från en lokal adress slipper logga in. Loopback, de privata intervallen, link-local och IPv6 unique-local räknas som lokala. **Local Networks** lägger till fler och ersätter dem aldrig.
 
-På en ny installation nekas anrop tills konfigurationen är klar.
+På en ny installation nekas anrop tills kontot har skapats i [installationsguiden](/sv/getting-started/first-run-setup/). Dess steg Account förväljer **Enabled**, så en ny installation kräver inloggning från alla adresser. En befintlig installation behåller sin inställning.
 
 ## Omvända proxyer
+
+:::caution[Rekommenderas inte]
+Jag rekommenderar inte att ABM exponeras mot internet, samma råd som Servarr-apparna ger. Nå det utifrån via ett VPN som WireGuard eller Tailscale. Om du ändå kör det bakom en proxy finns allt i [Omvänd proxy](/sv/guides/reverse-proxy/).
+:::
 
 Bakom en proxy sätter du `TRUSTED_PROXIES` så att ABM vet vilka forwarding-headers den ska tro på. Ett anrop med forwarding-headers från en adress som inte finns i listan är aldrig lokalt och måste logga in. Det är med flit. Se [Omvänd proxy](/sv/guides/reverse-proxy/).
 

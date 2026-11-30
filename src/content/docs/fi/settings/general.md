@@ -3,9 +3,13 @@ title: Yleiset
 description: Isäntä, tietoturva, välityspalvelin, lokit ja varmuuskopiot.
 ---
 
-**Settings > General** sisältää osiot Host, Security, Proxy, Logging ja Backups. Securityllä on [oma sivunsa](/fi/settings/security/).
+**Settings > General** sisältää osiot Host, Security, Logging ja Backups. Securityllä on [oma sivunsa](/fi/settings/security/).
 
 ## Isäntä (Host)
+
+:::caution[Ei suositeltavaa]
+En suosittele ABM:n avaamista internetiin, samaa neuvovat Servarr-sovellukset. Pääse siihen ulkoa VPN:llä, kuten WireGuardilla tai Tailscalella. Jos käytät silti välityspalvelinta, [Käänteinen välityspalvelin](/fi/guides/reverse-proxy/) kertoo miten.
+:::
 
 | Asetus | Oletus | Vaikutus |
 |---|---|---|

@@ -47,13 +47,11 @@ Tags zijn van jou. Automatische tags zetten ze op basis van regels (genre, verte
 
 Alles wat ABM over een boek leert, blijft in ABM's eigen SQLite-database in `/config`, ook van boeken die je later weghaalt. Maak een back-up van die map en het archief zit erin. Zodra een boek erin staat, is de metadata niet meer afhankelijk van de bereikbaarheid van de bron.
 
-:::caution[Komt in een latere release]
-Een aparte **Local Metadata Library** staat gepland: een optionele kopie van alles wat ABM ooit heeft opgezocht, bewaard ook als een boek je bibliotheek verlaat, met eigen geplande back-ups en een SQLite-download.
-:::
+De sectie **Local Storage** onder **Settings > Metadata**, zichtbaar met de Built-in-bron, is een voorproefje van een optionele lokale kopie van alles wat ABM heeft opgezocht. Ze is nog niet aangesloten.
 
 ## Schema's voor vernieuwen
 
 - Discover heeft een eigen schema. Zie [Discover-instellingen](/nl/settings/discover/).
 - De Audible-bibliotheek heeft een eigen sync-schema. Zie [Audible-instellingen](/nl/settings/audible/).
 - Een bibliotheekscan kan elke N uur draaien en bij bestandswijzigingen. Zie [Mediabeheer](/nl/settings/media-management/).
-- Of sidecars en tags bij een vernieuwing geschreven worden, regel je met **Create on Refresh** en **Write Tags on Refresh**.
+- Of sidecars en tags bij een vernieuwing geschreven worden, regel je met **Create on Refresh** en **Write Audio Tags on Refresh**.

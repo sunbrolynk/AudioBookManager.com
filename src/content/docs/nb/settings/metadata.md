@@ -5,6 +5,10 @@ description: Hvilke sidefiler og lydtagger ABM skriver, og når.
 
 **Settings > Metadata** bestemmer hva ABM skriver i mappen til en bok og i filene. Hvordan disse filene brukes, står i [Sidefiler](/nb/using/sidecars/).
 
+## Kilde (Source)
+
+**Metadata Source** er Built-in (standard), Hosted (libexdb.com) eller Self-hosted, som trenger en **Server URL**. **Test** sender en ekte forespørsel til den valgte kilden uten å lagre, **Status** sier om den er klar, og **Connection** viser ruten oppslagene går ut på, med lenke til **Settings > Network**. Et bytte gjelder med en gang for alle oppslag. Se [Velge metadatakilde](/nb/metadata/choosing-a-source/).
+
 ## Oppretting av metadatafiler
 
 | Innstilling | Standard | Virkning |
@@ -18,21 +22,22 @@ Filer som lages: `cover.jpg` (på), `title.opf` (på, kompatibel med Audiobooksh
 
 ## Skriving av tagger i lydfiler
 
-Bruker ffmpeg til å skrive tagger inn i selve lyden.
+Skriver lydtagger inn i selve lydfilene. Skriving av tagger er på som standard, så en import skriver taggene med mindre du slår det av.
 
 | Innstilling | Standard |
 |---|---|
-| Write Audio Tags | av |
-| Write Tags on Import | på, når skriving av tagger er slått på |
-| Write Tags on Refresh | av |
+| Write Audio Tags | på |
+| Write Audio Tags on Import | på, når skriving av tagger er slått på |
+| Write Audio Tags on Refresh | av |
 
 Taggfelt, alle på som standard: Title, Artist (forfatter), Album Artist (forfatter), Album (tittel/serie), Genre, Year, Comment (beskrivelse), Narrator (Composer) og Cover Art.
 
-## Kommer i en senere versjon
+## Lokal lagring (Local Storage)
 
-Et valg av metadatakilde og en lokal kopi av metadatabiblioteket er planlagt til en senere versjon. Se [Metadataene dine, din kontroll](/nb/metadata/control/).
+Med Built-in-kilden vises seksjonene **Local Storage** og **Storage Backups**. De er en forhåndsvisning og ikke koblet til ennå. Se [Dine metadata, din kontroll](/nb/metadata/control/).
 
 ## Fallgruver
 
 - Skriving av tagger endrer lydfilene. Audiobookshelf ser dem som endret.
 - Hvis metadata eller et cover ikke kan hentes under skriving av tagger, returnerer kallet advarsler i stedet for å feile.
+- Når et omslag ikke kunne bygges inn fordi forbindelsen avviste det, viser boksiden og redigeringsdialogen en advarsel i stedet for vanlig suksess.

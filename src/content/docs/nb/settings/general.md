@@ -3,9 +3,13 @@ title: Generelt
 description: Vert, sikkerhet, proxy, logging og sikkerhetskopier.
 ---
 
-**Settings > General** har seksjoner for Host, Security, Proxy, Logging og Backups. Security har [sin egen side](/nb/settings/security/).
+**Settings > General** har seksjoner for Host, Security, Logging og Backups. Security har [sin egen side](/nb/settings/security/).
 
 ## Vert (Host)
+
+:::caution[Ikke anbefalt]
+Jeg anbefaler ikke å eksponere ABM mot internett, samme råd som Servarr-appene gir. Kom deg til det utenfra via et VPN som WireGuard eller Tailscale. Hvis du likevel bruker en proxy, står det i [Omvendt proxy](/nb/guides/reverse-proxy/).
+:::
 
 | Innstilling | Standard | Virkning |
 |---|---|---|

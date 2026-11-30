@@ -3,9 +3,13 @@ title: Obecné
 description: Hostitel, zabezpečení, proxy, logování a zálohy.
 ---
 
-**Settings > General** má sekce Host, Security, Proxy, Logging a Backups. Security má [vlastní stránku](/cs/settings/security/).
+**Settings > General** má sekce Host, Security, Logging a Backups. Security má [vlastní stránku](/cs/settings/security/).
 
 ## Hostitel (Host)
+
+:::caution[Nedoporučuje se]
+Nedoporučuji vystavovat ABM do internetu, stejnou radu dávají aplikace Servarr. Zvenčí se připoj přes VPN, třeba WireGuard nebo Tailscale. Pokud přesto použiješ proxy, vše je v [Reverzní proxy](/cs/guides/reverse-proxy/).
+:::
 
 | Nastavení | Výchozí | Co dělá |
 |---|---|---|

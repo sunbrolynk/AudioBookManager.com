@@ -3,9 +3,13 @@ title: Allgemein
 description: Host, Sicherheit, Proxy, Logging und Backups.
 ---
 
-**Settings > General** hat Abschnitte für Host, Security, Proxy, Logging und Backups. Security hat [eine eigene Seite](/de/settings/security/).
+**Settings > General** hat Abschnitte für Host, Security, Logging und Backups. Security hat [eine eigene Seite](/de/settings/security/).
 
 ## Host
+
+:::caution[Nicht empfohlen]
+Ich empfehle nicht, ABM ins Internet zu stellen, das raten auch die Servarr-Apps. Von außen kommst du über ein VPN wie WireGuard oder Tailscale dran. Wenn du es trotzdem über einen Proxy machst, steht alles in der Anleitung [Reverse Proxy](/de/guides/reverse-proxy/).
+:::
 
 | Einstellung | Standard | Wirkung |
 |---|---|---|

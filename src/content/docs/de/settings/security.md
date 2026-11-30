@@ -21,9 +21,13 @@ Die zwei Modi von **Authentication Required**, die du nutzen wirst:
 - **Enabled**: Jeder meldet sich an, auch aus deinem LAN.
 - **Disabled for Local Addresses** (gespeichert als `local_disabled`): Eine Anfrage von einer lokalen Adresse kommt ohne Anmeldung durch. Loopback, die privaten Bereiche, Link-Local und IPv6 Unique-Local gelten als lokal. **Local Networks** fügt weitere hinzu und ersetzt diese nie.
 
-Bei einer frischen Installation werden Anfragen abgelehnt, bis die Einrichtung abgeschlossen ist.
+Bei einer frischen Installation werden Anfragen abgelehnt, bis das Konto im [Einrichtungsassistenten](/de/getting-started/first-run-setup/) angelegt ist. Dessen Schritt Account wählt **Enabled** vor, sodass eine neue Installation die Anmeldung von jeder Adresse verlangt. Eine bestehende Installation behält ihre Einstellung.
 
 ## Reverse Proxys
+
+:::caution[Nicht empfohlen]
+Ich empfehle nicht, ABM ins Internet zu stellen, das raten auch die Servarr-Apps. Von außen kommst du über ein VPN wie WireGuard oder Tailscale dran. Wenn du es trotzdem über einen Proxy machst, steht alles in der Anleitung [Reverse Proxy](/de/guides/reverse-proxy/).
+:::
 
 Hinter einem Proxy setzt du `TRUSTED_PROXIES`, damit ABM weiß, welchen Forwarding-Headern es glauben soll. Eine Anfrage mit Forwarding-Headern von einer Adresse, die nicht auf dieser Liste steht, ist nie lokal und muss sich anmelden. Das ist Absicht. Siehe [Reverse Proxy](/de/guides/reverse-proxy/).
 

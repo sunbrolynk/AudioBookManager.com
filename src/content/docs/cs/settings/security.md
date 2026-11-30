@@ -21,9 +21,13 @@ Dva režimy **Authentication Required**, které budeš používat:
 - **Enabled**: přihlašuje se každý, včetně tvé LAN.
 - **Disabled for Local Addresses** (uložené jako `local_disabled`): požadavek z lokální adresy se přihlašovat nemusí. Za lokální se počítá loopback, privátní rozsahy, link-local a IPv6 unique-local. **Local Networks** přidává další a nikdy je nenahrazuje.
 
-Na čerstvé instalaci se požadavky odmítají, dokud neskončí úvodní nastavení.
+Na čerstvé instalaci se požadavky odmítají, dokud se v [průvodci nastavením](/cs/getting-started/first-run-setup/) nevytvoří účet. Jeho krok Account předvybere **Enabled**, takže nová instalace vyžaduje přihlášení z každé adresy. Existující instalace si nastavení ponechá.
 
 ## Reverzní proxy
+
+:::caution[Nedoporučuje se]
+Nedoporučuji vystavovat ABM do internetu, stejnou radu dávají aplikace Servarr. Zvenčí se připoj přes VPN, třeba WireGuard nebo Tailscale. Pokud přesto použiješ proxy, vše je v [Reverzní proxy](/cs/guides/reverse-proxy/).
+:::
 
 Za proxy nastav `TRUSTED_PROXIES`, aby ABM věděl, kterým přeposílacím hlavičkám věřit. Požadavek, který nese přeposílací hlavičky z adresy mimo tenhle seznam, nikdy není lokální a musí se přihlásit. Je to tak schválně. Viz [Reverzní proxy](/cs/guides/reverse-proxy/).
 
