@@ -61,4 +61,4 @@ Yes. Each account keeps its own library. See [Audible](/en-gb/audible/).
 
 ## What if a book isn't in Libex?
 
-A book that was sold on Audible and has since been delisted can't be found through any metadata source. With [Local Storage](/en-gb/metadata/control/#local-storage) on, a book ABM saved before it was delisted still shows. Books that were never sold on Audible can't be added. See [Add New](/en-gb/using/add-new/#a-book-libex-doesnt-have).
+Search, ASIN lookup and Add New can't find a book that was sold on Audible and has since been delisted, whichever metadata source you use. With [Local Storage](/en-gb/metadata/control/#local-storage) on, a book ABM saved before it was delisted still shows. One you own still comes in through the [Audible library sync](/en-gb/audible/#sync). Books that were never sold on Audible can't be added. See [Add New](/en-gb/using/add-new/#a-book-libex-doesnt-have).
