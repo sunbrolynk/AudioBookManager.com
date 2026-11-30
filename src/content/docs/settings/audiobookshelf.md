@@ -92,13 +92,13 @@ ABM writes your books' files, covers and metadata itself, so it needs Audiobooks
 
 Settings that already match are left as they are, and so is everything else in Audiobookshelf. This only happens when the version and account checks pass. If one of them fails, ABM doesn't touch the settings.
 
-Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as an error that names it. If Audiobookshelf stops answering partway through, the check shows that error, along with any warnings for what ABM had already changed. If it took a change but ABM couldn't read the settings back, a warning lists the settings ABM sent, with their old and new values, and the Activity Log gets a warning entry for them, so check those settings in Audiobookshelf.
+Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as an error that names it. If Audiobookshelf stops answering partway through, the check shows that error, along with any warnings for what ABM had already changed. If ABM sent a change but couldn't confirm it, because Audiobookshelf didn't answer the change or the read-back, a warning lists the settings ABM sent, with their old and new values, and the Activity Log gets a warning entry for them, so check those settings in Audiobookshelf.
 
 Every change goes to the [Activity Log](/system/activity-log/) with its old and new value. Changes made when you save are logged as information. A change the automatic check has to make means a setting was changed in Audiobookshelf after ABM set it, so it is logged as a warning and also shows as a warning on [System > Status](/system/status/), listing what ABM set back. That warning goes away at the next check that finds nothing to change.
 
 **The metadata order.** When ABM puts a library's metadata order back to the default, Audiobookshelf re-reads every book in that library on its next scan. That can take a while on a large library. When the automatic check does it, the warning names the library.
 
-**The file watcher.** If Audiobookshelf's server file watcher was turned off, ABM turns it back on, but Audiobookshelf only picks that up when it restarts. Until then a warning says so and ends with "Restart Audiobookshelf, then save its settings in ABM." Audiobookshelf gives no sign that it has restarted, so the automatic check keeps showing the warning. Once you restart Audiobookshelf and save this page, the warning clears.
+**The file watcher.** If Audiobookshelf's server file watcher was turned off, ABM turns it back on, but Audiobookshelf only picks that up when it restarts. Until then a warning says so and ends with "Restart Audiobookshelf, then save its settings in ABM." The warning shows even when ABM couldn't confirm the change, since it may have landed. Audiobookshelf gives no sign that it has restarted, so the automatic check keeps showing the warning. Once you restart Audiobookshelf and save this page, the warning clears.
 
 ## Status
 
