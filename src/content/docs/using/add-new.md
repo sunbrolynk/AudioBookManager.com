@@ -27,3 +27,7 @@ The add runs as a background task, and its progress shows under Running in the [
 ## If search returns nothing
 
 A search that gets no answer from Libex fails with an error rather than an empty list. See [Troubleshooting](/troubleshooting/#the-metadata-source-is-unavailable).
+
+## A book Libex doesn't have
+
+Search, ASIN lookup and Add New can't find a book that has been delisted from Audible, whichever metadata source you use (Built-in, Hosted or Self-hosted). With [Local Storage](/settings/metadata/#local-storage) on (it's off by default), a copy of the book ABM has saved still shows, marked **Local Storage**, and a lookup by ASIN marks it **Local Storage · Delisted?**. A live answer from Libex carries no badge. Without a saved copy, such a book can't be added this way, but one you own still comes in through the [Audible library sync](/audible/#sync). Books that were never sold on Audible (no Audible ASIN) can't be added.
