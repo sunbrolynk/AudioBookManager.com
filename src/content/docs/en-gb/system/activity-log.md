@@ -23,7 +23,7 @@ Categories: Books, Authors, Series, Downloads, Imports, Conversions, Files, Audi
 
 ## Privacy
 
-Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw error text from a client or service. Objects are named by the name you gave them. Settings saves list which settings changed, not their values. Sign-ins store the IP address only. Failed sign-ins from one address within 15 minutes fold into one row with an attempt count.
+Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw error text from a client or service. Objects are named by the name you gave them. Saves of ABM's own settings list which settings changed, not their values. The one exception is the [Audiobookshelf settings ABM keeps](/en-gb/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf): those entries show each setting's old and new value, which is on or off, or for the metadata order, what was wrong with it and that it went back to the default. Sign-ins store the IP address only. Failed sign-ins from one address within 15 minutes fold into one row with an attempt count.
 
 ## Quiet by design
 
