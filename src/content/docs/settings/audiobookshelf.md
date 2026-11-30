@@ -98,7 +98,7 @@ Every change goes to the [Activity Log](/system/activity-log/) with its old and 
 
 **The metadata order.** When ABM puts a library's metadata order back to the default, Audiobookshelf re-reads every book in that library on its next scan. That can take a while on a large library. When the automatic check does it, the warning names the library.
 
-**The file watcher.** If Audiobookshelf's server file watcher was turned off, ABM turns it back on, but Audiobookshelf only picks that up when it restarts. Until then a warning asks you to restart Audiobookshelf. Audiobookshelf gives no sign that it has restarted, so the automatic check keeps showing the warning. Restart Audiobookshelf, then save this page, and the warning clears.
+**The file watcher.** If Audiobookshelf's server file watcher was turned off, ABM turns it back on, but Audiobookshelf only picks that up when it restarts. Until then a warning says so and ends with "Restart Audiobookshelf, then save its settings in ABM." Audiobookshelf gives no sign that it has restarted, so the automatic check keeps showing the warning. Once you restart Audiobookshelf and save this page, the warning clears.
 
 ## Status
 
