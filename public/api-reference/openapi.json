@@ -500,9 +500,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Refresh Book Api Books  Book Id  Refresh Post"
+                  "$ref": "#/components/schemas/BookRefreshResponse"
                 }
               }
             }
@@ -22085,6 +22083,60 @@
           "title"
         ],
         "title": "BookPlanOut"
+      },
+      "BookRefreshResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "scanned",
+              "folder_missing",
+              "no_files",
+              "folder_mismatch",
+              "root_unusable",
+              "scan_incomplete",
+              "import_pending",
+              "system_folder"
+            ],
+            "title": "Outcome"
+          },
+          "files_found": {
+            "type": "integer",
+            "title": "Files Found"
+          },
+          "new_files": {
+            "type": "integer",
+            "title": "New Files"
+          },
+          "book_id": {
+            "type": "integer",
+            "title": "Book Id"
+          },
+          "status_changed": {
+            "type": "boolean",
+            "title": "Status Changed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "message",
+          "outcome",
+          "files_found",
+          "new_files",
+          "book_id",
+          "status_changed"
+        ],
+        "title": "BookRefreshResponse",
+        "description": "A one-book rescan; ``outcome`` says what the scan did, ``message`` is for display only."
       },
       "BookResponse": {
         "properties": {
