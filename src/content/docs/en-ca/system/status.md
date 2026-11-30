@@ -17,3 +17,4 @@ If you know Sonarr: it is the same idea as System > Status plus Health on one pa
 
 - A disabled download client is not treated as unhealthy.
 - An Audible account that needs to sign in again appears here as well as on the Audible settings page.
+- When the Audiobookshelf connection is turned on, a check that finds an Audiobookshelf setting changed behind ABM's back sets it back and shows a warning listing what changed. If that included turning Audiobookshelf's file watcher back on, a second warning asks you to restart Audiobookshelf. See [Settings ABM keeps in Audiobookshelf](/en-ca/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf).

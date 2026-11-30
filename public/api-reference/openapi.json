@@ -3,7 +3,7 @@
   "info": {
     "title": "Audiobook Manager API",
     "description": "The API behind Audiobook Manager: manage your audiobook library, metadata, downloads and automation.",
-    "version": "0.31.0",
+    "version": "0.32.0",
     "x-logo": {
       "url": "/brand/banner-dark.svg",
       "altText": "AudioBook Manager"
@@ -16843,6 +16843,28 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/abs/enforce": {
+      "post": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Enforce Abs Settings",
+        "description": "Read Audiobookshelf's settings and set back any that ABM manages; the status of that check.",
+        "operationId": "enforce_abs_settings_api_settings_abs_enforce_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbsStatus"
                 }
               }
             }
