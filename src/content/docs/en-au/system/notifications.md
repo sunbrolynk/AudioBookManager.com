@@ -21,7 +21,7 @@ Top to bottom:
 - **Needs attention** appears only when something is open. These are things that stay until they are resolved, such as a book that failed to download or a new ABM version. Each has one button: **Search again** queues a search for that book, and **What's new** opens the Updates page. Others open the page they are about, or the task for one that can be resumed. Clicking the row itself expands it. The **x** on a row dismisses it.
 - **Running** lists work in progress right now: tasks, downloads and conversions, with progress and time left where known. Click a row to go to it.
 - **Recent** is the newest notifications first, with a count of how many are unread. Clicking one expands it and marks it read. A row also has buttons to mark it read or unread and to delete it. On a phone, swiping a row to the left deletes it too. Deleting a notification does not ask first.
-- **Load older** shows more of the history. When there is nothing older, the panel says so.
+- **Load older** shows more of the history. When there is nothing older, a note says how many days notifications are kept.
 
 When all three are empty, the panel says you are all caught up.
 
@@ -53,7 +53,7 @@ If ABM cannot finish checking your sign-in, the page says why and offers **Retry
 
 ## Retention
 
-Old notifications are removed by the daily log cleanup, after **30 days** by default. Set it with **Notifications Retention** on the [General settings](/en-au/settings/general/) page, or `inbox_retention_days` in the [API](/en-au/system/api/). 0 keeps them forever. Notifications that still need attention aren't removed until you resolve them. Cleanup runs once a day at the cleanup time (03:00 by default) and does nothing when **Automatic Cleanup** is off. The note at the bottom of the panel shows the current number of days and is hidden when retention is 0.
+Old notifications are removed by the daily log cleanup, after **30 days** by default. Set it with **Notifications Retention** on the [General settings](/en-au/settings/general/) page, or `inbox_retention_days` in the [API](/en-au/system/api/). 0 keeps them forever. Notifications that still need attention aren't removed until you resolve them. Cleanup runs once a day at the cleanup time (03:00 by default) and does nothing when **Automatic Cleanup** is off. The note at the end of the panel shows the current number of days and is hidden when retention is 0 or **Automatic Cleanup** is off.
 
 ## How it differs from the Activity Log
 
