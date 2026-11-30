@@ -3,7 +3,7 @@ title: Audiobookshelf connection
 description: Connect ABM to your Audiobookshelf server.
 ---
 
-Audiobookshelf (ABS) is the server you listen from. Connect ABM to it under **Settings > Audiobookshelf**, on desktop and on the phone. You give it the server address and an API key made for one ABS user.
+Audiobookshelf (ABS) is the server you listen from. Connect ABM to it under **Settings > Audiobookshelf**, on desktop and on the phone. You give it the server address and an API key made for one ABS user. The [setup wizard](/en-gb/getting-started/first-run-setup/) has an Audiobookshelf step that saves the same connection and can pair your first root folder.
 
 ## Connection
 
