@@ -3,7 +3,7 @@
   "info": {
     "title": "Audiobook Manager API",
     "description": "The API behind Audiobook Manager: manage your audiobook library, metadata, downloads and automation.",
-    "version": "0.31.0",
+    "version": "0.32.0",
     "x-logo": {
       "url": "/brand/banner-dark.svg",
       "altText": "AudioBook Manager"
@@ -3907,9 +3907,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Update Import Session Api Library Import Session  Session Id  Put"
+                  "$ref": "#/components/schemas/SessionSavedResponse"
                 }
               }
             }
@@ -4039,9 +4037,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Update Session Choices Api Library Import Session  Session Id  Choices Patch"
+                  "$ref": "#/components/schemas/SessionSavedResponse"
                 }
               }
             }
@@ -4232,9 +4228,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response List Import Sessions Api Library Import Sessions Get"
+                  "$ref": "#/components/schemas/ImportSessionListResponse"
                 }
               }
             }
@@ -29769,6 +29763,105 @@
         "type": "object",
         "title": "ImportRequest"
       },
+      "ImportSessionListItem": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "scan_path": {
+            "type": "string",
+            "title": "Scan Path"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "total_folders": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Folders"
+          },
+          "scanned_folders": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scanned Folders"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/SessionSummaryCounts"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "scan_path",
+          "summary"
+        ],
+        "title": "ImportSessionListItem",
+        "description": "One session as the recent-sessions list shows it; its rows come from the session itself."
+      },
+      "ImportSessionListResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/ImportSessionListItem"
+            },
+            "type": "array",
+            "title": "Sessions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "sessions"
+        ],
+        "title": "ImportSessionListResponse"
+      },
       "IndexerCreate": {
         "properties": {
           "name": {
@@ -36810,6 +36903,108 @@
           "series_id"
         ],
         "title": "SeriesSelection"
+      },
+      "SessionSavedResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "session_id"
+        ],
+        "title": "SessionSavedResponse",
+        "description": "What a session save answers: the page already holds every row it sent, so none come back."
+      },
+      "SessionSummaryCounts": {
+        "properties": {
+          "in_library": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "In Library"
+          },
+          "matched": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Matched"
+          },
+          "multiple_matches": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Multiple Matches"
+          },
+          "no_match": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "No Match"
+          },
+          "pending_search": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Pending Search"
+          },
+          "error": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "title": "SessionSummaryCounts"
       },
       "SetupRequest": {
         "properties": {
