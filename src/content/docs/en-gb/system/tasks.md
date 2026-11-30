@@ -19,7 +19,8 @@ description: Background work, schedules and logs.
   - A stopped author or series refresh adds none of the new books it found, not even for the author or series it was on.
   - A stopped book, author or series delete still removes the authors and series left empty by what it deleted, and touches nothing it never reached.
   - A stopped bulk edit still removes the empty folders left by the books it moved, and leaves the books it never reached alone.
-  - A failed download whose replacement search a stopped completed download check skipped is searched on the next check.
+  - A stopped backup keeps the backup it wrote and still removes the backups past their retention. Only the export to remote targets is skipped.
+  - A failed download whose replacement search a stopped completed download check skipped is searched on the next check, unless the book has been unmonitored, downloaded or grabbed again since.
 - A stopped library scan finishes the book it is on and skips the empty-folder and recycle bin cleanups. Its count is of book checks: each root folder checks every book, so with two root folders and 100 books, "Stopped after 150 of 200" means it got halfway through the second root folder. Folders Scanned includes the root folder it stopped in when it checked at least one book there.
 - A library scan's Books Updated counts each book whose files were added, updated or removed, or whose status changed.
 - A stopped Organize finishes the book it is on and leaves the books it had not reached as they were. Its result says "Stopped. Books not reached were left as they were." and counts what it moved and renamed.
