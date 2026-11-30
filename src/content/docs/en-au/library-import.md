@@ -93,7 +93,7 @@ In an author tag, a name that carries a role after a dash or in parentheses, suc
 
 A reader named in brackets in a folder or file name, such as `The Ashen Court (Read by Tobias Quill)` or `The Ashen Court [Narrated by Tobias Quill]`, is read as the narrator, and the bracket is left out of the title. A book folder named `Title by Author` keeps a "by" that belongs to the title, so `Bound by Salt by Maren Ashcombe` is the book Bound by Salt by Maren Ashcombe.
 
-A delisted Audible book that never matches isn't in Libex yet. You can request it for Libex's database; see [Add New](/en-au/using/add-new/#a-book-libex-doesnt-have).
+A delisted Audible book never matches with the default Built-in source. With Hosted or Self-hosted it matches once that Libex server has it. See [Add New](/en-au/using/add-new/#a-book-libex-doesnt-have).
 
 ## Joining, splitting and adding
 

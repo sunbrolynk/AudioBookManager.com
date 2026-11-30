@@ -61,4 +61,4 @@ Yes. Each account keeps its own library. See [Audible](/audible/).
 
 ## What if a book isn't in Libex?
 
-A book that was sold on Audible and has since been delisted is still found when Libex or Local Storage has it. If ABM can't find it, Libex doesn't have it yet, and you can request it for Libex's database. Books that were never on Audible can't be added at the moment. See [Add New](/using/add-new/#a-book-libex-doesnt-have).
+A book that was sold on Audible and has since been delisted can be found through the Hosted or Self-hosted metadata source when that Libex server has it, but not through the default Built-in source. You can request a missing one for Hosted Libex. With [Local Storage](/metadata/control/#local-storage) on, a book ABM looked up before it was delisted still shows. Books that were never sold on Audible can't be added. See [Add New](/using/add-new/#a-book-libex-doesnt-have).
