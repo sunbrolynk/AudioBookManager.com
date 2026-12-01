@@ -7,6 +7,8 @@ Audiobookshelf (ABS) is the server you listen from. Connect ABM to it under **Se
 
 ## Connection
 
+Until a connection is saved with **Enable** on, this section notes that saving resets each paired library's metadata order, so Audiobookshelf re-reads every book on its next scan.
+
 - **Enable:** lets ABM use the server. When you save with this on, ABM checks the server first and refuses to save if an error-level check fails. Once the save goes through, ABM sets the [Audiobookshelf settings it relies on](#settings-abm-keeps-in-audiobookshelf). A connection saved with this off is not checked, and its settings are left alone.
 - **Server address:** where your ABS server answers, for example `http://192.168.1.20:13378`. When ABS runs on the same machine as ABM, use that machine's LAN address, or the container name or IP when both run in Docker.
 - **API key:** an API key from an admin user in ABS.
@@ -79,7 +81,7 @@ The key is stored encrypted and is never shown again. Leave it blank when you sa
 
 ## Settings ABM keeps in Audiobookshelf
 
-ABM writes your books' files, covers and metadata itself, so it needs Audiobookshelf to leave them alone and to notice when they change. When you save with **Enable** on, and every time the automatic health check runs, ABM reads Audiobookshelf's server settings and the settings of every library a root folder is paired with, and sets back any of these that differ:
+ABM writes your books' files, covers and metadata itself, so it needs Audiobookshelf to leave them alone and to notice when they change. When you save with **Enable** on, when you press [**Enforce now**](#enforce-now), and every time the automatic health check runs, ABM reads Audiobookshelf's server settings and the settings of every library a root folder is paired with, and sets back any of these that differ:
 
 | Where | Setting | ABM sets it to |
 |---|---|---|
@@ -94,19 +96,28 @@ ABM writes your books' files, covers and metadata itself, so it needs Audiobooks
 
 Settings that already match are left as they are, and so is everything else in Audiobookshelf. This only happens when the version and account checks pass. If one of them fails, ABM doesn't touch the settings.
 
-Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as an error that names it. If Audiobookshelf stops answering partway through, the check shows that error, along with any warnings for what ABM had already changed. If it took a change but ABM couldn't read the settings back, a warning lists the settings ABM sent, with their old and new values, and the Activity Log gets a warning entry for them, so check those settings in Audiobookshelf.
+Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as an error that names it. If Audiobookshelf stops answering partway through, the check shows that error, along with any warnings for what ABM had already changed. Each run, whether from a save, **Enforce now** or the automatic check, gets 60 seconds. Once that has passed, ABM stops before the server settings or the next paired library, or partway through one while an answer from Audiobookshelf is still arriving. A request that is still connecting or waiting for its first reply ends on its own timeout instead. What ABM already changed and confirmed is kept and reported, settings it sent but couldn't read back show the **Settings not confirmed** warning, and the check ends with the error "The server did not answer in time". If it took a change but ABM couldn't read the settings back, a warning lists the settings ABM sent, with their old and new values, and the Activity Log gets a warning entry for them, so check those settings in Audiobookshelf.
 
-Every change goes to the [Activity Log](/en-au/system/activity-log/) with its old and new value. Changes made when you save are logged as information. A change the automatic check has to make means a setting was changed in Audiobookshelf after ABM set it, so it is logged as a warning and also shows as a warning on [System > Status](/en-au/system/status/), listing what ABM set back. That warning goes away at the next check that finds nothing to change.
+Every change goes to the [Activity Log](/en-au/system/activity-log/) with its old and new value. Changes made when you save are logged as information. A change that **Enforce now** or the automatic check has to make means a setting was changed in Audiobookshelf after ABM set it, so it is logged as a warning and also shows as a warning on [System > Status](/en-au/system/status/), listing what ABM set back. That warning goes away at the next check that finds nothing to change.
 
 **The metadata order.** When ABM puts a library's metadata order back to the default, Audiobookshelf re-reads every book in that library on its next scan. That can take a while on a large library. When the automatic check does it, the warning names the library.
 
-**The file watcher.** If Audiobookshelf's server file watcher was turned off, ABM turns it back on, but Audiobookshelf only picks that up when it restarts. Until then a warning says so and ends with "Restart Audiobookshelf, then save its settings in ABM." Audiobookshelf gives no sign that it has restarted, so the automatic check keeps showing the warning. Once you restart Audiobookshelf and save this page, the warning clears.
+**The file watcher.** If Audiobookshelf's server file watcher was turned off, ABM turns it back on, but Audiobookshelf only picks that up when it restarts. Until then a warning says so and ends with "Restart Audiobookshelf, then press Enforce now." Audiobookshelf gives no sign that it has restarted, so the automatic check keeps showing the warning. Once you restart Audiobookshelf and press [**Enforce now**](#enforce-now), or save this page, the warning clears.
 
 ## Status
 
 The Status section shows the state of the last check (Not connected, OK, Warning or Error), the server version, the user the key belongs to, when ABM last checked, and the checks themselves. A failed check shows its reason, and the passed ones are counted.
 
-[System > Status](/en-au/system/status/) also has an Audiobookshelf row when a connection is turned on. It is refreshed when you save and by the periodic health check, which runs every 6 hours and also sets back any [settings ABM keeps](#settings-abm-keeps-in-audiobookshelf), so it is not a live probe each time you open the page. A connection that is turned off stays quiet there, even if its saved key cannot be read. With the connection turned on, a saved key that ABM can no longer read shows as an error until you enter it again, and a connection that has not been checked yet shows as a warning.
+### Enforce now
+
+**Enforce now** is in the Status section once a connection is saved with **Enable** on. It checks the server and sets the [settings ABM keeps](#settings-abm-keeps-in-audiobookshelf) back right away, instead of waiting for the automatic check. While it runs, the button reads **Enforcing...**, and **Save** and the page's fields can't be used. When it finishes, the Status section shows the new checks and the result goes to the [Notification Center](/en-au/system/notifications/), with one line for each check that failed. The settings checks are named:
+
+- **Restart needed:** ABM turned the file watcher back on, and Audiobookshelf has to restart. See [the file watcher](#settings-abm-keeps-in-audiobookshelf).
+- **Settings not applied:** Audiobookshelf took a change but didn't apply it.
+- **Settings set back:** a setting had been changed in Audiobookshelf, and ABM set it back.
+- **Settings not confirmed:** ABM sent a change but couldn't read the settings back to confirm it.
+
+[System > Status](/en-au/system/status/) also has an Audiobookshelf row when a connection is turned on. It is refreshed when you save, when you press **Enforce now**, and by the periodic health check, which runs every 6 hours and also sets back any [settings ABM keeps](#settings-abm-keeps-in-audiobookshelf), so it is not a live probe each time you open the page. A connection that is turned off stays quiet there, even if its saved key cannot be read. With the connection turned on, a saved key that ABM can no longer read shows as an error until you enter it again, and a connection that has not been checked yet shows as a warning.
 
 ## What ABM removes
 
