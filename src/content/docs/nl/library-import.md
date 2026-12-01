@@ -44,6 +44,8 @@ Een tag voor titel, album, serie, seriedeel, artiest, albumartiest, componist of
 
 **Recent Import Sessions** op de pagina Library Import toont per scan hoeveel rijen een match hebben, boeken die al in de bibliotheek staan meegeteld, en hoeveel er nog openstaan, rijen waarvoor je nog een match moet kiezen meegeteld.
 
+Een import die eindigt met enkele mislukte boeken wordt vastgelegd in [Meldingen](/nl/system/notifications/) als waarschuwing, "Import finished with problems". Een import waarbij niets kon worden geïmporteerd, wordt vastgelegd als mislukte taak. Hetzelfde geldt voor een handmatige import vanuit de Queue.
+
 ## De lijst lezen
 
 - De samenvatting laat zien hoeveel mappen er gevonden zijn en hoeveel er klaar zijn. De balk bovenaan heeft **Sort** (Folder name, Status, Title, Author, Series, Files) en **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Elk filter toont zijn aantal, en de aantallen kloppen met de samenvatting. Een match die je hebt bevestigd heet Ready. Sortering en filter worden op dit apparaat onthouden. Ze staan niet in het paginaadres, dus een link met `?sort=` of `?filter=` neemt ze niet mee.

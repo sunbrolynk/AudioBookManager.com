@@ -44,6 +44,8 @@ Yli 500 merkin pituinen nimike-, albumi-, sarja-, sarjan osa-, esittäjä-, albu
 
 Library Import -sivun **Recent Import Sessions** näyttää jokaisesta skannauksesta, monellako rivillä on osuma, kirjastossa jo olevat kirjat mukaan lukien, ja moniko odottaa, mukaan lukien rivit, joille sinun pitää vielä valita osuma.
 
+Tuonti, joka päättyy niin, että joitakin kirjoja ei saatu tuotua, tallennetaan [Ilmoituksiin](/fi/system/notifications/) varoituksena, "Import finished with problems". Tuonti, jossa mitään ei saatu tuotua, tallennetaan epäonnistuneena tehtävänä. Sama pätee Queuesta tehtyyn manuaaliseen tuontiin.
+
 ## Listan lukeminen
 
 - Yhteenveto näyttää, montako kansiota löytyi ja montako on valmiina. Yläpalkissa on **Sort** (Folder name, Status, Title, Author, Series, Files) ja **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Jokainen suodatin näyttää määränsä, ja määrät täsmäävät yhteenvedon kanssa. Täsmäys, jonka olet vahvistanut, on nimeltään Ready. Tämä laite muistaa järjestyksen ja suodattimen. Ne eivät säily sivun osoitteessa, joten linkki, jossa on `?sort=` tai `?filter=`, ei vie niitä mukanaan.

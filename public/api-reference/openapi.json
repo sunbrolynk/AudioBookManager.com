@@ -500,9 +500,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Refresh Book Api Books  Book Id  Refresh Post"
+                  "$ref": "#/components/schemas/BookRefreshResponse"
                 }
               }
             }
@@ -16753,7 +16751,7 @@
           "Settings"
         ],
         "summary": "Put Abs Settings",
-        "description": "Save the connection. An enabled one is checked first and refused with 422 when it fails an error check.\n\nA 422 names the root folder a refused pairing belongs to in `root_folder_id`, beside `detail`.",
+        "description": "Save the connection. An enabled one is checked first and refused with 422 when it fails an error check.\n\nA refusal says in `part` whether the `connection` or the `pairings` were refused, beside `detail`; a 422 also names\nthe root folder a refused pairing belongs to in `root_folder_id`. A blank key sent to a changed destination is a 400.",
         "operationId": "put_abs_settings_api_settings_abs_put",
         "requestBody": {
           "content": {
@@ -17275,6 +17273,350 @@
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Get Releases Api System Releases Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inbox": {
+      "get": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "List Inbox",
+        "operationId": "list_inbox_api_inbox_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 30,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "before_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Before Id"
+            }
+          },
+          {
+            "name": "unread_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Unread Only"
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "success",
+                    "info",
+                    "warning",
+                    "error"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Level"
+            }
+          },
+          {
+            "name": "attention",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Attention"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InboxPage"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "Create Inbox Item",
+        "description": "Record a browser-raised notification. A repeated client_ref returns the\nexisting entry with 200 and broadcasts nothing.",
+        "operationId": "create_inbox_item_api_inbox_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InboxCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InboxCreated"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "Clear Inbox",
+        "operationId": "clear_inbox_api_inbox_delete",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedAll"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inbox/summary": {
+      "get": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "Get Summary",
+        "operationId": "get_summary_api_inbox_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InboxSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inbox/running": {
+      "get": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "Get Running",
+        "operationId": "get_running_api_inbox_running_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunningList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inbox/mark-all-read": {
+      "post": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "Mark All Read",
+        "operationId": "mark_all_read_api_inbox_mark_all_read_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkAllRead"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkAllReadResult"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inbox/{notification_id}": {
+      "patch": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "Update Inbox Item",
+        "operationId": "update_inbox_item_api_inbox__notification_id__patch",
+        "parameters": [
+          {
+            "name": "notification_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Notification Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InboxUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InboxUpdated"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Inbox"
+        ],
+        "summary": "Delete Inbox Item",
+        "operationId": "delete_inbox_item_api_inbox__notification_id__delete",
+        "parameters": [
+          {
+            "name": "notification_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Notification Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeletedOne"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -21757,6 +22099,60 @@
           "title"
         ],
         "title": "BookPlanOut"
+      },
+      "BookRefreshResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "scanned",
+              "folder_missing",
+              "no_files",
+              "folder_mismatch",
+              "root_unusable",
+              "scan_incomplete",
+              "import_pending",
+              "system_folder"
+            ],
+            "title": "Outcome"
+          },
+          "files_found": {
+            "type": "integer",
+            "title": "Files Found"
+          },
+          "new_files": {
+            "type": "integer",
+            "title": "New Files"
+          },
+          "book_id": {
+            "type": "integer",
+            "title": "Book Id"
+          },
+          "status_changed": {
+            "type": "boolean",
+            "title": "Status Changed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "message",
+          "outcome",
+          "files_found",
+          "new_files",
+          "book_id",
+          "status_changed"
+        ],
+        "title": "BookRefreshResponse",
+        "description": "A one-book rescan; ``outcome`` says what the scan did, ``message`` is for display only."
       },
       "BookResponse": {
         "properties": {
@@ -27159,6 +27555,42 @@
         "title": "DelayProfileUpdate",
         "description": "Fields to update on a delay profile."
       },
+      "DeletedAll": {
+        "properties": {
+          "deleted": {
+            "type": "integer",
+            "title": "Deleted"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deleted"
+        ],
+        "title": "DeletedAll"
+      },
+      "DeletedOne": {
+        "properties": {
+          "deleted": {
+            "type": "integer",
+            "title": "Deleted"
+          },
+          "unread_count": {
+            "type": "integer",
+            "title": "Unread Count"
+          },
+          "attention_count": {
+            "type": "integer",
+            "title": "Attention Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "deleted",
+          "unread_count",
+          "attention_count"
+        ],
+        "title": "DeletedOne"
+      },
       "DiagnosticResult": {
         "properties": {
           "name": {
@@ -29884,6 +30316,532 @@
         ],
         "title": "ImportSessionListResponse"
       },
+      "InboxCreate": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "success",
+              "info",
+              "warning",
+              "error"
+            ],
+            "title": "Level"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link"
+          },
+          "link_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link Label"
+          },
+          "client_ref": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,36}$",
+            "title": "Client Ref"
+          },
+          "title_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title Key"
+          },
+          "message_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Key"
+          },
+          "link_label_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link Label Key"
+          },
+          "message_params": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Params"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "log_link": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Log Link"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "level",
+          "title",
+          "message",
+          "client_ref"
+        ],
+        "title": "InboxCreate"
+      },
+      "InboxCreated": {
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/InboxItem"
+          },
+          "unread_count": {
+            "type": "integer",
+            "title": "Unread Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item",
+          "unread_count"
+        ],
+        "title": "InboxCreated"
+      },
+      "InboxItem": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "success",
+              "info",
+              "warning",
+              "error"
+            ],
+            "title": "Level"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "event_type": {
+            "type": "string",
+            "title": "Event Type"
+          },
+          "origin": {
+            "type": "string",
+            "enum": [
+              "server",
+              "client"
+            ],
+            "title": "Origin"
+          },
+          "link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link"
+          },
+          "link_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link Label"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          },
+          "book_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Book Id"
+          },
+          "action": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Action"
+          },
+          "attention_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attention Key"
+          },
+          "resolved_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved At"
+          },
+          "read": {
+            "type": "boolean",
+            "title": "Read"
+          },
+          "title_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title Key"
+          },
+          "message_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Key"
+          },
+          "message_params": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message Params"
+          },
+          "link_label_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Link Label Key"
+          },
+          "client_ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Client Ref"
+          },
+          "details": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Details"
+          },
+          "log_link": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Log Link"
+          },
+          "cover_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Url"
+          },
+          "book_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Book Title"
+          },
+          "book_authors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Book Authors",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "created_at",
+          "level",
+          "title",
+          "message",
+          "event_type",
+          "origin",
+          "read"
+        ],
+        "title": "InboxItem"
+      },
+      "InboxPage": {
+        "properties": {
+          "unread_count": {
+            "type": "integer",
+            "title": "Unread Count"
+          },
+          "attention_count": {
+            "type": "integer",
+            "title": "Attention Count"
+          },
+          "has_unread_error": {
+            "type": "boolean",
+            "title": "Has Unread Error"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InboxItem"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_before_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Before Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unread_count",
+          "attention_count",
+          "has_unread_error",
+          "items"
+        ],
+        "title": "InboxPage"
+      },
+      "InboxSummary": {
+        "properties": {
+          "unread_count": {
+            "type": "integer",
+            "title": "Unread Count"
+          },
+          "attention_count": {
+            "type": "integer",
+            "title": "Attention Count"
+          },
+          "has_unread_error": {
+            "type": "boolean",
+            "title": "Has Unread Error"
+          },
+          "attention": {
+            "items": {
+              "$ref": "#/components/schemas/InboxItem"
+            },
+            "type": "array",
+            "title": "Attention"
+          },
+          "recent": {
+            "items": {
+              "$ref": "#/components/schemas/InboxItem"
+            },
+            "type": "array",
+            "title": "Recent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unread_count",
+          "attention_count",
+          "has_unread_error",
+          "attention",
+          "recent"
+        ],
+        "title": "InboxSummary"
+      },
+      "InboxUpdate": {
+        "properties": {
+          "read": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Read"
+          },
+          "resolved": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Resolved"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "InboxUpdate"
+      },
+      "InboxUpdated": {
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/InboxItem"
+          },
+          "unread_count": {
+            "type": "integer",
+            "title": "Unread Count"
+          },
+          "attention_count": {
+            "type": "integer",
+            "title": "Attention Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "item",
+          "unread_count",
+          "attention_count"
+        ],
+        "title": "InboxUpdated"
+      },
       "IndexerCreate": {
         "properties": {
           "name": {
@@ -31396,6 +32354,13 @@
             "title": "Releases Retention Days",
             "default": 30
           },
+          "inbox_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Inbox Retention Days",
+            "default": 30
+          },
           "security_log_retention_days": {
             "type": "integer",
             "maximum": 365.0,
@@ -31785,6 +32750,43 @@
         },
         "type": "object",
         "title": "MappingUpdate"
+      },
+      "MarkAllRead": {
+        "properties": {
+          "up_to_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Up To Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "MarkAllRead"
+      },
+      "MarkAllReadResult": {
+        "properties": {
+          "updated": {
+            "type": "integer",
+            "title": "Updated"
+          },
+          "unread_count": {
+            "type": "integer",
+            "title": "Unread Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "updated",
+          "unread_count"
+        ],
+        "title": "MarkAllReadResult"
       },
       "MarketplaceInfo": {
         "properties": {
@@ -35914,6 +36916,140 @@
           "default_cover"
         ],
         "title": "RowExtrasResponse"
+      },
+      "RunningItem": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "task",
+              "download",
+              "conversion"
+            ],
+            "title": "Kind"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtitle"
+          },
+          "book_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Book Id"
+          },
+          "percent": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percent"
+          },
+          "eta_seconds": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Eta Seconds"
+          },
+          "link": {
+            "type": "string",
+            "title": "Link"
+          },
+          "task_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Type"
+          },
+          "cover_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cover Url"
+          },
+          "book_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Book Title"
+          },
+          "book_authors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Book Authors",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "kind",
+          "title",
+          "link"
+        ],
+        "title": "RunningItem"
+      },
+      "RunningList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RunningItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "RunningList"
       },
       "ScanPathRequest": {
         "properties": {

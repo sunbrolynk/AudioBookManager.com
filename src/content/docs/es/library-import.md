@@ -44,6 +44,8 @@ Se ignora una etiqueta de título, álbum, serie, parte de serie, artista, artis
 
 **Recent Import Sessions** en la página Library Import muestra en cada escaneo cuántas filas tienen coincidencia, contando los libros que ya están en la biblioteca, y cuántas están pendientes, contando las filas en las que aún tienes que elegir una coincidencia.
 
+Una importación que termina con algunos libros fallidos se registra en [Notificaciones](/es/system/notifications/) como un aviso, "Import finished with problems". Una importación en la que no se pudo importar nada se registra como una tarea fallida. Lo mismo vale para una importación manual desde la Queue.
+
 ## Cómo leer la lista
 
 - El resumen muestra cuántas carpetas se encontraron y cuántas están listas. La barra superior tiene **Sort** (Folder name, Status, Title, Author, Series, Files) y **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Cada filtro muestra su número, y los números cuadran con el resumen. Una coincidencia que ya confirmaste se llama Ready. El orden y el filtro se recuerdan en este dispositivo. No se guardan en la dirección de la página, así que un enlace con `?sort=` o `?filter=` no los lleva consigo.

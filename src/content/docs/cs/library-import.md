@@ -44,6 +44,8 @@ Tag názvu, alba, série, části série, interpreta, interpreta alba, skladatel
 
 **Recent Import Sessions** na stránce Library Import ukazuje u každého skenu, kolik řádků má shodu, včetně knih, které už v knihovně jsou, a kolik jich čeká, včetně řádků, u kterých máš ještě vybrat shodu.
 
+Import, který skončí s některými knihami neúspěšně, se zaznamená do [Oznámení](/cs/system/notifications/) jako varování „Import finished with problems“. Import, při kterém se nepodařilo nic importovat, se zaznamená jako neúspěšná úloha. Totéž platí pro ruční import z Queue.
+
 ## Jak číst seznam
 
 - Souhrn ukazuje, kolik složek se našlo a kolik je připravených. V horní liště je **Sort** (Folder name, Status, Title, Author, Series, Files) a **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Každý filtr ukazuje svůj počet a počty sedí se souhrnem. Shodě, kterou jsi potvrdil, se říká Ready. Řazení a filtr si pamatuje toto zařízení. Nedrží se v adrese stránky, takže odkaz s `?sort=` nebo `?filter=` je nepřenese.

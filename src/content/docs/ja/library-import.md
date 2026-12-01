@@ -44,6 +44,8 @@ Library Import はオーディオブックのフォルダをスキャンし、�
 
 Library Import ページの **Recent Import Sessions** には、スキャンごとに、マッチ済みの行数（ライブラリにもうある本を含む）と、保留中の行数（まだマッチを選ぶ必要がある行を含む）が表示されます。
 
+一部の本が失敗した状態で終わったインポートは、警告「Import finished with problems」として[通知](/ja/system/notifications/)に記録されます。何もインポートできなかったインポートは、失敗したタスクとして記録されます。Queue からの手動インポートも同じです。
+
 ## 一覧の読み方
 
 - サマリーには、見つかったフォルダの数と準備ができた数が表示されます。上部のバーには **Sort** (Folder name, Status, Title, Author, Series, Files) と **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add) があります。各フィルターには件数が表示され、その件数はサマリーと一致します。確認済みのマッチは Ready と呼ばれます。並べ替えと絞り込みはこのデバイスに記憶されます。ページのアドレスには残らないので、`?sort=` や `?filter=` の付いたリンクでは引き継がれません。

@@ -60,4 +60,4 @@ Bücher, Autoren und Serien können Tags tragen. Tags steuern Indexer, Benachric
 
 ## Auswahl
 
-Wähl Zeilen aus, um mehrere auf einmal zu bearbeiten: überwachen, suchen, taggen, umbenennen, löschen. Organize zeigt vorher jede Verschiebung und Umbenennung in einer Vorschau, siehe [Book Naming](/de/settings/media-management/#book-naming). Fürs Handy siehe [Nutzung am Handy](/de/phone/).
+Wähl Zeilen aus, um mehrere auf einmal zu bearbeiten: überwachen, suchen, taggen, umbenennen, löschen. Organize zeigt vorher jede Verschiebung und Umbenennung in einer Vorschau, siehe [Book Naming](/de/settings/media-management/#book-naming). Fürs Handy siehe [Nutzung am Handy](/de/phone/). Ergebnisse von Library-Aktionen erscheinen als Zeile auf der Seite. Das Löschen von Büchern läuft als Aufgabe, ihr Ergebnis samt der Zahl tatsächlich gelöschter Bücher steht in den [Benachrichtigungen](/de/system/notifications/). Bei einer Library-Import-Sitzung zeigt eine abgelehnte oder fehlgeschlagene Ordnerentfernung den Grund als Zeile auf der Seite und wird auch in den [Benachrichtigungen](/de/system/notifications/) aufgezeichnet.
