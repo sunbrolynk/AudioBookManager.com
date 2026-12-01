@@ -111,6 +111,9 @@ A lookup never finds a delisted Audible book, with the default Built-in source o
 - A folder with **Include** turned off hides its decision, since nothing happens to it. On a phone, a folder that needs a decision opens with its question in view above the buttons.
 - On a phone, Add opens a sheet showing what will be imported and what will be removed, with Copy, Move or Hardlink. Hardlink is greyed out with its reason underneath when it can't be used.
 - Leaving the page saves your pending edits.
+- An import can be stopped from [Tasks](/en-gb/system/tasks/). It finishes the books it is working on, then starts nothing new. The rows it imported drop off the list, and the rows it never reached stay listed with your choices on them. The Notification Center records **Task stopped** with how far the import got. A stopped import also skips filling in the series and author catalogs for the books it did import.
+- An import cut short by a restart keeps the rows it never reached the same way, with your choices on them. On [Tasks](/en-gb/system/tasks/) it shows as failed with "Interrupted by an application restart" and how far it got.
+- A scan that is stopped saves no import session.
 
 ## Where books go
 
