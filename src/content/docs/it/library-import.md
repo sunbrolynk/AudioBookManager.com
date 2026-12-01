@@ -44,6 +44,8 @@ Un tag di titolo, album, serie, parte della serie, artista, artista dell'album, 
 
 **Recent Import Sessions** nella pagina Library Import mostra per ogni scansione quante righe hanno una corrispondenza, contando i libri già in libreria, e quante sono in sospeso, contando le righe in cui devi ancora scegliere una corrispondenza.
 
+Un'importazione che finisce con alcuni libri falliti viene registrata nelle [Notifiche](/it/system/notifications/) come avviso, "Import finished with problems". Un'importazione in cui non si è potuto importare nulla viene registrata come attività fallita. Lo stesso vale per un'importazione manuale dalla Queue.
+
 ## Leggere l'elenco
 
 - Il riepilogo mostra quante cartelle sono state trovate e quante sono pronte. La barra in alto ha **Sort** (Folder name, Status, Title, Author, Series, Files) e **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Ogni filtro mostra il suo conteggio, e i conteggi corrispondono al riepilogo. Un abbinamento che hai confermato si chiama Ready. Ordinamento e filtro vengono ricordati su questo dispositivo. Non restano nell'indirizzo della pagina, quindi un link con `?sort=` o `?filter=` non li porta con sé.
@@ -57,7 +59,7 @@ Un ASIN trovato in un commento o in una descrizione è solo un indizio. Conta co
 
 - Unisci le righe che sono un unico libro diviso tra più cartelle. Puoi dividerle di nuovo dai dettagli della cartella. L'abbinamento della riga unita è solo un suggerimento: conta sotto **Needs a look** e parte senza spunta finché non lo confermi o ne scegli un altro. La sua durata è il totale delle parti solo quando ogni parte ne ha una, e mantiene un ASIN solo quando tutte le parti danno lo stesso. Unire serve solo per le parti di un unico libro: lascia due formati dello stesso libro come righe separate, perché unendoli le due durate si sommano. Anche una ricerca che finisce dopo che hai unito o diviso la sua riga è solo un suggerimento.
 - **Confirm match** nei dettagli di una riga spunta una riga **Needs a look**, e **Undo confirmation** toglie di nuovo la spunta.
-- L'aggiunta viene bloccata con un motivo mostrato sopra il pulsante, per esempio "Select at least one folder" o "2 selected rows still need a decision". L'aggiunta viene rifiutata anche, senza toccare nulla, quando due righe rivendicano la stessa cartella o lo stesso file.
+- L'aggiunta viene bloccata con un motivo mostrato sopra il pulsante, per esempio "Select at least one folder" o "2 selected rows still need a decision". L'aggiunta viene rifiutata anche, senza toccare nulla, quando due righe rivendicano la stessa cartella o lo stesso file. Ogni riga viene ricontrollata quando viene importata: una riga la cui cartella o il cui file, o qualsiasi file unito a essa, sta fuori dalla cartella scansionata dalla sessione o ne esce tramite un collegamento fallisce con "Outside the folder this session scanned", e niente viene letto, spostato, copiato, collegato o eliminato. Ogni riga fallisce allo stesso modo se la sua sessione di importazione non esiste più.
 - Tutto quello che rimuoverebbe o sostituirebbe dei file ti chiede prima conferma.
 - Se lasci la pagina, le modifiche in sospeso vengono salvate.
 

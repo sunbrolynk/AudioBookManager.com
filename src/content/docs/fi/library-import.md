@@ -44,6 +44,8 @@ Yli 500 merkin pituinen nimike-, albumi-, sarja-, sarjan osa-, esittäjä-, albu
 
 Library Import -sivun **Recent Import Sessions** näyttää jokaisesta skannauksesta, monellako rivillä on osuma, kirjastossa jo olevat kirjat mukaan lukien, ja moniko odottaa, mukaan lukien rivit, joille sinun pitää vielä valita osuma.
 
+Tuonti, joka päättyy niin, että joitakin kirjoja ei saatu tuotua, tallennetaan [Ilmoituksiin](/fi/system/notifications/) varoituksena, "Import finished with problems". Tuonti, jossa mitään ei saatu tuotua, tallennetaan epäonnistuneena tehtävänä. Sama pätee Queuesta tehtyyn manuaaliseen tuontiin.
+
 ## Listan lukeminen
 
 - Yhteenveto näyttää, montako kansiota löytyi ja montako on valmiina. Yläpalkissa on **Sort** (Folder name, Status, Title, Author, Series, Files) ja **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Jokainen suodatin näyttää määränsä, ja määrät täsmäävät yhteenvedon kanssa. Täsmäys, jonka olet vahvistanut, on nimeltään Ready. Tämä laite muistaa järjestyksen ja suodattimen. Ne eivät säily sivun osoitteessa, joten linkki, jossa on `?sort=` tai `?filter=`, ei vie niitä mukanaan.
@@ -57,7 +59,7 @@ Kommentista tai kuvauksesta löytynyt ASIN on pelkkä vihje. Se lasketaan osumak
 
 - Yhdistä rivit, jotka ovat yksi kirja jaettuna useaan kansioon. Voit jakaa ne taas kansion tiedoista. Yhdistetyn rivin osuma on vain ehdotus: se lasketaan kohtaan **Needs a look** eikä ole valittuna, ennen kuin vahvistat sen tai valitset toisen. Sen kesto on osien summa vain, kun jokaisella osalla on kesto, ja se säilyttää ASINin vain, kun kaikki osat antavat saman. Yhdistäminen on vain yhden kirjan osille: jätä saman kirjan kaksi muotoa erillisiksi riveiksi, koska yhdistäminen laskee molemmat kestot yhteen. Haku, joka valmistuu vasta kun olet yhdistänyt tai jakanut sen rivin, on myös vain ehdotus.
 - Rivin tietojen **Confirm match** valitsee **Needs a look** -rivin, ja **Undo confirmation** poistaa valinnan taas.
-- Lisäys estetään, ja syy näytetään painikkeen yläpuolella, esimerkiksi "Select at least one folder" tai "2 selected rows still need a decision". Lisäys torjutaan myös koskematta mihinkään, kun kaksi riviä vaatii samaa kansiota tai tiedostoa.
+- Lisäys estetään, ja syy näytetään painikkeen yläpuolella, esimerkiksi "Select at least one folder" tai "2 selected rows still need a decision". Lisäys torjutaan myös koskematta mihinkään, kun kaksi riviä vaatii samaa kansiota tai tiedostoa. Jokainen rivi tarkistetaan uudelleen, kun se tuodaan: rivi, jonka kansio tai tiedosto, tai mikä tahansa siihen yhdistetty tiedosto, on istunnon skannaaman kansion ulkopuolella tai johtaa linkin kautta ulos siitä, epäonnistuu viestillä "Outside the folder this session scanned", eikä mitään lueta, siirretä, kopioida, linkitetä tai poisteta. Jokainen rivi epäonnistuu samoin, jos sen tuontiistuntoa ei enää ole.
 - Kaikki, mikä poistaisi tai korvaisi tiedostoja, kysyy ensin.
 - Kun poistut sivulta, keskeneräiset muokkauksesi tallennetaan.
 

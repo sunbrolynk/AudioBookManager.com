@@ -44,6 +44,8 @@ Ein Tag für Titel, Album, Serie, Serienteil, Interpret, Albuminterpret, Komponi
 
 **Recent Import Sessions** auf der Seite Library Import zeigt zu jedem Scan, wie viele Zeilen zugeordnet sind, Bücher aus der Bibliothek eingeschlossen, und wie viele offen sind, darunter Zeilen, bei denen du noch eine Zuordnung wählen musst.
 
+Ein Import, der mit einigen fehlgeschlagenen Büchern endet, wird in den [Benachrichtigungen](/de/system/notifications/) als Warnung „Import finished with problems“ aufgezeichnet. Ein Import, bei dem sich nichts importieren ließ, wird als fehlgeschlagene Aufgabe aufgezeichnet. Dasselbe gilt für einen manuellen Import aus der Warteschlange.
+
 ## Die Liste lesen
 
 - Die Übersicht zeigt, wie viele Ordner gefunden wurden und wie viele bereit sind. In der Kopfleiste gibt es **Sort** (Folder name, Status, Title, Author, Series, Files) und **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Jeder Filter zeigt seine Anzahl, und die Zahlen passen zur Übersicht. Eine Zuordnung, die du bestätigt hast, heißt Ready. Sortierung und Filter merkt sich dieses Gerät. Sie stehen nicht in der Seitenadresse, ein Link mit `?sort=` oder `?filter=` übernimmt sie also nicht.
@@ -57,7 +59,7 @@ Eine ASIN aus einem Kommentar oder einer Beschreibung ist nur ein Hinweis. Sie z
 
 - Führ Zeilen zusammen, die ein Buch sind, das über mehrere Ordner verteilt ist. Aufteilen kannst du sie wieder in den Ordnerdetails. Die Zuordnung der zusammengeführten Zeile ist nur ein Vorschlag: Sie zählt unter **Needs a look** und ist nicht angehakt, bis du sie bestätigst oder eine andere wählst. Ihre Laufzeit ist die Summe der Teile, wenn jeder Teil eine hat, und sie behält eine ASIN nur, wenn alle Teile dieselbe angeben. Zusammenführen ist nur für die Teile eines Buchs gedacht: Lass zwei Formate eines Buchs als getrennte Zeilen stehen, denn beim Zusammenführen werden beide Laufzeiten addiert. Eine Abfrage, die erst fertig wird, nachdem du ihre Zeile zusammengeführt oder aufgeteilt hast, ist ebenfalls nur ein Vorschlag.
 - **Confirm match** in den Details einer Zeile hakt eine **Needs a look**-Zeile an, und **Undo confirmation** nimmt das Häkchen wieder weg.
-- Add ist gesperrt, und der Grund steht über dem Button, zum Beispiel "Select at least one folder" oder "2 selected rows still need a decision". Add wird auch verweigert, ohne dass etwas angefasst wird, wenn zwei Zeilen denselben Ordner oder dieselbe Datei beanspruchen.
+- Add ist gesperrt, und der Grund steht über dem Button, zum Beispiel "Select at least one folder" oder "2 selected rows still need a decision". Add wird auch verweigert, ohne dass etwas angefasst wird, wenn zwei Zeilen denselben Ordner oder dieselbe Datei beanspruchen. Jede Zeile wird beim Import noch einmal geprüft: Eine Zeile, deren Ordner oder Datei, oder eine mit ihr zusammengeführte Datei, außerhalb des Ordners liegt, den die Sitzung gescannt hat, oder über einen Link aus ihm herausführt, schlägt mit "Outside the folder this session scanned" fehl, und nichts wird gelesen, verschoben, kopiert, verlinkt oder gelöscht. Jede Zeile schlägt genauso fehl, wenn ihre Import-Sitzung nicht mehr existiert.
 - Alles, was Dateien entfernen oder ersetzen würde, fragt vorher nach.
 - Wenn du die Seite verlässt, werden deine offenen Änderungen gespeichert.
 

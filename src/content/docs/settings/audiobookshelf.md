@@ -3,15 +3,15 @@ title: Audiobookshelf connection
 description: Connect ABM to your Audiobookshelf server.
 ---
 
-Audiobookshelf (ABS) is the server you listen from. Connect ABM to it under **Settings > Audiobookshelf**, on desktop and on the phone. You give it the server address and an API key made for one ABS user.
+Audiobookshelf (ABS) is the server you listen from. Connect ABM to it under **Settings > Audiobookshelf**, on desktop and on the phone. You give it the server address and an API key made for one ABS user. The [setup wizard](/getting-started/first-run-setup/) has an Audiobookshelf step that saves the same connection and can pair your first root folder.
 
 ## Connection
 
-- **Enable:** lets ABM use the server. When you save with this on, ABM checks the server first and refuses to save if an error-level check fails, and the page shows the reasons. A connection saved with this off is not checked.
+- **Enable:** lets ABM use the server. When you save with this on, ABM checks the server first and refuses to save if an error-level check fails. Once the save goes through, ABM sets the [Audiobookshelf settings it relies on](#settings-abm-keeps-in-audiobookshelf). A connection saved with this off is not checked, and its settings are left alone.
 - **Server address:** where your ABS server answers, for example `http://192.168.1.20:13378`. When ABS runs on the same machine as ABM, use that machine's LAN address, or the container name or IP when both run in Docker.
 - **API key:** an API key from an admin user in ABS.
 - **Verify TLS certificate:** on by default. If your server uses a certificate from your own authority, give the path to its CA bundle in **CA bundle path** instead of turning verification off. Leave the path blank to use the system's certificates.
-- **Test:** runs the checks against what is on screen without saving anything.
+- **Test:** runs the checks against what is on screen without saving anything. It changes nothing in Audiobookshelf. Its results are recorded in the [Notification Center](/system/notifications/). An address or key the server refuses shows its reason beside **Test**.
 - **Disconnect:** asks you to confirm, then removes the saved address, the key and every root folder pairing.
 
 ## Libraries
@@ -49,7 +49,9 @@ A save is also refused when:
 
 A refused save changes nothing: the connection and the pairings stay as they were.
 
-To check a pairing, ABM sends each sampled book's ASIN and title to your Audiobookshelf server as a search. File paths are never sent. Checking changes nothing in Audiobookshelf.
+A refused save tells you why. A refusal about the connection is shown with the connection settings: a failed check, an unsafe address, a wrong or missing API key, a key that has to be entered again after the address changed, or a change made elsewhere while the save was checking. A refusal about a pairing is shown with that root folder, or with the Libraries section when it isn't about one root folder. Any other failure is recorded in the [Notification Center](/system/notifications/).
+
+To check a pairing, ABM sends each sampled book's ASIN and title to your Audiobookshelf server as a search. File paths are never sent. The pairing check changes nothing in Audiobookshelf.
 
 ### When there's nothing to pick
 
@@ -75,11 +77,36 @@ The key is stored encrypted and is never shown again. Leave it blank when you sa
 - **Error until fixed:** the user must be an admin or root user, and must have the Update permission, access to all libraries, access to all tags and access to explicit content.
 - **Warning, still saved:** Upload is off (ABM cannot own covers), or Delete is off (a book you delete in ABM stays in ABS until you turn it on).
 
+## Settings ABM keeps in Audiobookshelf
+
+ABM writes your books' files, covers and metadata itself, so it needs Audiobookshelf to leave them alone and to notice when they change. When you save with **Enable** on, and every time the automatic health check runs, ABM reads Audiobookshelf's server settings and the settings of every library a root folder is paired with, and sets back any of these that differ:
+
+| Where | Setting | ABM sets it to |
+|---|---|---|
+| Server | Store metadata with the item (`storeMetadataWithItem`) | Off |
+| Server | Store covers with the item (`storeCoverWithItem`) | Off |
+| Server | Find covers when scanning (`scannerFindCovers`) | Off |
+| Server | Prefer matched metadata (`scannerPreferMatchedMetadata`) | Off |
+| Server | Parse subtitles (`scannerParseSubtitle`) | Off |
+| Server | Disable the file watcher (`scannerDisableWatcher`) | Off, so the watcher runs |
+| Each paired library | Disable the folder watcher (`disableWatcher`) | Off, so the watcher runs |
+| Each paired library | Metadata order (`metadataPrecedence`) | Audiobookshelf's default order |
+
+Settings that already match are left as they are, and so is everything else in Audiobookshelf. This only happens when the version and account checks pass. If one of them fails, ABM doesn't touch the settings.
+
+Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as an error that names it. If Audiobookshelf stops answering partway through, the check shows that error, along with any warnings for what ABM had already changed. If it took a change but ABM couldn't read the settings back, a warning lists the settings ABM sent, with their old and new values, and the Activity Log gets a warning entry for them, so check those settings in Audiobookshelf.
+
+Every change goes to the [Activity Log](/system/activity-log/) with its old and new value. Changes made when you save are logged as information. A change the automatic check has to make means a setting was changed in Audiobookshelf after ABM set it, so it is logged as a warning and also shows as a warning on [System > Status](/system/status/), listing what ABM set back. That warning goes away at the next check that finds nothing to change.
+
+**The metadata order.** When ABM puts a library's metadata order back to the default, Audiobookshelf re-reads every book in that library on its next scan. That can take a while on a large library. When the automatic check does it, the warning names the library.
+
+**The file watcher.** If Audiobookshelf's server file watcher was turned off, ABM turns it back on, but Audiobookshelf only picks that up when it restarts. Until then a warning says so and ends with "Restart Audiobookshelf, then save its settings in ABM." Audiobookshelf gives no sign that it has restarted, so the automatic check keeps showing the warning. Once you restart Audiobookshelf and save this page, the warning clears.
+
 ## Status
 
 The Status section shows the state of the last check (Not connected, OK, Warning or Error), the server version, the user the key belongs to, when ABM last checked, and the checks themselves. A failed check shows its reason, and the passed ones are counted.
 
-[System > Status](/system/status/) also has an Audiobookshelf row when a connection is turned on. It is refreshed when you save and by the periodic health check, which runs every 6 hours, so it is not a live probe each time you open the page. A connection that is turned off stays quiet there, even if its saved key cannot be read. With the connection turned on, a saved key that ABM can no longer read shows as an error until you enter it again, and a connection that has not been checked yet shows as a warning.
+[System > Status](/system/status/) also has an Audiobookshelf row when a connection is turned on. It is refreshed when you save and by the periodic health check, which runs every 6 hours and also sets back any [settings ABM keeps](#settings-abm-keeps-in-audiobookshelf), so it is not a live probe each time you open the page. A connection that is turned off stays quiet there, even if its saved key cannot be read. With the connection turned on, a saved key that ABM can no longer read shows as an error until you enter it again, and a connection that has not been checked yet shows as a warning.
 
 ## What ABM removes
 

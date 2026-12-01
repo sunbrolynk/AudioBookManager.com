@@ -44,6 +44,8 @@ En tittel-, album-, serie-, seriedel-, artist-, albumartist-, komponist- eller i
 
 **Recent Import Sessions** på Library Import-siden viser for hver skanning hvor mange rader som har treff, medregnet bøker som allerede er i biblioteket, og hvor mange som venter, medregnet rader der du fortsatt må velge et treff.
 
+En import som slutter med noen bøker som feilet, registreres i [Varsler](/nb/system/notifications/) som en advarsel, "Import finished with problems". En import der ingenting kunne importeres, registreres som en mislykket oppgave. Det samme gjelder en manuell import fra Queue.
+
 ## Lese lista
 
 - Sammendraget viser hvor mange mapper som ble funnet, og hvor mange som er klare. Topplinjen har **Sort** (Folder name, Status, Title, Author, Series, Files) og **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Hvert filter viser antallet sitt, og tallene stemmer med sammendraget. Et treff du har bekreftet, heter Ready. Sortering og filter blir husket på denne enheten. De blir ikke lagret i adressen til siden, så en lenke med `?sort=` eller `?filter=` tar dem ikke med.
@@ -57,7 +59,7 @@ En ASIN som står i en kommentar eller beskrivelse, er bare et hint. Den teller 
 
 - Slå sammen rader som er én bok fordelt på flere mapper. Del dem opp igjen fra mappedetaljene. Treffet til den sammenslåtte raden er bare et forslag: Den teller under **Needs a look** og er ikke avhuket før du bekrefter det eller velger et annet. Spilletiden er delenes sum bare når hver del har en, og den beholder en ASIN bare når alle delene oppgir den samme. Sammenslåing er bare for delene av én bok: La to formater av én bok være egne rader, for en sammenslåing legger sammen begge spilletidene. Et oppslag som blir ferdig etter at du har slått sammen eller delt opp raden, er også bare et forslag.
 - **Confirm match** i en rads detaljer huker av en **Needs a look**-rad, og **Undo confirmation** fjerner avhukingen igjen.
-- Add blir blokkert med en grunn som vises over knappen, for eksempel "Select at least one folder" eller "2 selected rows still need a decision". Add blir også avvist, uten at noe røres, når to rader gjør krav på samme mappe eller fil.
+- Add blir blokkert med en grunn som vises over knappen, for eksempel "Select at least one folder" eller "2 selected rows still need a decision". Add blir også avvist, uten at noe røres, når to rader gjør krav på samme mappe eller fil. Hver rad sjekkes på nytt når den importeres: en rad der mappen eller filen, eller en fil som er slått sammen med den, ligger utenfor mappen økten skannet, eller fører ut av den gjennom en lenke, feiler med "Outside the folder this session scanned", og ingenting blir lest, flyttet, kopiert, lenket eller slettet. Hver rad feiler på samme måte hvis importøkten ikke finnes lenger.
 - Alt som ville fjerne eller erstatte filer, spør først.
 - Forlater du siden, lagres endringene du ikke har fullført.
 

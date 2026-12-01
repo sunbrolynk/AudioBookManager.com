@@ -44,6 +44,8 @@ Een tag voor titel, album, serie, seriedeel, artiest, albumartiest, componist of
 
 **Recent Import Sessions** op de pagina Library Import toont per scan hoeveel rijen een match hebben, boeken die al in de bibliotheek staan meegeteld, en hoeveel er nog openstaan, rijen waarvoor je nog een match moet kiezen meegeteld.
 
+Een import die eindigt met enkele mislukte boeken wordt vastgelegd in [Meldingen](/nl/system/notifications/) als waarschuwing, "Import finished with problems". Een import waarbij niets kon worden geïmporteerd, wordt vastgelegd als mislukte taak. Hetzelfde geldt voor een handmatige import vanuit de Queue.
+
 ## De lijst lezen
 
 - De samenvatting laat zien hoeveel mappen er gevonden zijn en hoeveel er klaar zijn. De balk bovenaan heeft **Sort** (Folder name, Status, Title, Author, Series, Files) en **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Elk filter toont zijn aantal, en de aantallen kloppen met de samenvatting. Een match die je hebt bevestigd heet Ready. Sortering en filter worden op dit apparaat onthouden. Ze staan niet in het paginaadres, dus een link met `?sort=` of `?filter=` neemt ze niet mee.
@@ -57,7 +59,7 @@ Een ASIN uit een commentaar of beschrijving is alleen een hint. Het telt pas als
 
 - Voeg rijen samen die één boek zijn, verspreid over meerdere mappen. Splits ze weer vanuit de mapdetails. De match van de samengevoegde rij is alleen een suggestie: ze telt onder **Needs a look** en staat niet aangevinkt tot je haar bevestigt of een andere kiest. Haar speelduur is het totaal van de delen alleen als elk deel er een heeft, en ze houdt een ASIN alleen als alle delen dezelfde geven. Samenvoegen is alleen voor de delen van één boek: laat twee formaten van één boek aparte rijen, want samenvoegen telt beide speelduren op. Een opzoeking die klaar is nadat je haar rij hebt samengevoegd of gesplitst, is ook alleen een suggestie.
 - **Confirm match** in de details van een rij vinkt een **Needs a look**-rij aan, en **Undo confirmation** haalt dat vinkje weer weg.
-- Toevoegen wordt geblokkeerd met een reden boven de knop, zoals "Select at least one folder" of "2 selected rows still need a decision". Toevoegen wordt ook geweigerd, zonder iets aan te raken, als twee rijen dezelfde map of hetzelfde bestand claimen.
+- Toevoegen wordt geblokkeerd met een reden boven de knop, zoals "Select at least one folder" of "2 selected rows still need a decision". Toevoegen wordt ook geweigerd, zonder iets aan te raken, als twee rijen dezelfde map of hetzelfde bestand claimen. Elke rij wordt bij het importeren opnieuw gecontroleerd: een rij waarvan de map of het bestand, of een bestand dat erbij is samengevoegd, buiten de map ligt die de sessie heeft gescand of er via een link uit leidt, mislukt met "Outside the folder this session scanned", en er wordt niets gelezen, verplaatst, gekopieerd, gelinkt of verwijderd. Elke rij mislukt op dezelfde manier als de importsessie niet meer bestaat.
 - Alles wat bestanden zou verwijderen of vervangen, vraagt eerst om bevestiging.
 - Verlaat je de pagina, dan worden je openstaande wijzigingen bewaard.
 

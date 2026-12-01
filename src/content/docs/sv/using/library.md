@@ -16,6 +16,8 @@ Varje bok är en översiktsrad, en affisch eller en tabellrad (vyväxlaren finns
 
 Öppna en bok för att se dess detaljsida: filer, metadata, historik, kvaliteten som ABM har mätt, och åtgärder som Refresh & Scan och redigeringsdialogen (se nedan). Se [Sidecar-filer](/sv/using/sidecars/).
 
+Detaljsidan kan också skriva en enskild fil (OPF, NFO eller metadata.json), ljudtaggarna, det inbäddade omslaget eller **Write All**. På mobilen finns de i Actions-bladet under **Write to folder and files**.
+
 Om du kan Sonarr: en bok är ett avsnitt, en serie är säsong och serie i ett, och en författare är ett sätt att gruppera båda. Skillnaden är att en bok kan höra till flera serier, och ABM använder den primära (den lägsta platsen) när den måste välja.
 
 ## Serier
@@ -46,10 +48,11 @@ Redigeringsdialogen på en bok ändrar ABM:s egna inställningar för den, inte 
 - **Quality Profile** (No Change när du redigerar flera)
 - **Path**, för en bok (med en knapp för att räkna om den), eller **Root Folder** för ett urval
 - **Tags**
-- **Write to Directories**: cover.jpg, desc.txt, reader.txt och en OPF (kryssrutan säger "metadata.opf"; filen döps efter bokens första ljudfil, till exempel `Dune.opf`, eller `title.opf` när det inte finns något ljud)
-- **Write to Audio Files**: skriv metadatataggar
+- **Audiobookshelf**: rutan **Write All** kryssar i alla rutor nedan, så en enda sparning skriver alla filer som Audiobookshelf läser
+- **Write to Directories**: cover.jpg, desc.txt, reader.txt, en OPF, en NFO och metadata.json. OPF och NFO får namn efter bokens första ljudfil (till exempel `Dune.opf`), eller efter boken om det inte finns något ljud
+- **Write to Audio Files**: **Write audio tags** och **Embed cover art**, som skriver omslaget i ljudfilerna
 
-Samma dialog öppnas för serier och författare och gäller då för var och en av deras böcker. Skrivalternativen körs när du sparar.
+Samma dialog öppnas för serier och författare och gäller då för var och en av deras böcker. Skrivalternativen körs när du sparar. För varje bok skrivs först mappfilerna, sedan taggarna, sedan det inbäddade omslaget. En fil som boken inte har något till (ingen beskrivning, ingen uppläsare, inget omslag) hoppas över och räknas inte som ett fel. För en bok eller ett urval av böcker ser du en varning när du sparar. För en serie eller en författare hoppas den över tyst. För en serie eller en författare listar uppgiftens logg varje överhoppad eller misslyckad filskrivning.
 
 ## Taggar
 
@@ -57,4 +60,4 @@ Böcker, författare och serier kan ha taggar. Taggar styr indexerare, notiser, 
 
 ## Markering
 
-Markera rader för att göra något med flera på en gång: bevaka, söka, tagga, döpa om, ta bort. Organize visar först en förhandsvisning av varje flytt och omdöpning, se [Book Naming](/sv/settings/media-management/#book-naming). På mobilen, se [Använda mobilen](/sv/phone/).
+Markera rader för att göra något med flera på en gång: bevaka, söka, tagga, döpa om, ta bort. Organize visar först en förhandsvisning av varje flytt och omdöpning, se [Book Naming](/sv/settings/media-management/#book-naming). På mobilen, se [Använda mobilen](/sv/phone/). Åtgärder i Library visar ett resultat som en rad på sidan. Att ta bort böcker körs som en uppgift och resultatet, med hur många som faktiskt togs bort, registreras i [Aviseringar](/sv/system/notifications/). I en Library Import-session visar en nekad eller misslyckad borttagning av en mapp orsaken som en rad på sidan och registreras också i [Aviseringar](/sv/system/notifications/).

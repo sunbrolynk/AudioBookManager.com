@@ -44,6 +44,8 @@ Uma tag de título, álbum, série, parte da série, artista, artista do álbum,
 
 **Recent Import Sessions** na página Library Import mostra, para cada escaneamento, quantas linhas têm correspondência, contando livros que já estão na biblioteca, e quantas estão pendentes, contando linhas em que você ainda precisa escolher uma correspondência.
 
+Uma importação que termina com alguns livros com falha é registrada em [Notificações](/pt-br/system/notifications/) como um aviso, "Import finished with problems". Uma importação em que nada pôde ser importado é registrada como uma tarefa com falha. O mesmo vale para uma importação manual feita pela Queue.
+
 ## Lendo a lista
 
 - O resumo mostra quantas pastas foram encontradas e quantas estão prontas. A barra do topo tem **Sort** (Folder name, Status, Title, Author, Series, Files) e **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Cada filtro mostra a sua contagem, e as contagens batem com o resumo. Uma correspondência que você confirmou se chama Ready. A ordenação e o filtro ficam lembrados neste dispositivo. Eles não ficam no endereço da página, então um link com `?sort=` ou `?filter=` não leva os dois junto.
@@ -57,7 +59,7 @@ Um ASIN encontrado num comentário ou numa descrição é só uma pista. Ele só
 
 - Junte linhas que são um único livro espalhado em várias pastas. Separe de novo pelos detalhes da pasta. A correspondência da linha juntada é só uma sugestão: ela conta em **Needs a look** e começa desmarcada até você confirmar ou escolher outra. A duração dela é o total das partes só quando cada parte tem uma, e ela mantém um ASIN só quando todas as partes dão o mesmo. Juntar serve só para as partes de um mesmo livro: deixe dois formatos de um livro como linhas separadas, porque juntar soma as duas durações. Uma consulta que termina depois que você junta ou divide a linha dela também é só uma sugestão.
 - **Confirm match** nos detalhes de uma linha marca uma linha **Needs a look**, e **Undo confirmation** desfaz essa marcação também.
-- Adicionar fica bloqueado com o motivo mostrado acima do botão, como "Select at least one folder" ou "2 selected rows still need a decision". Adicionar também é recusado, sem mexer em nada, quando duas linhas reivindicam a mesma pasta ou o mesmo arquivo.
+- Adicionar fica bloqueado com o motivo mostrado acima do botão, como "Select at least one folder" ou "2 selected rows still need a decision". Adicionar também é recusado, sem mexer em nada, quando duas linhas reivindicam a mesma pasta ou o mesmo arquivo. Cada linha é conferida de novo na importação: uma linha cuja pasta ou arquivo, ou qualquer arquivo juntado a ela, fica fora da pasta que a sessão escaneou ou sai dela por um link falha com "Outside the folder this session scanned", e nada é lido, movido, copiado, vinculado ou apagado. Todas as linhas falham do mesmo jeito se a sessão de importação delas não existe mais.
 - Tudo o que removeria ou substituiria arquivos pergunta antes.
 - Sair da página salva as edições pendentes.
 

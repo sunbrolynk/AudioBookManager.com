@@ -44,6 +44,8 @@ Et titel-, album-, serie-, seriedel-, kunstner-, albumkunstner-, komponist- elle
 
 **Recent Import Sessions** på Library Import-siden viser for hver scanning, hvor mange rækker der har et match, inklusive bøger, der allerede er i biblioteket, og hvor mange der venter, inklusive rækker, hvor du stadig skal vælge et match.
 
+En import, der slutter med nogle bøger mislykkede, registreres i [Notifikationer](/da/system/notifications/) som en advarsel, "Import finished with problems". En import, hvor intet kunne importeres, registreres som en mislykket opgave. Det samme gælder en manuel import fra Queue.
+
 ## Sådan læser du listen
 
 - Oversigten viser, hvor mange mapper der blev fundet, og hvor mange der er klar. Topbjælken har **Sort** (Folder name, Status, Title, Author, Series, Files) og **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Hvert filter viser sit antal, og tallene passer med oversigten. Et match, du har bekræftet, hedder Ready. Sortering og filter huskes på denne enhed. De gemmes ikke i sidens adresse, så et link med `?sort=` eller `?filter=` tager dem ikke med.
@@ -57,7 +59,7 @@ En ASIN fundet i en kommentar eller beskrivelse er kun et hint. Den tæller kun 
 
 - Læg rækker sammen, der er én bog fordelt på flere mapper. Del dem op igen fra mappedetaljerne. Den sammenlagte rækkes match er kun et forslag: Den tæller under **Needs a look** og er ikke markeret, før du bekræfter det eller vælger et andet. Dens spilletid er delenes samlede tid, kun når hver del har en, og den beholder kun en ASIN, når alle dele angiver den samme. Sammenlægning er kun til delene af én bog: Lad to formater af én bog være separate rækker, for en sammenlægning lægger begge spilletider sammen. Et opslag, der bliver færdigt, efter du har lagt dens række sammen eller delt den op, er også kun et forslag.
 - **Confirm match** i en rækkes detaljer markerer en **Needs a look**-række, og **Undo confirmation** fjerner markeringen igen.
-- Tilføj er blokeret med en årsag over knappen, fx "Select at least one folder" eller "2 selected rows still need a decision". Tilføj bliver også afvist, uden at noget røres, når to rækker gør krav på samme mappe eller fil.
+- Tilføj er blokeret med en årsag over knappen, fx "Select at least one folder" eller "2 selected rows still need a decision". Tilføj bliver også afvist, uden at noget røres, når to rækker gør krav på samme mappe eller fil. Hver række tjekkes igen, når den importeres: en række, hvis mappe eller fil, eller en fil der er lagt sammen med den, ligger uden for den mappe, sessionen scannede, eller fører ud af den gennem et link, fejler med "Outside the folder this session scanned", og intet bliver læst, flyttet, kopieret, linket eller slettet. Hver række fejler på samme måde, hvis dens importsession ikke findes længere.
 - Alt, der ville fjerne eller erstatte filer, spørger først.
 - Forlader du siden, bliver dine ventende ændringer gemt.
 

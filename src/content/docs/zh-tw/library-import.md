@@ -44,6 +44,8 @@ description: 用匯入工作台（Import Workbench）把現有收藏帶進 ABM�
 
 Library Import 頁面上的 **Recent Import Sessions** 會顯示每次掃描有多少列已對應（包括書庫裡已有的書），以及多少列待處理（包括還等你選對應的列）。
 
+有部分書籍失敗而結束的匯入，會作為警告「Import finished with problems」記錄在[通知](/zh-tw/system/notifications/)裡。一本都沒能匯入的匯入，會記錄為失敗的任務。從 Queue 發起的手動匯入也一樣。
+
 ## 看懂清單
 
 - 摘要會顯示找到幾個資料夾、有幾個已經就緒。頂端列有 **Sort** (Folder name, Status, Title, Author, Series, Files) 和 **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add)。每個篩選都會顯示數量，而這些數量和摘要對得起來。你確認過的配對叫做 Ready。排序和篩選會記在這台裝置上。它們不會留在頁面網址裡，所以帶有 `?sort=` 或 `?filter=` 的連結不會把它們帶過去。
@@ -57,7 +59,7 @@ Library Import 頁面上的 **Recent Import Sessions** 會顯示每次掃描有�
 
 - 把其實是同一本書、只是分散在不同資料夾的列合併起來。之後可以在資料夾詳細資料裡再分開。 合併後那一列的配對只是建議：它算在 **Needs a look**，在你確認或另選之前維持未勾選。只有每個部分都有長度時，它的長度才是各部分的總和；只有所有部分給出同一個 ASIN 時，它才保留 ASIN。合併只用於同一本書的各部分：同一本書的兩種格式請保留為不同的列，因為合併會把兩份長度加在一起。在你合併或分割某列之後才完成的查詢，也只是建議。
 - 列詳細資料中的 **Confirm match** 會勾選 **Needs a look** 列，**Undo confirmation** 會連同勾選一起取消。
-- 無法加入時，按鈕上方會顯示原因，例如「Select at least one folder」或「2 selected rows still need a decision」。兩列指向同一個資料夾或檔案時，加入也會被拒絕，什麼都不會動。
+- 無法加入時，按鈕上方會顯示原因，例如「Select at least one folder」或「2 selected rows still need a decision」。兩列指向同一個資料夾或檔案時，加入也會被拒絕，什麼都不會動。匯入時每一列都會再檢查一次：如果某一列的資料夾或檔案，或者合併進來的任何檔案，在這次工作階段掃描的資料夾之外，或者透過連結通往它外面，這一列就會以「Outside the folder this session scanned」失敗，什麼都不會讀取、移動、複製、連結或刪除。如果匯入工作階段已經不存在，每一列都會這樣失敗。
 - 任何會移除或取代檔案的動作，都會先問你。
 - 離開頁面時，你還沒完成的編輯會被儲存。
 

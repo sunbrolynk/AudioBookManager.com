@@ -44,6 +44,8 @@ Tag tytułu, albumu, serii, części serii, wykonawcy, wykonawcy albumu, kompozy
 
 **Recent Import Sessions** na stronie Library Import pokazuje przy każdym skanie, ile wierszy ma dopasowanie, licząc książki, które już są w bibliotece, i ile czeka, licząc wiersze, w których musisz jeszcze wybrać dopasowanie.
 
+Import, który kończy się z niektórymi książkami nieudanymi, jest zapisywany w [Powiadomieniach](/pl/system/notifications/) jako ostrzeżenie „Import finished with problems”. Import, w którym nic nie udało się zaimportować, jest zapisywany jako nieudane zadanie. To samo dotyczy ręcznego importu z Queue.
+
 ## Jak czytać listę
 
 - Podsumowanie pokazuje, ile folderów znaleziono i ile jest gotowych. Górny pasek ma **Sort** (Folder name, Status, Title, Author, Series, Files) i **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Każdy filtr pokazuje swoją liczbę, a liczby zgadzają się z podsumowaniem. Dopasowanie, które potwierdzisz, nazywa się Ready. Sortowanie i filtr są zapamiętywane na tym urządzeniu. Nie są trzymane w adresie strony, więc link z `?sort=` albo `?filter=` ich nie przenosi.
@@ -57,7 +59,7 @@ ASIN znaleziony w komentarzu albo opisie to tylko podpowiedź. Liczy się jako d
 
 - Połącz wiersze, które są jedną książką rozbitą na kilka folderów. Rozdzielisz je z powrotem w szczegółach folderu. Dopasowanie połączonego wiersza jest tylko propozycją: liczy się w **Needs a look** i nie jest zaznaczone, dopóki go nie potwierdzisz albo nie wybierzesz innego. Jego długość jest sumą części tylko wtedy, gdy każda część ją ma, a ASIN zostaje tylko wtedy, gdy wszystkie części podają ten sam. Łączenie jest tylko dla części jednej książki: zostaw dwa formaty jednej książki jako osobne wiersze, bo połączenie sumuje obie długości. Wyszukiwanie, które kończy się po połączeniu albo rozdzieleniu jego wiersza, też jest tylko propozycją.
 - **Confirm match** w szczegółach wiersza zaznacza wiersz **Needs a look**, a **Undo confirmation** cofa też to zaznaczenie.
-- Add jest zablokowany, a powód widać nad przyciskiem, na przykład "Select at least one folder" albo "2 selected rows still need a decision". Add zostaje też odrzucony, bez ruszania czegokolwiek, gdy dwa wiersze wskazują ten sam folder albo plik.
+- Add jest zablokowany, a powód widać nad przyciskiem, na przykład "Select at least one folder" albo "2 selected rows still need a decision". Add zostaje też odrzucony, bez ruszania czegokolwiek, gdy dwa wiersze wskazują ten sam folder albo plik. Każdy wiersz jest sprawdzany ponownie przy imporcie: wiersz, którego folder lub plik, albo dowolny plik do niego dołączony, leży poza folderem zeskanowanym przez sesję lub wychodzi z niego przez link, kończy się błędem "Outside the folder this session scanned" i nic nie jest odczytywane, przenoszone, kopiowane, linkowane ani usuwane. Każdy wiersz kończy się tym samym błędem, jeśli jego sesja importu już nie istnieje.
 - Wszystko, co usunęłoby albo zastąpiło pliki, najpierw pyta.
 - Wyjście ze strony zapisuje twoje oczekujące zmiany.
 
