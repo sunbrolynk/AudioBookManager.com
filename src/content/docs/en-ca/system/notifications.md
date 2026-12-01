@@ -1,0 +1,60 @@
+---
+title: Notifications
+description: The Notification Center in the header and its panel.
+---
+
+The Notification Center, the bell in the header, is where ABM tells you what happened and what needs you. Click it to open the notification panel. On a phone it opens as a sheet.
+
+## The bell
+
+- A number on the bell is how many notifications are unread. It shows 99+ past 99. When any unread one is an error, the number turns red.
+- A ring around the bell is work in progress. When ABM knows how far along it is, the ring fills to the average of the running items. When it does not, the ring just spins.
+- A new notification gives the bell a brief flash in its level colour. With reduced motion turned on in your system, that flash is skipped.
+- If the browser loses its live connection to ABM for more than 10 seconds, the bell turns into a crossed-out bell with a dashed ring. It goes back when the connection returns.
+
+The bell's accessible name reads out the same things: the unread count, how many items are running and their percentage, and whether it is offline.
+
+## The panel
+
+Top to bottom:
+
+- **Needs attention** appears only when something is open. These are things that stay until they are resolved, such as a book that failed to download or a new ABM version. Each has one button: **Search again** queues a search for that book, and **What's new** opens the Updates page. Others open the page they are about, or the task for one that can be resumed. Clicking the row itself expands it. The **x** on a row dismisses it.
+- **Running** lists work in progress right now: tasks, downloads and conversions, with progress and time left where known. Click a row to go to it.
+- **Recent** is the newest notifications first, with a count of how many are unread. Clicking one expands it and marks it read. A row also has buttons to mark it read or unread and to delete it. On a phone, swiping a row to the left deletes it too. Deleting a notification does not ask first.
+- **Load older** shows more of the history. When there is nothing older, a note says how many days notifications are kept.
+
+When all three are empty, the panel says you are all caught up.
+
+The footer has **Mark all read** and a link to the [Activity Log](/en-ca/system/activity-log/). **Clear all** is in the menu next to the panel title, or a button at the top of the phone sheet. It removes every notification straight away, except the ones that still need attention. Those stay until you resolve or dismiss them.
+
+## Notification details
+
+Clicking a notification expands it in place, inside the panel on a desktop and inside the sheet on a phone. Only one is expanded at a time, and clicking it again folds it back. It shows the full title and message, whether it is a success, information, a warning or an error, and when it happened. When there is more behind the message, such as each file or each download client that failed, every line is listed below it. A long list is cut to 50 lines, the last one saying how many more there were.
+
+Its buttons take you further:
+
+- **Open**, or a more specific label, goes to what the notification is about. A task's notification opens that task on [Tasks](/en-ca/system/tasks/), expanded and marked, even when it is on another page of the list. A failed import, download, Audible download or conversion opens its log on [Log Files](/en-ca/system/logs/) with the failing line marked.
+- **View Related Logs** opens the log of the task that wrote the notification, when it has one.
+- An item that needs attention also has its button here, such as **Search again**.
+
+Following a link closes the Notification Center.
+
+## Every result goes here
+
+Whatever you do in ABM, the result is recorded in the Notification Center and not on the page you are on: a success, a warning, a failure, or a refusal with the server's reason. A success that you can see is recorded by name, such as "Saved 3 books". Starting a background task records nothing until the task ends, and then the task's own notification says how it went. A mistake in a form stays at the field it is about. That covers a missing required field and a value the server refuses when you save a settings page or a first-run setup step.
+
+A button that starts a background task stays busy until that task ends, not just until the server has accepted it. A bulk action stays busy until every task it started has ended. If ABM loses touch with the server while it waits and cannot check the task three times in a row, the button is freed and a single warning, "Lost track of background tasks", links to [Tasks](/en-ca/system/tasks/) so you can see how they ended.
+
+Two cases have no Notification Center to record in. On the sign-in and first-run setup pages, a result is shown as a short pop-up message instead. And if ABM cannot record a notification at all, even after trying again, it shows the same pop-up so the result is not lost.
+
+A book, author or series that is saved but whose catalogue fill does not start records the warning "Catalog fill not started". An add-all where some books fail records "Some books were not added" with the reasons.
+
+If ABM cannot finish checking your sign-in, the page says why and offers **Retry**, and the login screen shows the same reason.
+
+## Retention
+
+Old notifications are removed by the daily log cleanup, after **30 days** by default. Set it with **Notifications Retention** on the [General settings](/en-ca/settings/general/) page, or `inbox_retention_days` in the [API](/en-ca/system/api/). 0 keeps them forever. Notifications that still need attention aren't removed until you resolve them. Cleanup runs once a day at the cleanup time (03:00 by default) and does nothing when **Automatic Cleanup** is off. The note at the end of the panel shows the current number of days and is hidden when retention is 0 or **Automatic Cleanup** is off.
+
+## How it differs from the Activity Log
+
+Notifications are what you get told, and you can clear them. The [Activity Log](/en-ca/system/activity-log/) is the permanent record of what happened, and clearing the Notification Center does not touch it.

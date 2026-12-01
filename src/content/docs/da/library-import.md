@@ -44,6 +44,8 @@ Et titel-, album-, serie-, seriedel-, kunstner-, albumkunstner-, komponist- elle
 
 **Recent Import Sessions** på Library Import-siden viser for hver scanning, hvor mange rækker der har et match, inklusive bøger, der allerede er i biblioteket, og hvor mange der venter, inklusive rækker, hvor du stadig skal vælge et match.
 
+En import, der slutter med nogle bøger mislykkede, registreres i [Notifikationer](/da/system/notifications/) som en advarsel, "Import finished with problems". En import, hvor intet kunne importeres, registreres som en mislykket opgave. Det samme gælder en manuel import fra Queue.
+
 ## Sådan læser du listen
 
 - Oversigten viser, hvor mange mapper der blev fundet, og hvor mange der er klar. Topbjælken har **Sort** (Folder name, Status, Title, Author, Series, Files) og **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Hvert filter viser sit antal, og tallene passer med oversigten. Et match, du har bekræftet, hedder Ready. Sortering og filter huskes på denne enhed. De gemmes ikke i sidens adresse, så et link med `?sort=` eller `?filter=` tager dem ikke med.

@@ -44,6 +44,8 @@ Ein Tag für Titel, Album, Serie, Serienteil, Interpret, Albuminterpret, Komponi
 
 **Recent Import Sessions** auf der Seite Library Import zeigt zu jedem Scan, wie viele Zeilen zugeordnet sind, Bücher aus der Bibliothek eingeschlossen, und wie viele offen sind, darunter Zeilen, bei denen du noch eine Zuordnung wählen musst.
 
+Ein Import, der mit einigen fehlgeschlagenen Büchern endet, wird in den [Benachrichtigungen](/de/system/notifications/) als Warnung „Import finished with problems“ aufgezeichnet. Ein Import, bei dem sich nichts importieren ließ, wird als fehlgeschlagene Aufgabe aufgezeichnet. Dasselbe gilt für einen manuellen Import aus der Warteschlange.
+
 ## Die Liste lesen
 
 - Die Übersicht zeigt, wie viele Ordner gefunden wurden und wie viele bereit sind. In der Kopfleiste gibt es **Sort** (Folder name, Status, Title, Author, Series, Files) und **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Jeder Filter zeigt seine Anzahl, und die Zahlen passen zur Übersicht. Eine Zuordnung, die du bestätigt hast, heißt Ready. Sortierung und Filter merkt sich dieses Gerät. Sie stehen nicht in der Seitenadresse, ein Link mit `?sort=` oder `?filter=` übernimmt sie also nicht.
