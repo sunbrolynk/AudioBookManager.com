@@ -7,7 +7,7 @@ description: Compare a book's embedded chapters with Libex and fix them.
 Everything on this page except the conversion defaults is not in a released version yet.
 :::
 
-![The Chapters section of a book's page](../../../../assets/docs/book-chapters.jpg)
+![A book's Libex chapters beside its embedded ones, each marked Matches, Differs, Missing or Extra](../../../../assets/docs/book-chapters.jpg)
 
 A book's detail page shows the chapters Libex has next to the chapters actually embedded in your files. Libex is the reference. The question the view answers is whether your files carry what Libex says they should.
 
@@ -15,34 +15,37 @@ A book's detail page shows the chapters Libex has next to the chapters actually 
 
 Each Libex chapter gets a badge, an icon plus a word:
 
-- **Matches**: an embedded chapter starts within 2 seconds and the title is the same ignoring case, accents and punctuation at the ends. "Chapter 1" and "Chapter One" are different titles.
-- **Differs**: the title differs, or the title exists nearby but starts more than 2 seconds away.
+- **Matches**: an embedded chapter starts within 2 seconds and the title is the same ignoring case, accents, spaces and punctuation. "Chapter 1" and "Chapter One" are different titles.
+- **Differs**: the title differs, or the same title starts more than 2 seconds but no more than 30 seconds away.
 - **Missing**: nothing embedded pairs with it.
 - **Extra**: an embedded chapter that no Libex chapter pairs with.
 
-Multi-file books are laid end to end on one timeline in filename order. A chapter that continues across a file as "(cont.)" reads back as one chapter. If Libex cannot be reached, you see the embedded list and a line saying why. It never errors the page.
+For a chapter that differs, the badge gives the reason when you point at it: the embedded title, or how many seconds off the embedded start is. On a phone that reason sits under the chapter, and a **Libex** / **Embedded** switch picks which list you see; the embedded list is grouped by file, with extra chapters marked.
+
+Multi-file books are laid end to end on one timeline in filename order, with numbers in order ("Part 2" before "Part 10"). A chapter that continues across a file as "(cont.)" reads back as one chapter. If Libex cannot be reached, you see the embedded list and a line saying why. It never errors the page.
 
 ## Wrong edition
 
-Libex timings fit only the edition they describe. If your audio length differs from Libex's by more than 15 seconds or 0.5 percent, whichever is larger, a warning appears and both **Update** and **Create .cue** are blocked. There is no override.
+Libex timings fit only the edition they describe. If your audio length differs from Libex's by more than 15 seconds or 0.5 percent, whichever is larger, a warning gives both lengths and both **Update embedded chapters** and **Create .cue** are blocked. There is no override.
 
 ## Update embedded chapters
 
-Replaces the chapters in every audio file with Libex's. It runs as a chapter job in the [conversion queue](/en-au/using/conversions/), without re-encoding. It is offered only when the comparison says "differs" or "no embedded chapters".
+Replaces the chapters in every audio file with Libex's, after you confirm. It runs as a chapter job in the [conversion queue](/en-au/using/conversions/), without re-encoding. If the book already has another conversion queued or running, the update waits behind it. A second Update for the same book is refused while the first is still queued or running. When it finishes it shows as "Chapters updated" in the Notification Center, the Activity Log and the book's History.
 
-- Each file is rewritten to a temporary file, checked, then swapped in. The check requires that it is readable, not shorter than the original by more than 0.5 seconds or 1 percent, in the same codec, and carries exactly the number of chapters asked for. On a failed check the original stays.
-- If a job stops partway, files already rewritten stay rewritten. The error says "N of M files already updated". Run Update again after fixing the cause.
-- Refused up front: another conversion for the book is running, no ASIN or no Libex chapters, wrong edition, an unreadable file, or nothing to update.
+- Each file is rewritten to a temporary file, checked, then swapped in. The check requires that it is readable, not shorter than the original by more than 0.5 seconds or 1 percent, whichever is larger, in the same codec, and carries exactly the number of chapters asked for. On a failed check the original stays.
+- It follows the same file rules as writing audio tags. A hardlinked file, such as one shared with a seeding download, is skipped unless **Write Audio Tags to Hardlinked Files** is on in [Metadata settings](/en-au/settings/metadata/). Linked and read-only files are always skipped. Skipped files are named in the job's events, and the job fails when no file could be written.
+- The edition is checked again just before writing. If it no longer matches, nothing is written.
+- If a job stops partway, files already rewritten stay rewritten. The error says "N of M files already updated". Run Update again after fixing the cause. Pause and shutdown stop it between files, the same as cancel.
+- Unavailable, with the reason shown: the chapters already match, no ASIN or no Libex chapters, Libex gives no running time, wrong edition, an unreadable file, every file refused by the file rules, or conversions turned off in [Conversion settings](/en-au/settings/conversions/).
 
 ## Create .cue
 
-Writes a cue sheet from the Libex chapters into the book folder, named after the first audio file. It overwrites an existing file of that name. See [Sidecar files](/en-au/using/sidecars/).
+Writes a cue sheet from the Libex chapters into the book folder, named after the first audio file, or after the book when it has no audio. It overwrites an existing file of that name. It is in the book page's toolbar between **Create JSON** and **Write Audio Tags**, in the phone's **Write to folder and files** sheet, and in the edit dialog's **Write files** list for one book, a series or an author. **Write All** includes it everywhere it appears, and so does the series and author bulk edit. A book whose chapters can't be written (wrong edition, no Libex chapters) is skipped with the reason. Deleting a book that shares its folder with others removes only that book's own `.cue`. See [Sidecar files](/en-au/using/sidecars/).
 
 ## Gotchas
 
 - VBR MP3 files without a length header have an estimated length. A correct edition can look a few seconds off.
 - A rewritten file looks changed to Audiobookshelf and is rescanned.
-- Chapter titles containing `=`, `;`, `#` or a backslash may be written wrongly until a fix lands.
 
 ## The default chapter behaviour for conversions
 

@@ -1,6 +1,6 @@
 ---
 title: Sidecar files
-description: The metadata.json, NFO, cover, OPF, description and narrator files ABM writes beside a book.
+description: The metadata.json, NFO, cover, OPF, description, narrator and cue files ABM writes beside a book.
 ---
 
 A sidecar is a small file beside the audio. Audiobookshelf and other players read them. ABM writes these:
@@ -13,6 +13,7 @@ A sidecar is a small file beside the audio. Audiobookshelf and other players rea
 | `.opf` | Metadata in OPF form, with translators marked as translators. Named after the book's first audio file (for example `Dune.opf`), or after the book when it has no audio | Book info |
 | `desc.txt` | The description, without HTML. Skipped when there is none | Description |
 | `reader.txt` | The narrators. Skipped when there are none | Narrator |
+| `<audio file name>.cue` | A cue sheet of Libex's chapters, named like the `.opf`. Written only when you ask for it, and skipped with the reason when the audio is not Libex's edition or Libex has no chapters. See [Chapters](/using/chapters/#create-cue) | None, written on request |
 
 Together with the folder layout, these are the files Audiobookshelf reads for a book's details, so it sees the same book ABM does.
 
@@ -20,7 +21,7 @@ Together with the folder layout, these are the files Audiobookshelf reads for a 
 
 `metadata.json` and the `.nfo` are written every time a book is added, imported or refreshed, whatever the settings say. That covers a finished download, an upgrade, a manual import, Library Import and a finished conversion. The `.opf` and `.nfo` leave out genres so a cleared genre stays cleared; genres are in `metadata.json` only. Books already in the library get these files on their next import or refresh.
 
-The other four each have a setting under **Settings > Metadata > Files to Create**, all on by default. They are written only when the matching trigger is on as well: **Create on Book Add** (off), **Create on Import** (on, which covers downloads, Library Import and Audible downloads) and **Create on Refresh** (off). **Overwrite Existing** is off, so a file that is already there stays. Nothing is written until the book's folder exists.
+`cover.jpg`, the `.opf`, `desc.txt` and `reader.txt` each have a setting under **Settings > Metadata > Files to Create**, all on by default. They are written only when the matching trigger is on as well: **Create on Book Add** (off), **Create on Import** (on, which covers downloads, Library Import and Audible downloads) and **Create on Refresh** (off). **Overwrite Existing** is off, so a file that is already there stays. Nothing is written until the book's folder exists.
 
 The edit dialog's **Write files** list writes any of these files, plus the audio tags and the cover embed, for one book or a selection of series and authors. **Write All** at the top of the list ticks every item. A book's detail page can also write one at a time, and on a phone they are in the **Write to folder and files** sheet. If a book has nothing to put in a file (no description, no narrator, no cover), ABM says there is nothing to write and moves on instead of showing an error. See [Metadata settings](/settings/metadata/).
 

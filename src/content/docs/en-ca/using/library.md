@@ -23,7 +23,7 @@ A book that has translators also shows them in a card after the narrators, on de
 
 ![The Files and Other files sections of a book's page, with codec, bitrate, size and format](../../../../assets/docs/book-files.jpg)
 
-![The Chapters section of a book's page, listing each chapter's title and start time](../../../../assets/docs/book-chapters.jpg)
+![A book's Libex chapters beside its embedded ones, each marked Matches, Differs, Missing or Extra](../../../../assets/docs/book-chapters.jpg)
 
 - **Wanted**: monitored, no files yet. ABM searches for it.
 - **Downloaded**: files are on disk.
