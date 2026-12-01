@@ -44,6 +44,8 @@ Un tag de titre, d'album, de série, de partie de série, d'artiste, d'artiste d
 
 **Recent Import Sessions** sur la page Library Import montre pour chaque scan combien de lignes ont une correspondance, livres déjà dans la bibliothèque compris, et combien sont en attente, y compris les lignes où tu dois encore choisir une correspondance.
 
+Un import qui se termine avec certains livres en échec est enregistré dans [Notifications](/fr/system/notifications/) comme un avertissement, « Import finished with problems ». Un import où rien n'a pu être importé est enregistré comme une tâche échouée. Il en va de même pour un import manuel depuis la Queue.
+
 ## Lire la liste
 
 - Le résumé montre combien de dossiers ont été trouvés et combien sont prêts. La barre du haut a **Sort** (Folder name, Status, Title, Author, Series, Files) et **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Chaque filtre affiche son nombre, et les nombres correspondent au résumé. Une correspondance que tu as confirmée s'appelle Ready. Le tri et le filtre sont mémorisés sur cet appareil. Ils ne sont pas gardés dans l'adresse de la page, donc un lien avec `?sort=` ou `?filter=` ne les transmet pas.

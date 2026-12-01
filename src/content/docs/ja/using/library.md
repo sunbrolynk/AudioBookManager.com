@@ -60,4 +60,4 @@ Ctrl+H と Ctrl+E で、どの表示でも Books 一覧の先頭と末尾に移�
 
 ## 選択
 
-行を選ぶと、まとめて操作できます。監視、検索、タグ付け、リネーム、削除です。Organize は、すべての移動とリネームを先にプレビューします。[Book Naming](/ja/settings/media-management/#book-naming) を見てください。スマホについては[スマホで使う](/ja/phone/)を見てください。
+行を選ぶと、まとめて操作できます。監視、検索、タグ付け、リネーム、削除です。Organize は、すべての移動とリネームを先にプレビューします。[Book Naming](/ja/settings/media-management/#book-naming) を見てください。スマホについては[スマホで使う](/ja/phone/)を見てください。Library での操作の結果は、ページ上に 1 行で表示されます。本の削除はタスクとして動き、実際に何件削除したかを含む結果が[通知](/ja/system/notifications/)に記録されます。Library Import のセッションで、フォルダーの削除が拒否されたり失敗したりすると、理由がページ上の 1 行で表示され、[通知](/ja/system/notifications/)にも記録されます。
