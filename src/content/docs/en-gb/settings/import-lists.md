@@ -37,5 +37,7 @@ Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, R
 
 ## Gotchas
 
+- A root folder a list adds books to can't be removed while the list uses it. Move the list to another root folder first. See [Root Folders](/en-gb/settings/media-management/#root-folders).
+- If a list that adds books automatically points at a folder that is no longer one of your root folders, such as one removed in an earlier version, that list's sync reports the problem and adds nothing. It never falls back to the default root.
 - A saved RSS link or session ID is never shown again. Changing the address needs the secret re-entered.
 - Lists fire the notifications On Import List Synced and On Import List New Items. See [Connect](/en-gb/settings/connect/).
