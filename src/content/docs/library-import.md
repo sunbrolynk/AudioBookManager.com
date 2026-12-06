@@ -52,9 +52,11 @@ A title, album, series, series part, artist, album artist, composer or narrator 
 
 ## Copies in several formats
 
-When one folder holds the same book in several formats, with the same file names apart from the extension, the scan keeps one copy and puts the others under **Hidden**. The kept copy is the one the book's quality profile ranks highest. A book that isn't in your library yet uses the default quality profile. See [Profiles](/settings/profiles/#quality-profiles) for how the ladder ranks formats. A format switched off in the profile, or one that isn't on the ladder, ranks below every format switched on. With no quality profile at all, or when ABM can't read your quality profiles, formats rank in this order: M4B, M4A, MP3, FLAC, OGG, Opus, AAC, WMA.
+When one folder holds the same book in several formats, with the same file names apart from the extension, the scan keeps one copy and puts the others under **Hidden**. The kept copy is the one the book's quality profile ranks highest. A book that isn't in your library yet uses the default quality profile. See [Profiles](/settings/profiles/#quality-profiles) for how the ladder ranks formats. A format switched off in the profile, or one that isn't on the ladder, ranks below every format switched on. With no quality profile at all, or when ABM can't read your quality profiles, the profile doesn't decide and the steps below do.
 
-When copies rank the same, one is still kept: the one with the higher bitrate, then the bigger one, then the one first in that order.
+When copies rank the same, or no profile ranks them, one is still kept: a single file over one split into several, then the higher bitrate, then the bigger one, then the one first in this order: M4B, M4A, MP3, FLAC, OGG, Opus, AAC, WMA. A step is skipped when it isn't known for every copy.
+
+A completed download that holds its book in more than one format is decided by the same order: the format the book's quality profile ranks highest, then a single file, then the higher bitrate, then the bigger copy, then the order above. ABM imports that copy and leaves the others in the download.
 
 The ranking follows the profile as it is now, so changing the profile before you import changes which copy is kept.
 
@@ -79,7 +81,7 @@ Deleting the copy that was kept brings back the next best one. It takes the matc
 
 When only hidden copies are left, All says so and offers a way to show them.
 
-After Add, a "Delete the other copies?" dialog lists the hidden copies of the books just added, with each file it would delete. **Delete files** deletes them once you type `delete`. **Keep files** takes them off the import and leaves the files where they are. A session with hidden copies still in it stays open, and it closes on its own once every row left in it is imported.
+After Add, a dialog that counts them, such as "Delete the 2 extra copies?", lists the hidden copies of the books just added, with each file it would delete. **Delete files** deletes them once you type `delete`. **Keep files** takes them off the import and leaves the files where they are. A session with hidden copies still in it stays open, and it closes on its own once every row left in it is imported.
 
 ## Reading the list
 
@@ -145,7 +147,7 @@ A narrator, title or path cut off with an ellipsis opens in full when you tap or
 
 Delete works on any scanned folder, with audio or without. It only takes the folders you ticked yourself, on screen, in this visit. The ticks the scan made for Add never count for Delete, and after a reload you tick again.
 
-Delete asks first. The dialog lists what goes and says how many folders and how many files that is, since a row for a single file deletes that file and not its folder. You type `delete` to confirm, and the message afterwards counts folders and files the same way. Files go to the recycle bin when it is on, and the task log lists each path removed (the first 50 per row, then a count). A folder that can't be deleted is reported on its own row with the reason, and the others in the same batch are still deleted.
+Delete asks first. The dialog lists what goes and says how many folders and how many files that is, since a row for a single file deletes that file and not its folder. You type `delete` to confirm, and the message afterwards counts folders and files the same way. Files go to the recycle bin when it is on, and the task log lists each path removed (the first 50 per row, then a count). A folder that can't be deleted is reported on its own row with the reason, and the others in the same batch are still deleted. Folders a delete leaves empty are removed too, up to the scanned folder, which always stays along with everything above it.
 
 Delete refuses:
 
@@ -160,7 +162,7 @@ A folder with no audio is deleted the same way as any other: tick it and choose 
 
 ## Answers other than import
 
-A row can also be answered **Delete these files, keep the library copy** to decline a copy of a book the library already has. It asks first with a "Delete these files?" dialog listing what goes, and has a Keep importing button to back out. Because this removes data, you type `delete` to confirm. The decision is only carried out when you Add, and it holds only for the library book it was about. Pick a match that asks something else, asks about a different library book, or asks nothing, and the earlier choice no longer applies, so the row asks again. Add refuses an import that would remove files to keep a library copy that is missing or has no files. The import checks again when it runs, and nothing is removed if the library copy has no files by then ("Your library has no copy of this book to keep") or if the folder holds files of a book in your library ("This folder holds files of a book in your library"). The row fails with that message. Rows that remove files instead of importing them run only after every import in the same Add has finished, and each is refused if any of its files belongs to a book in your library at that point. So they never remove files a book in that batch was just added from. Rows you keep or remove go through the same folder check as imported rows, so a folder that now leads into a system folder is never touched.
+A row can also be answered **Delete these files, keep the library copy** to decline a copy of a book the library already has. It asks first with a "Delete these files?" dialog listing what goes, and has a Keep importing button to back out. Because this removes data, you type `delete` to confirm. The decision is only carried out when you Add, and it holds only for the library book it was about. Pick a match that asks something else, asks about a different library book, or asks nothing, and the earlier choice no longer applies, so the row asks again. Add refuses an import that would remove files to keep a library copy that is missing or has no files. The import checks again when it runs, and nothing is removed if the library copy has no files by then ("Your library has no copy of this book to keep") or if the folder holds files of a book in your library ("This folder holds files of a book in your library"). The row fails with that message. Rows that remove files instead of importing them run only after every import in the same Add has finished, and each is refused if any of its files belongs to a book in your library at that point. So they never remove files a book in that batch was just added from. Rows you keep or remove go through the same folder check as imported rows, so a folder that now leads into a system folder is never touched. The empty folders they leave are removed up to the scanned folder, which stays.
 
 ## Cover and extra files per folder
 

@@ -784,6 +784,48 @@
         }
       }
     },
+    "/api/books/delete/preview": {
+      "post": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Preview Delete Books",
+        "description": "The files a delete of these books with files would also sweep that ABM doesn't keep as theirs,\nany folder cover included, each under the first book whose folder holds it.",
+        "operationId": "preview_delete_books_api_books_delete_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BooksDeletePreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooksDeletePreviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/books/bulk/status": {
       "post": {
         "tags": [
@@ -14225,6 +14267,59 @@
         }
       }
     },
+    "/api/settings/root-folders/{folder_id}/replace": {
+      "post": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Replace Root Folder",
+        "description": "Point a root folder that holds no books at a different folder. It keeps\nits id, default flag, Audiobookshelf pairing, auto-tag rules and import\nlists, and the new folder passes every check adding a root runs.",
+        "operationId": "replace_root_folder_api_settings_root_folders__folder_id__replace_post",
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Folder Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RootFolderReplace"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RootFolderResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/settings/root-folders/{folder_id}": {
       "delete": {
         "tags": [
@@ -16857,6 +16952,68 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AbsStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/setup-progress": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Get Setup Progress",
+        "description": "Where the setup wizard is up to; an install that never ran it reads as finished.",
+        "operationId": "get_setup_progress_api_settings_setup_progress_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupProgress"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Save Setup Progress",
+        "description": "Save the wizard's progress. Refused once setup is finished.",
+        "operationId": "save_setup_progress_api_settings_setup_progress_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetupProgress"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupProgress"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -21751,6 +21908,38 @@
         "title": "BookCreate",
         "description": "Request model for creating a book"
       },
+      "BookDeletePreview": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "other_files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Other Files"
+          },
+          "other_files_total": {
+            "type": "integer",
+            "title": "Other Files Total"
+          },
+          "could_not_list": {
+            "type": "boolean",
+            "title": "Could Not List"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "other_files",
+          "other_files_total",
+          "could_not_list"
+        ],
+        "title": "BookDeletePreview",
+        "description": "`other_files` lists up to a fixed number of the files a delete of the\nrequested books would sweep with this book's folder that ABM doesn't keep\nas their own, any folder cover always included; `other_files_total` counts\nthem all. `could_not_list` is true when the folder couldn't be read."
+      },
       "BookFileEntry": {
         "properties": {
           "id": {
@@ -23263,6 +23452,42 @@
         "type": "object",
         "title": "BookUpdateRequest",
         "description": "Fields to change; a field left out is not touched."
+      },
+      "BooksDeletePreviewRequest": {
+        "properties": {
+          "book_ids": {
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Book Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "book_ids"
+        ],
+        "title": "BooksDeletePreviewRequest",
+        "description": "Preview what deleting a non-empty set of books would remove."
+      },
+      "BooksDeletePreviewResponse": {
+        "properties": {
+          "books": {
+            "items": {
+              "$ref": "#/components/schemas/BookDeletePreview"
+            },
+            "type": "array",
+            "title": "Books"
+          }
+        },
+        "type": "object",
+        "required": [
+          "books"
+        ],
+        "title": "BooksDeletePreviewResponse",
+        "description": "One entry per requested book that exists, in request order."
       },
       "BulkAddAndDownloadRequest": {
         "properties": {
@@ -36314,6 +36539,20 @@
         "title": "RootFolderListResponse",
         "description": "Response model for root folder list"
       },
+      "RootFolderReplace": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "title": "RootFolderReplace",
+        "description": "Request model for pointing a root folder at a different folder"
+      },
       "RootFolderResponse": {
         "properties": {
           "id": {
@@ -38163,6 +38402,97 @@
         },
         "type": "object",
         "title": "SessionSummaryCounts"
+      },
+      "SetupProgress": {
+        "properties": {
+          "finished": {
+            "type": "boolean",
+            "title": "Finished"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "account",
+                  "network",
+                  "metadata",
+                  "audible",
+                  "root",
+                  "abs",
+                  "client",
+                  "indexer",
+                  "finish"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step"
+          },
+          "later": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "network",
+                "metadata",
+                "audible",
+                "root",
+                "abs",
+                "client",
+                "indexer"
+              ]
+            },
+            "type": "array",
+            "title": "Later",
+            "default": []
+          },
+          "network": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "direct",
+                  "proxy",
+                  "wireguard",
+                  "own_vpn"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Network"
+          },
+          "metadata_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MetadataMode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata_storage": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata Storage"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "finished"
+        ],
+        "title": "SetupProgress"
       },
       "SetupRequest": {
         "properties": {
