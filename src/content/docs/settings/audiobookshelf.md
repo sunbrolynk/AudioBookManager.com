@@ -127,6 +127,8 @@ One run gets 10 minutes to read every paired library. A run can end early, and t
 
 - it ran out of time before it read every paired library;
 - Audiobookshelf couldn't be read, or listed items without an id, folder or path;
+- Audiobookshelf's version is unsupported, or its answers couldn't be read, so the check didn't read it at all;
+- the stored API key can't be read, for example after the encryption key changed. Enter the key again and save;
 - Audiobookshelf returned the same page of a library twice, which usually means something between ABM and Audiobookshelf, such as a caching proxy, ignores the page number;
 - it was stopped from [System > Tasks](/system/tasks/);
 - it hit an error in ABM. The task's log has the details.
