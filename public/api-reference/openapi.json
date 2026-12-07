@@ -37531,6 +37531,17 @@
             ],
             "title": "Source Files"
           },
+          "keyed_by_file": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keyed By File"
+          },
           "selected": {
             "type": "boolean",
             "title": "Selected",
