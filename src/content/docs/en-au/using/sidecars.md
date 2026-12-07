@@ -11,8 +11,10 @@ A sidecar is a small file beside the audio. Audiobookshelf and other players rea
 | `<audio file name>.nfo` | The title, author, narrator and series lines Audiobookshelf reads. Named after the book's first audio file, or after the book when it has no audio. ABM always overwrites it | None, always written |
 | `cover.jpg` | The book's cover. Not written when the folder already has a `cover.*` | Cover image |
 | `.opf` | Metadata in OPF form, with translators marked as translators. Named after the book's first audio file (for example `Dune.opf`), or after the book when it has no audio | Book info |
-| `desc.txt` | The description, without HTML. Skipped when there is none | Description |
+| `desc.txt` | The description as plain text, without HTML. Skipped when there is none | Description |
 | `reader.txt` | The narrators. Skipped when there are none | Narrator |
+
+Every description ABM writes, in `desc.txt`, `metadata.json`, the `.opf` and `.nfo`, the audio tags and what it sends to Audiobookshelf, is plain text. Only real HTML tags are removed, so text in angle brackets such as `Book 1 <of 3>` is kept.
 
 Together with the folder layout, these are the files Audiobookshelf reads for a book's details, so it sees the same book ABM does.
 

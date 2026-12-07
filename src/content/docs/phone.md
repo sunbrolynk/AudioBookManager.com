@@ -45,6 +45,8 @@ In selection mode, tapping a row selects it. The selection bar replaces the bott
 
 A book page has Search, Interactive, Import (Convert once it has files) and Refresh at the top, with Edit and an Actions sheet next to them, and Overview, Files, Chapters and History tabs below. The Overview tab lists the authors, narrators and, when the book has them, translators. On a series page, tapping a book you don't own opens its actions.
 
+A book's description starts as a short plain preview. **More** opens the whole description with its formatting (paragraphs, bold, italics and lists), and **Less** closes it again. The Add sheet's description works the same way.
+
 ![A book's page on a phone](../../assets/docs/phone-book.jpg)
 
 ![A series page on a phone](../../assets/docs/phone-series-detail.jpg)

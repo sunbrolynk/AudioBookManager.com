@@ -9,6 +9,10 @@ description: Search for a book and add it as wanted.
 
 An added book becomes **Wanted** in the root folder and quality profile you chose, and ABM starts searching for it according to the monitor setting. Adding a book that is already in the library is detected by ASIN only. A different edition of the same title is a different ASIN.
 
+## The book's description
+
+The Add dialog shows the book's description with its formatting from Libex: paragraphs, bold, italics and lists. It does so whether you add from this search, [Discover](/en-ca/using/discover/), the [Calendar](/en-ca/using/calendar/), a series' missing books or the [Audible library](/en-ca/audible/). A series shows its own description, formatted the same way.
+
 ## Author and series search
 
 The search has modes for Title, Author, Series, Books by author, Books in series and ASIN. Author and Series find authors and series themselves; Books by author and Books in series find books. Adding an author or series builds its catalogue and adds its books as wanted according to **Monitor**:

@@ -3773,9 +3773,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Retry Automatic Matching Api Library Import Retry Match Post"
+                  "$ref": "#/components/schemas/RetryMatchResponse"
                 }
               }
             }
@@ -3818,9 +3816,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Get Import Session Api Library Import Session  Session Id  Get"
+                  "$ref": "#/components/schemas/ImportSessionResponse"
                 }
               }
             }
@@ -13088,7 +13084,7 @@
           "Audible"
         ],
         "summary": "Cancel Download Task",
-        "description": "Cancel a queued download task.",
+        "description": "Cancel a queued download task. A download that has started runs to its end.",
         "operationId": "cancel_download_task_api_audible_tasks__task_id__delete",
         "parameters": [
           {
@@ -14197,6 +14193,59 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/RootFolderCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RootFolderResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/root-folders/{folder_id}/replace": {
+      "post": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Replace Root Folder",
+        "description": "Point a root folder that holds no books at a different folder. It keeps\nits id, default flag, Audiobookshelf pairing, auto-tag rules and import\nlists, and the new folder passes every check adding a root runs.",
+        "operationId": "replace_root_folder_api_settings_root_folders__folder_id__replace_post",
+        "parameters": [
+          {
+            "name": "folder_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Folder Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RootFolderReplace"
               }
             }
           }
@@ -16864,6 +16913,68 @@
         }
       }
     },
+    "/api/settings/setup-progress": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Get Setup Progress",
+        "description": "Where the setup wizard is up to; an install that never ran it reads as finished.",
+        "operationId": "get_setup_progress_api_settings_setup_progress_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupProgress"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Save Setup Progress",
+        "description": "Save the wizard's progress. Refused once setup is finished.",
+        "operationId": "save_setup_progress_api_settings_setup_progress_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetupProgress"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetupProgress"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/system/status": {
       "get": {
         "tags": [
@@ -18589,7 +18700,7 @@
           "Tasks"
         ],
         "summary": "Cancel Task",
-        "description": "Cancel a queued task. Cannot cancel running tasks.",
+        "description": "Cancel a queued task, or ask a running task to stop.",
         "operationId": "cancel_task_api_tasks__task_id__delete",
         "parameters": [
           {
@@ -18600,11 +18711,23 @@
               "type": "string",
               "title": "Task Id"
             }
+          },
+          {
+            "name": "queued_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Cancel only a task that has not started; never stop a running one.",
+              "default": false,
+              "title": "Queued Only"
+            },
+            "description": "Cancel only a task that has not started; never stop a running one."
           }
         ],
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "A queued task was cancelled.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18614,6 +18737,27 @@
                 }
               }
             }
+          },
+          "202": {
+            "description": "A stop was requested, or the task is already stopping.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response 202 Cancel Task Api Tasks  Task Id  Delete"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown task."
+          },
+          "409": {
+            "description": "The task has finished, cannot be stopped once started, had nothing left to stop, or started before a `queued_only` cancel."
+          },
+          "500": {
+            "description": "The stop could not be delivered, or the cancel could not be saved."
           },
           "422": {
             "description": "Validation Error",
@@ -19876,6 +20020,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -22311,6 +22466,17 @@
             ],
             "title": "Summary"
           },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
+          },
           "publisher": {
             "anyOf": [
               {
@@ -22914,6 +23080,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -24496,6 +24673,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -30315,6 +30503,151 @@
           "sessions"
         ],
         "title": "ImportSessionListResponse"
+      },
+      "ImportSessionResponse": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "scan_path": {
+            "type": "string",
+            "title": "Scan Path"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "total_folders": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Folders"
+          },
+          "scanned_folders": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scanned Folders"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/SessionSummaryCounts"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "results": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "root_folder": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImportSessionRoot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "scan_path",
+          "summary",
+          "success",
+          "error_message",
+          "results",
+          "root_folder"
+        ],
+        "title": "ImportSessionResponse"
+      },
+      "ImportSessionRoot": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "hardlink_supported": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hardlink Supported"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "hardlink_supported"
+        ],
+        "title": "ImportSessionRoot",
+        "description": "The configured root folder a session's scan sits in."
       },
       "InboxCreate": {
         "properties": {
@@ -36239,8 +36572,7 @@
         "properties": {
           "items": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/ScanResultRow"
             },
             "type": "array",
             "maxItems": 100,
@@ -36262,7 +36594,42 @@
         },
         "type": "object",
         "title": "RetryMatchRequest",
-        "description": "Rows to search again; each row is the free-form parse a scan produced. With\n`session_id`, each searched row's candidates are stored in that session."
+        "description": "Rows to search again, as the page holds them. With `session_id`, each row's path must be\none the session's scan covered, and each searched row's candidates are stored in that session."
+      },
+      "RetryMatchResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "results": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "matched_count": {
+            "type": "integer",
+            "title": "Matched Count"
+          },
+          "candidates_saved": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Candidates Saved"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "results",
+          "matched_count",
+          "candidates_saved"
+        ],
+        "title": "RetryMatchResponse"
       },
       "RootFolderCreate": {
         "properties": {
@@ -36313,6 +36680,20 @@
         ],
         "title": "RootFolderListResponse",
         "description": "Response model for root folder list"
+      },
+      "RootFolderReplace": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "title": "RootFolderReplace",
+        "description": "Request model for pointing a root folder at a different folder"
       },
       "RootFolderResponse": {
         "properties": {
@@ -37369,6 +37750,17 @@
             ],
             "title": "Source Files"
           },
+          "keyed_by_file": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keyed By File"
+          },
           "selected": {
             "type": "boolean",
             "title": "Selected",
@@ -37861,6 +38253,17 @@
             ],
             "title": "Description"
           },
+          "description_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Html"
+          },
           "book_count": {
             "type": "integer",
             "title": "Book Count"
@@ -37998,6 +38401,7 @@
           "name",
           "asin",
           "description",
+          "description_html",
           "book_count",
           "downloaded_count",
           "downloading_count",
@@ -38163,6 +38567,97 @@
         },
         "type": "object",
         "title": "SessionSummaryCounts"
+      },
+      "SetupProgress": {
+        "properties": {
+          "finished": {
+            "type": "boolean",
+            "title": "Finished"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "account",
+                  "network",
+                  "metadata",
+                  "audible",
+                  "root",
+                  "abs",
+                  "client",
+                  "indexer",
+                  "finish"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Step"
+          },
+          "later": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "network",
+                "metadata",
+                "audible",
+                "root",
+                "abs",
+                "client",
+                "indexer"
+              ]
+            },
+            "type": "array",
+            "title": "Later",
+            "default": []
+          },
+          "network": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "direct",
+                  "proxy",
+                  "wireguard",
+                  "own_vpn"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Network"
+          },
+          "metadata_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MetadataMode"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "metadata_storage": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata Storage"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "finished"
+        ],
+        "title": "SetupProgress"
       },
       "SetupRequest": {
         "properties": {
