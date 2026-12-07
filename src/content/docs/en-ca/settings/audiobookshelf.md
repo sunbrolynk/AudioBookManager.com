@@ -126,7 +126,8 @@ When a run reads a paired folder to the end, it forgets the items Audiobookshelf
 One run gets 10 minutes to read every paired library. A run can end early, and then **Stopped early** in the Status section says why:
 
 - it ran out of time before it read every paired library;
-- Audiobookshelf couldn't be read, or listed items without an id, folder or path;
+- Audiobookshelf couldn't be reached, or a library couldn't be read, during the check;
+- a library listed entries ABM couldn't use, such as items without an id, folder or path;
 - Audiobookshelf's version is unsupported, or its answers couldn't be read, so the check didn't read it at all;
 - the stored API key can't be read, for example after the encryption key changed. Enter the key again and save;
 - Audiobookshelf returned the same page of a library twice, which usually means something between ABM and Audiobookshelf, such as a caching proxy, ignores the page number;
