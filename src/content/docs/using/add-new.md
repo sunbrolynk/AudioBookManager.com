@@ -22,8 +22,12 @@ The search has modes for Title, Author, Series, Books by author, Books in series
 
 You also pick the root folder (not asked when you have only one), the quality profile, and whether books that appear later are added too (**Monitor New Books**). That is on by default for a series and off for an author. New books it finds go to the series' root folder, else the author's, else the default. See [Media Management](/settings/media-management/#where-new-books-go). An author or series already in your library shows "In Library" with an **Add missing books** action.
 
-The add runs as a background task with a progress toast. If the task cannot be queued, **Add missing books** fails with "Could not queue the task." instead of reporting that books are being added.
+The add runs as a background task, and its progress shows under Running in the [Notification Center](/system/notifications/). If the task cannot be queued, **Add missing books** fails with "Could not queue the task." instead of reporting that books are being added. If a book, author or series is saved but its follow-up catalog fill doesn't start, a warning is recorded in the [Notification Center](/system/notifications/). Add all does the same when some books fail, with the reasons.
 
 ## If search returns nothing
 
 A search that gets no answer from Libex fails with an error rather than an empty list. See [Troubleshooting](/troubleshooting/#the-metadata-source-is-unavailable).
+
+## A book Libex doesn't have
+
+Search, ASIN lookup and Add New can't find a book that has been delisted from Audible, whichever metadata source you use (Built-in, Hosted or Self-hosted). With [Local Storage](/settings/metadata/#local-storage) on (it's off by default), a copy of the book ABM has saved still shows, marked **Local Storage**, and a lookup by ASIN marks it **Local Storage · Delisted?**. A live answer from Libex carries no badge. Without a saved copy, such a book can't be added this way, but one you own still comes in through the [Audible library sync](/audible/#sync). Books that were never sold on Audible (no Audible ASIN) can't be added.

@@ -44,6 +44,8 @@ description: 用 Import Workbench 把现有收藏导入 ABM。
 
 Library Import 页面上的 **Recent Import Sessions** 会显示每次扫描有多少行已匹配（包括库里已有的书），以及多少行待处理（包括还等你选匹配的行）。
 
+有部分书籍失败而结束的导入，会作为警告“Import finished with problems”记录在[通知](/zh-cn/system/notifications/)里。一本都没能导入的导入，会记录为失败的任务。从 Queue 发起的手动导入也一样。
+
 ## 怎么看列表
 
 - 摘要显示找到了多少个文件夹、有多少个已经就绪。顶部栏有 **Sort** (Folder name, Status, Title, Author, Series, Files) 和 **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add)。每个筛选都会显示数量，这些数量和摘要对得上。你确认过的匹配叫 Ready。排序和筛选会记在这台设备上。它们不会保留在页面地址里，所以带 `?sort=` 或 `?filter=` 的链接不会把它们带过去。

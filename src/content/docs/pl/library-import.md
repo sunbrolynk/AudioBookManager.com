@@ -44,6 +44,8 @@ Tag tytułu, albumu, serii, części serii, wykonawcy, wykonawcy albumu, kompozy
 
 **Recent Import Sessions** na stronie Library Import pokazuje przy każdym skanie, ile wierszy ma dopasowanie, licząc książki, które już są w bibliotece, i ile czeka, licząc wiersze, w których musisz jeszcze wybrać dopasowanie.
 
+Import, który kończy się z niektórymi książkami nieudanymi, jest zapisywany w [Powiadomieniach](/pl/system/notifications/) jako ostrzeżenie „Import finished with problems”. Import, w którym nic nie udało się zaimportować, jest zapisywany jako nieudane zadanie. To samo dotyczy ręcznego importu z Queue.
+
 ## Jak czytać listę
 
 - Podsumowanie pokazuje, ile folderów znaleziono i ile jest gotowych. Górny pasek ma **Sort** (Folder name, Status, Title, Author, Series, Files) i **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add). Każdy filtr pokazuje swoją liczbę, a liczby zgadzają się z podsumowaniem. Dopasowanie, które potwierdzisz, nazywa się Ready. Sortowanie i filtr są zapamiętywane na tym urządzeniu. Nie są trzymane w adresie strony, więc link z `?sort=` albo `?filter=` ich nie przenosi.

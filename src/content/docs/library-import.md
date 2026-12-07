@@ -17,6 +17,8 @@ Library Import scans a folder of audiobooks, matches each folder to metadata, an
 
 Every option is an optional override of a default in Media Management.
 
+An import that finishes with some books failed is recorded in the [Notification Center](/system/notifications/) as a warning, "Import finished with problems". An import where nothing could be imported is recorded as a failed task. The same applies to a manual import from the Queue.
+
 ## How a match is accepted
 
 The scan accepts a match only when the files confirm it:
@@ -85,13 +87,15 @@ After Add, a "Delete the other copies?" dialog lists the hidden copies of the bo
 - Each row shows the cover, title, author and series, and how sure the match is as a percentage, such as "95% match". Each row keeps every match its title, author and series searches find. The folder details have **Find a match** or **Change match** to search by hand. The search lists Libex's best matches for what you typed first, then the books its title, author and series searches find, each book once, 50 at a time. More load as you scroll, or with **Load more**, until there are no more.
 - When the files have no ASIN or runtime to confirm the edition, the folder details say so.
 - **Rescan** picks up folders added since the scan and keeps your choices.
-- A folder whose files lead into a system folder is left out of the scan results. A scan or a **Rescan** tells you how many folders it left out, and the scan's entry on System > Tasks gives the count too. A folder whose files link to another ordinary folder is still offered.
+- A folder whose files lead into a system folder is left out of the scan results. A scan or a **Rescan** records how many folders it left out in the [Notification Center](/system/notifications/), and the scan's entry on System > Tasks gives the count too. A folder whose files link to another ordinary folder is still offered.
 
 An ASIN found in a comment or description is only a hint. It counts as a match only when the title also agrees with the folder name. Only the dedicated ASIN tag counts on its own.
 
 In an author tag, a name that carries a role after a dash or in parentheses, such as `Jay Brody - translator` or `Jane Doe (Narrator)`, is not added as an author, and `Jane Doe narrated by John Roe` adds only Jane Doe. An entry that lists several people with commas is kept as one name, without the role. The book's translator credits come from the metadata source once the book is matched, and other roles, such as illustrator or editor, are not kept.
 
 A reader named in brackets in a folder or file name, such as `The Ashen Court (Read by Tobias Quill)` or `The Ashen Court [Narrated by Tobias Quill]`, is read as the narrator, and the bracket is left out of the title. A book folder named `Title by Author` keeps a "by" that belongs to the title, so `Bound by Salt by Maren Ashcombe` is the book Bound by Salt by Maren Ashcombe.
+
+A lookup never finds a delisted Audible book, with the default Built-in source or with Hosted or Self-hosted. With [Local Storage](/settings/metadata/#local-storage) on, a copy of the book ABM has saved is still offered, but only you can accept it. See [Add New](/using/add-new/#a-book-libex-doesnt-have).
 
 ## Joining, splitting and adding
 
@@ -120,7 +124,7 @@ Books are filed into the root folder the scan sits in. When the scan is outside 
 - **Choose Another Folder** with a folder outside every root offers two choices: **Add as a root folder**, which adds it and then scans it, or **Open in Import Workbench**.
 - In the Import Workbench, the root picker starts on **Automatic (author / series root)**. Each new book goes to its series' root folder, else its author's, else the default. You can pick one root for the whole import instead. When the scan is inside a root, that root is used and there is nothing to pick.
 - Every row shows the root it will land in, and you can change it for a single row. A row that adds files to a book already in your library shows **Stays in …** with that book's root.
-- **Choose Another Folder** is disabled while root folders are loading or if they failed to load. **Add Root Folder** is disabled only while they load. If a folder can't be added, the reason shows and the folder browser stays open.
+- **Choose Another Folder** is disabled while root folders are loading or if they failed to load. **Add Root Folder** is disabled at the same times. If a folder can't be added, the folder browser stays open and the reason is recorded in the [Notification Center](/system/notifications/).
 - An author with no root folder yet takes the root its first imported book lands in.
 
 ## Copy, move or hardlink

@@ -7,7 +7,7 @@ description: The queue, history and blocklist.
 
 What your download clients are working on. Row actions include **Grab now**, **Import Now**, **Manual Import** and **Retry Now**, and **Configure remote path mapping** when a finished download sits in a path ABM cannot see. Such a download also gets **Import Now** and **Manual Import**, to use once the path is fixed. **Configure remote path mapping** opens the remote path mappings in [Download Clients](/settings/download-clients/#remote-path-mappings). When no saved mapping covers the download's path and ABM can work one out, the mapping form opens filled in with it. When a saved mapping already covers the path, correct that one.
 
-**Check for Imports** in the toolbar checks every completed download for something to import, or only the selected rows when some are selected. A row's **Import Now** imports just that row, and the result says how many of the ones you picked were not ready. A failed import, remove, retry or grab shows a toast with the server's reason.
+**Check for Imports** in the toolbar checks every completed download for something to import, or only the selected rows when some are selected. A row's **Import Now** imports just that row, and the result says how many of the ones you picked were not ready. Import, retry, grab and remove results are recorded in the [Notification Center](/system/notifications/), a failure with the server's reason. A failed grab lists each download client it tried and why it failed. The button stays busy until the import it started has finished. In the manual import window, a failed scan, stage or import is recorded there too.
 
 While a library scan is reading a book, **Manual Import** to that book is refused because it is being scanned. Try again in a moment. **Check for Imports** and the automatic import leave that download for the next pass and don't count it as a failure.
 
@@ -17,7 +17,7 @@ Removing a row, from the row, a selection, a phone action sheet or the details v
 
 ## History
 
-Grabs, imports, failures, upgrades, deletes, renames and Organize moves. A failed grab says which clients were tried.
+Grabs, imports, failures, upgrades, deletes, renames and Organize moves. A failed grab says which clients were tried. A download that fails in the client gets its own row with the client's reason.
 
 The filter has All, Grabbed, Imported, Failed, Deleted, Renamed, Organized and Ignored. Imported includes upgrades and files added to a book. Failed includes an import refused because the folder belongs to another book, and a step after adding or importing a book that failed, such as writing a sidecar.
 
