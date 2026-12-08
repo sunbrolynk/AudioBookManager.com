@@ -149,7 +149,9 @@ Library Import follows the same naming settings, including when it adds a book t
 
 A Standard Book format that would still give two files in one folder the same name, case ignored, is refused before any file is copied, moved or renamed. `{Original Filename}` with `CD1/01.mp3` and `CD2/01.mp3` is one example. The import fails with a message naming the file, Rename Files refuses the book, and Organize skips it and says why. An Audible download has no original file name, so `{Original Filename}` names it after the book's title.
 
-When Organize renames a book's audio in a folder it shares with other books, the sidecars named after that audio follow it. A file that belongs to another book in the folder stays as it is, including one named after that book's audio.
+When Organize renames a book's audio in a folder it shares with other books, the sidecars named after that audio follow it. A file that belongs to another book in the folder stays as it is, including one named after that book's audio. A sidecar whose new name is already taken stays where it is, and so does any sidecar that would have taken its old name. Each one is listed in the Organize result in the [Notification Center](/system/notifications/).
+
+If a run stopped partway through renaming sidecars, the next Organize gives back any sidecar it left under a temporary name and finishes the rename. When the run resumes renames that traded or chained names between a book's files, a sidecar only follows if ABM can tell which file it belongs to. Otherwise it stays where it is. Each sidecar left that way is named, with the reason, in the [Notification Center](/system/notifications/), where the run shows as a warning, "Organize finished with problems".
 
 The default layout is `Author/Series/Vol 01 - 2004 - Title [ASIN]/Title - (2004) - (MP3).mp3`. A standalone book has no series folder or volume: `Author/2004 - Title [ASIN]/Title - (2004) - (MP3).mp3`. A series book with no position also starts with the year. A year that isn't known is left out, never written as `(Unknown)`.
 
