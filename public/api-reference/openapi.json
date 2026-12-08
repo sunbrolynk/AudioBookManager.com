@@ -611,7 +611,7 @@
           "Books"
         ],
         "summary": "Get Book Chapters",
-        "description": "Embedded chapter metadata for a book's audio files, read on demand.\n\nChapters are probed from the files at request time (not persisted), so the\nlist always reflects what's actually embedded. Files are returned in natural\norder; a file with no embedded chapters carries an empty list.",
+        "description": "Each file's embedded chapters, probed on request, compared with the Libex chapters.",
         "operationId": "get_book_chapters_api_books__book_id__chapters_get",
         "parameters": [
           {
@@ -630,9 +630,50 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Get Book Chapters Api Books  Book Id  Chapters Get"
+                  "$ref": "#/components/schemas/BookChaptersResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books/{book_id}/chapters/update": {
+      "post": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Update Book Chapters",
+        "description": "Queue a job that writes the Libex chapters into the book's files.",
+        "operationId": "update_book_chapters_api_books__book_id__chapters_update_post",
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Book Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChapterUpdateResponse"
                 }
               }
             }
@@ -767,6 +808,48 @@
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Delete Books Api Books Delete Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/books/delete/preview": {
+      "post": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Preview Delete Books",
+        "description": "The files a delete of these books with files would also sweep that ABM doesn't keep as theirs,\nany folder cover included, each under the first book whose folder holds it.",
+        "operationId": "preview_delete_books_api_books_delete_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BooksDeletePreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooksDeletePreviewResponse"
                 }
               }
             }
@@ -11651,6 +11734,51 @@
         }
       }
     },
+    "/api/metadata/books/{book_id}/create-cue": {
+      "post": {
+        "tags": [
+          "Metadata"
+        ],
+        "summary": "Create Cue File",
+        "description": "Create a .cue sheet of the Libex chapters named after the audio file",
+        "operationId": "create_cue_file_api_metadata_books__book_id__create_cue_post",
+        "parameters": [
+          {
+            "name": "book_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Book Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Create Cue File Api Metadata Books  Book Id  Create Cue Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/metadata/books/{book_id}/create-opf": {
       "post": {
         "tags": [
@@ -13099,7 +13227,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "A queued download was cancelled.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13109,6 +13237,15 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Unknown download task."
+          },
+          "409": {
+            "description": "The download has finished or has already started."
+          },
+          "500": {
+            "description": "The cancel could not be saved."
           },
           "422": {
             "description": "Validation Error",
@@ -21587,6 +21724,7 @@
               "write_opf": false,
               "write_metadata_json": false,
               "write_nfo": false,
+              "write_cue": false,
               "write_tags": false,
               "embed_cover": false,
               "move_files": true
@@ -22004,6 +22142,60 @@
         "title": "BackupSettingsResponse",
         "description": "Backup configuration settings."
       },
+      "BookChaptersResponse": {
+        "properties": {
+          "book_id": {
+            "type": "integer",
+            "title": "Book Id"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/FileChaptersEntry"
+            },
+            "type": "array",
+            "title": "Files"
+          },
+          "total_chapters": {
+            "type": "integer",
+            "title": "Total Chapters"
+          },
+          "multi_file": {
+            "type": "boolean",
+            "title": "Multi File"
+          },
+          "libex": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LibexChapterList"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "embedded": {
+            "items": {
+              "$ref": "#/components/schemas/EmbeddedChapterEntry"
+            },
+            "type": "array",
+            "title": "Embedded"
+          },
+          "compare": {
+            "$ref": "#/components/schemas/ChapterCompare"
+          }
+        },
+        "type": "object",
+        "required": [
+          "book_id",
+          "files",
+          "total_chapters",
+          "multi_file",
+          "libex",
+          "embedded",
+          "compare"
+        ],
+        "title": "BookChaptersResponse"
+      },
       "BookCreate": {
         "properties": {
           "title": {
@@ -22395,6 +22587,38 @@
         ],
         "title": "BookCreate",
         "description": "Request model for creating a book"
+      },
+      "BookDeletePreview": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "other_files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Other Files"
+          },
+          "other_files_total": {
+            "type": "integer",
+            "title": "Other Files Total"
+          },
+          "could_not_list": {
+            "type": "boolean",
+            "title": "Could Not List"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "other_files",
+          "other_files_total",
+          "could_not_list"
+        ],
+        "title": "BookDeletePreview",
+        "description": "`other_files` lists up to a fixed number of the files a delete of the\nrequested books would sweep with this book's folder that ABM doesn't keep\nas their own, any folder cover always included; `other_files_total` counts\nthem all. `could_not_list` is true when the folder couldn't be read."
       },
       "BookFileEntry": {
         "properties": {
@@ -23909,6 +24133,42 @@
         "title": "BookUpdateRequest",
         "description": "Fields to change; a field left out is not touched."
       },
+      "BooksDeletePreviewRequest": {
+        "properties": {
+          "book_ids": {
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Book Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "book_ids"
+        ],
+        "title": "BooksDeletePreviewRequest",
+        "description": "Preview what deleting a non-empty set of books would remove."
+      },
+      "BooksDeletePreviewResponse": {
+        "properties": {
+          "books": {
+            "items": {
+              "$ref": "#/components/schemas/BookDeletePreview"
+            },
+            "type": "array",
+            "title": "Books"
+          }
+        },
+        "type": "object",
+        "required": [
+          "books"
+        ],
+        "title": "BooksDeletePreviewResponse",
+        "description": "One entry per requested book that exists, in request order."
+      },
       "BulkAddAndDownloadRequest": {
         "properties": {
           "asins": {
@@ -24255,6 +24515,12 @@
           },
           "operation": {
             "type": "string",
+            "enum": [
+              "convert",
+              "merge",
+              "split",
+              "chapterize"
+            ],
             "title": "Operation"
           },
           "target_format": {
@@ -24274,7 +24540,14 @@
           "chapter_handling": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "preserve",
+                  "generate",
+                  "none",
+                  "remove"
+                ]
               },
               {
                 "type": "null"
@@ -24613,6 +24886,11 @@
           "write_nfo": {
             "type": "boolean",
             "title": "Write Nfo",
+            "default": false
+          },
+          "write_cue": {
+            "type": "boolean",
+            "title": "Write Cue",
             "default": false
           },
           "write_tags": {
@@ -25388,6 +25666,231 @@
         "type": "object",
         "title": "CatalogRemoveRequest",
         "description": "Remove a catalog entry, optionally excluding it from being re-added."
+      },
+      "ChapterCompare": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "match",
+              "differs",
+              "no_embedded",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ChapterCompareRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "extra_embedded": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Extra Embedded"
+          },
+          "counts": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChapterCompareCounts"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "edition_aligned": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Edition Aligned"
+          },
+          "duration_delta_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration Delta S"
+          },
+          "can_update": {
+            "type": "boolean",
+            "title": "Can Update"
+          },
+          "can_cue": {
+            "type": "boolean",
+            "title": "Can Cue"
+          },
+          "blocked_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blocked Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "rows",
+          "extra_embedded",
+          "counts",
+          "edition_aligned",
+          "duration_delta_s",
+          "can_update",
+          "can_cue",
+          "blocked_reason"
+        ],
+        "title": "ChapterCompare",
+        "description": "The Libex chapters graded against the embedded ones. `blocked_reason` says why Update is off."
+      },
+      "ChapterCompareCounts": {
+        "properties": {
+          "match": {
+            "type": "integer",
+            "title": "Match"
+          },
+          "differs": {
+            "type": "integer",
+            "title": "Differs"
+          },
+          "missing": {
+            "type": "integer",
+            "title": "Missing"
+          },
+          "extra": {
+            "type": "integer",
+            "title": "Extra"
+          }
+        },
+        "type": "object",
+        "required": [
+          "match",
+          "differs",
+          "missing",
+          "extra"
+        ],
+        "title": "ChapterCompareCounts"
+      },
+      "ChapterCompareRow": {
+        "properties": {
+          "libex_index": {
+            "type": "integer",
+            "title": "Libex Index"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "match",
+              "differs",
+              "missing"
+            ],
+            "title": "Status"
+          },
+          "embedded_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Embedded Index"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "time",
+                  "title"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "delta_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delta S"
+          }
+        },
+        "type": "object",
+        "required": [
+          "libex_index",
+          "status",
+          "embedded_index",
+          "reason",
+          "delta_s"
+        ],
+        "title": "ChapterCompareRow"
+      },
+      "ChapterEntry": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "start": {
+            "type": "number",
+            "title": "Start"
+          },
+          "end": {
+            "type": "number",
+            "title": "End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "title",
+          "start",
+          "end"
+        ],
+        "title": "ChapterEntry"
+      },
+      "ChapterUpdateResponse": {
+        "properties": {
+          "job_id": {
+            "type": "integer",
+            "title": "Job Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id"
+        ],
+        "title": "ChapterUpdateResponse"
       },
       "ChooseFormatCopyRequest": {
         "properties": {
@@ -26594,6 +27097,12 @@
           },
           "operation": {
             "type": "string",
+            "enum": [
+              "convert",
+              "merge",
+              "split",
+              "chapterize"
+            ],
             "title": "Operation"
           },
           "target_format": {
@@ -26613,7 +27122,14 @@
           "chapter_handling": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "auto",
+                  "preserve",
+                  "generate",
+                  "none",
+                  "remove"
+                ]
               },
               {
                 "type": "null"
@@ -27199,6 +27715,13 @@
           },
           "defaultChapterBehavior": {
             "type": "string",
+            "enum": [
+              "auto",
+              "preserve",
+              "generate",
+              "none",
+              "remove"
+            ],
             "title": "Defaultchapterbehavior",
             "default": "auto"
           },
@@ -29041,6 +29564,45 @@
         ],
         "title": "EgressConnection"
       },
+      "EmbeddedChapterEntry": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "start": {
+            "type": "number",
+            "title": "Start"
+          },
+          "end": {
+            "type": "number",
+            "title": "End"
+          },
+          "file_id": {
+            "type": "integer",
+            "title": "File Id"
+          },
+          "local_start": {
+            "type": "number",
+            "title": "Local Start"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "title",
+          "start",
+          "end",
+          "file_id",
+          "local_start"
+        ],
+        "title": "EmbeddedChapterEntry",
+        "description": "An embedded chapter on the book-wide clock, with its file and its start within that file."
+      },
       "EntitySearchResponse": {
         "properties": {
           "results": {
@@ -29621,6 +30183,44 @@
           "rewritesAudioRefs"
         ],
         "title": "ExtraFileTypeModel"
+      },
+      "FileChaptersEntry": {
+        "properties": {
+          "file_id": {
+            "type": "integer",
+            "title": "File Id"
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Duration"
+          },
+          "chapters": {
+            "items": {
+              "$ref": "#/components/schemas/ChapterEntry"
+            },
+            "type": "array",
+            "title": "Chapters"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file_id",
+          "filename",
+          "duration",
+          "chapters"
+        ],
+        "title": "FileChaptersEntry"
       },
       "FilePathRequest": {
         "properties": {
@@ -32745,6 +33345,45 @@
         "type": "object",
         "title": "IndexerUpdate",
         "description": "Fields to update on an indexer. All fields are optional; only those\npresent are applied."
+      },
+      "LibexChapterList": {
+        "properties": {
+          "chapters": {
+            "items": {
+              "$ref": "#/components/schemas/ChapterEntry"
+            },
+            "type": "array",
+            "title": "Chapters"
+          },
+          "runtime": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Runtime"
+          },
+          "local_storage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LocalStorageMarker"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "chapters",
+          "runtime",
+          "local_storage"
+        ],
+        "title": "LibexChapterList"
       },
       "LibraryFormatMix": {
         "properties": {
@@ -38565,6 +39204,7 @@
               "write_opf": false,
               "write_metadata_json": false,
               "write_nfo": false,
+              "write_cue": false,
               "write_tags": false,
               "embed_cover": false,
               "move_files": true
@@ -39166,12 +39806,17 @@
           "nfo": {
             "type": "string",
             "title": "Nfo"
+          },
+          "cue": {
+            "type": "string",
+            "title": "Cue"
           }
         },
         "type": "object",
         "required": [
           "opf",
-          "nfo"
+          "nfo",
+          "cue"
         ],
         "title": "SidecarNames"
       },
