@@ -14,6 +14,7 @@ description: Background work, schedules and logs.
 - A task with a retry coming stays as waiting until retries run out. The attempt number is shown.
 - **Clear completed tasks older than 24 hours** tidies the list. Old tasks are also cleaned automatically (30 days by default).
 - **Local Storage Backup** is the scheduled backup of [Local Storage](/settings/metadata/#storage-backups), with its log and a Run Now.
+- **Audiobookshelf Reconcile** is the nightly [link check](/settings/audiobookshelf/#linking-books-to-audiobookshelf-items) between ABM's books and Audiobookshelf's items, with its log and a Run Now. A running one can be stopped, and the folders it didn't finish keep their links.
 - Scheduled runs that did nothing appear here but not in the [Activity Log](/system/activity-log/).
 
 ## Gotchas
