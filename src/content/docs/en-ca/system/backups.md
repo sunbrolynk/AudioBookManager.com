@@ -13,9 +13,17 @@ An encrypted archive with a consistent copy of the database (`database.db`), the
 
 The Audiobookshelf API key is part of the backup, stored encrypted. It won't decrypt under a different `APP_SECRET`, so enter it again if you restore with another one.
 
+## Your password
+
+A backup holds your settings and stored keys, so downloading, exporting and restoring one ask for your current password. If no password is set, none is needed, so leave the field blank. A wrong or missing password is refused with HTTP 403 and counts as a failed sign-in in the security log. See [Security](/en-ca/settings/security/#password-confirmation).
+
+**Download** on several selected backups asks once, then saves the files one after another.
+
+Over the API, a backup downloads with `POST /api/settings/general/backup/download/{filename}` and exports with `POST /api/settings/general/backup/export/{filename}`, each with `current_password` in the JSON body. Queueing an export with `POST /api/tasks` takes `current_password` at the top level, beside `payload`, so it is never stored with the task.
+
 ## Restoring
 
-Pick one from the list, or upload a backup file (up to 500 MiB). A copy of the live database is saved first. Restoring cannot be undone. Deleting a backup asks you to type `delete` to confirm.
+Pick one from the list, or upload a backup file (up to 500 MiB). Just before the swap, ABM saves a snapshot of the live database beside it, with any changes not yet written into the database file. A restore that is refused before the swap leaves no copy behind. Restoring cannot be undone. Deleting a backup asks you to type `delete` to confirm.
 
 If a delete is refused, the confirm stays open, the backup stays in the list, and the failure is recorded in the [Notification Center](/en-ca/system/notifications/) with the server's reason. Over the API a delete answers 404 for a backup that isn't there, 403 for a path outside the backup folder and 500 if the file can't be removed. A backup that fails to create answers 500.
 
@@ -29,7 +37,7 @@ Restoring the security settings (through the API) signs out every session, so yo
 
 Restoring a backup by name answers 404 if the file is not in the list. A backup that is refused or cannot be decrypted answers 400 with the reason, and the refusal is recorded in the [Activity Log](/en-ca/system/activity-log/).
 
-A backup made on an older version is upgraded to the current schema as part of the restore, before it replaces the live database, so no restart is needed. A backup from a newer version, or a file that isn't an ABM database, is refused with a 400 and the live database is left untouched.
+A backup made on an older version is upgraded to the current schema as part of the restore, before it replaces the live database, so no restart is needed. A backup from a newer version, or a file that isn't an ABM database, is refused with a 400 and the live database is left untouched. A backup whose contents ABM doesn't recognise is refused with a reason that says it may have been made by a newer version of ABM.
 
 After a restore, the restored schedules for the ABM backup and the Local Storage backup take effect right away, with no restart.
 
@@ -41,7 +49,7 @@ The library kept by [Local Storage](/en-ca/metadata/control/#local-storage) has 
 
 ## Export targets
 
-SFTP, SCP, FTPS, FTP, S3 or an rclone remote. A target marked **Auto** receives each backup, manual or scheduled, as long as **Auto-Export on Backup** is on under [General](/en-ca/settings/general/). A manual **Backup Now** queues the export as a task, and the button stays busy until the export has finished. One export from the list runs at a time, and the **Export** controls of the backups it covers stay busy until it ends. The result is recorded in the [Notification Center](/en-ca/system/notifications/), and a backup that is created but not exported records the warning "Backup not exported" there. If an export fails, the error names the target and the reason (could not connect, permission denied for a named folder, a folder that couldn't be created, a server that wouldn't accept the backup in a named folder, path not found, out of space, or a pointer to the log), never a bare "all exports failed". Over the API an export answers 400 when export settings or targets are missing, 404 for a backup or target that doesn't exist, and 502 when the transfer fails, with the per-target results still in the response body. Rclone remote names may use letters, digits, `_`, `.` and `-`. The name stays as you type it and is checked against that rule as you go, with Connect disabled until it passes.
+SFTP, SCP, FTPS, FTP, S3 or an rclone remote. Saving a new target, or one that now sends backups somewhere else (its type, host, port, TLS check, user name, path, S3 endpoint, bucket, region or access key, or its rclone remote or path), asks for your current password. Changing only a target's name, password, **Auto** mark or on/off, or the backup schedule, doesn't. A target marked **Auto** receives each backup, manual or scheduled, as long as **Auto-Export on Backup** is on under [General](/en-ca/settings/general/). A manual **Backup Now** queues the export as a task, and the button stays busy until the export has finished. One export from the list runs at a time, and the **Export** controls of the backups it covers stay busy until it ends. The result is recorded in the [Notification Center](/en-ca/system/notifications/), and a backup that is created but not exported records the warning "Backup not exported" there. If an export fails, the error names the target and the reason (could not connect, permission denied for a named folder, a folder that couldn't be created, a server that wouldn't accept the backup in a named folder, path not found, out of space, or a pointer to the log), never a bare "all exports failed". Over the API an export answers 400 when export settings or targets are missing, 404 for a backup or target that doesn't exist, and 502 when the transfer fails, with the per-target results still in the response body. Rclone remote names may use letters, digits, `_`, `.` and `-`. The name stays as you type it and is checked against that rule as you go, with Connect disabled until it passes.
 
 SFTP, SCP, FTPS and FTP exports upload under a temporary name (the backup name plus `.part`) and take the real name only once the upload finishes, replacing a backup with the same name, so an interrupted upload never leaves a cut-off backup. A failed upload removes the temporary file, unless the old backup was already removed, in which case the finished `.part` file is kept as the copy on the server.
 
