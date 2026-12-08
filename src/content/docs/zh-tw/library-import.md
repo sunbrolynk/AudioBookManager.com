@@ -44,6 +44,8 @@ description: 用匯入工作台（Import Workbench）把現有收藏帶進 ABM�
 
 Library Import 頁面上的 **Recent Import Sessions** 會顯示每次掃描有多少列已對應（包括書庫裡已有的書），以及多少列待處理（包括還等你選對應的列）。
 
+有部分書籍失敗而結束的匯入，會作為警告「Import finished with problems」記錄在[通知](/zh-tw/system/notifications/)裡。一本都沒能匯入的匯入，會記錄為失敗的任務。從 Queue 發起的手動匯入也一樣。
+
 ## 看懂清單
 
 - 摘要會顯示找到幾個資料夾、有幾個已經就緒。頂端列有 **Sort** (Folder name, Status, Title, Author, Series, Files) 和 **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add)。每個篩選都會顯示數量，而這些數量和摘要對得起來。你確認過的配對叫做 Ready。排序和篩選會記在這台裝置上。它們不會留在頁面網址裡，所以帶有 `?sort=` 或 `?filter=` 的連結不會把它們帶過去。

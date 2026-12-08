@@ -44,6 +44,8 @@ Library Import는 오디오북 폴더를 스캔하고, 폴더마다 메타데이
 
 Library Import 페이지의 **Recent Import Sessions**는 스캔마다 매칭된 행 수(이미 라이브러리에 있는 책 포함)와 대기 중인 행 수(아직 매칭을 골라야 하는 행 포함)를 보여 줘요.
 
+일부 책이 실패한 채 끝난 가져오기는 "Import finished with problems"라는 경고로 [알림](/ko/system/notifications/)에 기록돼요. 아무것도 가져오지 못한 가져오기는 실패한 작업으로 기록돼요. Queue에서 한 수동 가져오기도 마찬가지예요.
+
 ## 목록 읽는 법
 
 - 요약에 찾은 폴더 수와 준비된 수가 나와요. 위쪽 바에 **Sort** (Folder name, Status, Title, Author, Series, Files)와 **Filter** (Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Needs a decision, Looking up, Deleted on add)가 있어요. 필터마다 개수가 표시되고, 그 개수는 요약과 맞아요. 직접 확인한 매칭은 Ready라고 불러요. 정렬과 필터는 이 기기에 기억돼요. 페이지 주소에는 남지 않아서, `?sort=`나 `?filter=`가 들어간 링크로는 넘어가지 않아요.

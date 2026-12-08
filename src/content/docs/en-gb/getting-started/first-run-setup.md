@@ -68,7 +68,7 @@ Connects ABM to your Audiobookshelf server, so ABM can keep it in step with your
 
 Once the libraries are listed, a **Libraries** row for the root folder you just added lets you pick the Audiobookshelf library folder that is the same folder on disk. Pairing is optional. Until the libraries are listed, the step asks you to press **Test**.
 
-**Continue** saves the connection turned on, with the pairing if you picked one. It runs the same checks as the settings page: a failed check or a refused pairing stops the save and shows why. **Continue** stays off until you type a server address. You can **Skip for now** and connect later under **Settings > Audiobookshelf**. Once a connection is saved, the step no longer offers to skip. If the step's settings fail to load, it shows the error with **Retry**, **Back** and **Skip for now**.
+**Continue** saves the connection turned on, with the pairing if you picked one. It runs the same checks as the settings page: a failed check or a refused pairing stops the save and shows why. A refusal about a pairing is shown with the root folder once the libraries are listed, and with the connection settings before then. Any other failure shows as a short pop-up message. **Continue** stays off until you type a server address. You can **Skip for now** and connect later under **Settings > Audiobookshelf**. Once a connection is saved, the step no longer offers to skip. If the step's settings fail to load, it shows the error with **Retry**, **Back** and **Skip for now**.
 
 ## 7. Download client (optional)
 

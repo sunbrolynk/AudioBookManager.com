@@ -60,4 +60,4 @@ Ctrl+H와 Ctrl+E는 어느 보기에서든 Books 목록의 맨 위와 맨 아래
 
 ## 선택
 
-줄을 선택하면 여러 개를 한꺼번에 처리할 수 있어요: 모니터링, 검색, 태그, 이름 바꾸기, 삭제. Organize는 모든 이동과 이름 변경을 먼저 미리보기로 보여 줘요. [Book Naming](/ko/settings/media-management/#book-naming)을 보세요. 휴대폰에서는 [휴대폰에서 쓰기](/ko/phone/)를 보세요.
+줄을 선택하면 여러 개를 한꺼번에 처리할 수 있어요: 모니터링, 검색, 태그, 이름 바꾸기, 삭제. Organize는 모든 이동과 이름 변경을 먼저 미리보기로 보여 줘요. [Book Naming](/ko/settings/media-management/#book-naming)을 보세요. 휴대폰에서는 [휴대폰에서 쓰기](/ko/phone/)를 보세요. Library 작업은 결과를 페이지에 한 줄로 보여 줘요. 책 삭제는 작업으로 실행되고, 실제로 몇 권을 지웠는지를 포함한 결과가 [알림](/ko/system/notifications/)에 기록돼요. Library Import 세션에서 폴더 삭제가 거부되거나 실패하면 이유를 페이지에 한 줄로 보여 주고 [알림](/ko/system/notifications/)에도 기록돼요.
