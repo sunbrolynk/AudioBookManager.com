@@ -3814,9 +3814,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Retry Automatic Matching Api Library Import Retry Match Post"
+                  "$ref": "#/components/schemas/RetryMatchResponse"
                 }
               }
             }
@@ -3859,9 +3857,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Get Import Session Api Library Import Session  Session Id  Get"
+                  "$ref": "#/components/schemas/ImportSessionResponse"
                 }
               }
             }
@@ -13174,7 +13170,7 @@
           "Audible"
         ],
         "summary": "Cancel Download Task",
-        "description": "Cancel a queued download task.",
+        "description": "Cancel a queued download task. A download that has started runs to its end.",
         "operationId": "cancel_download_task_api_audible_tasks__task_id__delete",
         "parameters": [
           {
@@ -16890,7 +16886,7 @@
           "Settings"
         ],
         "summary": "Put Abs Settings",
-        "description": "Save the connection. An enabled one is checked first and refused with 422 when it fails an error check.\n\nA refusal says in `part` whether the `connection` or the `pairings` were refused, beside `detail`; a 422 also names\nthe root folder a refused pairing belongs to in `root_folder_id`. A blank key sent to a changed destination is a 400.",
+        "description": "Save the connection. An enabled one is checked first and refused with 422 when it fails an error check.\n\nA refusal says in `part` whether the `connection` or the `pairings` were refused, beside `detail`; a 422 also names\nthe root folder a refused pairing belongs to in `root_folder_id`. A blank key sent to a changed destination is a 400.\nA saved connection that is on with a paired folder queues a reconcile, whose id is `reconcile_task_id`.",
         "operationId": "put_abs_settings_api_settings_abs_put",
         "requestBody": {
           "content": {
@@ -16908,7 +16904,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AbsSettings"
+                  "$ref": "#/components/schemas/AbsSettingsSaved"
                 }
               }
             }
@@ -16935,6 +16931,28 @@
         "responses": {
           "204": {
             "description": "Successful Response"
+          }
+        }
+      }
+    },
+    "/api/settings/abs/report": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Get Abs Report",
+        "description": "What the last reconcile found; zeros and empty lists while no connection is enabled.",
+        "operationId": "get_abs_report_api_settings_abs_report_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbsReport"
+                }
+              }
+            }
           }
         }
       }
@@ -18790,7 +18808,7 @@
           "Tasks"
         ],
         "summary": "Cancel Task",
-        "description": "Cancel a queued task. Cannot cancel running tasks.",
+        "description": "Cancel a queued task, or ask a running task to stop.",
         "operationId": "cancel_task_api_tasks__task_id__delete",
         "parameters": [
           {
@@ -18801,11 +18819,23 @@
               "type": "string",
               "title": "Task Id"
             }
+          },
+          {
+            "name": "queued_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Cancel only a task that has not started; never stop a running one.",
+              "default": false,
+              "title": "Queued Only"
+            },
+            "description": "Cancel only a task that has not started; never stop a running one."
           }
         ],
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "A queued task was cancelled.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18815,6 +18845,27 @@
                 }
               }
             }
+          },
+          "202": {
+            "description": "A stop was requested, or the task is already stopping.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response 202 Cancel Task Api Tasks  Task Id  Delete"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown task."
+          },
+          "409": {
+            "description": "The task has finished, cannot be stopped once started, had nothing left to stop, or started before a `queued_only` cancel."
+          },
+          "500": {
+            "description": "The stop could not be delivered, or the cancel could not be saved."
           },
           "422": {
             "description": "Validation Error",
@@ -19310,6 +19361,325 @@
         ],
         "title": "AbsLibraryPairingRequest"
       },
+      "AbsMissingItem": {
+        "properties": {
+          "abs_library_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abs Library Id"
+          },
+          "rel_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rel Path"
+          },
+          "abs_item_id": {
+            "type": "string",
+            "title": "Abs Item Id"
+          },
+          "book_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Book Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "abs_item_id"
+        ],
+        "title": "AbsMissingItem"
+      },
+      "AbsMissingItems": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "The full count; `items` holds at most the first 200."
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AbsMissingItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "AbsMissingItems"
+      },
+      "AbsNestedItem": {
+        "properties": {
+          "abs_library_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abs Library Id"
+          },
+          "rel_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rel Path"
+          },
+          "abs_item_id": {
+            "type": "string",
+            "title": "Abs Item Id"
+          },
+          "book_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Book Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "abs_item_id",
+          "book_ids"
+        ],
+        "title": "AbsNestedItem"
+      },
+      "AbsNestedItems": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "The full count; `items` holds at most the first 200."
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AbsNestedItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "AbsNestedItems"
+      },
+      "AbsRemovalPending": {
+        "properties": {
+          "abs_library_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abs Library Id"
+          },
+          "rel_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rel Path"
+          },
+          "abs_item_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abs Item Id"
+          }
+        },
+        "type": "object",
+        "title": "AbsRemovalPending"
+      },
+      "AbsRemovalsPending": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "The full count; `items` holds at most the first 200."
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AbsRemovalPending"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "AbsRemovalsPending"
+      },
+      "AbsReport": {
+        "properties": {
+          "last_reconcile_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Reconcile At"
+          },
+          "stopped": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stopped",
+            "description": "Why the last reconcile stopped early, as a message safe to show; null otherwise."
+          },
+          "linked": {
+            "type": "integer",
+            "title": "Linked"
+          },
+          "unlinked_books": {
+            "$ref": "#/components/schemas/AbsUnlinkedBooks"
+          },
+          "foreign_items": {
+            "$ref": "#/components/schemas/AbsReportItems"
+          },
+          "nested": {
+            "$ref": "#/components/schemas/AbsNestedItems"
+          },
+          "missing": {
+            "$ref": "#/components/schemas/AbsMissingItems"
+          },
+          "removal_pending": {
+            "$ref": "#/components/schemas/AbsRemovalsPending"
+          }
+        },
+        "type": "object",
+        "required": [
+          "linked",
+          "unlinked_books",
+          "foreign_items",
+          "nested",
+          "missing",
+          "removal_pending"
+        ],
+        "title": "AbsReport"
+      },
+      "AbsReportItem": {
+        "properties": {
+          "abs_library_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Abs Library Id"
+          },
+          "rel_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rel Path"
+          },
+          "abs_item_id": {
+            "type": "string",
+            "title": "Abs Item Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "abs_item_id"
+        ],
+        "title": "AbsReportItem"
+      },
+      "AbsReportItems": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "The full count; `items` holds at most the first 200."
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AbsReportItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "AbsReportItems"
+      },
       "AbsSettings": {
         "properties": {
           "enabled": {
@@ -19461,6 +19831,99 @@
         ],
         "title": "AbsSettingsRequest"
       },
+      "AbsSettingsSaved": {
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "has_api_key": {
+            "type": "boolean",
+            "title": "Has Api Key"
+          },
+          "unreadable_credentials": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Credentials"
+          },
+          "verify_tls": {
+            "type": "boolean",
+            "title": "Verify Tls"
+          },
+          "ca_bundle_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ca Bundle Path"
+          },
+          "libraries": {
+            "items": {
+              "$ref": "#/components/schemas/AbsLibraryPairing"
+            },
+            "type": "array",
+            "title": "Libraries",
+            "description": "Always empty; the pairings are in `pairings`."
+          },
+          "pairings": {
+            "items": {
+              "$ref": "#/components/schemas/AbsLibraryPairing"
+            },
+            "type": "array",
+            "title": "Pairings"
+          },
+          "taken_over_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taken Over At"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AbsStatus"
+          },
+          "reconcile_task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reconcile Task Id",
+            "description": "The reconcile this save queued, or joined while one was already queued; null when none was."
+          }
+        },
+        "type": "object",
+        "required": [
+          "enabled",
+          "url",
+          "has_api_key",
+          "unreadable_credentials",
+          "verify_tls",
+          "libraries",
+          "pairings",
+          "status",
+          "reconcile_task_id"
+        ],
+        "title": "AbsSettingsSaved"
+      },
       "AbsStatus": {
         "properties": {
           "state": {
@@ -19611,6 +20074,73 @@
           "libraries"
         ],
         "title": "AbsTestResult"
+      },
+      "AbsUnlinkedBook": {
+        "properties": {
+          "book_id": {
+            "type": "integer",
+            "title": "Book Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "rel_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rel Path"
+          },
+          "root_folder_id": {
+            "type": "integer",
+            "title": "Root Folder Id"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "not_in_abs",
+              "asin_vetoed",
+              "path_unusable",
+              "not_checked"
+            ],
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "book_id",
+          "title",
+          "root_folder_id",
+          "reason"
+        ],
+        "title": "AbsUnlinkedBook"
+      },
+      "AbsUnlinkedBooks": {
+        "properties": {
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "The full count; `items` holds at most the first 200."
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/AbsUnlinkedBook"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total",
+          "items"
+        ],
+        "title": "AbsUnlinkedBooks"
       },
       "AbsUser": {
         "properties": {
@@ -30912,6 +31442,151 @@
         ],
         "title": "ImportSessionListResponse"
       },
+      "ImportSessionResponse": {
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "title": "Session Id"
+          },
+          "scan_path": {
+            "type": "string",
+            "title": "Scan Path"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status"
+          },
+          "total_folders": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Total Folders"
+          },
+          "scanned_folders": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scanned Folders"
+          },
+          "summary": {
+            "$ref": "#/components/schemas/SessionSummaryCounts"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Created At"
+          },
+          "updated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Updated At"
+          },
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Message"
+          },
+          "results": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "root_folder": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImportSessionRoot"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_id",
+          "scan_path",
+          "summary",
+          "success",
+          "error_message",
+          "results",
+          "root_folder"
+        ],
+        "title": "ImportSessionResponse"
+      },
+      "ImportSessionRoot": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "hardlink_supported": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hardlink Supported"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "hardlink_supported"
+        ],
+        "title": "ImportSessionRoot",
+        "description": "The configured root folder a session's scan sits in."
+      },
       "InboxCreate": {
         "properties": {
           "level": {
@@ -36874,8 +37549,7 @@
         "properties": {
           "items": {
             "items": {
-              "additionalProperties": true,
-              "type": "object"
+              "$ref": "#/components/schemas/ScanResultRow"
             },
             "type": "array",
             "maxItems": 100,
@@ -36897,7 +37571,42 @@
         },
         "type": "object",
         "title": "RetryMatchRequest",
-        "description": "Rows to search again; each row is the free-form parse a scan produced. With\n`session_id`, each searched row's candidates are stored in that session."
+        "description": "Rows to search again, as the page holds them. With `session_id`, each row's path must be\none the session's scan covered, and each searched row's candidates are stored in that session."
+      },
+      "RetryMatchResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "results": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Results"
+          },
+          "matched_count": {
+            "type": "integer",
+            "title": "Matched Count"
+          },
+          "candidates_saved": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Candidates Saved"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "results",
+          "matched_count",
+          "candidates_saved"
+        ],
+        "title": "RetryMatchResponse"
       },
       "RootFolderCreate": {
         "properties": {
@@ -38017,6 +38726,17 @@
               }
             ],
             "title": "Source Files"
+          },
+          "keyed_by_file": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Keyed By File"
           },
           "selected": {
             "type": "boolean",
