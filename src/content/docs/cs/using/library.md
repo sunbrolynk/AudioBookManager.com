@@ -16,6 +16,8 @@ Každá kniha je řádek přehledu, plakát nebo řádek tabulky (přepínač zo
 
 Otevři knihu a uvidíš její detail: soubory, metadata, historii, kvalitu, kterou ABM naměřil, a akce jako Refresh & Scan a dialog úprav (viz níže). Viz [Doprovodné soubory](/cs/using/sidecars/).
 
+Stránka s detailem umí zapsat i jeden soubor (OPF, NFO nebo metadata.json), zvukové tagy, vloženou obálku nebo **Write All**. V telefonu je najdeš v listu Actions pod **Write to folder and files**.
+
 Pokud znáš Sonarr: kniha je epizoda, série je řada a seriál v jednom a autor je způsob, jak seskupit obojí. Rozdíl je v tom, že jedna kniha může patřit do víc sérií, a když ABM musí vybrat, použije hlavní (s nejnižším pořadím).
 
 ## Série
@@ -27,6 +29,12 @@ Pokud znáš Sonarr: kniha je epizoda, série je řada a seriál v jednom a auto
 **Library > Authors** vypíše autory, jako Overview nebo Posters. Stránka autora ukazuje jeho katalog seskupený podle sérií, u každé série s počtem stažených a všech knih, a k tomu jeho profil kvality, žánry a hodnocení. **Refresh Catalog** ho znovu načte a **Search Author** vyhledá jeho hledané knihy. **Monitor New Books** funguje stejně jako u série a autor začíná na None.
 
 Smazání série nebo autora se odmítne, dokud má v knihovně ještě knihy. Nejdřív odeber knihy.
+
+## Návrat do seznamu
+
+Když se vrátíš zpět ze stránky knihy, série nebo autora, **Books**, **Series**, **Authors** a **Audible Library** se vrátí tam, kde jsi skončil, a otevřená položka je na stejném místě. Funguje to v každém zobrazení i na telefonu. Seznam otevřený z nabídky nebo po obnovení stránky začíná nahoře.
+
+Ctrl+H a Ctrl+E skočí na začátek a konec seznamu Books v každém zobrazení. Klávesou `?` zobrazíš všechny klávesové zkratky.
 
 ## Dědění profilu kvality
 
@@ -40,10 +48,11 @@ Dialog úprav u knihy mění vlastní nastavení ABM pro ni, ne její metadata:
 - **Quality Profile** (No Change, když upravuješ víc knih)
 - **Path** pro jednu knihu (s tlačítkem, které ji znovu spočítá), nebo **Root Folder** pro výběr
 - **Tags**
-- **Write to Directories**: cover.jpg, desc.txt, reader.txt a OPF (u zaškrtávacího políčka stojí "metadata.opf"; soubor se jmenuje podle prvního zvukového souboru knihy, třeba `Dune.opf`, nebo `title.opf`, když žádný zvuk není)
-- **Write to Audio Files**: zapíše tagy s metadaty
+- **Audiobookshelf**: políčko **Write All** zaškrtne všechna políčka níže, takže jedno uložení zapíše všechny soubory, které Audiobookshelf čte
+- **Write to Directories**: cover.jpg, desc.txt, reader.txt, OPF, NFO a metadata.json. OPF a NFO se jmenují podle prvního zvukového souboru knihy (například `Dune.opf`), nebo podle knihy, když zvuk chybí
+- **Write to Audio Files**: **Write audio tags** a **Embed cover art**, což zapíše obálku do zvukových souborů
 
-Stejný dialog se otevře i pro série a autory a platí pro každou jejich knihu. Volby zápisu se provedou při uložení.
+Stejný dialog se otevře i pro série a autory a platí pro každou jejich knihu. Volby zápisu se provedou při uložení. U každé knihy se nejdřív zapíší soubory ve složce, pak tagy, pak vložená obálka. Soubor, pro který kniha nemá nic (žádný popis, žádný vypravěč, žádná obálka), se přeskočí a nepočítá se jako chyba. U jedné knihy nebo výběru knih uvidíš při uložení varování. U série nebo autora se přeskočí potichu. U série nebo autora protokol úlohy uvádí každý přeskočený nebo neúspěšný zápis souboru.
 
 ## Štítky
 
@@ -51,4 +60,4 @@ Knihy, autoři i série můžou mít štítky. Štítky řídí indexery, oznám
 
 ## Výběr
 
-Vyber řádky a pracuj s víc najednou: sledování, hledání, štítky, přejmenování, mazání. Na telefonu viz [Používání na telefonu](/cs/phone/).
+Vyber řádky a pracuj s víc najednou: sledování, hledání, štítky, přejmenování, mazání. Organize nejdřív ukáže náhled každého přesunu a přejmenování, viz [Book Naming](/cs/settings/media-management/#book-naming). Na telefonu viz [Používání na telefonu](/cs/phone/). Akce v Library ukazují výsledek jako řádek na stránce. Mazání knih běží jako úloha a její výsledek, včetně toho, kolik se skutečně smazalo, se zaznamená do [Oznámení](/cs/system/notifications/). Na relaci Library Import se u odmítnutého nebo selhaného odstranění složky ukáže důvod jako řádek na stránce a zaznamená se také do [Oznámení](/cs/system/notifications/).

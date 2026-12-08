@@ -9,7 +9,7 @@ A series in ABM is a catalog: every book Libex knows in it, with the ones you ow
 
 ## Monitor New Books
 
-Each series and author has a **Monitor New Books** choice, All or None. You set it in the [Add New](/using/add-new/) dialog when you add one, and again from the same dialog for one already in your library. It starts at All for a series and None for an author. When a refresh finds a book that was not in the catalog before, All adds it as wanted and None leaves it. The first time a catalog is built nothing counts as new. The choice is saved on the series or author, and refreshes apply it. The series and author pages don't show it.
+Each series and author has a **Monitor New Books** choice, All or None. You set it in the [Add New](/using/add-new/) dialog when you add one, and again from the same dialog for one already in your library. It starts at All for a series and None for an author. When a refresh finds a book that was not in the catalog before, All adds it as wanted and None leaves it. The first time a catalog is built nothing counts as new. The choice is saved on the series or author, and refreshes apply it. The series and author pages don't show it. The books it adds go to the series' root folder, else the author's, else the default root folder; see [Media Management](/settings/media-management/#where-new-books-go).
 
 ## Filling gaps
 
@@ -23,4 +23,5 @@ The Series list shows how many of each series' books are downloaded, as `3/7 Boo
 
 - A series you added by hand stays, even with no books, until you remove it.
 - Box sets with a range position such as "1-7" sort after books with a real number when ABM has to pick a primary series.
+- Books that share a position, such as two editions both numbered 1, are ordered by release date, older first, wherever books sort by series position. The older one gives the series its cover.
 - Deleting a series also deletes the books it has in the library, after a confirmation that lists them. See [Library](/using/library/#authors).

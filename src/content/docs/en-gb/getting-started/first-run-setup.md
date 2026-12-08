@@ -5,14 +5,14 @@ description: The setup wizard on a new install, step by step.
 
 On a new install, the first visit opens a setup wizard instead of the login page. It walks you through everything ABM needs, one step at a time. It only appears while no account exists. Every choice can be changed afterwards in **Settings**.
 
-A chain of eight links runs across the top. Each link is one step, and the chain tells you where you are:
+A chain of nine links runs across the top. Each link is one step, and the chain tells you where you are:
 
 - **Done**: the step is finished.
 - **Current step**: the step on screen.
 - **Not started**: a step you haven't reached.
 - **Later**: a step you passed without finishing. It stays waiting, and you can finish it from **Settings** whenever you like.
 
-**Back** goes to the step before. **Continue** saves the step and moves on. Three steps, Audible, Download client and Indexer, also have **Skip for now**.
+**Back** goes to the step before. **Continue** saves the step and moves on. Four steps, Audible, Audiobookshelf, Download client and Indexer, also have **Skip for now**.
 
 ## 1. Account
 
@@ -62,18 +62,26 @@ You can **Skip for now** and connect Audible later under **Settings > Audible**.
 
 A root folder is where ABM keeps your books. Pick the folder your audiobooks live in, or where new ones should go. It should be the same folder your player (Audiobookshelf, for example) reads. You can browse the server's folders, and create a new one in the browser. The first root folder you add becomes the default. This step can't be skipped. You can add more roots later under **Settings > Media Management**.
 
-## 6. Download client (optional)
+## 6. Audiobookshelf (optional)
+
+Connects ABM to your Audiobookshelf server, so ABM can keep it in step with your library. The fields are the same as on [Audiobookshelf](/en-gb/settings/audiobookshelf/): **Server address**, **API key** and **Verify TLS certificate**, with **CA bundle path** for a server that uses a certificate from your own authority. Turn **Verify TLS certificate** off only for a server with a self-signed certificate. **Test** checks the server without saving and lists its libraries.
+
+Once the libraries are listed, a **Libraries** row for the root folder you just added lets you pick the Audiobookshelf library folder that is the same folder on disk. Pairing is optional. Until the libraries are listed, the step asks you to press **Test**.
+
+**Continue** saves the connection turned on, with the pairing if you picked one. It runs the same checks as the settings page: a failed check or a refused pairing stops the save and shows why. A refusal about a pairing is shown with the root folder once the libraries are listed, and with the connection settings before then. Any other failure shows as a short pop-up message. **Continue** stays off until you type a server address. You can **Skip for now** and connect later under **Settings > Audiobookshelf**. Once a connection is saved, the step no longer offers to skip. If the step's settings fail to load, it shows the error with **Retry**, **Back** and **Skip for now**.
+
+## 7. Download client (optional)
 
 Choose one of the supported clients, Usenet or torrent: Deluge, qBittorrent, Transmission, rTorrent, SABnzbd, NZBGet or Blackhole. Fill in its details, press **Test**, then **Save**. The client is added right there, in the step. You can add another one, and **Refresh** reloads the list. The step counts as done once one client is saved.
 
 You can **Skip for now** and add a client later under **Settings > Download Clients**. See [Download Clients](/en-gb/settings/download-clients/).
 
-## 7. Indexer (optional)
+## 8. Indexer (optional)
 
 Choose an indexer type or preset, fill it in, then **Test** and **Save**, the same way as the download client. The step counts as done once one indexer is saved. You can **Skip for now** and add indexers later under **Settings > Indexers**. See [Indexers](/en-gb/settings/indexers/).
 
-## 8. Finish
+## 9. Finish
 
-A summary lists each step with what was set: your Network route (and the Public IP, if it was checked), the metadata source, the Audible account, the root folder, and the client and indexer you added. Every step you left for later shows as waiting. If ABM can't read a step's state back, for example the list of download clients fails to load, that row shows **Could not check** and a **Retry** button appears. If nothing is waiting, the summary says every link is lit. **Go to Library** closes the wizard.
+A summary lists each step with what was set: your Network route (and the Public IP, if it was checked), the metadata source, the Audible account, the root folder, the Audiobookshelf server address, and the client and indexer you added. Every step you left for later shows as waiting. If ABM can't read a step's state back, for example the list of download clients fails to load, that row shows **Could not check** and a **Retry** button appears. If nothing is waiting, the summary says every link is lit. **Go to Library** closes the wizard.
 
 Anything you skipped is in **Settings** whenever you want it. The next sensible things are a quality profile and your books: see [Quick start](/en-gb/getting-started/quick-start/).

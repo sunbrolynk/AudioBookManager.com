@@ -11,11 +11,13 @@ description: Back up, export and restore ABM.
 
 An encrypted archive with a consistent copy of the database (`database.db`), the settings (`settings.json`) and a manifest. Also include `/config` in your own backups for the covers and the app secret file.
 
+The Audiobookshelf API key is part of the backup, stored encrypted. It won't decrypt under a different `APP_SECRET`, so enter it again if you restore with another one.
+
 ## Restoring
 
 Pick one from the list, or upload a backup file (up to 500 MiB). A copy of the live database is saved first. Restoring cannot be undone. Deleting a backup asks you to type `delete` to confirm.
 
-If a delete is refused, the toast shows the server's reason and the backup stays in the list. Over the API a delete answers 404 for a backup that isn't there, 403 for a path outside the backup folder and 500 if the file can't be removed. A backup that fails to create answers 500.
+If a delete is refused, the confirm stays open, the backup stays in the list, and the failure is recorded in the [Notification Center](/system/notifications/) with the server's reason. Over the API a delete answers 404 for a backup that isn't there, 403 for a path outside the backup folder and 500 if the file can't be removed. A backup that fails to create answers 500.
 
 A restore asks for your current password, since it replaces the whole database. Only encrypted `.backup` files restore. Unencrypted backups from versions before 0.14 are no longer accepted, so make a new backup from a current install. The whole backup is checked before anything is replaced, and one that can't be restored without sending ABM back to first-run setup is refused untouched.
 
@@ -39,7 +41,9 @@ The library kept by [Local Storage](/metadata/control/#local-storage) has its ow
 
 ## Export targets
 
-SFTP, SCP, FTPS, FTP, S3 or an rclone remote. A target marked **Auto** receives each backup, manual or scheduled, as long as **Auto-Export on Backup** is on under [General](/settings/general/). A manual **Backup Now** queues the export as a task and the page toasts its result. If an export fails, the error names the target and the reason (permission denied, path not found, out of space, or a pointer to the log), never a bare "all exports failed". Over the API an export answers 400 when export settings or targets are missing, 404 for a backup or target that doesn't exist, and 502 when the transfer fails, with the per-target results still in the response body. Rclone remote names may use letters, digits, `_`, `.` and `-`. The name stays as you type it and is checked against that rule as you go, with Connect disabled until it passes.
+SFTP, SCP, FTPS, FTP, S3 or an rclone remote. A target marked **Auto** receives each backup, manual or scheduled, as long as **Auto-Export on Backup** is on under [General](/settings/general/). A manual **Backup Now** queues the export as a task, and the button stays busy until the export has finished. One export from the list runs at a time, and the **Export** controls of the backups it covers stay busy until it ends. The result is recorded in the [Notification Center](/system/notifications/), and a backup that is created but not exported records the warning "Backup not exported" there. If an export fails, the error names the target and the reason (could not connect, permission denied for a named folder, a folder that couldn't be created, a server that wouldn't accept the backup in a named folder, path not found, out of space, or a pointer to the log), never a bare "all exports failed". Over the API an export answers 400 when export settings or targets are missing, 404 for a backup or target that doesn't exist, and 502 when the transfer fails, with the per-target results still in the response body. Rclone remote names may use letters, digits, `_`, `.` and `-`. The name stays as you type it and is checked against that rule as you go, with Connect disabled until it passes.
+
+SFTP, SCP, FTPS and FTP exports upload under a temporary name (the backup name plus `.part`) and take the real name only once the upload finishes, replacing a backup with the same name, so an interrupted upload never leaves a cut-off backup. A failed upload removes the temporary file, unless the old backup was already removed, in which case the finished `.part` file is kept as the copy on the server.
 
 Each export and each **Test connection** (the check mark on a saved target) writes its own log file, which the result links to, even when it fails. See [Logs](/system/logs/).
 

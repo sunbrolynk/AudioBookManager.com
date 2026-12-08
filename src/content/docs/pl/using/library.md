@@ -16,6 +16,8 @@ Każda książka to wiersz przeglądu (Overview), plakat albo linia tabeli (prze
 
 Otwórz książkę, żeby zobaczyć jej stronę ze szczegółami: pliki, metadane, historię, jakość zmierzoną przez ABM i akcje takie jak Refresh & Scan oraz okno edycji (zobacz niżej). Zobacz [Pliki sidecar](/pl/using/sidecars/).
 
+Strona szczegółów potrafi też zapisać pojedynczy plik (OPF, NFO lub metadata.json), tagi audio, osadzoną okładkę albo **Write All**. Na telefonie znajdziesz to w arkuszu Actions, w **Write to folder and files**.
+
 Jeśli znasz Sonarra: książka to odcinek, seria to sezon i serial w jednym, a autor to sposób na pogrupowanie obu. Różnica jest taka, że jedna książka może należeć do kilku serii, a ABM, gdy musi wybrać, używa głównej (tej z najniższą pozycją).
 
 ## Serie
@@ -27,6 +29,12 @@ Jeśli znasz Sonarra: książka to odcinek, seria to sezon i serial w jednym, a 
 **Library > Authors** pokazuje autorów, jako Overview albo Posters. Strona autora pokazuje jego katalog pogrupowany według serii, z liczbą pobranych i wszystkich książek w każdej serii, a do tego jego profil jakości, gatunki i ocenę. **Refresh Catalog** pobiera go jeszcze raz, a **Search Author** szuka jego poszukiwanych książek. **Monitor New Books** działa tak samo jak przy serii, a autor zaczyna od None.
 
 Usunięcie serii albo autora jest blokowane, dopóki mają jeszcze książki w bibliotece. Najpierw usuń książki.
+
+## Powrót do listy
+
+Gdy wracasz ze strony książki, serii albo autora, **Books**, **Series**, **Authors** i **Audible Library** wracają tam, gdzie je zostawiłeś, a otwarta pozycja jest w tym samym miejscu. Działa to w każdym widoku i na telefonie. Lista otwarta z menu albo przeładowana zaczyna się od góry.
+
+Ctrl+H i Ctrl+E przeskakują na początek i koniec listy Books w każdym widoku. Naciśnij `?`, żeby zobaczyć wszystkie skróty klawiszowe.
 
 ## Dziedziczenie profilu jakości
 
@@ -40,10 +48,11 @@ Okno edycji książki zmienia własne ustawienia ABM dla niej, a nie jej metadan
 - **Quality Profile** (No Change przy edycji kilku naraz)
 - **Path** dla jednej książki (z przyciskiem do ponownego wyliczenia) albo **Root Folder** dla zaznaczenia
 - **Tags**
-- **Write to Directories**: cover.jpg, desc.txt, reader.txt i OPF (pole wyboru ma etykietę "metadata.opf"; plik dostaje nazwę od pierwszego pliku audio książki, na przykład `Dune.opf`, albo `title.opf`, gdy nie ma audio)
-- **Write to Audio Files**: zapisz tagi metadanych
+- **Audiobookshelf**: pole **Write All** zaznacza wszystkie pola poniżej, więc jeden zapis tworzy każdy plik, który czyta Audiobookshelf
+- **Write to Directories**: cover.jpg, desc.txt, reader.txt, OPF, NFO i metadata.json. OPF i NFO nazywają się tak jak pierwszy plik audio książki (na przykład `Dune.opf`), a bez dźwięku tak jak książka
+- **Write to Audio Files**: **Write audio tags** i **Embed cover art**, czyli zapis okładki w plikach audio
 
-To samo okno otwiera się dla serii i autorów i działa na każdą z ich książek. Opcje zapisu wykonują się przy zapisywaniu.
+To samo okno otwiera się dla serii i autorów i działa na każdą z ich książek. Opcje zapisu wykonują się przy zapisywaniu. Dla każdej książki najpierw zapisują się pliki w folderze, potem tagi, potem osadzona okładka. Plik, do którego książka nie ma nic (brak opisu, brak lektora, brak okładki), jest pomijany i nie liczy się jako błąd. Przy jednej książce lub wyborze książek zobaczysz przy zapisie ostrzeżenie. Przy serii lub autorze plik jest pomijany po cichu. Przy serii lub autorze dziennik zadania wymienia każdy pominięty lub nieudany zapis pliku.
 
 ## Tagi
 
@@ -51,4 +60,4 @@ Książki, autorzy i serie mogą mieć tagi. Tagi sterują indekserami, powiadom
 
 ## Zaznaczanie
 
-Zaznacz wiersze, żeby działać na kilku naraz: monitorowanie, wyszukiwanie, tagowanie, zmiana nazw, usuwanie. Na telefonie zobacz [Na telefonie](/pl/phone/).
+Zaznacz wiersze, żeby działać na kilku naraz: monitorowanie, wyszukiwanie, tagowanie, zmiana nazw, usuwanie. Organize najpierw pokazuje podgląd każdego przeniesienia i zmiany nazwy, zobacz [Book Naming](/pl/settings/media-management/#book-naming). Na telefonie zobacz [Na telefonie](/pl/phone/). Akcje w Library pokazują wynik jako linię na stronie. Usuwanie książek działa jako zadanie, a jego wynik, razem z liczbą faktycznie usuniętych, jest zapisywany w [Powiadomieniach](/pl/system/notifications/). W sesji Library Import odrzucone lub nieudane usunięcie folderu pokazuje powód jako linię na stronie i jest też zapisywane w [Powiadomieniach](/pl/system/notifications/).

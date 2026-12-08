@@ -3,7 +3,7 @@ title: Aggiungere libri (Add New)
 description: Cerca un libro e aggiungilo come wanted.
 ---
 
-**Library > Add New** cerca libri su Libex e aggiunge quelli che scegli. La ricerca trova titolo, autore, serie o un ASIN.
+**Library > Add New** cerca libri su Libex e aggiunge quelli che scegli. La ricerca trova titolo, autore, serie o un ASIN. Una ricerca in modalità **Title** mostra prima **Best matches**, le migliori corrispondenze di Libex per quello che hai scritto. Seguono i risultati per titolo, senza i libri già elencati lì, 50 alla volta. I 50 successivi si caricano mentre scorri o con **Load more**, finché Libex non ne ha più, fino a 500.
 
 ## Cosa fa l'aggiunta
 
@@ -22,7 +22,7 @@ La ricerca ha modalità per Title, Author, Series, Books by author, Books in ser
 
 Scegli anche la cartella radice, il profilo di qualità e se aggiungere anche i libri che compariranno più avanti. È attivo di default per una serie e disattivo per un autore. Un autore o una serie che è già nella tua libreria mostra "In Library" con un'azione **Add missing books**.
 
-L'aggiunta gira come task in background con una notifica di avanzamento.
+L'aggiunta gira come task in background con una notifica di avanzamento. Se un libro, un autore o una serie viene salvato ma il catalog fill successivo non parte, un avviso viene registrato nelle [Notifiche](/it/system/notifications/). Add all fa lo stesso quando alcuni libri falliscono, con i motivi.
 
 ## Se la ricerca non trova niente
 

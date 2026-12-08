@@ -3,7 +3,7 @@ title: Tilføj ny
 description: Søg efter en bog, og tilføj den som ønsket.
 ---
 
-**Library > Add New** søger i Libex efter bøger og tilføjer dem, du vælger. Søgningen matcher titel, forfatter, serie eller en ASIN.
+**Library > Add New** søger i Libex efter bøger og tilføjer dem, du vælger. Søgningen matcher titel, forfatter, serie eller en ASIN. En søgning i **Title** viser først **Best matches**, Libex' bedste match for det, du skrev. Derefter kommer titelresultaterne uden de bøger, der allerede står der, 50 ad gangen. De næste 50 indlæses, når du scroller, eller med **Load more**, indtil Libex ikke har flere, højst 500.
 
 ## Hvad tilføjelse gør
 
@@ -22,7 +22,7 @@ Søgningen har tilstande for Title, Author, Series, Books by author, Books in se
 
 Du vælger også rodmappen, kvalitetsprofilen, og om bøger, der dukker op senere, også skal tilføjes. Det er slået til som standard for en serie og fra for en forfatter. En forfatter eller serie, der allerede er i dit bibliotek, viser "In Library" med handlingen **Add missing books**.
 
-Tilføjelsen kører som en baggrundsopgave med en toast, der viser fremskridtet.
+Tilføjelsen kører som en baggrundsopgave med en toast, der viser fremskridtet. Hvis en bog, forfatter eller serie gemmes, men den efterfølgende catalog fill ikke starter, registreres en advarsel i [Notifikationer](/da/system/notifications/). Add all gør det samme, når nogle bøger mislykkes, med årsagerne.
 
 ## Hvis søgningen ikke giver noget
 

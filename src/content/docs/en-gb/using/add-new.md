@@ -3,7 +3,7 @@ title: Add New
 description: Search for a book and add it as wanted.
 ---
 
-**Library > Add New** searches Libex for books and adds the ones you pick. The search matches title, author, series or an ASIN.
+**Library > Add New** searches Libex for books and adds the ones you pick. The search matches title, author, series or an ASIN. A **Title** search first lists **Best matches**, Libex's best matches for what you typed. The title results follow, without the books already listed there, 50 at a time. The next 50 load as you scroll, or with **Load more**, until Libex has no more, up to 500.
 
 ## What adding does
 
@@ -22,8 +22,12 @@ The search has modes for Title, Author, Series, Books by author, Books in series
 
 You also pick the root folder, the quality profile, and whether books that appear later are added too (**Monitor New Books**). That is on by default for a series and off for an author. An author or series already in your library shows "In Library" with an **Add missing books** action.
 
-The add runs as a background task with a progress toast.
+The add runs as a background task, and its progress shows under Running in the [Notification Center](/en-gb/system/notifications/). If the task cannot be queued, **Add missing books** fails with "Could not queue the task." instead of reporting that books are being added. If a book, author or series is saved but its follow-up catalogue fill doesn't start, a warning is recorded in the [Notification Center](/en-gb/system/notifications/). Add all does the same when some books fail, with the reasons.
 
 ## If search returns nothing
 
 A search that gets no answer from Libex fails with an error rather than an empty list. See [Troubleshooting](/en-gb/troubleshooting/#the-metadata-source-is-unavailable).
+
+## A book Libex doesn't have
+
+Search, ASIN lookup and Add New can't find a book that has been delisted from Audible, whichever metadata source you use (Built-in, Hosted or Self-hosted). With [Local Storage](/en-gb/settings/metadata/#local-storage) on (it's off by default), a copy of the book ABM has saved still shows, marked **Local Storage**, and a lookup by ASIN marks it **Local Storage · Delisted?**. A live answer from Libex carries no badge. Without a saved copy, such a book can't be added this way, but one you own still comes in through the [Audible library sync](/en-gb/audible/#sync). Books that were never sold on Audible (no Audible ASIN) can't be added.

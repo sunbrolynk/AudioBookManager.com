@@ -42,7 +42,7 @@ Every API call needs the API key, including from your own network and when signe
 
 ## A page stays blank or shows errors after updating
 
-Reload the tab. An open page from before the update does not have the API key yet. If you proxy ABM, also pass `/initialize.json`, `/media-cover/`, `/backup/` and `/logfile`. See [Reverse proxy](/en-gb/guides/reverse-proxy/).
+Reload the tab. An open page from before the update does not have the API key yet. A Library Import page left open from before the update can't save its changes until you reload it. If you proxy ABM, also pass `/initialize.json`, `/media-cover/`, `/backup/` and `/logfile`. See [Reverse proxy](/en-gb/guides/reverse-proxy/).
 
 ## My calendar subscription stopped updating
 
@@ -77,7 +77,7 @@ Title, description, authors, narrators and similar fields come from the metadata
 
 ## A book shows Missing Files
 
-The book was downloaded but its files are not where ABM looks. Check the mount and permissions, then run **Refresh & Scan**. A scan leaves a book untouched when its folder cannot be read, and the task shows as Partial with the reason.
+The book was downloaded but its files are not where ABM looks. Check the mount and permissions, then run **Refresh & Scan**. A scan leaves a book untouched when its folder cannot be read, and the task shows as **Completed with errors** and lists the reason.
 
 ## Imports stop with "Files left by an interrupted import"
 
@@ -85,7 +85,7 @@ See the `.abmstage` section above.
 
 ## Downloads finish but never import
 
-Add a remote path mapping, or make ABM and the client see the folder at the same path. An unreadable subfolder blocks the whole download until its permissions are fixed. See [Download Clients](/en-gb/settings/download-clients/).
+Add a remote path mapping, or make ABM and the client see the folder at the same path. An unreadable subfolder blocks the whole download until its permissions are fixed. ABM checks such a download again every cycle, so it imports once the path works. **Test** on a qBittorrent, Deluge, Transmission or rTorrent client can suggest the mapping it needs. A SABnzbd or NZBGet download that says other downloads share its folder needs the client set to save each download in its own job folder. A SABnzbd client that shows as unhealthy and refuses grabs is usually missing ABM's category; add it in SABnzbd under **Config > Categories**. See [Download Clients](/en-gb/settings/download-clients/).
 
 ## Docker cannot reach the metadata source or indexers
 

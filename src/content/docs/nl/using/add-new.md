@@ -3,7 +3,7 @@ title: Nieuw toevoegen
 description: Zoek een boek en voeg het toe als gewenst.
 ---
 
-**Library > Add New** zoekt boeken op bij Libex en voegt de boeken toe die je kiest. De zoekopdracht matcht op titel, auteur, serie of een ASIN.
+**Library > Add New** zoekt boeken op bij Libex en voegt de boeken toe die je kiest. De zoekopdracht matcht op titel, auteur, serie of een ASIN. Een zoekopdracht in **Title** toont eerst **Best matches**, de beste treffers van Libex voor wat je typte. Daarna volgen de titelresultaten, zonder de boeken die daar al staan, 50 tegelijk. De volgende 50 laden als je scrolt, of met **Load more**, tot Libex er geen meer heeft, maximaal 500.
 
 ## Wat toevoegen doet
 
@@ -22,7 +22,7 @@ De zoekfunctie heeft modi voor Title, Author, Series, Books by author, Books in 
 
 Je kiest ook de rootmap, het kwaliteitsprofiel, en of boeken die later verschijnen ook worden toegevoegd. Dat staat standaard aan voor een serie en uit voor een auteur. Een auteur of serie die al in je bibliotheek staat, toont "In Library" met een actie **Add missing books**.
 
-Het toevoegen draait als achtergrondtaak met een voortgangsmelding.
+Het toevoegen draait als achtergrondtaak met een voortgangsmelding. Als een boek, auteur of serie wordt opgeslagen maar de catalog fill erna niet start, wordt een waarschuwing vastgelegd in [Meldingen](/nl/system/notifications/). Add all doet hetzelfde als sommige boeken mislukken, met de redenen.
 
 ## Als zoeken niks oplevert
 

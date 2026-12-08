@@ -3,7 +3,7 @@ title: Uuden lisääminen
 description: Hae kirjaa ja lisää se haluttujen listalle.
 ---
 
-**Library > Add New** hakee kirjoja Libexistä ja lisää valitsemasi. Haku täsmää nimeen, tekijään, sarjaan tai ASINiin.
+**Library > Add New** hakee kirjoja Libexistä ja lisää valitsemasi. Haku täsmää nimeen, tekijään, sarjaan tai ASINiin. **Title**-haku näyttää ensin **Best matches** -osion, Libexin parhaat osumat kirjoittamallesi tekstille. Sen jälkeen tulevat nimihaun tulokset ilman kirjoja, jotka ovat jo siellä, 50 kerrallaan. Seuraavat 50 latautuvat, kun vierität, tai **Load more** -painikkeella, kunnes Libexillä ei ole enempää, enintään 500.
 
 ## Mitä lisääminen tekee
 
@@ -22,7 +22,7 @@ Haussa on tilat Title, Author, Series, Books by author, Books in series ja ASIN.
 
 Valitset myös juurikansion, laatuprofiilin ja sen, lisätäänkö myöhemmin ilmestyvät kirjat. Sarjalle se on oletuksena päällä ja tekijälle pois. Kirjastossasi jo oleva tekijä tai sarja näyttää merkinnän "In Library" ja toiminnon **Add missing books**.
 
-Lisäys ajetaan taustatehtävänä, ja sen edistymisestä kertoo ponnahdusilmoitus.
+Lisäys ajetaan taustatehtävänä, ja sen edistymisestä kertoo ponnahdusilmoitus. Jos kirja, tekijä tai sarja tallennetaan mutta sen jälkeinen catalog fill ei käynnisty, varoitus tallennetaan [Ilmoituksiin](/fi/system/notifications/). Add all tekee saman, kun jotkin kirjat epäonnistuvat, syineen.
 
 ## Jos haku ei palauta mitään
 
