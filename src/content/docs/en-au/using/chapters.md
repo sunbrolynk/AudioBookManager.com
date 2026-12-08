@@ -40,7 +40,7 @@ Replaces the chapters in every audio file with Libex's, after you confirm. It ru
 
 ## Create .cue
 
-Writes a cue sheet from the Libex chapters into the book folder, named after the first audio file, or after the book when it has no audio. It overwrites an existing file of that name. It is in the book page's toolbar between **Create JSON** and **Write Audio Tags**, in the phone's **Write to folder and files** sheet, and in the edit dialog's **Write files** list for one book, a series or an author. **Write All** includes it everywhere it appears, and so does the series and author bulk edit. A book whose chapters can't be written (wrong edition, no Libex chapters) is skipped with the reason. Deleting a book that shares its folder with others removes only that book's own `.cue`. See [Sidecar files](/en-au/using/sidecars/).
+Writes a cue sheet from the Libex chapters into the book folder, named after the first audio file, or after the book when it has no audio. It overwrites an existing file of that name. It is in the book page's **Write files** menu, in the phone's **Write to folder and files** sheet, and in the edit dialog's **Write files** list for one book, a series or an author. **Write All** includes it everywhere it appears, and so does the series and author bulk edit. A book whose chapters can't be written (wrong edition, no Libex chapters) is skipped with the reason. Deleting a book that shares its folder with others removes only that book's own `.cue`. See [Sidecar files](/en-au/using/sidecars/).
 
 ## Gotchas
 
