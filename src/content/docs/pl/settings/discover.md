@@ -16,7 +16,6 @@ Każdy katalog (New Releases, Coming Soon, Audible Best, Recommended) ma własny
 | Auto Refresh | Odświeża katalogi według harmonogramu |
 | Frequency | Codziennie, co tydzień albo co miesiąc, z dniem i godziną |
 | Refresh on Startup | Wypełnia każdy pusty katalog przy starcie ABM |
-| Use CRON Expression | Zastępuje proste opcje |
 
 ## Zbieranie danych
 
