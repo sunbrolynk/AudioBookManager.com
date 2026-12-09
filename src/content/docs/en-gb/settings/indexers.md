@@ -25,7 +25,7 @@ Newznab (usenet), Torznab (torrent), MyAnonamouse, and a Prowlarr connection tha
 | Minimum Seeders, Seed Ratio, Seed Time, Minimum Size | torrent | Release limits and seeding goals |
 | Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins |
 | Download Client | all | Send grabs from this indexer to one client. (Any) uses any |
-| Tags | all | Use this indexer only for items with a matching tag |
+| Tags | all | Use this indexer only for books with a matching tag, in RSS grabs, automatic search and a book's interactive search. An indexer with no tags is used for every book |
 
 A saved API key or cookie is never shown again. Leave the field blank on edit to keep it. Changing the URL requires re-entering the secret, so a key cannot be sent to a new address by accident.
 

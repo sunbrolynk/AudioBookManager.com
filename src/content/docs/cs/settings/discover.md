@@ -16,7 +16,6 @@ Každý katalog (New Releases, Coming Soon, Audible Best, Recommended) má vlast
 | Auto Refresh | Obnovuje katalogy podle plánu |
 | Frequency | Denně, týdně nebo měsíčně, se dnem a časem |
 | Refresh on Startup | Při startu ABM naplní každý prázdný katalog |
-| Use CRON Expression | Nahradí jednoduché volby |
 
 ## Stahování stránek (Scraping)
 

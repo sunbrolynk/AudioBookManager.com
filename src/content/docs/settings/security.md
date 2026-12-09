@@ -44,7 +44,7 @@ An address in `TRUSTED_PROXIES` that sends no `X-Forwarded-For` or `X-Real-IP` i
 
 ## Password confirmation
 
-Some changes ask for your current password again: saving Security settings and regenerating the API key. A wrong password counts as a failed sign-in in the security log. If no password is set yet, none is asked.
+Some changes ask for your current password again: saving Security settings, regenerating the API key, downloading, exporting or restoring a backup, and saving a backup export target that is new, now sends backups somewhere else or has its saved host key forgotten. A wrong password counts as a failed sign-in in the security log. If no password is set yet, none is needed.
 
 ## API key
 

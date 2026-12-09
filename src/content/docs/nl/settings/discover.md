@@ -16,7 +16,6 @@ Elke catalogus (New Releases, Coming Soon, Audible Best, Recommended) heeft een 
 | Auto Refresh | Vernieuwt de catalogi volgens een schema |
 | Frequency | Dagelijks, wekelijks of maandelijks, met dag en tijd |
 | Refresh on Startup | Vult lege catalogi als ABM start |
-| Use CRON Expression | Vervangt de simpele opties |
 
 ## Scrapen
 

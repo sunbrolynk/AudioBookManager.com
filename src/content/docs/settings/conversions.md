@@ -43,7 +43,7 @@ A bitrate of **Copy** skips re-encoding and every codec option.
 
 | Setting | Default | Effect |
 |---|---|---|
-| Default Chapter Behavior | Auto | Preserve if they exist, generate if not. Others: preserve only, always generate, none |
+| Default Chapter Behavior | Auto | Preserve if they exist, generate if not. Others: preserve only, always generate, and No chapters, which drops the existing chapters |
 | Chapter Naming Format | `Chapter {n}` | Names the chapters ABM has to make up. `{n}` is the number and `{title}` the source file's name. Chapter titles from the files or from Libex are kept |
 | Silence Detection | off | For a file with no chapters, ABM makes chapters at the longest pauses in the audio. It is used by Split Chapters and by Ensure Chapters on a single file when Libex has no chapters. Off, a split of such a file fails |
 | Target Chapter Length | 600 s | Shown when Silence Detection is on, 60 s or more. Each chapter ends at the longest pause within half this length either side of it, or at this length if there is no pause. A short tail joins the last chapter, and the chapters cover the whole file |
