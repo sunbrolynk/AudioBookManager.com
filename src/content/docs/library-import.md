@@ -113,6 +113,9 @@ A lookup never finds a delisted Audible book, with the default Built-in source o
 - When you choose Add, the confirm step first checks which books already sit in a root folder, and the import can't start until that check is done. Those books are listed as renamed in place. Nothing is copied or moved for them, and Copy, Move or Hardlink applies only to the other books. When every book is renamed in place, there is no Copy, Move or Hardlink choice and no root to pick, and on desktop the button reads **Import in Place**. If the check fails, or your root folders can't be read, the confirm step says so and you can still add: any book that already sits in a root folder is renamed in place.
 - A row fails with "Root folders changed since this import was confirmed; add it again" when your root folders change between confirming and the import reaching that row, so the book would land somewhere other than what you confirmed. Nothing is taken from that row. Add it again.
 - Leaving the page saves your pending edits.
+- An import can be stopped from [Tasks](/system/tasks/). It finishes the books it is working on, then starts nothing new. The rows it imported drop off the list, and the rows it never reached stay listed with your choices on them. The Notification Center records **Task stopped** with how far the import got. A stopped import also skips filling in the series and author catalogs for the books it did import.
+- An import cut short by a restart keeps the rows it never reached the same way, with your choices on them. On [Tasks](/system/tasks/) it shows as failed with "Interrupted by an application restart" and how far it got.
+- A scan that is stopped saves no import session.
 
 ## Where books go
 
