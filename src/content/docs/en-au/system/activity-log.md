@@ -27,7 +27,17 @@ Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw err
 
 ## Quiet by design
 
-A scheduled run that was idle writes nothing. A repeat of the same failure writes nothing, but a recovery does. A manual run is always recorded.
+:::caution[Coming in a later release]
+Entries for finished background tasks are not in a released version yet.
+:::
+
+A background task's entry gives its name, whether it finished, failed or was stopped, and what it reported. A run you start is always recorded, and so is any run you stop. A scheduled run is recorded only when:
+
+- it failed, unless it failed the same way as the run before it;
+- it finished after the run before it failed;
+- it changed something, such as a sync or cleanup that added or removed something, a health check whose problems changed, a new ABM version, or a backup.
+
+A scheduled run that did nothing writes nothing. Cover caching is never recorded, and [Tasks](/en-au/system/tasks/) lists those runs. Audible downloads and conversions write their own entries, so their task adds one only when it failed before it got that far.
 
 ## Retention
 
@@ -40,6 +50,8 @@ View Related Logs on Activity Log and Events entries is not in a released versio
 :::
 
 An entry written by an operation that keeps its own log, such as a background task, has **View Related Logs**. It opens that log in [Log Files](/en-au/system/logs/) at the line where the entry was written. If the operation is still running, the log opens with **Live** on and keeps following it.
+
+Entries from the automatic check of the [Audiobookshelf settings ABM keeps](/en-au/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf) open the check's log. Entries from saving those settings or pressing **Enforce now** have no link.
 
 The link is on the entry in the Activity Log, and on each row in Events. On a phone, Events shows it in the sheet a row opens.
 
