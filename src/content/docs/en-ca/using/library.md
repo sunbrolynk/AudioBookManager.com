@@ -23,7 +23,7 @@ A book that has translators also shows them in a card after the narrators, on de
 
 ![The Files and Other files sections of a book's page, with codec, bitrate, size and format](../../../../assets/docs/book-files.jpg)
 
-![The Chapters section of a book's page, listing each chapter's title and start time](../../../../assets/docs/book-chapters.jpg)
+![A book's Libex chapters beside its embedded ones, each marked Matches, Differs, Missing or Extra](../../../../assets/docs/book-chapters.jpg)
 
 - **Wanted**: monitored, no files yet. ABM searches for it.
 - **Downloaded**: files are on disk.
@@ -32,7 +32,7 @@ A book that has translators also shows them in a card after the narrators, on de
 
 Open a book for its detail page: files, metadata, history, the quality ABM measured, and actions such as Refresh & Scan and the edit dialog (see below). See [Sidecar files](/en-ca/using/sidecars/).
 
-The detail page's toolbar can also write one thing at a time: **Create OPF**, **Create NFO**, **Create JSON** (`metadata.json`), **Write Audio Tags** and **Embed Cover**, or **Write All** for every one of them. On a phone these are in the Actions sheet under **Write to folder and files**: **Write All** at the top, then the book folder's files, each with the file name it writes, then the two audio file writes. A row for the cover, description or narrators only shows when the book has one. **Write All** writes the audio tags and the cover in one pass, so each audio file is rewritten once.
+The detail page's **Write files** menu can also write one thing at a time. **Write All** comes first and writes every one of them. Then the audio file writes, **Write Audio Tags** and **Embed Cover**, then the book folder's files: **Create OPF**, **Create NFO**, **Create JSON** (`metadata.json`) and **Create .cue** (Libex's chapters as a [cue sheet](/en-ca/using/chapters/#create-cue)). On a phone these are in the Actions sheet under **Write to folder and files**, in the same order: **Write All**, then the two audio file writes, then the book folder's files, each with the file name it writes. A row for the cover, description or narrators only shows when the book has one. **Write All** writes the audio tags and the cover in one pass, so each audio file is rewritten once.
 
 If you know Sonarr: a book is an episode, a series is a season-and-show in one, and an author is a way to group both. The difference is that one book can belong to several series, and ABM uses the primary one (the lowest position) when it needs to pick.
 

@@ -33,7 +33,7 @@ ABM can write title, artist, album artist, album, genre, year, comment, narrator
 
 ## Chapters
 
-Comparing the chapters embedded in your files with the published edition's, and writing the published chapters into the files, is planned for a later release. See [Chapters](/using/chapters/).
+A book's page compares the chapters embedded in your files with Libex's, and can write Libex's chapters into the files or into a `.cue` sheet. This is not in a released version yet. See [Chapters](/using/chapters/).
 
 ## Series and position
 

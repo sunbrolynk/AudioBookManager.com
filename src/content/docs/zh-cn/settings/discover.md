@@ -16,7 +16,6 @@ description: Discover 目录的刷新计划和抓取限制。
 | Auto Refresh | 按计划刷新目录 |
 | Frequency | 每天、每周或每月，可以指定日期和时间 |
 | Refresh on Startup | ABM 启动时把空的目录填上 |
-| Use CRON Expression | 取代上面的简单选项 |
 
 ## 抓取
 
