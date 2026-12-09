@@ -17,7 +17,7 @@ ABM keeps three kinds of record.
 
 ## What gets recorded
 
-Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders and so on, grabs (who started them), conversions, Audible download failures, backups, sign-ins and failed sign-ins, and a start-up step that failed.
+Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders, import lists and so on, grabs (who started them), conversions, Audible download failures, backups, sign-ins and failed sign-ins, and a start-up step that failed.
 
 Categories: Books, Authors, Series, Downloads, Imports, Conversions, Files, Audible, Security and System.
 
