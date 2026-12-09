@@ -16,7 +16,6 @@ description: 探索目錄的重新整理排程和抓取上限。
 | Auto Refresh | 依排程重新整理目錄 |
 | Frequency | 每天、每週或每月，並指定日期和時間 |
 | Refresh on Startup | ABM 啟動時，把空的目錄填起來 |
-| Use CRON Expression | 取代簡易選項 |
 
 ## 抓取
 

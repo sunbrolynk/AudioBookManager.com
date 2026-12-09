@@ -28,7 +28,7 @@ description: Background work, schedules and logs.
 - A stopped Organize finishes the book it is on and leaves the books it had not reached as they were. Its result says "Stopped. Books not reached were left as they were." and counts what it moved and renamed.
 - A conversion is stopped at once: stopping its task cancels the job without finishing the book it is converting.
 - A running task that can't be stopped once it starts still shows Stop, unavailable, and runs to its end. Pointing at Stop, clicking it or tapping it says "This task can't be stopped partway." and sends nothing. Examples are a single Audible download, a single book search, adding an author or a series, and the short housekeeping tasks.
-- The queue filter has **Stopped** after **Failed**. Stopped holds the tasks you stopped and the ones you cancelled before they ran. Failed holds only tasks that failed.
+- The queue filter has **Stopped or cancelled** after **Failed**. It holds the tasks you stopped and the ones you cancelled before they ran. Failed holds only tasks that failed.
 - If a stop can't be delivered, the Notification Center says so and the task keeps running. The same goes for a task that had nothing left to stop because it was already finishing on its own. Either way its row still has Stop, and you can stop it again.
 - A stop asked for just before ABM restarts still holds: the task ends as stopped and does not run again. It records no **Task stopped** entry.
 - Shutting ABM down asks every running task that can be stopped to stop at its next safe point, and waits up to 30 seconds in all. A task that is safe to run again goes back in the queue. Any other is marked failed with "Interrupted by an application restart", shows how far it got and records **Task failed** in the Notification Center.
@@ -42,4 +42,5 @@ description: Background work, schedules and logs.
 
 - Changing the recycle bin's folder can queue **Move Recycle Bin** or **Empty Old Recycle Bin**. Only one runs at a time, and a move that fails partway can be run again. See [Recycle Bin](/settings/media-management/#recycle-bin).
 - Conversions are a separate queue. See [Conversions](/using/conversions/).
-- The download sweeps (pending grab retry and completed download check) queue only while at least one download client is enabled, so the page does not fill with empty runs.
+- The download sweeps (pending grab retry and completed download check) queue only while at least one download client is enabled, so the page does not fill with empty runs. With no client enabled, a grab still waiting after 24 hours is marked failed by the daily cleanup at 04:00. That cleanup also removes grabs that went through, failed or were cancelled once they are 7 days old.
+- **Delay Re-evaluation** writes its own log only when it finds held releases whose delay has passed, and the log lists what it grabbed or cleared. A check that finds none writes no log, so its row has no log button.

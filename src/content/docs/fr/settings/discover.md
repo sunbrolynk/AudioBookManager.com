@@ -16,7 +16,6 @@ Chaque catalogue (New Releases, Coming Soon, Audible Best, Recommended) a ses pr
 | Auto Refresh | Rafraîchit les catalogues selon un planning |
 | Frequency | Quotidien, hebdomadaire ou mensuel, avec le jour et l'heure |
 | Refresh on Startup | Remplit tout catalogue vide au démarrage d'ABM |
-| Use CRON Expression | Remplace les options simples |
 
 ## Scraping
 
