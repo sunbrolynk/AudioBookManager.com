@@ -12767,7 +12767,7 @@
           "Audible"
         ],
         "summary": "Get Sync Progress",
-        "description": "Get the current sync progress by checking active sync tasks.",
+        "description": "Get the current sync progress: the active sync however long it has run,\notherwise one that finished within the last hour.",
         "operationId": "get_sync_progress_api_audible_library_sync_progress_get",
         "responses": {
           "200": {
