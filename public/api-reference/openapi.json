@@ -36439,7 +36439,7 @@
           "upgrade_allowed": {
             "type": "boolean",
             "title": "Upgrade Allowed",
-            "default": false
+            "default": true
           },
           "allow_off_ladder": {
             "type": "boolean",
@@ -36577,7 +36577,7 @@
           "upgrade_allowed": {
             "type": "boolean",
             "title": "Upgrade Allowed",
-            "default": false
+            "default": true
           },
           "allow_off_ladder": {
             "type": "boolean",
@@ -39244,6 +39244,17 @@
               }
             ],
             "title": "Book Author"
+          },
+          "book_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Book Id"
           }
         },
         "type": "object",
