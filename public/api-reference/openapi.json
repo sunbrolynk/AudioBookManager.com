@@ -825,6 +825,48 @@
         }
       }
     },
+    "/api/books/delete/preview": {
+      "post": {
+        "tags": [
+          "Books"
+        ],
+        "summary": "Preview Delete Books",
+        "description": "The files a delete of these books with files would also sweep that ABM doesn't keep as theirs,\nany folder cover included, each under the first book whose folder holds it.",
+        "operationId": "preview_delete_books_api_books_delete_preview_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BooksDeletePreviewRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BooksDeletePreviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/books/bulk/status": {
       "post": {
         "tags": [
@@ -12017,6 +12059,8 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "maximum": 3650,
+              "minimum": 1,
               "description": "Number of days to look ahead",
               "default": 30,
               "title": "Days"
@@ -12029,6 +12073,8 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
               "description": "Maximum number of results",
               "default": 50,
               "title": "Limit"
@@ -12079,6 +12125,8 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "maximum": 3650,
+              "minimum": 1,
               "description": "Number of days to look back",
               "default": 30,
               "title": "Days"
@@ -12091,6 +12139,8 @@
             "required": false,
             "schema": {
               "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
               "description": "Maximum number of results",
               "default": 50,
               "title": "Limit"
@@ -13185,7 +13235,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Successful Response",
+            "description": "A queued download was cancelled.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13195,6 +13245,15 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Unknown download task."
+          },
+          "409": {
+            "description": "The download has finished or has already started."
+          },
+          "500": {
+            "description": "The cancel could not be saved."
           },
           "422": {
             "description": "Validation Error",
@@ -15327,7 +15386,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MetadataStoreBackupSettings"
+                "$ref": "#/components/schemas/MetadataStoreBackupSettingsUpdate"
               }
             }
           },
@@ -15850,6 +15909,64 @@
         }
       }
     },
+    "/api/settings/general/backup/download/{filename}": {
+      "post": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Download Backup",
+        "description": "Download a backup file. Needs the account password when one is set, sent as current_password.",
+        "operationId": "download_backup_api_settings_general_backup_download__filename__post",
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Filename"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/CurrentPasswordRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/settings/general/backup/restore-upload": {
       "post": {
         "tags": [
@@ -16014,7 +16131,7 @@
           "Settings"
         ],
         "summary": "Export Backup",
-        "description": "Export a backup to remote server(s).",
+        "description": "Export a backup to remote server(s). Needs the account password when one is set, sent as current_password.",
         "operationId": "export_backup_api_settings_general_backup_export__filename__post",
         "parameters": [
           {
@@ -16043,6 +16160,23 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/CurrentPasswordRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "Successful Response",
@@ -18576,7 +18710,7 @@
           "Tasks"
         ],
         "summary": "Queue Task",
-        "description": "Queue a background task. The only task type you can queue here is\n`backup_export`, which exports backups to remote targets. Its payload is\n`filenames` (the backup files to export) and `target_ids` (the remote\ntargets to send them to); each must list at least one entry. Any other\ntask type is refused with 403.",
+        "description": "Queue a background task. The only task type you can queue here is\n`backup_export`, which exports backups to remote targets. Its payload is\n`filenames` (the backup files to export) and `target_ids` (the remote\ntargets to send them to); each must list at least one entry. When an\naccount password is set, send it as the top-level `current_password`.\nAny other task type is refused with 403.",
         "operationId": "queue_task_api_tasks_post",
         "requestBody": {
           "required": true,
@@ -22002,12 +22136,23 @@
             "type": "array",
             "title": "Export Targets",
             "default": []
+          },
+          "current_password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Password"
           }
         },
         "additionalProperties": false,
         "type": "object",
         "title": "BackupSettings",
-        "description": "Backup configuration settings to save."
+        "description": "Backup configuration settings to save. Adding an export target or changing where one\nsends backups needs the account password, when one is set, as current_password."
       },
       "BackupSettingsResponse": {
         "properties": {
@@ -22536,6 +22681,38 @@
         ],
         "title": "BookCreate",
         "description": "Request model for creating a book"
+      },
+      "BookDeletePreview": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "other_files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Other Files"
+          },
+          "other_files_total": {
+            "type": "integer",
+            "title": "Other Files Total"
+          },
+          "could_not_list": {
+            "type": "boolean",
+            "title": "Could Not List"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "other_files",
+          "other_files_total",
+          "could_not_list"
+        ],
+        "title": "BookDeletePreview",
+        "description": "`other_files` lists up to a fixed number of the files a delete of the\nrequested books would sweep with this book's folder that ABM doesn't keep\nas their own, any folder cover always included; `other_files_total` counts\nthem all. `could_not_list` is true when the folder couldn't be read."
       },
       "BookFileEntry": {
         "properties": {
@@ -24049,6 +24226,42 @@
         "type": "object",
         "title": "BookUpdateRequest",
         "description": "Fields to change; a field left out is not touched."
+      },
+      "BooksDeletePreviewRequest": {
+        "properties": {
+          "book_ids": {
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0
+            },
+            "type": "array",
+            "minItems": 1,
+            "title": "Book Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "book_ids"
+        ],
+        "title": "BooksDeletePreviewRequest",
+        "description": "Preview what deleting a non-empty set of books would remove."
+      },
+      "BooksDeletePreviewResponse": {
+        "properties": {
+          "books": {
+            "items": {
+              "$ref": "#/components/schemas/BookDeletePreview"
+            },
+            "type": "array",
+            "title": "Books"
+          }
+        },
+        "type": "object",
+        "required": [
+          "books"
+        ],
+        "title": "BooksDeletePreviewResponse",
+        "description": "One entry per requested book that exists, in request order."
       },
       "BulkAddAndDownloadRequest": {
         "properties": {
@@ -34786,6 +34999,104 @@
         "title": "MetadataStoreBackupSettings",
         "description": "Backup settings for the local metadata store; export targets are the ones saved under General > Backups."
       },
+      "MetadataStoreBackupSettingsUpdate": {
+        "properties": {
+          "backup_folder": {
+            "type": "string",
+            "title": "Backup Folder",
+            "description": "Blank keeps the default folder inside the backup folder",
+            "default": ""
+          },
+          "backup_retention_days": {
+            "type": "integer",
+            "title": "Backup Retention Days",
+            "default": 28
+          },
+          "auto_backup_enabled": {
+            "type": "boolean",
+            "title": "Auto Backup Enabled",
+            "default": false
+          },
+          "schedule_frequency": {
+            "type": "string",
+            "title": "Schedule Frequency",
+            "default": "daily"
+          },
+          "schedule_hour": {
+            "type": "integer",
+            "title": "Schedule Hour",
+            "default": 3
+          },
+          "schedule_minute": {
+            "type": "integer",
+            "title": "Schedule Minute",
+            "default": 0
+          },
+          "schedule_day_of_week": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Schedule Day Of Week",
+            "default": 0
+          },
+          "schedule_day_of_month": {
+            "type": "integer",
+            "maximum": 28.0,
+            "minimum": 1.0,
+            "title": "Schedule Day Of Month",
+            "default": 1
+          },
+          "use_cron": {
+            "type": "boolean",
+            "title": "Use Cron",
+            "default": false
+          },
+          "cron_expression": {
+            "type": "string",
+            "title": "Cron Expression",
+            "default": ""
+          },
+          "next_scheduled_run": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Scheduled Run"
+          },
+          "remote_export_on_backup": {
+            "type": "boolean",
+            "title": "Remote Export On Backup",
+            "default": true
+          },
+          "export_target_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Export Target Ids",
+            "description": "Targets to export to; empty means every target that takes automatic exports"
+          },
+          "current_password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Password"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "MetadataStoreBackupSettingsUpdate",
+        "description": "The settings to save. Picking an export target not picked before needs the account\npassword, when one is set, as current_password."
+      },
       "MirrorPreviewResponse": {
         "properties": {
           "count_to_add": {
@@ -36722,6 +37033,17 @@
             "additionalProperties": true,
             "type": "object",
             "title": "Payload"
+          },
+          "current_password": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Password"
           }
         },
         "type": "object",
