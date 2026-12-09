@@ -16,7 +16,6 @@ description: Discover 카탈로그의 새로 고침 일정과 스크래핑 한�
 | Auto Refresh | 일정에 맞춰 카탈로그를 새로 고쳐요 |
 | Frequency | 매일, 매주, 매월 중에서, 요일과 시간까지 정해요 |
 | Refresh on Startup | ABM이 시작할 때 빈 카탈로그를 채워요 |
-| Use CRON Expression | 간단한 옵션 대신 CRON 식을 써요 |
 
 ## 스크래핑
 

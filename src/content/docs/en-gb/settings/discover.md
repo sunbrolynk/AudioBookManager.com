@@ -14,9 +14,8 @@ Each catalogue (New Releases, Coming Soon, Audible Best, Recommended) has its ow
 | Setting | Effect |
 |---|---|
 | Auto Refresh | Refresh catalogues on a schedule |
-| Frequency | Daily, weekly or monthly, with day and time. Day of Month is 1 to 28 |
+| Frequency | Daily, weekly or monthly, with day and time. Day of Month is 1 to 28. Only used while Auto Refresh is on |
 | Refresh on Startup | Fill any empty catalogue when ABM starts |
-| Use CRON Expression | Replaces the simple options |
 
 ## Scraping
 
