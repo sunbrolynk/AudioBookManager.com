@@ -14,8 +14,10 @@ Hver katalog (New Releases, Coming Soon, Audible Best, Recommended) har sin egen
 | Innstilling | Virkning |
 |---|---|
 | Auto Refresh | Oppdater katalogene etter en tidsplan |
-| Frequency | Daglig, ukentlig eller månedlig, med dag og klokkeslett |
+| Frequency | Daglig, ukentlig eller månedlig, med dag og klokkeslett. Day of Month er 1 til 28. Brukes bare mens Auto Refresh er på og Use CRON Expression er av |
 | Refresh on Startup | Fyll tomme kataloger når ABM starter |
+| Use CRON Expression (avansert) | Erstatter de enkle valgene. Brukes bare mens Auto Refresh er på |
+| CRON Expression (avansert) | Fem felt: minutt, time, dag i måneden, måned, ukedag. `0 3 * * 0` kjører på søndager kl. 3. Vises mens **Use CRON Expression** er på. Et uttrykk som ikke kan leses, blir avvist når du lagrer |
 
 ## Skraping
 
