@@ -17,7 +17,7 @@ ABM keeps three kinds of record.
 
 ## What gets recorded
 
-Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders and so on, grabs (who started them) and grabs that failed on every download client, conversions, Audible download failures, backups and a start-up step that failed.
+Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders, import lists and so on, grabs (who started them) and grabs that failed on every download client, conversions, Audible download failures, backups and a start-up step that failed.
 
 Each entry has one category, and the Activity Log filters by them: Authors, Books, Conversions, Downloads, Files, Imports, Series and System.
 
@@ -65,6 +65,6 @@ An entry written by an operation that keeps its own log, such as a background ta
 
 Entries from the automatic check of the [Audiobookshelf settings ABM keeps](/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf) open the check's log. Entries from saving those settings or pressing **Enforce now** have no link.
 
-The link is on the entry in the Activity Log, and on each row in Events. On a phone, Events shows it in the sheet a row opens.
+In the Activity Log, open an entry's **Details** to find the link. In Events it is on each row, and on a phone in the sheet a row opens.
 
 An entry has the link only when ABM recorded which log it belongs to. If that log has since been deleted, Log Files says it no longer exists.

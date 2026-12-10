@@ -142,7 +142,7 @@ Delete asks first. The dialog lists what goes and says how many folders and how 
 Delete refuses:
 
 - the scanned folder itself, and anything outside the scan
-- a folder that is, or holds, a root folder, the recycle bin or one of ABM's own folders, or that leads into a system folder
+- a folder that is, or holds, a root folder, the recycle bin, a backup folder or one of ABM's own folders, or that leads into a system folder
 - a symlink
 - a folder or file that is, sits inside, or contains a library book's folder or one of its files
 

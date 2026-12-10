@@ -14,8 +14,10 @@ description: Discover 目录的刷新计划和抓取限制。
 | 设置 | 作用 |
 |---|---|
 | Auto Refresh | 按计划刷新目录 |
-| Frequency | 每天、每周或每月，可以指定日期和时间 |
+| Frequency | 每天、每周或每月，可以指定日期和时间。Day of Month 为 1 到 28。只在 Auto Refresh 打开且 Use CRON Expression 关闭时生效 |
 | Refresh on Startup | ABM 启动时把空的目录填上 |
+| Use CRON Expression（高级） | 取代上面的简单选项。只在 Auto Refresh 打开时生效 |
+| CRON Expression（高级） | 五个字段：分、时、日、月、星期。`0 3 * * 0` 表示每周日凌晨 3 点运行。**Use CRON Expression** 打开时才显示。无法识别的表达式在保存时会被拒绝 |
 
 ## 抓取
 
