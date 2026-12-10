@@ -16,7 +16,6 @@ Hver katalog (New Releases, Coming Soon, Audible Best, Recommended) har sin egen
 | Auto Refresh | Oppdater katalogene etter en tidsplan |
 | Frequency | Daglig, ukentlig eller månedlig, med dag og klokkeslett |
 | Refresh on Startup | Fyll tomme kataloger når ABM starter |
-| Use CRON Expression | Erstatter de enkle valgene |
 
 ## Skraping
 

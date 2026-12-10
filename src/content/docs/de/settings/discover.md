@@ -16,7 +16,6 @@ Jeder Katalog (New Releases, Coming Soon, Audible Best, Recommended) hat einen e
 | Auto Refresh | Kataloge nach Zeitplan aktualisieren |
 | Frequency | Täglich, wöchentlich oder monatlich, mit Tag und Uhrzeit |
 | Refresh on Startup | Leere Kataloge beim Start von ABM füllen |
-| Use CRON Expression | Ersetzt die einfachen Optionen |
 
 ## Scraping
 
