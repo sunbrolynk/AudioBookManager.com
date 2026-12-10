@@ -22,9 +22,11 @@ description: Pull wanted books in from MyAnonamouse or an RSS feed.
 | Name | Label |
 | Monitor | Whether books it adds are Monitored (the default) or Unmonitored |
 | Auto-Download on Sync | On by default. Each sync searches for the books the list just added and sends what it finds to your download client. Only for a list that adds books monitored |
-| Root Folder | Where they go. Must be one of your configured root folders; any other path is refused |
+| Root Folder | Where they go. A new list starts on the default root folder. Must be one of your configured root folders. Picking any other folder with Browse Folders says so and keeps the root folder that was there. Refresh reloads your root folders and keeps the list's root folder while it is still one of them |
 | Quality Profile | A profile, or Inherit (use default) |
 | Tags | Applied to everything the list adds |
+
+When the server refuses a save, the form shows its reason.
 
 **Sync Now** runs lists right away. A refused sync of a single list is recorded in the [Notification Center](/en-au/system/notifications/) with the server's reason.
 
@@ -50,7 +52,7 @@ Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, R
 ## Gotchas
 
 - A root folder a list adds books to can't be removed while the list uses it. Move the list to another root folder first. See [Root Folders](/en-au/settings/media-management/#root-folders).
-- If a list that adds books automatically points at a folder that is no longer one of your root folders, such as one removed in an earlier version, that list's sync reports the problem and adds nothing. It never falls back to the default root.
+- A list whose folder is no longer one of your root folders, such as one removed in an earlier version, says so on its card and in its edit form. The edit form starts with no root folder and can't be saved until you pick one. If the list adds books automatically, its sync skips it before fetching the feed, adds nothing and writes **List skipped** with the reason to the sync's log. While it is also enabled, the Notification Center raises one **Import list needs a root folder** item with an **Edit list** button that opens the list's edit form, and [System Status](/en-au/system/status/) lists it as an error. The item clears when you pick a root folder, turn the list or its automatic adding off, delete the list or add that folder as a root folder. The list never falls back to the default root.
 - A saved session ID is never shown again. A saved RSS link shows only its site, like `https://tracker.example.com/***`, because the rest of the link can carry your passkey. Leave it as it is to keep the saved link, or enter the full link to replace it. A partly edited one is refused. If the app key changes and the link can't be read, the list says so and you enter the link again.
 - RSS links are stored encrypted. After rolling back to an older ABM version, enter your RSS links again.
 - A list saved by an older version with its Monitor set to monitored adds its books monitored. The API accepts only `monitored` or `unmonitored` for Monitor.
