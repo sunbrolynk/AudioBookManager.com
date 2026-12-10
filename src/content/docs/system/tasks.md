@@ -3,7 +3,7 @@ title: Tasks
 description: Background work, schedules and logs.
 ---
 
-**System > Tasks** lists everything ABM does in the background: library scans, refreshes, imports, searches, downloads, syncs, backups. Each row shows its state (waiting, running, completed, failed, cancelled or stopped), progress, result and a log button. The log button shows only for a task that wrote a log. A few quick housekeeping tasks write none, so their rows have no log button. If the log file has since been deleted, opening it says the log no longer exists.
+**System > Tasks** lists everything ABM does in the background: library scans, refreshes, imports, searches, downloads, syncs, backups. Each row shows its state (waiting, running, completed, failed, cancelled or stopped), progress and result. Click a finished task, or tap it on a phone, for its details and **View Related Logs**. Clicking a running task opens its live log, and on a phone its sheet has **View live log**. The link shows only for a task that wrote a log. A few quick housekeeping tasks write none, so they have no link. If the log file has since been deleted, opening it says the log no longer exists.
 
 ![System, Tasks: scheduled tasks with their interval and last run, and the task queue](../../../assets/docs/system-tasks.jpg)
 
@@ -45,4 +45,4 @@ description: Background work, schedules and logs.
 - Changing the recycle bin's folder can queue **Move Recycle Bin** or **Empty Old Recycle Bin**. Only one runs at a time, and a move that fails partway can be run again. See [Recycle Bin](/settings/media-management/#recycle-bin).
 - Conversions are a separate queue. See [Conversions](/using/conversions/).
 - The download sweeps (pending grab retry and completed download check) queue only while at least one download client is enabled, so the page does not fill with empty runs. With no client enabled, a grab still waiting after 24 hours is marked failed by the daily cleanup at 04:00. That cleanup also removes grabs that went through, failed or were cancelled once they are 7 days old.
-- **Delay Re-evaluation** writes its own log only when it finds held releases whose delay has passed, and the log lists what it grabbed or cleared. A check that finds none writes no log, so its row has no log button.
+- **Delay Re-evaluation** writes its own log only when it finds held releases whose delay has passed, and the log lists what it grabbed or cleared. A check that finds none writes no log, so it has no **View Related Logs**.
