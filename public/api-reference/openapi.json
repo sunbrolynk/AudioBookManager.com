@@ -17020,7 +17020,7 @@
           "Settings"
         ],
         "summary": "Put Abs Settings",
-        "description": "Save the connection. An enabled one is checked first and refused with 422 when it fails an error check.\n\nA refusal says in `part` whether the `connection` or the `pairings` were refused, beside `detail`; a 422 also names\nthe root folder a refused pairing belongs to in `root_folder_id`. A blank key sent to a changed destination is a 400.\nA saved connection that is on with a paired folder queues a reconcile, whose id is `reconcile_task_id`.",
+        "description": "Save the connection. An enabled one is checked first and refused with 422 when it fails an error check.\n\nA refusal says in `part` whether the `connection` or the `pairings` were refused, beside `detail`; a 422 also names\nthe root folder a refused pairing belongs to in `root_folder_id`. A blank key sent to a changed destination is a 400.\nA saved connection that is on with a paired folder queues a reconcile, whose id is `reconcile_task_id`, and one with\nchanged files waiting queues a sync.",
         "operationId": "put_abs_settings_api_settings_abs_put",
         "requestBody": {
           "content": {
