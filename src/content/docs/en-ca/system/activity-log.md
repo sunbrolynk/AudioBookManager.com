@@ -17,7 +17,7 @@ ABM keeps three kinds of record.
 
 ## What gets recorded
 
-Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders, import lists and so on, grabs (who started them), conversions, Audible download failures, backups and a start-up step that failed.
+Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders, import lists and so on, grabs (who started them) and grabs that failed on every download client, conversions, Audible download failures, backups and a start-up step that failed.
 
 Each entry has one category, and the Activity Log filters by them: Authors, Books, Conversions, Downloads, Files, Imports, Series and System.
 
@@ -27,7 +27,29 @@ Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw err
 
 ## Quiet by design
 
-A scheduled run that was idle writes nothing. A repeat of the same failure writes nothing, but a recovery does. A manual run is always recorded.
+:::caution[Coming in a later release]
+Entries for finished background tasks are not in a released version yet.
+:::
+
+A background task's entry names the task and says how it ended:
+
+- finished, with counts of what it did, such as "Recycle Cleanup finished: 12 files removed, 340 megabytes freed." A count of zero is left out;
+- finished with errors, such as "Library Import finished with errors: 3 imported, 1 failed. Open the log for details.";
+- failed: "Library Scan failed. Open the log for details.";
+- stopped: "Library Scan stopped."
+
+"Open the log for details." is added only when the run kept a log. An entry never quotes a task's error. What went wrong is in the run's log, which **View Related Logs** opens.
+
+A run you start is always recorded, and so is any run you stop. A scheduled run is recorded only when:
+
+- it failed, unless it failed the same way as the run before it;
+- it finished after the run before it failed;
+- it finished with errors, unless they were the same errors as the run before it;
+- it changed something, such as a sync or cleanup that added or removed something, a health check whose problems changed, a new ABM version, or a backup.
+
+A scheduled run that did nothing writes nothing. Cover caching is never recorded, and [Tasks](/en-ca/system/tasks/) lists those runs. Audible downloads, conversions, catalog population and Organize Books write their own entries, so their task adds one only when it failed before writing its own.
+
+A conversion job writes its own entry when it fails, when it is cancelled or restarted, and when it is paused, held or resumed. A failed conversion's entry names the operation and the book. A conversion whose steps after the import failed names those steps, such as Auto-tagging, without the reason. Other failure entries work the same way: a failed grab, Audible download, series or author catalog, or start-up step says what failed, and the reason is in [Log Files](/en-ca/system/logs/).
 
 ## Retention
 
@@ -39,7 +61,9 @@ A scheduled run that was idle writes nothing. A repeat of the same failure write
 View Related Logs on Activity Log and Events entries is not in a released version yet.
 :::
 
-An entry written by an operation that keeps its own log, such as a background task, has **View Related Logs**. It opens that log in [Log Files](/en-ca/system/logs/) at the line where the entry was written. If the operation is still running, the log opens with **Live** on and keeps following it.
+An entry written by an operation that keeps its own log, such as a background task, has **View Related Logs**. It opens that log in [Log Files](/en-ca/system/logs/) at the line where the entry was written, or for a failed task, at the log's last warning or error. A task cut off by a restart links its log too. If the operation is still running, the log opens with **Live** on and keeps following it.
+
+Entries from the automatic check of the [Audiobookshelf settings ABM keeps](/en-ca/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf) open the check's log. Entries from saving those settings or pressing **Enforce now** have no link.
 
 In the Activity Log, open an entry's **Details** to find the link. In Events it is on each row, and on a phone in the sheet a row opens.
 
