@@ -41,6 +41,6 @@ View Related Logs on Activity Log and Events entries is not in a released versio
 
 An entry written by an operation that keeps its own log, such as a background task, has **View Related Logs**. It opens that log in [Log Files](/en-ca/system/logs/) at the line where the entry was written. If the operation is still running, the log opens with **Live** on and keeps following it.
 
-The link is on the entry in the Activity Log, and on each row in Events. On a phone, Events shows it in the sheet a row opens.
+In the Activity Log, open an entry's **Details** to find the link. In Events it is on each row, and on a phone in the sheet a row opens.
 
 An entry has the link only when ABM recorded which log it belongs to. If that log has since been deleted, Log Files says it no longer exists.

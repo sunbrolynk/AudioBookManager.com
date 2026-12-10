@@ -62,5 +62,6 @@ ABM trusts the server's host key the first time it connects, saves it on the tar
 ## Gotchas
 
 - A retention prune that can't remove one old backup carries on with the rest.
+- A backup whose saved settings can't be read fails before it writes anything, and the error names the reason, such as "The saved backup settings can't be read".
 - The Docker image and your compose file are not in the backup. Keep the compose file.
 - Keep the app key backed up alongside your backups: your `APP_SECRET`, or the `/config/app_secret` file if you didn't set one. Without it, stored credentials, including export target passwords and S3 secret keys, cannot be decrypted after a restore on another host, and Test and Export ask you to re-enter them.
