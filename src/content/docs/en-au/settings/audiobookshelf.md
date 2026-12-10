@@ -145,15 +145,20 @@ This runs as **Audiobookshelf Sync** on [System > Tasks](/en-au/system/tasks/). 
 - after ABM changes files in a paired root folder;
 - when ABM starts;
 - every hour, while **Enable** is on and at least one root folder is paired;
+- when a file ABM sent is due its next quick send;
 - when you save this page.
 
 Each of these queues a run only while **Enable** is on and a file is waiting, and only one runs at a time. There is no Run Now.
 
-A file Audiobookshelf refuses or doesn't pick up is sent again by a later run, once a wait that starts at two minutes and doubles after each send has passed. After six sends ABM stops sending that file until it changes the file again. A file in a root folder that is no longer paired is dropped.
+Every run sets up the next quick send for the soonest file due one, so a file doesn't wait for the hourly run between its first six sends. That send is never sooner than a minute after the run ends. A file on its once-a-day send waits for the hourly run. If Audiobookshelf can't be reached, or the connection is turned off or its API key can't be read, the quick send is dropped and the hourly run picks the files up once Audiobookshelf is back.
+
+A file Audiobookshelf refuses or doesn't pick up is sent again by a later run, once a wait that starts at two minutes and doubles after each send has passed. After six sends it is sent once a day, until Audiobookshelf picks it up. If ABM changes the file again, its count starts over. A file in a root folder that is no longer paired is dropped. A library scan Audiobookshelf refuses doesn't end the run: that library's files wait for the next one. A run in which Audiobookshelf refused a file or a library scan shows as **Failed** on [System > Tasks](/en-au/system/tasks/), with each refusal listed.
+
+Each file Audiobookshelf hasn't picked up gets a reason in the Audiobookshelf Sync task's log, such as no item for its folder, no entry for the file, an entry whose inode, modified time or size doesn't match the file on disk, an item that isn't the one ABM expected, a file list ABM couldn't read, or Audiobookshelf refusing the send, the library scan or the read-back, with the status or error it answered. Up to the fifth send the reason is logged as info. From the sixth send on, it is a warning, once a day. When a run checked more than one file in a library, Audiobookshelf picked up none of them, and they all failed for the same reason, a further warning says so, with the Audiobookshelf version. That usually means the problem is in Audiobookshelf or in how ABM reaches it, not in the files. See [Logs](/en-au/system/logs/).
 
 One run gets 10 minutes and sends up to 500 files. Whatever it doesn't reach waits for the next run. A run also ends early, leaving the rest waiting, when Audiobookshelf can't be reached, when the connection is changed while it runs, or when you stop it from [System > Tasks](/en-au/system/tasks/).
 
-While the connection is on, [System > Status](/en-au/system/status/) shows a warning such as "Audiobookshelf has not picked up 3 files ABM changed." It counts every file Audiobookshelf refused or didn't pick up, including one ABM stopped sending after six sends, which stays counted until ABM changes that file again.
+While the connection is on, [System > Status](/en-au/system/status/) shows a warning such as "Audiobookshelf has not picked up 3 files ABM changed. See the Audiobookshelf Sync log for why." It counts every file Audiobookshelf refused or didn't pick up, including one now sent once a day. A file stays counted while ABM sends it again, until Audiobookshelf picks it up or ABM changes that file again.
 
 ## Status
 

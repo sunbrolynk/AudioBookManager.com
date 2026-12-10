@@ -37,7 +37,7 @@ description: Background work, schedules and logs.
 - **Clear completed tasks older than 24 hours** tidies the list. Old tasks are also cleaned automatically (30 days by default).
 - **Local Storage Backup** is the scheduled backup of [Local Storage](/en-gb/settings/metadata/#storage-backups), with its log and a Run Now.
 - **Audiobookshelf Reconcile** is the nightly [link check](/en-gb/settings/audiobookshelf/#linking-books-to-audiobookshelf-items) between ABM's books and Audiobookshelf's items, with its log and a Run Now. A running one can be stopped, and the folders it didn't finish keep their links.
-- **Audiobookshelf Sync** [tells Audiobookshelf about the files ABM changed](/en-gb/settings/audiobookshelf/#telling-audiobookshelf-about-changed-files) in a paired root folder and checks that it picked each one up. It runs after ABM changes files, when ABM starts, every hour and when you save the Audiobookshelf settings, each time only while files are waiting. It has no Run Now. A running one can be stopped, and the files it didn't reach wait for the next run.
+- **Audiobookshelf Sync** [tells Audiobookshelf about the files ABM changed](/en-gb/settings/audiobookshelf/#telling-audiobookshelf-about-changed-files) in a paired root folder and checks that it picked each one up. It runs after ABM changes files, when ABM starts, every hour, when a file it sent is due its next quick send, and when you save the Audiobookshelf settings, each time only while files are waiting. It has no Run Now. A running one can be stopped, and the files it didn't reach wait for the next run.
 - Scheduled runs that did nothing appear here but not in the [Activity Log](/en-gb/system/activity-log/).
 
 ## Gotchas
