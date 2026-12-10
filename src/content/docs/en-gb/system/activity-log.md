@@ -17,13 +17,13 @@ ABM keeps three kinds of record.
 
 ## What gets recorded
 
-Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders and so on, grabs (who started them), conversions, Audible download failures, backups, sign-ins and failed sign-ins, and a start-up step that failed.
+Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders and so on, grabs (who started them), conversions, Audible download failures, backups and a start-up step that failed.
 
-Categories: Books, Authors, Series, Downloads, Imports, Conversions, Files, Audible, Security and System.
+Each entry has one category, and the Activity Log filters by them: Authors, Books, Conversions, Downloads, Files, Imports, Series and System.
 
 ## Privacy
 
-Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw error text from a client or service. Objects are named by the name you gave them. Saves of ABM's own settings list which settings changed, not their values. The one exception is the [Audiobookshelf settings ABM keeps](/en-gb/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf): those entries show each setting's old and new value, which is on or off, or for the metadata order, what was wrong with it and that it went back to the default. Sign-ins store the IP address only. Failed sign-ins from one address within 15 minutes fold into one row with an attempt count.
+Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw error text from a client or service. Objects are named by the name you gave them. Saves of ABM's own settings list which settings changed, not their values. The one exception is the [Audiobookshelf settings ABM keeps](/en-gb/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf): those entries show each setting's old and new value, which is on or off, or for the metadata order, what was wrong with it and that it went back to the default.
 
 ## Quiet by design
 
@@ -33,10 +33,14 @@ A scheduled run that was idle writes nothing. A repeat of the same failure write
 
 **Activity Log Retention** in General deletes entries after 90 days by default. 0 keeps them. Log files have their own retention (30 days).
 
-## View log
+## View Related Logs
 
 :::caution[Coming in a later release]
-View log links from entries are not in a released version yet.
+View Related Logs on Activity Log and Events entries is not in a released version yet.
 :::
 
-Entries link to the log they came from and open it at that line. If the log is gone the entry says "Log no longer kept".
+An entry written by an operation that keeps its own log, such as a background task, has **View Related Logs**. It opens that log in [Log Files](/en-gb/system/logs/) at the line where the entry was written. If the operation is still running, the log opens with **Live** on and keeps following it.
+
+The link is on the entry in the Activity Log, and on each row in Events. On a phone, Events shows it in the sheet a row opens.
+
+An entry has the link only when ABM recorded which log it belongs to. If that log has since been deleted, Log Files says it no longer exists.
