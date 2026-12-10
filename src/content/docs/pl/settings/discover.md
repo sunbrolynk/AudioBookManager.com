@@ -14,8 +14,10 @@ Każdy katalog (New Releases, Coming Soon, Audible Best, Recommended) ma własny
 | Ustawienie | Działanie |
 |---|---|
 | Auto Refresh | Odświeża katalogi według harmonogramu |
-| Frequency | Codziennie, co tydzień albo co miesiąc, z dniem i godziną |
+| Frequency | Codziennie, co tydzień albo co miesiąc, z dniem i godziną. Day of Month to 1 do 28. Działa tylko przy włączonym Auto Refresh i wyłączonym Use CRON Expression |
 | Refresh on Startup | Wypełnia każdy pusty katalog przy starcie ABM |
+| Use CRON Expression (zaawansowane) | Zastępuje proste opcje. Działa tylko przy włączonym Auto Refresh |
+| CRON Expression (zaawansowane) | Pięć pól: minuta, godzina, dzień miesiąca, miesiąc, dzień tygodnia. `0 3 * * 0` uruchamia odświeżanie w niedziele o 3:00. Widoczne, gdy **Use CRON Expression** jest włączone. Wyrażenie, którego nie da się odczytać, zostaje odrzucone przy zapisie |
 
 ## Zbieranie danych
 

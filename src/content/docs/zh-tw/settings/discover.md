@@ -14,8 +14,10 @@ description: 探索目錄的重新整理排程和抓取上限。
 | 設定 | 作用 |
 |---|---|
 | Auto Refresh | 依排程重新整理目錄 |
-| Frequency | 每天、每週或每月，並指定日期和時間 |
+| Frequency | 每天、每週或每月，並指定日期和時間。Day of Month 為 1 到 28。只在 Auto Refresh 開啟且 Use CRON Expression 關閉時生效 |
 | Refresh on Startup | ABM 啟動時，把空的目錄填起來 |
+| Use CRON Expression（進階） | 取代簡易選項。只在 Auto Refresh 開啟時生效 |
+| CRON Expression（進階） | 五個欄位：分、時、日、月、星期。`0 3 * * 0` 表示每週日凌晨 3 點執行。**Use CRON Expression** 開啟時才會顯示。無法辨識的運算式在儲存時會被拒絕 |
 
 ## 抓取
 

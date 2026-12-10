@@ -14,8 +14,10 @@ Jokaisella katalogilla (New Releases, Coming Soon, Audible Best, Recommended) on
 | Asetus | Vaikutus |
 |---|---|
 | Auto Refresh | Päivitä katalogit ajastetusti |
-| Frequency | Päivittäin, viikoittain tai kuukausittain, päivän ja kellonajan kera |
+| Frequency | Päivittäin, viikoittain tai kuukausittain, päivän ja kellonajan kera. Day of Month on 1:stä 28:aan. Käytössä vain, kun Auto Refresh on päällä ja Use CRON Expression pois päältä |
 | Refresh on Startup | Täytä tyhjät katalogit, kun ABM käynnistyy |
+| Use CRON Expression (lisäasetus) | Korvaa yksinkertaiset valinnat. Käytössä vain, kun Auto Refresh on päällä |
+| CRON Expression (lisäasetus) | Viisi kenttää: minuutti, tunti, kuukauden päivä, kuukausi, viikonpäivä. `0 3 * * 0` ajaa sunnuntaisin kello 3. Näkyy, kun **Use CRON Expression** on päällä. Lauseke, jota ei voi lukea, hylätään tallennettaessa |
 
 ## Keruu
 

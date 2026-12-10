@@ -12767,7 +12767,7 @@
           "Audible"
         ],
         "summary": "Get Sync Progress",
-        "description": "Get the current sync progress by checking active sync tasks.",
+        "description": "Get the current sync progress: the active sync however long it has run,\notherwise one that finished within the last hour.",
         "operationId": "get_sync_progress_api_audible_library_sync_progress_get",
         "responses": {
           "200": {
@@ -17030,7 +17030,7 @@
           "Settings"
         ],
         "summary": "Put Abs Settings",
-        "description": "Save the connection. An enabled one is checked first and refused with 422 when it fails an error check.\n\nA refusal says in `part` whether the `connection` or the `pairings` were refused, beside `detail`; a 422 also names\nthe root folder a refused pairing belongs to in `root_folder_id`. A blank key sent to a changed destination is a 400.\nA saved connection that is on with a paired folder queues a reconcile, whose id is `reconcile_task_id`.",
+        "description": "Save the connection. An enabled one is checked first and refused with 422 when it fails an error check.\n\nA refusal says in `part` whether the `connection` or the `pairings` were refused, beside `detail`; a 422 also names\nthe root folder a refused pairing belongs to in `root_folder_id`. A blank key sent to a changed destination is a 400.\nA saved connection that is on with a paired folder queues a reconcile, whose id is `reconcile_task_id`, and one with\nchanged files waiting queues a sync.",
         "operationId": "put_abs_settings_api_settings_abs_put",
         "requestBody": {
           "content": {
@@ -28935,6 +28935,14 @@
             "type": "integer",
             "title": "Schedule Minute"
           },
+          "use_cron": {
+            "type": "boolean",
+            "title": "Use Cron"
+          },
+          "cron_expression": {
+            "type": "string",
+            "title": "Cron Expression"
+          },
           "pages_to_scrape": {
             "type": "integer",
             "title": "Pages To Scrape"
@@ -29047,6 +29055,8 @@
           "schedule_day_of_month",
           "schedule_hour",
           "schedule_minute",
+          "use_cron",
+          "cron_expression",
           "pages_to_scrape",
           "max_asins_per_refresh",
           "batch_size",
@@ -29114,6 +29124,17 @@
             "minimum": 0.0,
             "title": "Schedule Minute",
             "default": 0
+          },
+          "use_cron": {
+            "type": "boolean",
+            "title": "Use Cron",
+            "default": false
+          },
+          "cron_expression": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Cron Expression",
+            "default": "0 3 * * 0"
           },
           "pages_to_scrape": {
             "type": "integer",
