@@ -11,8 +11,8 @@ Monitored books with no files. Per row: **Auto Search**, **Interactive Search**,
 
 ![Wanted, Missing: monitored books that have no files yet](../../../assets/docs/wanted-missing.jpg)
 
-- Auto Search asks every enabled indexer and grabs the best release the profiles allow.
-- Interactive Search lists releases so you choose. A pick from here counts as a manual grab.
+- Auto Search asks every enabled indexer whose [tags](/settings/indexers/) allow the book and grabs the best release the profiles allow.
+- Interactive Search lists releases from the indexers whose tags allow the book, so you choose. When tags rule out every indexer, it says so instead of showing no releases. A pick from here counts as a manual grab.
 - Manual Import points ABM at files you already have.
 
 ABM also searches missing books on its own. Releases are held by the delay profile before grabbing. See [Profiles](/settings/profiles/).
