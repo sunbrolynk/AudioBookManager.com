@@ -31215,8 +31215,12 @@
           },
           "monitor": {
             "type": "string",
+            "enum": [
+              "monitored",
+              "unmonitored"
+            ],
             "title": "Monitor",
-            "default": "audiobook_only"
+            "default": "monitored"
           },
           "search_on_add": {
             "type": "boolean",
@@ -31323,7 +31327,11 @@
           "monitor": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "monitored",
+                  "unmonitored"
+                ]
               },
               {
                 "type": "null"
@@ -31494,7 +31502,11 @@
           "monitor": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "monitored",
+                  "unmonitored"
+                ]
               },
               {
                 "type": "null"
