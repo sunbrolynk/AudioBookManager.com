@@ -14,8 +14,10 @@ Elke catalogus (New Releases, Coming Soon, Audible Best, Recommended) heeft een 
 | Instelling | Wat het doet |
 |---|---|
 | Auto Refresh | Vernieuwt de catalogi volgens een schema |
-| Frequency | Dagelijks, wekelijks of maandelijks, met dag en tijd |
+| Frequency | Dagelijks, wekelijks of maandelijks, met dag en tijd. Day of Month loopt van 1 tot en met 28. Alleen gebruikt zolang Auto Refresh aan en Use CRON Expression uit staat |
 | Refresh on Startup | Vult lege catalogi als ABM start |
+| Use CRON Expression (geavanceerd) | Vervangt de simpele opties. Alleen gebruikt zolang Auto Refresh aan staat |
+| CRON Expression (geavanceerd) | Vijf velden: minuut, uur, dag van de maand, maand, weekdag. `0 3 * * 0` draait op zondag om 3 uur. Verschijnt zolang **Use CRON Expression** aan staat. Een expressie die niet te lezen is, wordt bij opslaan geweigerd |
 
 ## Scrapen
 

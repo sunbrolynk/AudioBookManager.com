@@ -14,8 +14,10 @@ description: ディスカバーのカタログの更新スケジュールとス�
 | 設定 | 効果 |
 |---|---|
 | Auto Refresh | スケジュールに沿ってカタログを更新する |
-| Frequency | 毎日、毎週、毎月。曜日・日付と時刻も指定 |
+| Frequency | 毎日、毎週、毎月。曜日・日付と時刻も指定。Day of Month は 1〜28。Auto Refresh がオンで Use CRON Expression がオフの間だけ有効 |
 | Refresh on Startup | ABM の起動時に空のカタログを埋める |
+| Use CRON Expression（詳細設定） | シンプルなオプションの代わりに使う。Auto Refresh がオンの間だけ有効 |
+| CRON Expression（詳細設定） | 5 つのフィールド：分、時、日、月、曜日。`0 3 * * 0` なら毎週日曜の午前 3 時に実行。**Use CRON Expression** がオンの間だけ表示。読み取れない式は保存時に拒否される |
 
 ## スクレイピング
 

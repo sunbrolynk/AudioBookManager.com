@@ -96,13 +96,13 @@ ABM writes your books' files, covers and metadata itself, so it needs Audiobooks
 
 Settings that already match are left as they are, and so is everything else in Audiobookshelf. This only happens when the version and account checks pass. If one of them fails, ABM doesn't touch the settings.
 
-Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as an error that names it. If Audiobookshelf stops answering partway through, the check shows that error, along with any warnings for what ABM had already changed. Each run, whether from a save, **Enforce now** or the automatic check, gets 60 seconds. Once that has passed, ABM stops before the server settings or the next paired library, or partway through one while an answer from Audiobookshelf is still arriving. A request that is still connecting or waiting for its first reply ends on its own timeout instead. What ABM already changed and confirmed is kept and reported, settings it sent but couldn't read back show the **Settings not confirmed** warning, and the check ends with the error "The server did not answer in time". If it took a change but ABM couldn't read the settings back, a warning lists the settings ABM sent, with their old and new values, and the Activity Log gets a warning entry for them, so check those settings in Audiobookshelf.
+Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as an error that names it. If Audiobookshelf stops answering partway through, the check shows that error, along with any warnings for what ABM had already changed. Each run, whether from a save, **Enforce now** or the automatic check, gets 60 seconds. Once that has passed, ABM stops before the server settings or the next paired library, or partway through one while an answer from Audiobookshelf is still arriving. A request that is still connecting or waiting for its first reply ends on its own timeout instead. What ABM already changed and confirmed is kept and reported, settings it sent but couldn't read back show the **Settings not confirmed** warning, and the check ends with the error "The server did not answer in time". If ABM sent a change but couldn't confirm it, because Audiobookshelf didn't answer the change or the read-back, a warning lists the settings ABM sent, with their old and new values, and the Activity Log gets a warning entry for them, so check those settings in Audiobookshelf.
 
 Every change goes to the [Activity Log](/en-au/system/activity-log/) with its old and new value. Changes made when you save are logged as information. A change that **Enforce now** or the automatic check has to make means a setting was changed in Audiobookshelf after ABM set it, so it is logged as a warning and also shows as a warning on [System > Status](/en-au/system/status/), listing what ABM set back. That warning goes away at the next check that finds nothing to change.
 
 **The metadata order.** When ABM puts a library's metadata order back to the default, Audiobookshelf re-reads every book in that library on its next scan. That can take a while on a large library. When the automatic check does it, the warning names the library.
 
-**The file watcher.** If Audiobookshelf's server file watcher was turned off, ABM turns it back on, but Audiobookshelf only picks that up when it restarts. Until then a warning says so and ends with "Restart Audiobookshelf, then press Enforce now." Audiobookshelf gives no sign that it has restarted, so the automatic check keeps showing the warning. Once you restart Audiobookshelf and press [**Enforce now**](#enforce-now), or save this page, the warning clears.
+**The file watcher.** If Audiobookshelf's server file watcher was turned off, ABM turns it back on, but Audiobookshelf only picks that up when it restarts. Until then a warning says so and ends with "Restart Audiobookshelf, then press Enforce now." The warning shows even when ABM couldn't confirm the change, since it may have landed. Audiobookshelf gives no sign that it has restarted, so the automatic check keeps showing the warning. Once you restart Audiobookshelf and press [**Enforce now**](#enforce-now), or save this page, the warning clears.
 
 ## Linking books to Audiobookshelf items
 
@@ -135,6 +135,25 @@ One run gets 10 minutes to read every paired library. A run can end early, and t
 - Audiobookshelf returned the same page of a library twice, which usually means something between ABM and Audiobookshelf, such as a caching proxy, ignores the page number;
 - it was stopped from [System > Tasks](/en-au/system/tasks/);
 - it hit an error in ABM. The task's log has the details.
+
+## Telling Audiobookshelf about changed files
+
+Audiobookshelf's file watcher can miss a file ABM rewrites in place. So when ABM adds, changes or removes a file inside a paired root folder, it tells Audiobookshelf about that file, then reads the book's item back to check that Audiobookshelf picked the change up. A file still not picked up after two checks gets a scan of its library, at most one every 15 minutes per library, and a last check. A cover is sent but not checked, because Audiobookshelf keeps its own copy of it.
+
+This runs as **Audiobookshelf Sync** on [System > Tasks](/en-au/system/tasks/). A run is queued:
+
+- after ABM changes files in a paired root folder;
+- when ABM starts;
+- every hour, while **Enable** is on and at least one root folder is paired;
+- when you save this page.
+
+Each of these queues a run only while **Enable** is on and a file is waiting, and only one runs at a time. There is no Run Now.
+
+A file Audiobookshelf refuses or doesn't pick up is sent again by a later run, once a wait that starts at two minutes and doubles after each send has passed. After six sends ABM stops sending that file until it changes the file again. A file in a root folder that is no longer paired is dropped.
+
+One run gets 10 minutes and sends up to 500 files. Whatever it doesn't reach waits for the next run. A run also ends early, leaving the rest waiting, when Audiobookshelf can't be reached, when the connection is changed while it runs, or when you stop it from [System > Tasks](/en-au/system/tasks/).
+
+While the connection is on, [System > Status](/en-au/system/status/) shows a warning such as "Audiobookshelf has not picked up 3 files ABM changed." It counts every file Audiobookshelf refused or didn't pick up, including one ABM stopped sending after six sends, which stays counted until ABM changes that file again.
 
 ## Status
 
