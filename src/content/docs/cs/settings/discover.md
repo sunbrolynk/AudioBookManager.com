@@ -14,9 +14,10 @@ Každý katalog (New Releases, Coming Soon, Audible Best, Recommended) má vlast
 | Nastavení | Co dělá |
 |---|---|
 | Auto Refresh | Obnovuje katalogy podle plánu |
-| Frequency | Denně, týdně nebo měsíčně, se dnem a časem |
+| Frequency | Denně, týdně nebo měsíčně, se dnem a časem. Day of Month je 1 až 28. Platí jen při zapnutém Auto Refresh a vypnutém Use CRON Expression |
 | Refresh on Startup | Při startu ABM naplní každý prázdný katalog |
-| Use CRON Expression | Nahradí jednoduché volby |
+| Use CRON Expression (pokročilé) | Nahradí jednoduché volby. Platí jen při zapnutém Auto Refresh |
+| CRON Expression (pokročilé) | Pět polí: minuta, hodina, den v měsíci, měsíc, den v týdnu. `0 3 * * 0` spustí obnovu každou neděli ve 3:00. Zobrazí se, když je zapnuté **Use CRON Expression**. Výraz, který nejde přečíst, se při uložení odmítne |
 
 ## Stahování stránek (Scraping)
 

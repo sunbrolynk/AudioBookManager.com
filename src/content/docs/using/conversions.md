@@ -20,9 +20,13 @@ Defaults for every job come from [Conversion settings](/settings/conversions/). 
 
 Jobs wait in a queue and run up to **Concurrent Conversions** at a time (2 by default). Finished jobs move to History, which you can clear.
 
-Output is written to a private work folder and placed in the library only when finished. Each file goes in under a temporary name and is renamed into place, so a half-written book never shows up. A free-space check runs before a job starts and again before placement. Source files are never overwritten.
+Output is written to a private work folder and placed in the library only when finished. Each file goes in under a temporary name and is renamed into place, so a half-written book never shows up. A free-space check runs before a job starts and again before placement. Source files are never overwritten, except by Ensure Chapters (see below).
 
 Converting a file to the format it is already in is refused, because it would overwrite the original. The same goes for the format it will be after queued work.
+
+## Ensure Chapters
+
+Ensure Chapters writes new chapters into the book's own files. Each file is rewritten to a temporary copy, checked, then swapped in, and the original stays if the check fails. It follows the same file rules as writing audio tags: a file hardlinked to a seeding download is skipped unless **Write Audio Tags to Hardlinked Files** is on in [Metadata settings](/settings/metadata/), and linked and read-only files are always skipped. The job fails only when every file is skipped. On a multi-file book, pause, cancel and shutdown stop it between files. However it ends, the book's file lengths and sizes are measured again. It shows as "Chapters updated" in the Notification Center, the Activity Log and the book's History. Writing Libex's chapters into a book's files works the same way; see [Chapters](/using/chapters/).
 
 ## After a conversion
 
@@ -38,7 +42,7 @@ A book never has two conversions running at once. If a book already has one queu
 
 Only an identical request (same operation and target format) is refused, with "A conversion for this book is already queued or running" (HTTP 409). A bulk request skips that book and lists the reason. Three cases are refused with HTTP 400: merging a book that is already a single file, converting to the format the book will already be after the queued work, and picking files a queued job will replace (pick them after it finishes). If you pick only some of a book's files, only those are converted. If a job can't be handed to the queue, it is marked failed with "The conversion could not be queued" instead of sitting there waiting.
 
-Cancelling a conversion's task on the Tasks page releases that book's queue, so the jobs waiting behind it carry on.
+Cancelling a conversion's task on the Tasks page releases that book's queue, so the jobs waiting behind it carry on. Stopping a running conversion's task there cancels its job straight away, without finishing the book it is converting.
 
 **Cancel** stops a waiting, running or paused job. **Restart** starts a job over from scratch as a new job with the same settings. It works on a waiting, running, paused or cancelled job, from its row on the Conversions page or the phone sheet, and it asks first because the old job is cancelled and its unfinished output is discarded. The old job stays in History. A failed job has **Retry**, and a finished one can't be restarted. After you start a conversion from a book, each of its jobs has Pause, Resume and Cancel on the Conversions page.
 
@@ -60,4 +64,4 @@ If you know Sonarr: there is nothing like this in the arrs. Think of it as a sma
 
 - Concurrent Conversions times Threads Per Job should not exceed your CPU core count. On Auto, ABM splits the spare cores across the jobs running at once for you.
 - A converted file has a new size and modified time, so Audiobookshelf will rescan it.
-- Converting a file hardlinked to a seeding torrent creates a new file. The seeding copy keeps the old bytes.
+- Converting a file hardlinked to a seeding torrent creates a new file. The seeding copy keeps the old bytes. Ensure Chapters skips such a file instead, unless hardlinked tag writes are on.

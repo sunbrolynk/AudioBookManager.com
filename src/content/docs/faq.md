@@ -41,7 +41,7 @@ No. That data comes from the metadata source and ABM does not hand-edit it. What
 
 ## Can ABM write chapters, descriptions and tags where Audiobookshelf reads them?
 
-It writes `metadata.json`, an `.nfo`, `cover.jpg`, an `.opf`, `desc.txt` and `reader.txt`, and can write tags into the audio. Chapter comparison against the published edition and `.cue` files are planned for a later release. See [Sidecar files](/using/sidecars/).
+It writes `metadata.json`, an `.nfo`, `cover.jpg`, an `.opf`, `desc.txt` and `reader.txt`, and can write tags into the audio. It can also compare a book's chapters with Libex, write Libex's chapters into the audio, and write a `.cue` sheet, though those are not in a released version yet. See [Sidecar files](/using/sidecars/) and [Chapters](/using/chapters/).
 
 ## Can I convert my files?
 
