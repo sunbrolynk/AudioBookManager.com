@@ -14,8 +14,10 @@ Cada catálogo (New Releases, Coming Soon, Audible Best, Recommended) tiene sus 
 | Ajuste | Efecto |
 |---|---|
 | Auto Refresh | Actualiza los catálogos de forma programada |
-| Frequency | Diaria, semanal o mensual, con día y hora |
+| Frequency | Diaria, semanal o mensual, con día y hora. Day of Month va del 1 al 28. Solo se usa mientras Auto Refresh está activado y Use CRON Expression está desactivado |
 | Refresh on Startup | Llena los catálogos vacíos cuando arranca ABM |
+| Use CRON Expression (avanzado) | Sustituye a las opciones sencillas. Solo se usa mientras Auto Refresh está activado |
+| CRON Expression (avanzado) | Cinco campos: minuto, hora, día del mes, mes, día de la semana. `0 3 * * 0` se ejecuta los domingos a las 3:00. Aparece mientras **Use CRON Expression** está activado. Si la expresión no se puede leer, se rechaza al guardar |
 
 ## Extracción
 
