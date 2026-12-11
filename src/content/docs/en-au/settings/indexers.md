@@ -25,7 +25,7 @@ Newznab (usenet), Torznab (torrent), MyAnonamouse, and a Prowlarr connection tha
 | Minimum Seeders, Seed Ratio, Seed Time, Minimum Size | torrent | Release limits and seeding goals |
 | Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins |
 | Download Client | all | Send grabs from this indexer to one client. (Any) uses any |
-| Tags | all | Use this indexer only for items with a matching tag |
+| Tags | all | Use this indexer only for books with a matching tag, in RSS grabs, automatic search and a book's interactive search. An indexer with no tags is used for every book |
 
 A saved API key or cookie is never shown again. Leave the field blank on edit to keep it. Changing the URL requires re-entering the secret, so a key cannot be sent to a new address by accident.
 
@@ -39,6 +39,8 @@ These apply to every indexer, so follow each indexer's own rules.
 | Retention | 0 (days) | Ignore releases older than this. 0 is no limit |
 | Maximum Size | 0 (MB) | 0 is no limit |
 | RSS Sync Interval | 15 (minutes) | How often RSS is polled |
+
+An RSS sync stopped from [Tasks](/en-au/system/tasks/) leaves the indexer it was reading to be read again on the next sync.
 
 The MAM list can also feed [Import Lists](/en-au/settings/import-lists/).
 
