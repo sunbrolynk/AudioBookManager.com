@@ -44,7 +44,7 @@ Two formats of one book, such as `Book.mp3` and `Book.m4b`, are one row per form
 
 A tag written as `Title: Series, Book 2` is read as the title, the series and its position.
 
-A series position written as a range, such as `1-3`, agrees with any position inside it. Two numbers written any other way, such as `1, 3`, count as no position.
+Positions are compared part by part, so `01`, `1` and `1.0` are the same position, `.5` is `0.5`, and `1.10` is a different position from `1.1`. A series position written as a range, such as `1-3`, agrees with any position inside it. Two numbers written any other way, such as `1, 3`, count as no position.
 
 A title, album, series, series part, artist, album artist, composer or narrator tag longer than 500 characters is ignored.
 
@@ -153,7 +153,7 @@ Delete asks first. The dialog lists what goes and says how many folders and how 
 Delete refuses:
 
 - the scanned folder itself, and anything outside the scan
-- a folder that is, or holds, a root folder, the recycle bin or one of ABM's own folders, or that leads into a system folder
+- a folder that is, or holds, a root folder, the recycle bin, a backup folder or one of ABM's own folders, or that leads into a system folder
 - a symlink
 - a folder or file that is, sits inside, or contains a library book's folder or one of its files
 

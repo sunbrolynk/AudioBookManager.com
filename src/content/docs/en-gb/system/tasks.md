@@ -3,7 +3,7 @@ title: Tasks
 description: Background work, schedules and logs.
 ---
 
-**System > Tasks** lists everything ABM does in the background: library scans, refreshes, imports, searches, downloads, syncs, backups. Each row shows its state (waiting, running, completed, failed, cancelled or stopped), progress, result and a log button. The log button shows only for a task that wrote a log. A few quick housekeeping tasks write none, so their rows have no log button. If the log file has since been deleted, opening it says the log no longer exists.
+**System > Tasks** lists everything ABM does in the background: library scans, refreshes, imports, searches, downloads, syncs, backups. Each row shows its state (waiting, running, completed, failed, cancelled or stopped), progress and result. Click a finished task, or tap it on a phone, for its details and **View Related Logs**. Clicking a running task opens its live log, and on a phone its sheet has **View live log**. The link shows only for a task that wrote a log. A few quick housekeeping tasks write none, so they have no link. If the log file has since been deleted, opening it says the log no longer exists.
 
 ![System, Tasks: scheduled tasks with their interval and last run, and the task queue](../../../../assets/docs/system-tasks.jpg)
 
@@ -28,18 +28,21 @@ description: Background work, schedules and logs.
 - A stopped Organize finishes the book it is on and leaves the books it had not reached as they were. Its result says "Stopped. Books not reached were left as they were." and counts what it moved and renamed.
 - A conversion is stopped at once: stopping its task cancels the job without finishing the book it is converting.
 - A running task that can't be stopped once it starts still shows Stop, unavailable, and runs to its end. Pointing at Stop, clicking it or tapping it says "This task can't be stopped partway." and sends nothing. Examples are a single Audible download, a single book search, adding an author or a series, and the short housekeeping tasks.
-- The queue filter has **Stopped** after **Failed**. Stopped holds the tasks you stopped and the ones you cancelled before they ran. Failed holds only tasks that failed.
+- The queue filter has **Stopped or cancelled** after **Failed**. It holds the tasks you stopped and the ones you cancelled before they ran. Failed holds only tasks that failed.
 - If a stop can't be delivered, the Notification Center says so and the task keeps running. The same goes for a task that had nothing left to stop because it was already finishing on its own. Either way its row still has Stop, and you can stop it again.
 - A stop asked for just before ABM restarts still holds: the task ends as stopped and does not run again. It records no **Task stopped** entry.
 - Shutting ABM down asks every running task that can be stopped to stop at its next safe point, and waits up to 30 seconds in all. A task that is safe to run again goes back in the queue. Any other is marked failed with "Interrupted by an application restart", shows how far it got and records **Task failed** in the Notification Center.
 - A task with a retry coming stays as waiting until retries run out. The attempt number is shown.
+- The queue lists every task ABM still keeps, newest first, a page at a time.
 - **Clear completed tasks older than 24 hours** tidies the list. Old tasks are also cleaned automatically (30 days by default).
 - **Local Storage Backup** is the scheduled backup of [Local Storage](/en-gb/settings/metadata/#storage-backups), with its log and a Run Now.
 - **Audiobookshelf Reconcile** is the nightly [link check](/en-gb/settings/audiobookshelf/#linking-books-to-audiobookshelf-items) between ABM's books and Audiobookshelf's items, with its log and a Run Now. A running one can be stopped, and the folders it didn't finish keep their links.
+- **Audiobookshelf Sync** [tells Audiobookshelf about the files ABM changed](/en-gb/settings/audiobookshelf/#telling-audiobookshelf-about-changed-files) in a paired root folder and checks that it picked each one up. It runs after ABM changes files, when ABM starts, every hour, when a file it sent is due its next quick send, and when you save the Audiobookshelf settings, each time only while files are waiting. It has no Run Now. A running one can be stopped, and the files it didn't reach wait for the next run.
 - Scheduled runs that did nothing appear here but not in the [Activity Log](/en-gb/system/activity-log/).
 
 ## Gotchas
 
 - Changing the recycle bin's folder can queue **Move Recycle Bin** or **Empty Old Recycle Bin**. Only one runs at a time, and a move that fails partway can be run again. See [Recycle Bin](/en-gb/settings/media-management/#recycle-bin).
 - Conversions are a separate queue. See [Conversions](/en-gb/using/conversions/).
-- The download sweeps (pending grab retry and completed download check) queue only while at least one download client is enabled, so the page does not fill with empty runs.
+- The download sweeps (pending grab retry and completed download check) queue only while at least one download client is enabled, so the page does not fill with empty runs. With no client enabled, a grab still waiting after 24 hours is marked failed by the daily cleanup at 04:00. That cleanup also removes grabs that went through, failed or were cancelled once they are 7 days old.
+- **Delay Re-evaluation** writes its own log only when it finds held releases whose delay has passed, and the log lists what it grabbed or cleared. A check that finds none writes no log, so it has no **View Related Logs**.

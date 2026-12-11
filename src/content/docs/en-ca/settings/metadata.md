@@ -61,11 +61,11 @@ Shown while Local Storage is on. These backups are separate from the ABM backups
 
 | Setting | Default | Effect |
 |---|---|---|
-| Backup Folder | blank | Where they are kept. Blank uses the default folder inside the backup folder |
+| Backup Folder | blank | Where they are kept. Blank uses the default folder inside the backup folder, and so does a saved folder that can't be created, with a warning in the log. The same folders are refused as for the [ABM backup folder](/en-ca/settings/general/#backups) |
 | Automatic Backups, schedule | off, daily | Work like the schedule under [General](/en-ca/settings/general/#backups) |
 | Backup Retention | 28 days | Age at which automatic backups are removed. 0 keeps them forever. Manual backups are kept |
 | Auto-Export on Backup | on | Send each backup to the export targets after it is made |
-| Export Targets | none picked | Pick the saved targets to use. With none picked, every target marked **Auto** is used |
+| Export Targets | none picked | Pick the saved targets to use. With none picked, every target marked **Auto** is used. Saving with a target picked that wasn't before asks for your current password |
 
 The targets are the ones saved under General > Backups. If every target you picked is deleted, the export turns off instead of going to all of them.
 

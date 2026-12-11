@@ -46,7 +46,7 @@ An address in `TRUSTED_PROXIES` that sends no `X-Forwarded-For` or `X-Real-IP` i
 
 ## Password confirmation
 
-Some changes ask for your current password again: saving Security settings and regenerating the API key. A wrong password counts as a failed sign-in in the security log. If no password is set yet, none is asked.
+Some changes ask for your current password again: saving Security settings, regenerating the API key, downloading, exporting or restoring a backup, and saving a backup export target that is new, now sends backups somewhere else or has its saved host key forgotten. A wrong password counts as a failed sign-in in the security log. If no password is set yet, none is needed.
 
 ## API key
 
@@ -72,7 +72,7 @@ ABM sends a Content-Security-Policy header unless `SECURITY_HEADERS_CSP_ENABLED=
 
 ## Failed sign-ins
 
-There is no lockout. Failed attempts are logged, folded per address in the Activity Log, and written line by line to the security log for tools like fail2ban. When too many password checks run at once, ABM answers 503 "The server is busy; try again in a moment" instead of a verdict. That is logged as an access denied line, not a failed sign-in, so it never counts against anyone.
+There is no lockout. Failed attempts are written line by line to the security log for tools like fail2ban. When too many password checks run at once, ABM answers 503 "The server is busy; try again in a moment" instead of a verdict. That is logged as an access denied line, not a failed sign-in, so it never counts against anyone.
 
 ## Secrets
 
