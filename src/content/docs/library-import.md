@@ -3,7 +3,7 @@ title: Library Import
 description: Bring an existing collection into ABM with the Import Workbench.
 ---
 
-Library Import scans a folder of audiobooks, matches each folder to metadata, and adds the books to your library. **Library > Library Import** opens "Import audiobooks you already have", where you pick a folder to scan. The Root Folders list is the page: each root shows its path, free space and how many folders in it aren't in the library yet. You don't need a default root folder to import. Once the scan starts, ABM moves to the matching page, headed **Match Audiobooks**, where you check the matches and add the books.
+Library Import scans a folder of audiobooks, matches each folder to metadata, and adds the books to your library. **Library > Library Import** opens "Import audiobooks you already have", where you pick a folder to scan. The Root Folders list is the page: each root shows its path, free space and how many folders in it aren't in the library yet. **Add Root Folder** opens the same folder browser as Settings and adds the folder you pick as a root folder, without scanning it. The first root folder you add becomes the default. You don't need a default root folder to import. Once the scan starts, ABM moves to the matching page, headed **Match Audiobooks**, where you check the matches and add the books.
 
 ![Library Import: the root folders and recent import sessions](../../assets/docs/library-import.jpg)
 
@@ -83,7 +83,7 @@ After Add, a "Delete the other copies?" dialog lists the hidden copies of the bo
 
 ## Reading the list
 
-- The count bar above the list shows how many rows each status holds. Choosing a status there filters the list, the same as **Filter** in the header bar, and the two always show the same choice. All, Ready, Needs a look, Unmatched and In library are always there. The others show while they hold a row or are the chosen filter. The header bar has **Sort** (Folder name, Status, Title, Author, Series, Files) and **Filter** (All, Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Hidden, Needs a decision, Looking up, Deleted on add), and each filter shows its count. All leaves out hidden copies, and Hidden has its own count. A match you have confirmed is called Ready. Sort and filter are remembered on this device. They are not kept in the page address, so a link with `?sort=` or `?filter=` in it doesn't carry them over.
+- The count bar above the list shows how many rows each status holds. Choosing a status there filters the list, the same as **Filter** in the header bar, and the two always show the same choice. All, Ready, Needs a look, Unmatched and In library are always there. The others show while they hold a row or are the chosen filter. The header bar has **Sort** (Folder name, Status, Title, Author, Series, Files) and **Filter** (All, Ready, Needs a look, No audio, Unmatched, In library, Lookup failed, Hidden, Needs a decision, Looking up, Not selected, Deleted on add), and each filter shows its count. Not selected shows the confirmed matches you haven't ticked, which still count under Ready. All leaves out hidden copies, and Hidden has its own count. A match you have confirmed is called Ready. Sort and filter are remembered on this device. They are not kept in the page address, so a link with `?sort=` or `?filter=` in it doesn't carry them over.
 - Each row shows the cover, title, author and series, and how sure the match is as a percentage, such as "95% match". Each row keeps every match its title, author and series searches find. The folder details have **Find a match** or **Change match** to search by hand. The search lists Libex's best matches for what you typed first, then the books its title, author and series searches find, each book once, 50 at a time. More load as you scroll, or with **Load more**, until there are no more.
 - When the files have no ASIN or runtime to confirm the edition, the folder details say so.
 - **Rescan** picks up folders added since the scan and keeps your choices.
@@ -127,7 +127,7 @@ Books are filed into the root folder the scan sits in. When the scan is outside 
 - **Choose Another Folder** with a folder outside every root offers two choices: **Add as a root folder**, which adds it and then scans it, or **Open in Import Workbench**.
 - In the Import Workbench, the root picker starts on **Automatic (author / series root)**. Each new book goes to its series' root folder, else its author's, else the default. You can pick one root for the whole import instead. When the scan is inside a root, that root is used and there is nothing to pick.
 - Every row shows the root it will land in, and you can change it for a single row. A row that adds files to a book already in your library shows **Stays in …** with that book's root.
-- **Choose Another Folder** is disabled while root folders are loading or if they failed to load.
+- **Choose Another Folder** is disabled while root folders are loading or if they failed to load. **Add Root Folder** is disabled at the same times. If a folder can't be added, the folder browser stays open and the reason is recorded in the [Notification Center](/system/notifications/).
 - An author with no root folder yet takes the root its first imported book lands in.
 
 ## Copy, move or hardlink
