@@ -3,7 +3,7 @@ title: Library Import
 description: Bring an existing collection into ABM with the Import Workbench.
 ---
 
-Library Import scans a folder of audiobooks, matches each folder to metadata, and adds the books to your library. **Library > Library Import** opens "Import audiobooks you already have", where you pick a folder to scan. Once the scan starts, ABM moves to the matching page, headed **Match Audiobooks**, where you check the matches and add the books.
+Library Import scans a folder of audiobooks, matches each folder to metadata, and adds the books to your library. **Library > Library Import** opens "Import audiobooks you already have", where you pick a folder to scan. The Root Folders list is the page: each root shows its path, free space and how many folders in it aren't in the library yet. You don't need a default root folder to import. Once the scan starts, ABM moves to the matching page, headed **Match Audiobooks**, where you check the matches and add the books.
 
 ![Library Import: the root folders and recent import sessions](../../../assets/docs/library-import.jpg)
 
@@ -44,7 +44,7 @@ Two formats of one book, such as `Book.mp3` and `Book.m4b`, are one row per form
 
 A tag written as `Title: Series, Book 2` is read as the title, the series and its position.
 
-A series position written as a range, such as `1-3`, agrees with any position inside it. Two numbers written any other way, such as `1, 3`, count as no position.
+Positions are compared part by part, so `01`, `1` and `1.0` are the same position, `.5` is `0.5`, and `1.10` is a different position from `1.1`. A series position written as a range, such as `1-3`, agrees with any position inside it. Two numbers written any other way, such as `1, 3`, count as no position.
 
 A title, album, series, series part, artist, album artist, composer or narrator tag longer than 500 characters is ignored.
 
@@ -112,11 +112,25 @@ A lookup never finds a delisted Audible book, with the default Built-in source o
 - Anything that would remove or replace files asks first. Choosing a delete decision names the files and says whether they go to the recycle bin or are deleted for good, and the decision is only set once you confirm. That is a sheet on a phone and a dialog on desktop.
 - A folder with **Include** turned off hides its decision, since nothing happens to it. On a phone, a folder that needs a decision opens with its question in view above the buttons.
 - On a phone, Add opens a sheet showing what will be imported and what will be removed, with Copy, Move or Hardlink. Hardlink is greyed out with its reason underneath when it can't be used.
+- When you choose Add, the confirm step first checks which books already sit in a root folder, and the import can't start until that check is done. Those books are listed as renamed in place. Nothing is copied or moved for them, and Copy, Move or Hardlink applies only to the other books. When every book is renamed in place, there is no Copy, Move or Hardlink choice and no root to pick, and on desktop the button reads **Import in Place**. If the check fails, or your root folders can't be read, the confirm step says so and you can still add: any book that already sits in a root folder is renamed in place.
+- A row fails with "Root folders changed since this import was confirmed; add it again" when your root folders change between confirming and the import reaching that row, so the book would land somewhere other than what you confirmed. Nothing is taken from that row. Add it again.
 - Leaving the page saves your pending edits.
+- An import can be stopped from [Tasks](/en-au/system/tasks/). It finishes the books it is working on, then starts nothing new. The rows it imported drop off the list, and the rows it never reached stay listed with your choices on them. The Notification Center records **Task stopped** with how far the import got. A stopped import also skips filling in the series and author catalogues for the books it did import.
+- An import cut short by a restart keeps the rows it never reached the same way, with your choices on them. On [Tasks](/en-au/system/tasks/) it shows as failed with "Interrupted by an application restart" and how far it got.
+- A scan that is stopped saves no import session.
 
 ## Where books go
 
-Books are filed into the root folder the scan sits in. When the scan is outside every root folder, each new book goes to the root picked for it in the Import Workbench, which starts on Automatic: its series' root folder, else its author's, else the default. Books imported from outside every root folder are organized into Author/Series/Book folders in their root, and they send an On Import notification. Books that already sit inside a root folder and that ABM doesn't know yet are added where they are, and their files are renamed in place. A file loose at the top of a root folder, or sharing a folder with other books, is moved into its own book folder in that same root. Nothing is copied, and no notification is sent. An author folder holding one loose book beside other book folders brings in every book: the loose one is moved into its own folder. A book whose folder is an author folder and holds only its own loose files doesn't block the book folders beneath it, so downloads, Manual Import, Library Import, scans and Add Book all work for them. A root folder itself can't be picked as one book's source: ABM asks you to import the books inside it instead. Scans never notify. A joined row (several files put together as one book) counts as an import from outside when any of its files sits outside the root folder its folder is in: it is placed into the root folder its row lands in by the import mode and sends On Import. When a row adds missing files to a book already in the library, each file is handled on its own. A file that already sits inside one of your root folders is moved into the book's folder and renamed there, and is never copied, whatever the import mode. A file from outside your root folders follows the import mode (copy, move or hardlink). A row with both kinds is handled file by file. Adding files to an existing book sends no On Import notification. A book whose audio files can't be taken in fails the import with a message, and nothing is added for it.
+Books are filed into the root folder the scan sits in. When the scan is outside every root folder, each new book goes to the root picked for it (see below). Books imported from outside every root folder are organized into Author/Series/Book folders in their root, and they send an On Import notification. Books that already sit inside a root folder and that ABM doesn't know yet are added where they are, and their files are renamed in place. A file loose at the top of a root folder, or sharing a folder with other books, is moved into its own book folder in that same root. Nothing is copied, and no notification is sent. An author folder holding one loose book beside other book folders brings in every book: the loose one is moved into its own folder. A book whose folder is an author folder and holds only its own loose files doesn't block the book folders beneath it, so downloads, Manual Import, Library Import, scans and Add Book all work for them. A root folder itself can't be picked as one book's source: ABM asks you to import the books inside it instead. Scans never notify. A joined row (several files put together as one book) counts as an import from outside when any of its files sits outside the root folder its folder is in: it is placed into the root folder its row lands in by the import mode and sends On Import. When a row adds missing files to a book already in the library, each file is handled on its own. A file that already sits inside one of your root folders is moved into the book's folder and renamed there, and is never copied, whatever the import mode. A file from outside your root folders follows the import mode (copy, move or hardlink). A row with both kinds is handled file by file. Adding files to an existing book sends no On Import notification. A book whose audio files can't be taken in fails the import with a message, and nothing is added for it.
+
+## Which root folder the books go into
+
+- A book found inside a root folder stays in that root and is adopted in place.
+- **Choose Another Folder** with a folder outside every root offers two choices: **Add as a root folder**, which adds it and then scans it, or **Open in Import Workbench**.
+- In the Import Workbench, the root picker starts on **Automatic (author / series root)**. Each new book goes to its series' root folder, else its author's, else the default. You can pick one root for the whole import instead. When the scan is inside a root, that root is used and there is nothing to pick.
+- Every row shows the root it will land in, and you can change it for a single row. A row that adds files to a book already in your library shows **Stays in …** with that book's root.
+- **Choose Another Folder** is disabled while root folders are loading or if they failed to load.
+- An author with no root folder yet takes the root its first imported book lands in.
 
 ## Copy, move or hardlink
 
@@ -141,7 +155,7 @@ Delete asks first. The dialog lists what goes and says how many folders and how 
 Delete refuses:
 
 - the scanned folder itself, and anything outside the scan
-- a folder that is, or holds, a root folder, the recycle bin or one of ABM's own folders, or that leads into a system folder
+- a folder that is, or holds, a root folder, the recycle bin, a backup folder or one of ABM's own folders, or that leads into a system folder
 - a symlink
 - a folder or file that is, sits inside, or contains a library book's folder or one of its files
 

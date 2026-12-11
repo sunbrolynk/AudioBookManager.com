@@ -3,16 +3,18 @@ title: First-run setup
 description: The setup wizard on a new install, step by step.
 ---
 
-On a new install, the first visit opens a setup wizard instead of the login page. It walks you through everything ABM needs, one step at a time. It only appears while no account exists. Every choice can be changed afterwards in **Settings**.
+On a new install, the first visit opens a setup wizard instead of the login page. It walks you through everything ABM needs, one step at a time. Once your account exists, the wizard keeps your place: if you leave or refresh before you finish, ABM brings you back to the step you were on the next time you open ABM, until you press **Go to Library** on the Finish step. An install that was already set up when you upgrade never opens the wizard. Every choice can be changed afterwards in **Settings**.
 
 A chain of nine links runs across the top. Each link is one step, and the chain tells you where you are:
 
 - **Done**: the step is finished.
 - **Current step**: the step on screen.
 - **Not started**: a step you haven't reached.
-- **Later**: a step you passed without finishing. It stays waiting, and you can finish it from **Settings** whenever you like.
+- **Later**: a step you passed without finishing, with **Skip for now** or by jumping past it. It stays waiting, and you can finish it from **Settings** whenever you like.
 
 **Back** goes to the step before. **Continue** saves the step and moves on. Four steps, Audible, Audiobookshelf, Download client and Indexer, also have **Skip for now**.
+
+Once your account exists, you can select any link in the chain, with the mouse or the keyboard, to go straight to that step. Account and the step you're on can't be selected. Jumping forward marks every unfinished step you pass over as Later, the same as **Skip for now**.
 
 ## 1. Account
 
@@ -27,7 +29,7 @@ These are the same settings as on [Security and sign-in](/en-ca/settings/securit
 
 ## 2. Network
 
-Network is the master switch. Nothing ABM sends leaves your machine until you choose a route here, so the Metadata and Audible steps depend on it. **Continue** stays off until the route is complete. The step can only be skipped if its settings fail to load: it then shows the error with **Retry**, **Back** and **Skip for now**. Until a route is chosen, ABM keeps blocking everything it sends, and the Finish step shows Network as waiting.
+Network is the master switch. Nothing ABM sends leaves your machine until you choose a route here, so the Metadata and Audible steps depend on it. **Continue** stays off until the route is complete. The step offers **Skip for now** only if its settings fail to load: it then shows the error with **Retry**, **Back** and **Skip for now**. You can also jump past it in the chain, and it then shows as Later. Until a route is chosen, ABM keeps blocking everything it sends, and the Finish step shows Network as waiting.
 
 | Choice | What you give ABM |
 |---|---|
@@ -60,7 +62,7 @@ You can **Skip for now** and connect Audible later under **Settings > Audible**.
 
 ## 5. Root folder
 
-A root folder is where ABM keeps your books. Pick the folder your audiobooks live in, or where new ones should go. It should be the same folder your player (Audiobookshelf, for example) reads. You can browse the server's folders, and create a new one in the browser. The first root folder you add becomes the default. This step can't be skipped. You can add more roots later under **Settings > Media Management**.
+A root folder is where ABM keeps your books. Pick the folder your audiobooks live in, or where new ones should go. It should be the same folder your player (Audiobookshelf, for example) reads. You can browse the server's folders, and create a new one in the browser. The folder you pick here becomes the default root folder. If you come back and pick a different folder while the default root folder holds no books, that root folder moves to the new folder in one step. It keeps its Audiobookshelf pairing, tag rules and Import Lists, and you can narrow it to a folder inside it, for example from `/data` to `/data/audiobooks`. If the new folder is refused, nothing changes. Picking a folder that is already a root folder makes it the default. Otherwise the new folder is added beside your other root folders, and none is removed. The step has no **Skip for now**, but you can jump past it in the chain, and it then shows as Later. You can add more roots later under **Settings > Media Management**.
 
 ## 6. Audiobookshelf (optional)
 
@@ -82,6 +84,6 @@ Choose an indexer type or preset, fill it in, then **Test** and **Save**, the sa
 
 ## 9. Finish
 
-A summary lists each step with what was set: your Network route (and the Public IP, if it was checked), the metadata source, the Audible account, the root folder, the Audiobookshelf server address, and the client and indexer you added. Every step you left for later shows as waiting. If ABM can't read a step's state back, for example the list of download clients fails to load, that row shows **Could not check** and a **Retry** button appears. If nothing is waiting, the summary says every link is lit. **Go to Library** closes the wizard.
+A summary lists each step with what was set: your Network route (and the Public IP, if it was checked), the metadata source, the Audible account, the root folder, the Audiobookshelf server address, and the client and indexer you added. Every step you left for later shows as waiting. If ABM can't read a step's state back, for example the list of download clients fails to load, that row shows **Could not check** and a **Retry** button appears. If nothing is waiting, the summary says every link is lit. **Go to Library** marks setup as finished and closes the wizard, so it won't open again. If that can't be saved, an error shows and you stay on Finish.
 
 Anything you skipped is in **Settings** whenever you want it. The next sensible things are a quality profile and your books: see [Quick start](/en-ca/getting-started/quick-start/).

@@ -14,9 +14,10 @@ Each catalogue (New Releases, Coming Soon, Audible Best, Recommended) has its ow
 | Setting | Effect |
 |---|---|
 | Auto Refresh | Refresh catalogues on a schedule |
-| Frequency | Daily, weekly or monthly, with day and time. Day of Month is 1 to 28 |
+| Frequency | Daily, weekly or monthly, with day and time. Day of Month is 1 to 28. Only used while Auto Refresh is on and Use CRON Expression is off |
 | Refresh on Startup | Fill any empty catalogue when ABM starts |
-| Use CRON Expression | Replaces the simple options |
+| Use CRON Expression (advanced) | Run on a cron expression instead of the frequency, day and time. Only used while Auto Refresh is on |
+| CRON Expression (advanced) | Five fields: minute, hour, day of month, month, weekday. `0 3 * * 0` runs on Sundays at 3 AM. Shown while **Use CRON Expression** is on. An expression that can't be read is refused when you save |
 
 ## Scraping
 
