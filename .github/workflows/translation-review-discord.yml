@@ -1,7 +1,9 @@
 name: Translation review Discord post
 
+# pull_request, not pull_request_target: GitHub blocks the latter in public repos.
+# Same-repo PRs still get the secret and the job's token; fork PRs never run the job.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened]
     branches: [main]
 
