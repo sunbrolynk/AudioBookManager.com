@@ -21,6 +21,8 @@ The two modes of **Authentication Required** you will use:
 - **Enabled**: everyone signs in, your LAN included.
 - **Disabled for Local Addresses** (stored as `local_disabled`): a request from a local address skips sign-in. Loopback, the private ranges, link-local and IPv6 unique-local count as local. **Local Networks** adds more and never replaces them.
 
+When a session skips sign-in (**Authentication** set to **None**, **Authentication Required** set to **Disabled**, or a local address under **Disabled for Local Addresses**), the user menu has no **Logout**, since signing out would only let you straight back in.
+
 These settings, and the local-address bypass, decide who gets the web interface. They never open the API. Every API call needs the API key, signed in or not.
 
 On a fresh install, requests are refused until the account is created in the [setup wizard](/en-gb/getting-started/first-run-setup/). Its Account step preselects **Enabled**, so a new install requires sign-in from every address. An existing install keeps its setting.

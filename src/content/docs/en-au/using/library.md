@@ -74,7 +74,7 @@ The edit dialog on a book changes ABM's own settings for it, not its metadata:
 - **Tags**
 - **Write files**: one list of everything the save can write. **Write All** comes first and ticks every item, so one save writes every file Audiobookshelf reads. Then cover.jpg, desc.txt, reader.txt, an OPF, an NFO, metadata.json, **Write audio tags** and **Embed cover**, which writes the cover into the audio files. The OPF and NFO are named after the book's first audio file (for example `Dune.opf`), or after the book when there is no audio. Editing one book, the list names the exact `.opf` and `.nfo` it will write
 
-Changing a book's **Path**, or the **Root Folder** of a selection, asks whether to move the files. **Yes, move files** moves them to the new place. **No, I'll move files myself** only points ABM at the new place, and the old folder doesn't have to exist. Neither is preselected. The new path must still sit inside a root folder.
+Changing a book's **Path**, or the **Root Folder** of a selection, asks whether to move the files. **Yes, move files** moves them to the new place. **No, I'll move files myself** only points ABM at the new place, and the old folder doesn't have to exist. Neither is preselected. A book's new **Path** must sit inside a root folder. The **Root Folder** of a selection must be one of your root folders, not a folder inside one. Moved to another root folder, each book keeps its folder structure under the new root rather than being reorganized.
 
 The same dialog opens for series and authors and applies to each of their books. For an author or series it also has:
 
