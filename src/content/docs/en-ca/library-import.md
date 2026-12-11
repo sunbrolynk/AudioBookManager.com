@@ -44,7 +44,7 @@ Two formats of one book, such as `Book.mp3` and `Book.m4b`, are one row per form
 
 A tag written as `Title: Series, Book 2` is read as the title, the series and its position.
 
-A series position written as a range, such as `1-3`, agrees with any position inside it. Two numbers written any other way, such as `1, 3`, count as no position.
+Positions are compared part by part, so `01`, `1` and `1.0` are the same position, `.5` is `0.5`, and `1.10` is a different position from `1.1`. A series position written as a range, such as `1-3`, agrees with any position inside it. Two numbers written any other way, such as `1, 3`, count as no position.
 
 A title, album, series, series part, artist, album artist, composer or narrator tag longer than 500 characters is ignored.
 
@@ -113,6 +113,9 @@ A lookup never finds a delisted Audible book, with the default Built-in source o
 - When you choose Add, the confirm step first checks which books already sit in a root folder, and the import can't start until that check is done. Those books are listed as renamed in place. Nothing is copied or moved for them, and Copy, Move or Hardlink applies only to the other books. When every book is renamed in place, there is no Copy, Move or Hardlink choice and no root to pick, and on desktop the button reads **Import in Place**. If the check fails, or your root folders can't be read, the confirm step says so and you can still add: any book that already sits in a root folder is renamed in place.
 - A row fails with "Root folders changed since this import was confirmed; add it again" when your root folders change between confirming and the import reaching that row, so the book would land somewhere other than what you confirmed. Nothing is taken from that row. Add it again.
 - Leaving the page saves your pending edits.
+- An import can be stopped from [Tasks](/en-ca/system/tasks/). It finishes the books it is working on, then starts nothing new. The rows it imported drop off the list, and the rows it never reached stay listed with your choices on them. The Notification Center records **Task stopped** with how far the import got. A stopped import also skips filling in the series and author catalogues for the books it did import.
+- An import cut short by a restart keeps the rows it never reached the same way, with your choices on them. On [Tasks](/en-ca/system/tasks/) it shows as failed with "Interrupted by an application restart" and how far it got.
+- A scan that is stopped saves no import session.
 
 ## Where books go
 
@@ -150,7 +153,7 @@ Delete asks first. The dialog lists what goes and says how many folders and how 
 Delete refuses:
 
 - the scanned folder itself, and anything outside the scan
-- a folder that is, or holds, a root folder, the recycle bin or one of ABM's own folders, or that leads into a system folder
+- a folder that is, or holds, a root folder, the recycle bin, a backup folder or one of ABM's own folders, or that leads into a system folder
 - a symlink
 - a folder or file that is, sits inside, or contains a library book's folder or one of its files
 

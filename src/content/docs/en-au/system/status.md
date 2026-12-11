@@ -9,6 +9,8 @@ description: Health checks and a look at what ABM is doing.
 
 Health checks also run every 6 hours in the background. Connect can notify on **On Health Issue** and **On Health Restored**. See [Connect](/en-au/settings/connect/).
 
+A health check area, such as Libex, the root folders or Audiobookshelf, is announced once when it first has a problem, and again when it recovers. A problem that is still there at the next check is not announced again.
+
 A root folder that doesn't answer within 10 seconds shows as "Unresponsive: <path>" instead of hanging the page, and nested root folders are named. A recycle bin that is a root folder, sits inside one or contains one is named too, with the root. See [Recycle Bin](/en-au/settings/media-management/#recycle-bin). A **Reverse Proxy** warning appears when ABM suspects a proxy that sends no forwarding headers. See [Security](/en-au/settings/security/#reverse-proxies). **More Info** at the bottom links the home page, the Discord, the source and the metadata site.
 
 If you know Sonarr: it is the same idea as System > Status plus Health on one page.
@@ -17,4 +19,6 @@ If you know Sonarr: it is the same idea as System > Status plus Health on one pa
 
 - A disabled download client is not treated as unhealthy.
 - An Audible account that needs to sign in again appears here as well as on the Audible settings page.
-- When the Audiobookshelf connection is turned on, a check that finds an Audiobookshelf setting changed behind ABM's back sets it back and shows a warning listing what changed. If that included turning Audiobookshelf's file watcher back on, a second warning says "Restart Audiobookshelf, then save its settings in ABM." It stays until you save the Audiobookshelf settings. If Audiobookshelf took a change but ABM couldn't read its settings back, a warning lists the settings ABM sent. See [Settings ABM keeps in Audiobookshelf](/en-au/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf).
+- An enabled import list that adds books automatically but points at a folder that isn't one of your root folders appears here as an error. See [Import Lists](/en-au/settings/import-lists/#gotchas).
+- When the Audiobookshelf connection is turned on, a check that finds an Audiobookshelf setting changed behind ABM's back sets it back and shows a warning listing what changed. If that included turning Audiobookshelf's file watcher back on, a second warning says "Restart Audiobookshelf, then press Enforce now." It stays until you press **Enforce now** or save the Audiobookshelf settings. If ABM sent a change it couldn't confirm, a warning lists the settings ABM sent. See [Settings ABM keeps in Audiobookshelf](/en-au/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf).
+- While the Audiobookshelf connection is turned on, a warning such as "Audiobookshelf has not picked up 3 files ABM changed. See the Audiobookshelf Sync log for why." counts the files Audiobookshelf refused or didn't pick up after ABM told it about them, including any now sent once a day. The Audiobookshelf Sync task's log gives the reason for each. A file stops counting once Audiobookshelf picks it up or ABM changes that file again. See [Telling Audiobookshelf about changed files](/en-au/settings/audiobookshelf/#telling-audiobookshelf-about-changed-files).

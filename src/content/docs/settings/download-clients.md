@@ -28,7 +28,7 @@ Which fields show depends on the client.
 
 **Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off.
 
-For Blackhole, removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`), and an entry that is, or holds, a root folder, the recycle bin or ABM's own data is never deleted.
+For Blackhole, removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`), and an entry that is, or holds, a root folder, the recycle bin, a backup folder or ABM's own data is never deleted.
 
 Test also checks that ABM can see the folder the client saves to. That is the Directory as you entered it when one is set, otherwise the save path the client reports:
 
@@ -43,8 +43,10 @@ The path goes through your remote path mappings once before ABM looks for it. If
 | Setting | Default | Effect |
 |---|---|---|
 | Enable | on | Import finished downloads automatically |
-| Redownload Failed | on | Blocklist a failed release and search again |
+| Redownload Failed | on | Blocklist a failed release and search again, for a monitored book that isn't downloaded and has no other download in progress |
 | Redownload Failed from Interactive Search | on | Same, for releases you picked by hand |
+
+A replacement search that fails with an error, such as an indexer that does not answer, runs again on the next completed download check.
 
 When a finished download holds the same book more than once, in different formats, ABM imports only the copy the book's quality profile ranks highest. Matching the download to a book measures one copy too, the one the default quality profile ranks highest. Formats the profile ranks the same, or leaves off, go in the order M4B, M4A, MP3, FLAC, OGG, Opus, AAC, WMA. ABM leaves the other copies in the download; they are deleted only if **Also Delete Files** removes the download after import. A single file beside a set of parts counts as a second copy only when their runtimes agree; otherwise they are parts of one book. The cover and other extra files still come along with the copy ABM takes. When the download's folder also holds audio from another book, only extra files named after the imported audio come along.
 

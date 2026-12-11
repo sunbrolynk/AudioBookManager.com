@@ -37,7 +37,7 @@ proxy_set_header Connection "upgrade";
 
 Traefik and Caddy send forwarding headers by default. ABM uses a websocket for live updates, so the proxy must pass upgrade requests.
 
-Pass these paths to ABM as well as `/api`: `/initialize.json`, `/media-cover/`, `/backup/` and `/logfile`. The web app gets its API key from `/initialize.json`, and covers, backups and log downloads are served from the other three.
+Pass these paths to ABM as well as `/api`: `/initialize.json`, `/media-cover/`, `/backup/` and `/logfile`. The web app gets its API key from `/initialize.json`, and covers, Local Storage downloads and log downloads are served from the other three.
 
 Pass the `Sec-WebSocket-Protocol` header through too.
 
