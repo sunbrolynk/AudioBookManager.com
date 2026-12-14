@@ -24,7 +24,7 @@ Eine Datei in das Format zu konvertieren, das sie schon hat, wird verweigert, we
 
 ## Nach einer Konvertierung
 
-ABM aktualisiert die Dateieinträge, die Größe und die Qualität des Buchs, ein konvertiertes Buch zeigt also seine neue Qualität. Ist **Delete Original** an, kommen die alten Dateien in den Konvertierungs-Papierkorb, sofern der aktiviert ist.
+ABM aktualisiert die Dateieinträge, die Größe und die Qualität des Buchs, ein konvertiertes Buch zeigt also seine neue Qualität. Ist **Delete Original** an, kommen die alten Dateien in den Konvertierungs-Papierkorb, sofern der aktiviert ist. Wird das Buch gelöscht, werden auch diese Originale im Papierkorb gelöscht.
 
 Schlägt das Einsortieren des Ergebnisses fehl (etwa weil der Bibliotheksordner voll ist), schlägt der Job fehl, und die fertige Ausgabe bleibt in ihrem Arbeitsordner. Die Fehlermeldung nennt den Ordner. **Retry** startet den Job von vorn und verwirft die aufbewahrte Ausgabe, deshalb fragt es vorher nach. **Clear history** behält Jobs, die noch nicht einsortierte Ausgabe haben.
 

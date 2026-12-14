@@ -24,7 +24,7 @@ Convertir un fichier dans le format qu'il a déjà est refusé, parce que ça é
 
 ## Après une conversion
 
-ABM rafraîchit les fiches des fichiers du livre, sa taille et sa qualité, donc un livre converti affiche sa nouvelle qualité. Si **Delete Original** est activé, les anciens fichiers vont dans la corbeille des conversions quand elle est activée.
+ABM rafraîchit les fiches des fichiers du livre, sa taille et sa qualité, donc un livre converti affiche sa nouvelle qualité. Si **Delete Original** est activé, les anciens fichiers vont dans la corbeille des conversions quand elle est activée. Supprimer le livre supprime aussi ces originaux de la corbeille.
 
 Si le placement du résultat échoue (le dossier de la bibliothèque est plein, par exemple), la tâche échoue et la sortie terminée est gardée dans son dossier de travail. L'erreur donne le nom du dossier. **Retry** relance la tâche depuis le début et jette cette sortie gardée, donc il demande d'abord. **Clear history** garde les tâches qui ont encore une sortie non placée.
 

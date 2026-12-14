@@ -24,7 +24,7 @@ Converter um arquivo para o formato em que ele já está é recusado, porque sob
 
 ## Depois de uma conversão
 
-O ABM atualiza os registros de arquivo, o tamanho e a qualidade do livro, então um livro convertido mostra a qualidade nova. Se **Delete Original** estiver ligado, os arquivos antigos vão para a lixeira de conversões, quando ela está ativada.
+O ABM atualiza os registros de arquivo, o tamanho e a qualidade do livro, então um livro convertido mostra a qualidade nova. Se **Delete Original** estiver ligado, os arquivos antigos vão para a lixeira de conversões, quando ela está ativada. Apagar o livro também apaga esses originais da lixeira.
 
 Se colocar o resultado no lugar falhar (a pasta da biblioteca está cheia, por exemplo), o trabalho falha e a saída pronta fica guardada na pasta de trabalho. O erro diz qual é a pasta. **Retry** começa o trabalho do zero e descarta essa saída guardada, então pergunta antes. **Clear history** mantém os trabalhos que ainda têm saída não colocada.
 

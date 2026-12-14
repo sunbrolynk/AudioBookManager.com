@@ -17,6 +17,10 @@ Library Import scans a folder of audiobooks, matches each folder to metadata, an
 
 Every option is an optional override of a default in Media Management.
 
+In the folder browser you can type or paste a path into the box. It's used when you press Enter, click away from the box or press **Select Folder**. A path that doesn't open keeps the browser open and says why.
+
+A scan of a folder that is, or leads into, a system folder (`/bin`, `/boot`, `/lib`, `/sbin`, `/proc`, `/usr/bin` or anything inside them) is refused and names it the way the arr apps do, such as "Path '/boot/books' is child of system folder /boot". The Manual Import scans refuse the same folders.
+
 An import that finishes with some books failed is recorded in the [Notification Center](/en-au/system/notifications/) as a warning, "Import finished with problems". An import where nothing could be imported is recorded as a failed task. The same applies to a manual import from the Queue.
 
 ## How a match is accepted

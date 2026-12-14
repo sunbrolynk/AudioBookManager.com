@@ -29,7 +29,7 @@ ABM writes `metadata.json`, an `.nfo`, `cover.jpg`, an `.opf`, `desc.txt` and `r
 
 ## Tags written into the audio
 
-ABM can write title, artist, album artist, album, genre, year, comment, narrator and embedded cover art into the audio files themselves, so the data travels with the file. It is off by default. Pick the fields under **Settings > Metadata**. See [Metadata settings](/settings/metadata/).
+ABM can write title, artist, album artist, album, genre, year, comment, narrator and embedded cover art into the audio files themselves, so the data travels with the file. It is on by default. Pick the fields under **Settings > Metadata**. See [Metadata settings](/settings/metadata/).
 
 ## Chapters
 

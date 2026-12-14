@@ -24,7 +24,7 @@ Převod souboru do formátu, ve kterém už je, se odmítne, protože by přepsa
 
 ## Po převodu
 
-ABM obnoví záznamy souborů knihy, velikost a kvalitu, takže převedená kniha ukazuje svou novou kvalitu. Když je zapnuté **Delete Original**, staré soubory jdou do koše převodů, pokud je zapnutý.
+ABM obnoví záznamy souborů knihy, velikost a kvalitu, takže převedená kniha ukazuje svou novou kvalitu. Když je zapnuté **Delete Original**, staré soubory jdou do koše převodů, pokud je zapnutý. Smazání knihy smaže i tyto originály z koše.
 
 Pokud umístění výsledku selže (třeba proto, že je složka knihovny plná), úloha selže a hotový výstup zůstane v pracovní složce. Chyba tu složku pojmenuje. **Retry** spustí úlohu znovu od začátku a ponechaný výstup zahodí, takže se nejdřív zeptá. **Clear history** nechá úlohy, které pořád drží neumístěný výstup.
 
