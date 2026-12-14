@@ -4643,7 +4643,7 @@
           "Manual Import"
         ],
         "summary": "Check Import Conflicts",
-        "description": "Check whether importing `source_paths` would land on existing files in\nthe destination folder. Returns the names the import will give each file,\nthe audio files already at those names, and which of them are the book's own.",
+        "description": "Check whether importing `source_paths` would land on existing files in\nthe destination folder. Returns the names the import will give each file,\nthe audio files already at those names, which of them are the book's own,\nand which of the book's files the import replaces.",
         "operationId": "check_import_conflicts_api_manual_import_check_conflicts_post",
         "requestBody": {
           "content": {
@@ -10925,7 +10925,7 @@
           "Wanted"
         ],
         "summary": "Search All Cutoff Unmet",
-        "description": "Search every cutoff-unmet book as an upgrade sweep. Grabs are picked\nthe same way any auto search picks them; whether a grabbed copy actually\nreplaces what's on disk is gated at import time by `should_replace`.",
+        "description": "Search every cutoff-unmet book as an upgrade sweep. Grabs are picked\nthe same way any auto search picks them, so only a better copy is grabbed.",
         "operationId": "search_all_cutoff_unmet_api_wanted_cutoff_unmet_search_post",
         "responses": {
           "200": {
@@ -13051,7 +13051,7 @@
           "Audible"
         ],
         "summary": "Add And Download Single",
-        "description": "Add a single book to library AND queue for download.\nNon-blocking: if book already exists, skips add and proceeds to download.",
+        "description": "Add a single book to library AND queue for download.\nNon-blocking: if book already exists, skips add and proceeds to download,\nunless its files are already on disk and `replace_existing` is not set.",
         "operationId": "add_and_download_single_api_audible_library_books__asin__add_and_download_post",
         "parameters": [
           {
@@ -29273,6 +29273,11 @@
               }
             ],
             "title": "Account Id"
+          },
+          "replace_existing": {
+            "type": "boolean",
+            "title": "Replace Existing",
+            "default": false
           }
         },
         "type": "object",
@@ -31123,6 +31128,21 @@
             },
             "type": "array",
             "title": "Clashed"
+          },
+          "replaced_files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Replaced Files"
+          },
+          "past_runtime": {
+            "type": "boolean",
+            "title": "Past Runtime"
+          },
+          "whole_copy": {
+            "type": "boolean",
+            "title": "Whole Copy"
           }
         },
         "type": "object",
@@ -31136,7 +31156,10 @@
           "own_conflicts",
           "has_audio_conflicts",
           "destination_filenames",
-          "clashed"
+          "clashed",
+          "replaced_files",
+          "past_runtime",
+          "whole_copy"
         ],
         "title": "ImportConflictsResponse"
       },
@@ -37184,6 +37207,16 @@
               }
             ],
             "title": "Message"
+          },
+          "skipped": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SkippedBook"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -40110,6 +40143,11 @@
               }
             ],
             "title": "Account Id"
+          },
+          "replace_existing": {
+            "type": "boolean",
+            "title": "Replace Existing",
+            "default": false
           }
         },
         "type": "object",
@@ -40136,6 +40174,35 @@
         },
         "type": "object",
         "title": "SingleAddRequest"
+      },
+      "SkippedBook": {
+        "properties": {
+          "asin": {
+            "type": "string",
+            "title": "Asin"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "asin",
+          "reason"
+        ],
+        "title": "SkippedBook"
       },
       "SuccessResponse": {
         "properties": {

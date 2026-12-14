@@ -51,9 +51,15 @@ A book's root is the root folder its folder sits in. The default root folder is 
 
 Partial downloads and executables are never imported. ABM's own `metadata.json` is always handled by ABM.
 
-An import never replaces a file that isn't the book's own. When something already sits at the name a completed download, Manual Import or Library Import would give a file, and it isn't one of that book's files, it is left alone and the import reports the file it skipped. A broken link at that name counts too. An upgrade or a re-download still replaces the book's own copy. Files added to a book in parts take the next free part numbers. An Audible download that would land on such a file fails and says why, and it keeps the book's own copy until the new file is in place.
+An import never replaces a file that isn't the book's own. When something already sits at the name a completed download, Manual Import or Library Import would give a file, and it isn't one of that book's files, it is left alone and the import reports the file it skipped. A broken link at that name counts too. An upgrade or a re-download still replaces the book's own copy. Parts added to a book are numbered after the parts it already has. An Audible download that would land on such a file fails and says why, and it keeps the book's own copy until the new file is in place.
 
-Before a Manual Import, the conflict check shows which names are already taken in the book's folder: the book's own files there are replaced, and anything else is skipped. A Manual Import where every file was refused or failed ends as failed and lists each file with its reason. Adding files to a book already in the library fails when none of them could be added, and the book is left as it was.
+A book holds one copy of its audio. When a completed download, an Audible download, Manual Import or Library Import brings files to a book that already has some, ABM decides whether they are another copy of the book or parts it is missing. Runtimes decide first: files that make up the book's length together with the ones it has are its missing parts, and files that run as long as the book or its copy are another copy. Part numbers decide only what the runtimes leave open. When neither can tell, both sets of files are kept. Another copy, such as a different format or the same book split differently, replaces the one the book has. A part sent again replaces only that part and keeps its name, and added parts are numbered after the parts the book already has.
+
+A replace is all or nothing. The old files are set aside until the new copy is in place and recorded, then go to the recycle bin, or are deleted for good when the recycle bin is off. An import that can't land every file of the new copy, or fails before it is recorded, takes the new files back off and puts the old copy back as it was. Manual Import and Library Import report that as "Kept the current copy". If the recycle bin is on but can't be used, the import stops before placing anything, so the old copy is never left beside the new one.
+
+A completed download, or an Audible download where you didn't choose to replace your copy, replaces the copy you have only when it ranks higher on the book's quality profile, the book is below its cutoff and the profile allows upgrades, as in Sonarr and Radarr. A copy at the same quality, a lower one, or any copy while upgrades are off or once the book has reached its cutoff is turned away as not an upgrade. It places nothing, and an indexer download is left in the client. Manual Import and Library Import replace with the files you pick, and an Audible download where you chose to replace your copy always replaces it. History, the activity log and notifications show a replace as an upgrade only when a completed download replaces the whole copy with one that ranks higher. Any other replace shows as an import.
+
+Before a Manual Import, the conflict check shows which names are already taken in the book's folder: the book's own files there are replaced, and anything else is skipped. It also lists which of the book's files the import replaces, says whether they go to the recycle bin or are deleted, and warns when the book's current files already run its full length, so the new ones would be extra files beside it. A Manual Import where every file was refused or failed ends as failed and lists each file with its reason. Adding files to a book already in the library fails when none of them could be added, and the book is left as it was.
 
 A Manual Import stopped from [Tasks](/en-gb/system/tasks/) brings no extra files along. Set to **Move Files**, it leaves a part-imported book's cover and other extra files in the source folder.
 
@@ -65,7 +71,7 @@ Hardlink is not the same as **Use Hardlinks instead of Copy**. That one is for d
 |---|---|---|
 | Unmonitor Deleted Books | off | A book deleted from disk is unmonitored |
 | Change File Date | None | Changes file dates on import and rescan |
-| Enable Recycle Bin | on | Deleted book files, and the originals a conversion replaces, move to one bin instead of being deleted. Off means both are deleted for good |
+| Enable Recycle Bin | on | Deleted book files, the files an import or download replaces, and the originals a conversion replaces move to one bin instead of being deleted. Off means they are deleted for good |
 | Recycle Bin | empty | Where the bin is. Empty uses `/config/recycle`, with a `media` folder for deleted book files and a `conversions` folder for replaced conversion originals |
 | Recycle Bin Cleanup | 7 (days) | How long items stay, for both folders. 0 disables automatic cleanup |
 | Library Scan Interval | 24 (hours) | Hours between automatic scans. Choices are Disabled, every hour, 6, 12 or 24 hours, or weekly |
@@ -73,6 +79,8 @@ Hardlink is not the same as **Use Hardlinks instead of Copy**. That one is for d
 | Cover Cache Workers | 4 | How many covers are downloaded at once when caching artwork, from 1 to 16 |
 
 A scan or refresh treats file extensions in any case (`Chapter 1.MP3`) and files at any depth (`Disc 1/`, `Disc 2/`) as the book's audio. A book whose folder is an author folder is the exception: a rescan takes only its loose files, never the audio of the books in the folders beneath it. A book is left alone when its files can't be read, or when its tracked files still exist somewhere other than the folder searched: nothing is changed, a single-book refresh says "Some files could not be read; book left untouched.", and a library scan counts the book as skipped. A scan also skips a book whose folder is busy with a file transfer or another scan, with the reason "its folder is busy with a file transfer or another scan". That is routine, especially for a Watch for Changes scan during an import, and the next scan picks the book up.
+
+A scan decides the same way whether untracked files beside a book's tracked ones are parts it is missing, which it tracks, or another copy, which it never tracks. Another copy of the book's tracked files, or an extra file beside files that already run the book's full length, stays on disk untracked and the log warns about it, so you can sort it out with Manual Import. A folder with nothing tracked yet that holds the book twice tracks only the better copy. Scans never delete anything.
 
 A book, author or series refresh, and the book refresh endpoint, also leave a book alone while its files are being imported or scanned. The book is reported as skipped with "A file transfer or scan is in progress; book left untouched." The book refresh endpoint answers `success=false` with that message. In author and series results it counts as a skipped book with error type `import_pending`, not as updated. A scan also leaves a book alone while an import is bringing its files in, and counts it as skipped. An import that finds a scan already reading its book waits for it to finish. Audible downloads land in the library under a temporary name, so a scan never sees a half-copied file.
 
@@ -90,7 +98,7 @@ Picking a new folder, in the folder browser or by typing a path, asks right away
 
 | Setting | Default | Effect |
 |---|---|---|
-| Automatic Upgrade Search | on | Periodically searches for better releases of downloaded books still below their cutoff. A copy replaces yours only when it is a real upgrade. |
+| Automatic Upgrade Search | on | Periodically searches for better releases of downloaded books still below their cutoff. Only a release better than what the book has is grabbed. A delayed release is checked again when its wait ends. |
 | Upgrade Search Interval | 24 (hours) | How often it runs |
 
 ## Permissions (advanced)

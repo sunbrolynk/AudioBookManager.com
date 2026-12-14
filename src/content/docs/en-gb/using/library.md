@@ -30,6 +30,8 @@ A book that has translators also shows them in a card after the narrators, on de
 - **Missing Files**: the book was downloaded, but its files are no longer where ABM expects them.
 - **Unmonitored**: ABM leaves it alone.
 
+A book with files counts as Downloaded, whatever status ABM recorded before. The status filter on the book list goes by the same rule.
+
 Open a book for its detail page: files, metadata, history, the quality ABM measured, and actions such as Refresh & Scan and the edit dialog (see below). See [Sidecar files](/en-gb/using/sidecars/).
 
 The detail page's **Write files** menu can also write one thing at a time. **Write All** comes first and writes every one of them. Then the audio file writes, **Write Audio Tags** and **Embed Cover**, then the book folder's files: **Create OPF**, **Create NFO**, **Create JSON** (`metadata.json`) and **Create .cue** (Libex's chapters as a [cue sheet](/en-gb/using/chapters/#create-cue)). On a phone these are in the Actions sheet under **Write to folder and files**, in the same order: **Write All**, then the two audio file writes, then the book folder's files, each with the file name it writes. A row for the cover, description or narrators only shows when the book has one. **Write All** writes the audio tags and the cover in one pass, so each audio file is rewritten once.
