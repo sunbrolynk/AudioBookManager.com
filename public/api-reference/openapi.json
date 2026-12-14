@@ -17625,17 +17625,39 @@
           "System"
         ],
         "summary": "Get Releases",
-        "description": "Fetch GitHub releases for the Updates page",
+        "description": "GitHub releases for the Updates page, cached; `stale` marks a list GitHub could not refresh, and `stale_reason` says why.",
         "operationId": "get_releases_api_system_releases_get",
+        "parameters": [
+          {
+            "name": "refresh",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Refresh"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "Successful Response",
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
                   "type": "object",
+                  "additionalProperties": true,
                   "title": "Response Get Releases Api System Releases Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
