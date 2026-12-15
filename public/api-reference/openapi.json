@@ -24817,6 +24817,11 @@
             "type": "boolean",
             "title": "Add Exclusion",
             "default": false
+          },
+          "remove_from_abs": {
+            "type": "boolean",
+            "title": "Remove From Abs",
+            "default": false
           }
         },
         "type": "object",
@@ -24824,7 +24829,7 @@
           "author_ids"
         ],
         "title": "BulkDeleteAuthorsRequest",
-        "description": "Delete a non-empty set of authors and their library books, with\noptional file removal and exclusion for those books."
+        "description": "Delete a non-empty set of authors and their library books, with\noptional file removal, exclusion and Audiobookshelf removal for those\nbooks."
       },
       "BulkDeleteBooksRequest": {
         "properties": {
@@ -24846,6 +24851,11 @@
             "type": "boolean",
             "title": "Add Exclusion",
             "default": false
+          },
+          "remove_from_abs": {
+            "type": "boolean",
+            "title": "Remove From Abs",
+            "default": false
           }
         },
         "type": "object",
@@ -24853,7 +24863,7 @@
           "book_ids"
         ],
         "title": "BulkDeleteBooksRequest",
-        "description": "Bulk book deletion with optional file removal and exclusion."
+        "description": "Bulk book deletion with optional file removal, exclusion and\nAudiobookshelf removal."
       },
       "BulkDeleteRequest": {
         "properties": {
@@ -24891,6 +24901,11 @@
             "type": "boolean",
             "title": "Add Exclusion",
             "default": false
+          },
+          "remove_from_abs": {
+            "type": "boolean",
+            "title": "Remove From Abs",
+            "default": false
           }
         },
         "type": "object",
@@ -24898,7 +24913,7 @@
           "series_ids"
         ],
         "title": "BulkDeleteSeriesRequest",
-        "description": "Delete a non-empty set of series and their library books, with\noptional file removal and exclusion for those books."
+        "description": "Delete a non-empty set of series and their library books, with\noptional file removal, exclusion and Audiobookshelf removal for those\nbooks."
       },
       "BulkDownloadRequest": {
         "properties": {
