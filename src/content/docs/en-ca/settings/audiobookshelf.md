@@ -77,7 +77,7 @@ The key is stored encrypted and is never shown again. Leave it blank when you sa
 **The account.** The API key belongs to an ABS user, and ABM checks that user.
 
 - **Error until fixed:** the user must be an admin or root user, and must have the Update permission, access to all libraries, access to all tags and access to explicit content.
-- **Warning, still saved:** Upload is off (ABM cannot own covers), or Delete is off (a book you delete in ABM stays in ABS until you turn it on).
+- **Warning, still saved:** Upload is off (ABM cannot own covers), or Delete is off. ABM warns about Delete, but it doesn't remove books from Audiobookshelf. See [Deleting books](#deleting-books).
 
 ## Settings ABM keeps in Audiobookshelf
 
@@ -190,6 +190,11 @@ While the connection is turned on, the Status section also shows what the last [
 - **Settings set back:** a setting had been changed in Audiobookshelf, and ABM set it back.
 - **Settings not confirmed:** ABM sent a change but couldn't read the settings back to confirm it.
 
-## What ABM removes
+## Deleting books
 
-ABM only ever removes the item record from ABS. It never hard-deletes files.
+ABM doesn't remove books from Audiobookshelf and never deletes files through it. What happens there when you [delete a book](/en-ca/using/library/#selection) in ABM depends on **Delete Book Folder**:
+
+- **On:** the files go to the [recycle bin](/en-ca/settings/media-management/#recycle-bin), or are deleted for good when recycling is off. ABM [tells Audiobookshelf](#telling-audiobookshelf-about-changed-files) the files are gone, and once the book's folder is gone, Audiobookshelf marks the book missing. It stays in Audiobookshelf, missing, with every listener's progress, until you remove it there.
+- **Off:** ABM forgets the book and leaves its files alone. The book and its listening progress stay in Audiobookshelf as they were.
+
+When you remove a book in Audiobookshelf, on its own or with the library's items with issues, Audiobookshelf deletes every listener's progress for it. That happens even when ABM put the files in its recycle bin, so restoring them from the bin doesn't bring the progress back.
