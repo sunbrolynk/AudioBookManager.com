@@ -3,7 +3,7 @@ title: Audible
 description: Connect Audible accounts, sync, and mirror your library.
 ---
 
-ABM connects to one or more Audible accounts and keeps a copy of each account's library on the **Audible Library** page. Anything you own can be downloaded, decrypted to M4B and imported like any other book. With mirroring on, each sync also adds the books you're missing to ABM and downloads them.
+ABM connects to one or more Audible accounts and keeps a copy of each account's library on the **Audible Library** page. Anything you own can be downloaded, decrypted to M4B when it has DRM, and imported like any other book. With mirroring on, each sync also adds the books you're missing to ABM and downloads them.
 
 ## Accounts
 
@@ -18,7 +18,7 @@ Add an account under **Settings > Audible**. You can connect more than one. Each
 
 ABM checks the pasted address strictly. It must be https, on the exact sign-in host, with no port and no username or password in it. Something like `https://www.amazon.com:443/...` is refused as an invalid redirect URL. Copy the address exactly as the browser shows it.
 
-Accounts added before the newer sign-in still use an old device registration, and Audible refuses download licences to those as throttled. Waiting doesn't fix it. Such an account shows a warning with the reason on **Settings > Audible**, and downloads and the mirror skip it until you sign in to it again. Books Audible serves without DRM are downloaded as they are, without decryption and without chapter or cover embedding.
+Accounts added before the newer sign-in still use an old device registration, and Audible refuses download licences to those as throttled. Waiting doesn't fix it. Such an account shows a warning with the reason on **Settings > Audible**, and downloads and the mirror skip it until you sign in to it again. Books Audible serves without DRM skip decryption and keep their own format, but get the same chapters and cover as a decrypted download. Chapters come from Libex and replace the ones in Audible's file; when Libex has none, the file keeps its own. If embedding into a DRM-free file fails, ABM keeps the file as downloaded and the download log says so.
 
 Every account on **Settings > Audible** can sign in again at any time, not only when its sign-in stops working. Signing in again registers the account afresh and takes the new credentials. It keeps the account's Audible library, its downloaded and imported books, and their links to your ABM library, so you never need to delete an account and add it back. If a sign-in stops working, the account says it needs to sign in again, in Settings and on the health page. Do not delete the account to fix this: deleting it removes its Audible library from ABM (a later sync rebuilds it once the account is added back) and removes its device from Audible.
 
