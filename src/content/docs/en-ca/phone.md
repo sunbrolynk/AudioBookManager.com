@@ -43,7 +43,9 @@ In selection mode, tapping a row selects it. The selection bar replaces the bott
 
 ## Book, series and author pages
 
-A book page has Search, Interactive, Import (Convert once it has files) and Refresh at the top, with Edit and an Actions sheet next to them, and Overview, Files, Chapters and History tabs below. On a series page, tapping a book you don't own opens its actions.
+A book page has Search, Interactive, Import (Convert once it has files) and Refresh at the top, with Edit and an Actions sheet next to them, and Overview, Files, Chapters and History tabs below. The Overview tab lists the authors, narrators and, when the book has them, translators. On a series page, tapping a book you don't own opens its actions.
+
+Swiping left across the top of a book page, from the cover down to its buttons, opens the next book, and swiping right opens the previous one, in the same order as the [arrows on the desktop page](/en-ca/using/library/#books). The Actions sheet lists the same two books first, under **Other books**. A swipe that starts at the very left edge of the screen is left to the browser's back gesture.
 
 ![A book's page on a phone](../../../assets/docs/phone-book.jpg)
 
