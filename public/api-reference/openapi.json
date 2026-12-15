@@ -12359,7 +12359,7 @@
           "Audible"
         ],
         "summary": "Delete Account",
-        "description": "Delete an Audible account and all its associated library books.",
+        "description": "Delete an Audible account, its credentials and its synced Audible library\ntitles. Books in the ABM library and their files stay.",
         "operationId": "delete_account_api_audible_accounts__account_id__delete",
         "parameters": [
           {
@@ -12378,9 +12378,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Delete Account Api Audible Accounts  Account Id  Delete"
+                  "$ref": "#/components/schemas/DeleteAccountResponse"
                 }
               }
             }
@@ -28826,6 +28824,34 @@
         "type": "object",
         "title": "DelayProfileUpdate",
         "description": "Fields to update on a delay profile."
+      },
+      "DeleteAccountResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "books_removed": {
+            "type": "integer",
+            "title": "Books Removed"
+          },
+          "device_removed": {
+            "type": "boolean",
+            "title": "Device Removed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "message",
+          "books_removed",
+          "device_removed"
+        ],
+        "title": "DeleteAccountResponse"
       },
       "DeletedAll": {
         "properties": {
