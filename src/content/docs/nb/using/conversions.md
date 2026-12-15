@@ -24,7 +24,7 @@ Resultatet skrives til en privat arbeidsmappe og legges i biblioteket først nå
 
 ## Etter en konvertering
 
-ABM oppdaterer filoppføringene, størrelsen og kvaliteten til boka, så en konvertert bok viser den nye kvaliteten. Er **Delete Original** på, havner de gamle filene i papirkurven for konverteringer når den er slått på.
+ABM oppdaterer filoppføringene, størrelsen og kvaliteten til boka, så en konvertert bok viser den nye kvaliteten. Er **Delete Original** på, havner de gamle filene i papirkurven for konverteringer når den er slått på. Sletter du boka, slettes også disse originalene i papirkurven.
 
 Hvis det feiler å legge resultatet på plass (bibliotekmappen er full, for eksempel), feiler jobben, og det ferdige resultatet blir liggende i arbeidsmappen. Feilmeldingen oppgir mappen. **Retry** starter jobben på nytt og kaster det lagrede resultatet, så den spør først. **Clear history** beholder jobber som fortsatt har resultat som ikke er lagt på plass.
 

@@ -24,7 +24,7 @@ Tiedoston muuntaminen muotoon, jossa se jo on, hylätään, koska se kirjoittais
 
 ## Muunnoksen jälkeen
 
-ABM päivittää kirjan tiedostotietueet, koon ja laadun, joten muunnettu kirja näyttää uuden laatunsa. Jos **Delete Original** on päällä, vanhat tiedostot menevät muunnosten roskakoriin, jos se on käytössä.
+ABM päivittää kirjan tiedostotietueet, koon ja laadun, joten muunnettu kirja näyttää uuden laatunsa. Jos **Delete Original** on päällä, vanhat tiedostot menevät muunnosten roskakoriin, jos se on käytössä. Kirjan poistaminen poistaa myös nämä alkuperäiset tiedostot roskakorista.
 
 Jos tuloksen siirto epäonnistuu (vaikkapa kirjastokansio on täynnä), työ epäonnistuu ja valmis tulos säilytetään työkansiossaan. Virhe nimeää kansion. **Retry** aloittaa työn alusta ja hylkää säilytetyn tuloksen, joten se kysyy ensin. **Clear history** säilyttää työt, joilla on vielä siirtämätöntä tulosta.
 

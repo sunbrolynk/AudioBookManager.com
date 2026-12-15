@@ -9,10 +9,10 @@ Audiobookshelf (ABS) is the server you listen from. Connect ABM to it under **Se
 
 Until a connection is saved with **Enable** on, this section notes that saving resets each paired library's metadata order, so Audiobookshelf re-reads every book on its next scan.
 
-- **Enable:** lets ABM use the server. When you save with this on, ABM checks the server first and refuses to save if an error-level check fails. Once the save goes through, ABM sets the [Audiobookshelf settings it relies on](#settings-abm-keeps-in-audiobookshelf). A connection saved with this off is not checked, and its settings are left alone.
+- **Enable:** lets ABM use the server. When you save with this on, ABM checks the server first and refuses to save if an error-level check fails. Once the save goes through, ABM sets the [Audiobookshelf settings it relies on](#settings-abm-keeps-in-audiobookshelf). A connection saved with this off is not checked against the server, and its settings are left alone.
 - **Server address:** where your ABS server answers, for example `http://192.168.1.20:13378`. When ABS runs on the same machine as ABM, use that machine's LAN address, or the container name or IP when both run in Docker.
 - **API key:** an API key from an admin user in ABS.
-- **Verify TLS certificate:** on by default. If your server uses a certificate from your own authority, give the path to its CA bundle in **CA bundle path** instead of turning verification off. Leave the path blank to use the system's certificates.
+- **Verify TLS certificate:** on by default. If your server uses a certificate from your own authority, give the path to its CA bundle in **CA bundle path** instead of turning verification off. Leave the path blank to use the system's certificates. While Verify TLS is on, **Save** and **Test** check the path first, even with **Enable** off: a path that isn't the absolute path of a PEM certificate file ABM can read is refused with "The CA bundle must be the absolute path of a PEM certificate file ABM can read."
 - **Test:** runs the checks against what is on screen without saving anything. It changes nothing in Audiobookshelf. Its results are recorded in the [Notification Center](/en-ca/system/notifications/). An address or key the server refuses shows its reason beside **Test**.
 - **Disconnect:** asks you to confirm, then removes the saved address, the key and every root folder pairing.
 
@@ -64,7 +64,7 @@ To check a pairing, ABM sends each sampled book's ASIN and title to your Audiobo
 
 ## How ABM reaches ABS
 
-ABM always connects to ABS directly. It never goes through the VPN or proxy you chose on [Network](/en-ca/settings/network/). The address is checked before it is saved, and an unsafe one is refused. An address that points back at the machine ABM runs on, a link-local address and a cloud metadata address are refused, and so is a name that resolves to one. Your own LAN addresses are fine, which is why a same-host ABS needs the host's LAN address or its container name or IP.
+ABM always connects to ABS directly. It never goes through the VPN or proxy you chose on [Network](/en-ca/settings/network/). The address is checked before it is saved, and an unsafe one is refused. So is a host with a character no host name can have, such as `;`, `,` or `=`, with "Hostname is not a valid domain name". Letters, digits, dots, dashes and underscores are fine, so a Docker container name works. An address that points back at the machine ABM runs on, a link-local address and a cloud metadata address are refused, and so is a name that resolves to one. Your own LAN addresses are fine, which is why a same-host ABS needs the host's LAN address or its container name or IP.
 
 ## The API key
 
@@ -159,6 +159,8 @@ Each file Audiobookshelf hasn't picked up gets a reason in the Audiobookshelf Sy
 One run gets 10 minutes and sends up to 500 files. Whatever it doesn't reach waits for the next run. A run also ends early, leaving the rest waiting, when Audiobookshelf can't be reached, when the connection is changed while it runs, or when you stop it from [System > Tasks](/en-ca/system/tasks/).
 
 While the connection is on, [System > Status](/en-ca/system/status/) shows a warning such as "Audiobookshelf has not picked up 3 files ABM changed. See the Audiobookshelf Sync log for why." It counts every file Audiobookshelf refused or didn't pick up, including one now sent once a day. A file stays counted while ABM sends it again, until Audiobookshelf picks it up or ABM changes that file again.
+
+A run started by saving this page always leaves an entry in the [Activity Log](/en-ca/system/activity-log/). Any other run leaves one only when it sent a file for the first time, Audiobookshelf picked a file up, the run failed or you stopped it. A failure that repeats the one before leaves none. The entry counts the files sent, picked up and not picked up. A run that only sends again files Audiobookshelf still hasn't picked up leaves no entry, and the System Status warning covers those files.
 
 ## Status
 
