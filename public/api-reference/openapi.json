@@ -831,7 +831,7 @@
           "Books"
         ],
         "summary": "Preview Delete Books",
-        "description": "The files a delete of these books with files would also sweep that ABM doesn't keep as theirs,\nany folder cover included, each under the first book whose folder holds it.",
+        "description": "The files a delete of these books with files would also sweep that ABM doesn't keep as theirs,\nany folder cover included, each under the first book whose folder holds it. A large selection is\nchecked by a background task instead: poll /api/tasks/{task_id}, whose result's `details.books` is the list.",
         "operationId": "preview_delete_books_api_books_delete_preview_post",
         "requestBody": {
           "content": {
@@ -24259,19 +24259,34 @@
       "BooksDeletePreviewResponse": {
         "properties": {
           "books": {
-            "items": {
-              "$ref": "#/components/schemas/BookDeletePreview"
-            },
-            "type": "array",
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BookDeletePreview"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Books"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
           }
         },
         "type": "object",
-        "required": [
-          "books"
-        ],
         "title": "BooksDeletePreviewResponse",
-        "description": "One entry per requested book that exists, in request order."
+        "description": "`books`: one entry per requested book that exists, in request order. A large selection gets\n`task_id` instead, a background task whose result's `details.books` is that list."
       },
       "BulkAddAndDownloadRequest": {
         "properties": {
