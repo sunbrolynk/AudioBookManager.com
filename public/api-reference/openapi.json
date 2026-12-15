@@ -10314,6 +10314,48 @@
         }
       }
     },
+    "/api/queue/manual-import/check": {
+      "post": {
+        "tags": [
+          "Queue"
+        ],
+        "summary": "Manual Import Check",
+        "description": "Which of the chosen book's files importing the download would replace,\njudged as the import judges it, so a Keep or Replace question is asked only\nwhen the answer matters. A download that only adds parts replaces nothing.",
+        "operationId": "manual_import_check_api_queue_manual_import_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManualImportCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManualImportCheckResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/queue/manual-import": {
       "post": {
         "tags": [
@@ -31143,6 +31185,13 @@
           "whole_copy": {
             "type": "boolean",
             "title": "Whole Copy"
+          },
+          "replacing_files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Replacing Files"
           }
         },
         "type": "object",
@@ -31159,7 +31208,8 @@
           "clashed",
           "replaced_files",
           "past_runtime",
-          "whole_copy"
+          "whole_copy",
+          "replacing_files"
         ],
         "title": "ImportConflictsResponse"
       },
@@ -34141,6 +34191,50 @@
         ],
         "title": "LoginStartResponse"
       },
+      "ManualImportCheckRequest": {
+        "properties": {
+          "download_client_id": {
+            "type": "integer",
+            "title": "Download Client Id"
+          },
+          "client_download_id": {
+            "type": "string",
+            "title": "Client Download Id"
+          },
+          "book_id": {
+            "type": "integer",
+            "title": "Book Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "download_client_id",
+          "client_download_id",
+          "book_id"
+        ],
+        "title": "ManualImportCheckRequest"
+      },
+      "ManualImportCheckResponse": {
+        "properties": {
+          "replaced_files": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Replaced Files"
+          },
+          "past_runtime": {
+            "type": "boolean",
+            "title": "Past Runtime"
+          }
+        },
+        "type": "object",
+        "required": [
+          "replaced_files",
+          "past_runtime"
+        ],
+        "title": "ManualImportCheckResponse"
+      },
       "ManualImportFileRow": {
         "properties": {
           "source_path": {
@@ -34230,6 +34324,11 @@
             "const": "user",
             "title": "Source Type",
             "default": "user"
+          },
+          "replace_existing": {
+            "type": "boolean",
+            "title": "Replace Existing",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -34252,6 +34351,11 @@
           "book_id": {
             "type": "integer",
             "title": "Book Id"
+          },
+          "replace_existing": {
+            "type": "boolean",
+            "title": "Replace Existing",
+            "default": false
           }
         },
         "type": "object",

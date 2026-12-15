@@ -9,6 +9,8 @@ What your download clients are working on. Row actions include **Grab now**, **I
 
 **Check for Imports** in the toolbar checks every completed download for something to import, or only the selected rows when some are selected. A row's **Import Now** imports just that row, and the result says how many of the ones you picked were not ready. Import, retry, grab and remove results are recorded in the [Notification Center](/en-gb/system/notifications/), a failure with the server's reason. A failed grab lists each download client it tried and why it failed. The button stays busy until the import it started has finished. In the manual import window, a failed scan, stage or import is recorded there too.
 
+When the download would replace any of the book's files, **Manual Import** asks whether to keep your copy or replace it, and lists the files that would be replaced. **Replace my copy** imports it even when the quality profile ranks it lower. **Keep my copy** leaves the download in the client and says why. A download that only adds parts the book is missing imports without asking. See [Media Management](/settings/media-management/#importing).
+
 While a library scan is reading a book, **Manual Import** to that book is refused because it is being scanned. Try again in a moment. **Check for Imports** and the automatic import leave that download for the next pass and don't count it as a failure.
 
 If a library scan is reading that book at the moment, **Manual Import** is refused with HTTP 409 instead of failing. Try again once the scan moves on.
