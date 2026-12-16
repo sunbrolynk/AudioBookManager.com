@@ -36,6 +36,8 @@ If placing the result fails (the library folder is full, say), the job fails and
 
 A conversion that finishes while a library scan is reading that book waits for the scan to move on. If the scan holds the book for more than 10 minutes, the job fails with "Book N is being scanned; gave up waiting…". Nothing in the library changes and the original files stay as they were. The finished output is kept in the job's work folder and the error names the path. Retry the job afterwards.
 
+While a conversion places its output, and again while it removes the originals and updates the book's file records, it locks the book's files, so a rename, delete, tag write or import of the same files waits for it. The files aren't locked while FFmpeg runs, so a long conversion doesn't hold up a rename. If another task keeps the files for more than 10 minutes, the job fails with "Another task kept writing the files of '…' past the wait". When that happens before placing, nothing is placed, the finished output is kept in the job's work folder and the error names the folder. When it happens at the end, the converted output is already in the library, the original files and the book's records are left as they were, and the error names where the converted output is.
+
 ## Restart, cancel and duplicates
 
 A book never has two conversions running at once. If a book already has one queued, running or paused, a new conversion for it waits its turn instead of being refused, and runs on the files the earlier one produces. The queue shows "Waiting for the earlier conversion of this book" on it. The preview shows each book as it will be once the queued conversions finish, with a note like "After the queued convert to MP3".
