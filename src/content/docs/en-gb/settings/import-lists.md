@@ -43,7 +43,7 @@ ABM looks each item up in the metadata source. A book is added only when the mat
 | RSS Sync Interval | 12 (hours) | How often lists sync. 0 turns syncing off |
 | Clean Library Level | Disabled | What happens to a book when it leaves the list |
 
-Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, Remove Audiobook and Keep Files, Remove Audiobook and Delete Files. The last one deletes files. Pick it only if you mean it.
+Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, Remove Audiobook and Keep Files, Remove Audiobook and Delete Files. The last one deletes files. Pick it only if you mean it. Files it can't remove are named in an [Activity Log](/en-gb/system/activity-log/#files-a-delete-left-on-disk) entry.
 
 ## Exclusions
 
