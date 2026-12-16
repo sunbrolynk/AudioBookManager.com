@@ -20,7 +20,7 @@ Wanted (Missing, Cutoff Unmet), Activity (Queue, History, Blocklist), Calendar w
 | One download folder | Same, plus Library Import for existing collections |
 | No media conversion | A conversion queue: convert, merge, split, chapters |
 | Naming formats | ABM chooses folder names. Rename Files is on lists |
-| Import lists of many kinds | MAM and RSS |
+| Import lists of many kinds | RSS |
 
 ## Not in ABM
 
