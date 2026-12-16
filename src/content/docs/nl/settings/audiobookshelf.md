@@ -24,7 +24,7 @@ De sleutel wordt versleuteld opgeslagen en nooit meer getoond. Laat het veld lee
 
 ## Wat er wordt gecontroleerd
 
-**Versie.** ABM heeft ABS 2.37.0 of nieuwer nodig en is getest op 2.37.2. Een oudere server, of een die geen versie meldt die ABM begrijpt, faalt met een fout. Een nieuwere geeft een waarschuwing, omdat ABM er niet op is getest.
+**Versie.** ABM werkt met ABS 2.26.0 of nieuwer, de eerste versie met API-sleutels. Een oudere server, terug tot 2.6.0, werkt met een oud gebruikerstoken: die geeft een waarschuwing, en je kunt hem nog steeds testen en opslaan. Een server die geen versie meldt die ABM begrijpt, faalt met een fout.
 
 **Het account.** De API-sleutel hoort bij een ABS-gebruiker, en ABM controleert die gebruiker.
 
