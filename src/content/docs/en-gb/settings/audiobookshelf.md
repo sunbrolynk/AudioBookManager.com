@@ -146,13 +146,14 @@ This runs as **Audiobookshelf Sync** on [System > Tasks](/en-gb/system/tasks/). 
 - when ABM starts;
 - every hour, while **Enable** is on and at least one root folder is paired;
 - when a file ABM sent is due its next quick send;
-- when you save this page.
+- when you save this page;
+- after [Take over](#take-over), and after a link check links an item to a different book once you have taken over.
 
-Each of these queues a run only while **Enable** is on and a file is waiting, and only one runs at a time. There is no Run Now.
+Each of these queues a run only while **Enable** is on and a file is waiting or a book is due its [details](#take-over), and only one runs at a time. There is no Run Now.
 
 Every run sets up the next quick send for the soonest file due one, so a file doesn't wait for the hourly run between its first six sends. That send is never sooner than a minute after the run ends. A file on its once-a-day send waits for the hourly run. If Audiobookshelf can't be reached, or the connection is turned off or its API key can't be read, the quick send is dropped and the hourly run picks the files up once Audiobookshelf is back.
 
-A file Audiobookshelf refuses or doesn't pick up is sent again by a later run, once a wait that starts at two minutes and doubles after each send has passed. After six sends it is sent once a day, until Audiobookshelf picks it up. If ABM changes the file again, its count starts over. A file in a root folder that is no longer paired is dropped. A library scan Audiobookshelf refuses doesn't end the run: that library's files wait for the next one. A run in which Audiobookshelf refused a file or a library scan shows as **Failed** on [System > Tasks](/en-gb/system/tasks/), with each refusal listed.
+A file Audiobookshelf refuses or doesn't pick up is sent again by a later run, once a wait that starts at two minutes and doubles after each send has passed. After six sends it is sent once a day, until Audiobookshelf picks it up. If ABM changes the file again, its count starts over. A file in a root folder that is no longer paired is dropped. A library scan Audiobookshelf refuses doesn't end the run: that library's files wait for the next one. A run in which Audiobookshelf refused a file, a library scan or a book's details shows as **Failed** on [System > Tasks](/en-gb/system/tasks/), with each refusal listed.
 
 Each file Audiobookshelf hasn't picked up gets a reason in the Audiobookshelf Sync task's log, such as no item for its folder, no entry for the file, an entry whose inode, modified time or size doesn't match the file on disk, an item that isn't the one ABM expected, a file list ABM couldn't read, or Audiobookshelf refusing the send, the library scan or the read-back, with the status or error it answered. Up to the fifth send the reason is logged as info. From the sixth send on, it is a warning, once a day. When a run checked more than one file in a library, Audiobookshelf picked up none of them, and they all failed for the same reason, a further warning says so, with the Audiobookshelf version. That usually means the problem is in Audiobookshelf or in how ABM reaches it, not in the files. See [Logs](/en-gb/system/logs/).
 
@@ -160,7 +161,29 @@ One run gets 10 minutes and sends up to 500 files. Whatever it doesn't reach wai
 
 While the connection is on, [System > Status](/en-gb/system/status/) shows a warning such as "Audiobookshelf has not picked up 3 files ABM changed. See the Audiobookshelf Sync log for why." It counts every file Audiobookshelf refused or didn't pick up, including one now sent once a day. A file stays counted while ABM sends it again, until Audiobookshelf picks it up or ABM changes that file again.
 
-A run started by saving this page always leaves an entry in the [Activity Log](/en-gb/system/activity-log/). Any other run leaves one only when it sent a file for the first time, Audiobookshelf picked a file up, the run failed or you stopped it. A failure that repeats the one before leaves none. The entry counts the files sent, picked up and not picked up. A run that only sends again files Audiobookshelf still hasn't picked up leaves no entry, and the System Status warning covers those files.
+A run started by saving this page always leaves an entry in the [Activity Log](/en-gb/system/activity-log/). Any other run leaves one only when it sent a file for the first time, Audiobookshelf picked a file up, it pushed a book's details, the run failed or you stopped it. A failure that repeats the one before leaves none. The entry counts the files sent, picked up and not picked up, and after Take over the books pushed, the books still waiting on a file and the books Audiobookshelf refused. A run that only sends again files Audiobookshelf still hasn't picked up leaves no entry, and the System Status warning covers those files.
+
+## Take over
+
+Until you take over, ABM tells Audiobookshelf about its files and links books to items, but never sends an item its details. Take over is the one-time switch that makes ABM's details win.
+
+**Take over** is in the Status section while the connection is on and you haven't taken over yet. It shows how many linked books will take ABM's details, for example "12 books will take ABM's details". To count them, ABM reads every paired library and compares each linked book with what Audiobookshelf lists for it. Names and genres in a different order or case don't count as a difference. If a library can't be read in full, neither the count nor the button is shown. Instead the section says the count could not be loaded because "Audiobookshelf could not be read in full, so the count is not known", with a Retry. The count refreshes when a link check finishes.
+
+Press **Take over** and confirm. ABM's details then replace the ones in Audiobookshelf for every linked book, and from then on ABM's details always win. The row goes away once it is done, the result is recorded in the [Notification Center](/en-gb/system/notifications/), and the [Activity Log](/en-gb/system/activity-log/) gets an entry saying ABM took over Audiobookshelf. There is no undo.
+
+Take over queues an [Audiobookshelf Sync](#telling-audiobookshelf-about-changed-files) that pushes ABM's details to every linked book, not only the ones counted. These are the details ABM sends:
+
+- title and subtitle;
+- authors and narrators;
+- series, with each book's number;
+- genres;
+- published year, publisher and description;
+- language and ASIN;
+- explicit and abridged, when ABM knows them. When it doesn't, Audiobookshelf keeps its own value.
+
+A detail ABM has no value for is sent empty, so it clears what Audiobookshelf held. Tags, translators, the published date and the cover are never sent, so tags you set in Audiobookshelf stay.
+
+After Take over, a book's details are pushed again when Audiobookshelf picks up a new `metadata.json` for it whose details differ from the last push, and when a link check links an item to a different book. A book is skipped while a file in its folder is still waiting for Audiobookshelf to pick it up, and pushed once it has been. Each run pushes up to 500 books. When books are left over, because of that limit or because the run ran out of time, another run is queued straight away if this one pushed a book or sent a file. Otherwise the hourly run picks them up. A book Audiobookshelf refuses is logged as a warning in the Audiobookshelf Sync task's log, fails the run, and is pushed again by a later run, after every other book due.
 
 ## Status
 
@@ -182,6 +205,8 @@ While the connection is turned on, the Status section also shows what the last [
   - **Items Audiobookshelf marks as missing**, with their book when they are linked to one, or "Not linked to a book".
 
 [System > Status](/en-gb/system/status/) also has an Audiobookshelf row when a connection is turned on. It is refreshed when you save, when you press **Enforce now**, and by the periodic health check, which runs every 6 hours and also sets back any [settings ABM keeps](#settings-abm-keeps-in-audiobookshelf), so it is not a live probe each time you open the page. A connection that is turned off stays quiet there, even if its saved key cannot be read. With the connection turned on, a saved key that ABM can no longer read shows as an error until you enter it again, and a connection that has not been checked yet shows as a warning.
+
+Once the connection is on and you haven't taken over yet, the Status section also has [**Take over**](#take-over).
 
 ### Enforce now
 
