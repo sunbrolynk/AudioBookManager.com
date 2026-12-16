@@ -72,7 +72,7 @@ The key is stored encrypted and is never shown again. Leave it blank when you sa
 
 ## What gets checked
 
-**Version.** ABM needs ABS 2.37.0 or newer and is tested on 2.37.2. A server that is older, or that does not report a version ABM understands, fails with an error. A newer one gets a warning, because ABM has not been tested on it.
+**Version.** ABM works with ABS 2.26.0 or newer, the first version with API keys. An older server, back to 2.6.0, works with a legacy user token: it gets a warning, and you can still test and save it. A server that doesn't report a version ABM understands fails with an error.
 
 **The account.** The API key belongs to an ABS user, and ABM checks that user.
 
@@ -94,9 +94,9 @@ ABM writes your books' files, covers and metadata itself, so it needs Audiobooks
 | Each paired library | Disable the folder watcher (`disableWatcher`) | Off, so the watcher runs |
 | Each paired library | Metadata order (`metadataPrecedence`) | Audiobookshelf's default order |
 
-Settings that already match are left as they are, and so is everything else in Audiobookshelf. This only happens when the version and account checks pass. If one of them fails, ABM doesn't touch the settings.
+Settings that already match are left as they are, and so is everything else in Audiobookshelf. This only happens when no check fails with an error. If one does, ABM doesn't touch the settings. An older server that only gets the version warning has its settings held like any other.
 
-Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as an error that names it. If Audiobookshelf stops answering partway through, the check shows that error, along with any warnings for what ABM had already changed. Each run, whether from a save, **Enforce now** or the automatic check, gets 60 seconds. Once that has passed, ABM stops before the server settings or the next paired library, or partway through one while an answer from Audiobookshelf is still arriving. A request that is still connecting or waiting for its first reply ends on its own timeout instead. What ABM already changed and confirmed is kept and reported, settings it sent but couldn't read back show the **Settings not confirmed** warning, and the check ends with the error "The server did not answer in time". If ABM sent a change but couldn't confirm it, because Audiobookshelf didn't answer the change or the read-back, a warning lists the settings ABM sent, with their old and new values, and the Activity Log gets a warning entry for them, so check those settings in Audiobookshelf.
+Audiobookshelf can accept a change without applying it, so ABM reads every setting back after changing it. A setting that still isn't what ABM set shows as a warning that names it. If Audiobookshelf stops answering partway through, the check shows an error, along with any warnings for what ABM had already changed. Each run, whether from a save, **Enforce now** or the automatic check, gets 60 seconds. Once that has passed, ABM stops before the server settings or the next paired library, or partway through one while an answer from Audiobookshelf is still arriving. A request that is still connecting or waiting for its first reply ends on its own timeout instead. What ABM already changed and confirmed is kept and reported, settings it sent but couldn't read back show the **Settings not confirmed** warning, and the check ends with the error "The server did not answer in time". If ABM sent a change but couldn't confirm it, because Audiobookshelf didn't answer the change or the read-back, a warning lists the settings ABM sent, with their old and new values, and the Activity Log gets a warning entry for them, so check those settings in Audiobookshelf.
 
 Every change goes to the [Activity Log](/en-ca/system/activity-log/) with its old and new value. Changes made when you save are logged as information. A change that **Enforce now** or the automatic check has to make means a setting was changed in Audiobookshelf after ABM set it, so it is logged as a warning and also shows as a warning on [System > Status](/en-ca/system/status/), listing what ABM set back. That warning goes away at the next check that finds nothing to change.
 
@@ -121,7 +121,7 @@ The link check runs:
 - when ABM starts;
 - when you press Run Now on **Audiobookshelf Reconcile** under [System > Tasks](/en-ca/system/tasks/).
 
-It only runs while **Enable** is on and at least one root folder is paired, and only one runs at a time. Pressing Run Now or saving again while one is already waiting doesn't queue a second. A run that a save didn't start first checks the server the way the [health check](#settings-abm-keeps-in-audiobookshelf) does, and stops there if Audiobookshelf's version is unsupported or its answers can't be read. Apart from that check, the link check only reads Audiobookshelf's item lists and changes nothing there.
+It only runs while **Enable** is on and at least one root folder is paired, and only one runs at a time. Pressing Run Now or saving again while one is already waiting doesn't queue a second. A run that a save didn't start first checks the server the way the [health check](#settings-abm-keeps-in-audiobookshelf) does, and stops there if Audiobookshelf doesn't report a version ABM understands or its answers can't be read. An older server that only gets the version warning is still read. Apart from that check, the link check only reads Audiobookshelf's item lists and changes nothing there.
 
 When a run reads a paired folder to the end, it forgets the items Audiobookshelf no longer lists in that folder. A folder it didn't read in full keeps its links as they were. Unpairing a root folder drops the links for its folder.
 
@@ -130,7 +130,7 @@ One run gets 10 minutes to read every paired library. A run can end early, and t
 - it ran out of time before it read every paired library;
 - Audiobookshelf couldn't be reached, or a library couldn't be read, during the check;
 - a library listed entries ABM couldn't use, such as items without an id, folder or path;
-- Audiobookshelf's version is unsupported, or its answers couldn't be read, so the check didn't read it at all;
+- Audiobookshelf didn't report a version ABM understands, or its answers couldn't be read, so the check didn't read it at all;
 - the stored API key can't be read, for example after the encryption key changed. Enter the key again and save;
 - Audiobookshelf returned the same page of a library twice, which usually means something between ABM and Audiobookshelf, such as a caching proxy, ignores the page number;
 - it was stopped from [System > Tasks](/en-ca/system/tasks/);
