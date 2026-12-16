@@ -52,7 +52,7 @@ Mirror makes your ABM library follow your Audible library.
 - A title whose download keeps failing waits longer between tries: 1 hour, then 6, then 24.
 - It also downloads titles you want that have no files yet.
 - Titles removed from Audible stay in ABM.
-- Books you have unmonitored in ABM, and books on the [Import List Exclusions](/settings/import-lists/#exclusions), are left out. The sync's message says how many it left out. You can still download any of them yourself.
+- Books you have unmonitored in ABM, and books on the [Import List Exclusions](/settings/import-lists/#exclusions), are left out. The sync's message says how many it left out. You can still download any of them yourself, and doing that takes an excluded book off the list. A failed download isn't retried once its book is on the list.
 - An account Audible is throttling is skipped for 48 hours, or until it signs in again. An account on the old device registration is skipped until it signs in again.
 
 ## Settings
