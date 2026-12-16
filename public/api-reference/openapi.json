@@ -20217,11 +20217,17 @@
           "books_to_update": {
             "type": "integer",
             "title": "Books To Update"
+          },
+          "covers_to_replace": {
+            "type": "integer",
+            "title": "Covers To Replace",
+            "description": "Linked items showing a cover from outside their own folder in Audiobookshelf, which Take over replaces with ABM's."
           }
         },
         "type": "object",
         "required": [
-          "books_to_update"
+          "books_to_update",
+          "covers_to_replace"
         ],
         "title": "AbsTakeover"
       },
