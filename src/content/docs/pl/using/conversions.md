@@ -24,7 +24,7 @@ Konwersja pliku do formatu, w którym już jest, jest odrzucana, bo nadpisałaby
 
 ## Po konwersji
 
-ABM odświeża zapisy plików książki, ich rozmiar i jakość, więc przekonwertowana książka pokazuje nową jakość. Jeśli **Delete Original** jest włączone, stare pliki trafiają do kosza konwersji, o ile jest włączony.
+ABM odświeża zapisy plików książki, ich rozmiar i jakość, więc przekonwertowana książka pokazuje nową jakość. Jeśli **Delete Original** jest włączone, stare pliki trafiają do kosza konwersji, o ile jest włączony. Usunięcie książki usuwa też te oryginały z kosza.
 
 Jeśli umieszczenie wyniku się nie uda (bo na przykład folder biblioteki jest pełny), zadanie kończy się błędem, a gotowy wynik zostaje w swoim folderze roboczym. Błąd podaje ten folder. **Retry** zaczyna zadanie od nowa i wyrzuca zachowany wynik, więc najpierw pyta. **Clear history** zostawia zadania, które wciąż trzymają nieumieszczony wynik.
 

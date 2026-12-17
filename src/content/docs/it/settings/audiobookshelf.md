@@ -24,7 +24,7 @@ La chiave è salvata cifrata e non viene più mostrata. Lasciala vuota quando sa
 
 ## Cosa viene controllato
 
-**Versione.** ABM richiede ABS 2.37.0 o successiva ed è testato su 2.37.2. Un server più vecchio, o che non riporta una versione comprensibile per ABM, fallisce con un errore. Uno più recente dà un avviso, perché ABM non è stato testato su di esso.
+**Versione.** ABM funziona con ABS 2.26.0 o successiva, la prima versione con le chiavi API. Un server più vecchio, fino alla 2.6.0, funziona con un vecchio token utente: dà un avviso, e puoi comunque testarlo e salvarlo. Un server che non riporta una versione comprensibile per ABM fallisce con un errore.
 
 **L'account.** La chiave API appartiene a un utente ABS e ABM controlla quell'utente.
 

@@ -24,7 +24,7 @@ Klíč se ukládá zašifrovaný a už se nikdy nezobrazí. Při ukládání neb
 
 ## Co se kontroluje
 
-**Verze.** ABM potřebuje ABS 2.37.0 nebo novější a je testovaný na 2.37.2. Starší server, nebo takový, který nehlásí verzi, které ABM rozumí, selže s chybou. Novější dá varování, protože ABM na něm nebyl testován.
+**Verze.** ABM funguje s ABS 2.26.0 nebo novějším, první verzí s klíči API. Starší server, až po 2.6.0, funguje se starším uživatelským tokenem: dostane varování a pořád ho můžeš otestovat a uložit. Server, který nehlásí verzi, které ABM rozumí, selže s chybou.
 
 **Účet.** Klíč API patří uživateli ABS a ABM kontroluje tohoto uživatele.
 

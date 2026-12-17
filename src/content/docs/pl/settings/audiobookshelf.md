@@ -24,7 +24,7 @@ Klucz jest przechowywany zaszyfrowany i nigdy więcej nie jest pokazywany. Zosta
 
 ## Co jest sprawdzane
 
-**Wersja.** ABM wymaga ABS 2.37.0 lub nowszego i jest testowany na 2.37.2. Starszy serwer albo taki, który nie podaje wersji zrozumiałej dla ABM, kończy się błędem. Nowszy daje ostrzeżenie, bo ABM nie był na nim testowany.
+**Wersja.** ABM działa z ABS 2.26.0 lub nowszym, pierwszą wersją z kluczami API. Starszy serwer, aż do 2.6.0, działa ze starym tokenem użytkownika: daje ostrzeżenie, ale nadal możesz go przetestować i zapisać. Serwer, który nie podaje wersji zrozumiałej dla ABM, kończy się błędem.
 
 **Konto.** Klucz API należy do użytkownika ABS, a ABM sprawdza tego użytkownika.
 

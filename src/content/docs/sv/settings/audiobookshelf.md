@@ -24,7 +24,7 @@ Nyckeln sparas krypterad och visas aldrig igen. Lämna den tom när du sparar el
 
 ## Vad som kontrolleras
 
-**Version.** ABM kräver ABS 2.37.0 eller nyare och är testat på 2.37.2. En äldre server, eller en som inte rapporterar en version ABM förstår, misslyckas med ett fel. En nyare ger en varning, eftersom ABM inte är testat på den.
+**Version.** ABM fungerar med ABS 2.26.0 eller nyare, den första versionen med API-nycklar. En äldre server, ända tillbaka till 2.6.0, fungerar med en äldre användartoken: den ger en varning, och du kan ändå testa och spara den. En server som inte rapporterar en version ABM förstår misslyckas med ett fel.
 
 **Kontot.** API-nyckeln tillhör en ABS-användare, och ABM kontrollerar den användaren.
 

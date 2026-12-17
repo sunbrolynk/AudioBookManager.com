@@ -24,7 +24,7 @@ Nøkkelen lagres kryptert og vises aldri igjen. La feltet stå tomt når du lagr
 
 ## Hva som sjekkes
 
-**Versjon.** ABM trenger ABS 2.37.0 eller nyere og er testet på 2.37.2. En eldre server, eller en som ikke melder en versjon ABM forstår, feiler med en feil. En nyere gir en advarsel, fordi ABM ikke er testet på den.
+**Versjon.** ABM virker med ABS 2.26.0 eller nyere, den første versjonen med API-nøkler. En eldre server, helt tilbake til 2.6.0, virker med et eldre brukertoken: den gir en advarsel, og du kan fortsatt teste og lagre den. En server som ikke melder en versjon ABM forstår, feiler med en feil.
 
 **Kontoen.** API-nøkkelen tilhører en ABS-bruker, og ABM sjekker den brukeren.
 
