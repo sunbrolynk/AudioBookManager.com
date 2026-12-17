@@ -24,7 +24,7 @@ A chave é guardada criptografada e nunca mais é mostrada. Deixe em branco ao s
 
 ## O que é verificado
 
-**Versão.** O ABM precisa do ABS 2.37.0 ou mais novo e é testado no 2.37.2. Um servidor mais antigo, ou que não informa uma versão que o ABM entenda, falha com erro. Um mais novo gera um aviso, porque o ABM não foi testado nele.
+**Versão.** O ABM funciona com o ABS 2.26.0 ou mais novo, a primeira versão com chaves de API. Um servidor mais antigo, até o 2.6.0, funciona com um token de usuário antigo: ele gera um aviso, e você ainda pode testar e salvar. Um servidor que não informa uma versão que o ABM entenda falha com erro.
 
 **A conta.** A chave de API pertence a um usuário do ABS, e o ABM verifica esse usuário.
 

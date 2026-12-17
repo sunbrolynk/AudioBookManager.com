@@ -22,6 +22,8 @@ The search has modes for Title, Author, Series, Books by author, Books in series
 
 You also pick the root folder, the quality profile, and whether books that appear later are added too (**Monitor New Books**). That is on by default for a series and off for an author. An author or series already in your library shows "In Library" with an **Add missing books** action.
 
+With **Start search** ticked, adding an author or series also searches the books it selects that are already in your library, still wanted and not already downloading, so an add that was cut short or repeated does not leave them unsearched. Automatic searches skip a book that already has a download in flight.
+
 The add runs as a background task, and its progress shows under Running in the [Notification Center](/en-au/system/notifications/). If the task cannot be queued, **Add missing books** fails with "Could not queue the task." instead of reporting that books are being added. If a book, author or series is saved but its follow-up catalogue fill doesn't start, a warning is recorded in the [Notification Center](/en-au/system/notifications/). Add all does the same when some books fail, with the reasons.
 
 ## If search returns nothing

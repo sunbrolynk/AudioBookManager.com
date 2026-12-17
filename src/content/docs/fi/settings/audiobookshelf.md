@@ -24,7 +24,7 @@ Avain tallennetaan salattuna eikä sitä näytetä enää koskaan. Jätä kentt�
 
 ## Mitä tarkistetaan
 
-**Versio.** ABM tarvitsee ABS:n version 2.37.0 tai uudemman ja on testattu versiolla 2.37.2. Vanhempi palvelin tai sellainen, joka ei ilmoita ABM:n ymmärtämää versiota, epäonnistuu virheeseen. Uudempi antaa varoituksen, koska ABM:ää ei ole testattu sillä.
+**Versio.** ABM toimii ABS:n version 2.26.0 tai uudemman kanssa, joka on ensimmäinen API-avaimet tunteva versio. Vanhempi palvelin, versioon 2.6.0 asti, toimii vanhalla käyttäjätunnuksen tokenilla: se antaa varoituksen, ja voit silti testata ja tallentaa sen. Palvelin, joka ei ilmoita ABM:n ymmärtämää versiota, epäonnistuu virheeseen.
 
 **Tili.** API-avain kuuluu ABS-käyttäjälle, ja ABM tarkistaa sen käyttäjän.
 

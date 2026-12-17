@@ -105,6 +105,10 @@ Either way, the account's other downloads still waiting for a licence stop witho
 
 ABM refuses a pasted address that isn't exactly what the browser showed after sign-in. It must be https, on the exact sign-in host, with no port and no username or password. `https://www.amazon.com:443/...` is refused. Start the sign-in again and copy the whole address bar.
 
+## ABM stops at startup saying a newer version upgraded the database
+
+You started an older version of ABM against a database a newer version had already upgraded. ABM stops before touching the database, and the container log says "This database was upgraded by a newer version of ABM", with the database's revision. Run that newer version again. To go back to the older one, put back a copy of `/config` from before the upgrade, from your own backups. A [backup](/system/backups/) made in ABM can only be restored from inside a running ABM, and the older version won't start on this database. With a restart policy such as `unless-stopped`, Docker keeps restarting the container, and each start stops the same way.
+
 ## Still stuck
 
 Ask in the [ABM Discord](https://discord.gg/qeJRrM6AZ), [open an issue](https://github.com/sunbrolynk/AudioBook-Manager/issues), or email [support@audiobookmanager.com](mailto:support@audiobookmanager.com).

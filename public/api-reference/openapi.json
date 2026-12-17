@@ -17143,6 +17143,48 @@
         }
       }
     },
+    "/api/settings/abs/takeover": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Get Abs Takeover",
+        "description": "How many linked books Take over would change in Audiobookshelf.\n\n409 while the connection is missing, off, already taken over or its key can't be read; 502 when Audiobookshelf\ncould not be read in full.",
+        "operationId": "get_abs_takeover_api_settings_abs_takeover_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbsTakeover"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Post Abs Takeover",
+        "description": "Take over: ABM's details win in Audiobookshelf from now on, and a sync pushes them to every linked book.\n\n409 while the connection is missing, off, already taken over or its key can't be read.",
+        "operationId": "post_abs_takeover_api_settings_abs_takeover_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbsTakeoverStarted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/settings/abs/test": {
       "post": {
         "tags": [
@@ -20169,6 +20211,46 @@
           "checks"
         ],
         "title": "AbsStatus"
+      },
+      "AbsTakeover": {
+        "properties": {
+          "books_to_update": {
+            "type": "integer",
+            "title": "Books To Update"
+          }
+        },
+        "type": "object",
+        "required": [
+          "books_to_update"
+        ],
+        "title": "AbsTakeover"
+      },
+      "AbsTakeoverStarted": {
+        "properties": {
+          "taken_over_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Taken Over At"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id",
+            "description": "The sync queued to push ABM's details; null when none was."
+          }
+        },
+        "type": "object",
+        "required": [
+          "taken_over_at",
+          "task_id"
+        ],
+        "title": "AbsTakeoverStarted"
       },
       "AbsTestRequest": {
         "properties": {
