@@ -29,6 +29,12 @@ Condition types: Genre, Monitored, Language, Root Folder, Status, Tag, Year (ran
 
 **Apply** runs selected rules now. Rules also run when books change.
 
+## Tags and Audiobookshelf
+
+ABM's tags stay in ABM. ABM never writes them into your book files, including the `metadata.json` it writes for Audiobookshelf, and never sends them to Audiobookshelf. Tags you set in Audiobookshelf are separate: ABM doesn't read or change them, and nothing ABM writes clears them when Audiobookshelf scans.
+
+I recommend managing tags in ABM only. If you also keep tags in Audiobookshelf, the two sets stay separate, and keeping them in step is up to you.
+
 ## Gotchas
 
 - A rule that refers to a deleted tag or root folder is skipped entirely, in both directions, so a broken rule never mistags or strips tags.
