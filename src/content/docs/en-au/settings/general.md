@@ -17,12 +17,13 @@ I don't recommend putting ABM on the internet, the same advice the Servarr apps 
 |---|---|---|
 | Bind Address | `*` | Address to listen on. Needs a restart |
 | Port Number | 5173 | Needs a restart |
-| URL Base | empty | A path prefix, for reverse proxy sub-folders such as `/audiobook-manager`. Needs a restart |
-| Instance Name | Audiobook Manager | Shown in the tab and used as the syslog app name |
-| Application URL | empty | The external address, including `http(s)://`, port and URL base |
-| Enable SSL | off | ABM serves HTTPS itself. Takes a certificate path and a key path. Needs a restart |
+| URL Base | empty | A path prefix, for reverse proxy sub-folders such as `/audiobook-manager`. Letters, digits and `. _ ~ / -` only. ABM still answers at the root too. Needs a restart |
+| Instance Name | Audiobook Manager | Fills `{instance_name}` in notifications and is the name Prowlarr sees. Needs a restart |
+| Application URL | empty | The external address, including `http(s)://`, port and URL base. Fills `{app_url}` in notifications. Needs a restart |
+| Enable SSL | off | ABM also serves HTTPS itself, on the SSL Port, and keeps serving plain HTTP on the Port Number. Takes a certificate path and a key path. If the certificate won't load or the SSL Port can't be opened, ABM logs an error and serves HTTP only. Needs a restart |
+| SSL Port | 3715 | The HTTPS port, shown when SSL is on. Must differ from the Port Number. Needs a restart |
 
-In Docker the environment variables `PORT` and the compose port mapping are what matter in practice. See [Environment variables](/en-au/configuration/).
+In Docker, publish the Port Number in your compose file, and the SSL Port too when SSL is on. See [Environment variables](/en-au/configuration/).
 
 ## Logging
 
