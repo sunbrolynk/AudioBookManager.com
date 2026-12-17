@@ -11,7 +11,7 @@ Newznab (usenet), Torznab (torrent), and indexers synced from Prowlarr.
 
 ## Prowlarr
 
-In Prowlarr, go to **Settings > Apps > Add > Readarr** and enter ABM's URL and the API key from **Settings > General > Security**. Prowlarr then syncs its indexers to ABM, and they are marked as managed by Prowlarr.
+In Prowlarr, go to **Settings > Apps > Add > Readarr** and enter ABM's URL and the API key from **Settings > General > Security**. Prowlarr then syncs its indexers to ABM, and they are marked as managed by Prowlarr. If the name of one of your own indexers contains the tracker's name, ABM keeps yours and skips Prowlarr's copy.
 
 To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM has no MyAnonamouse indexer of its own.
 
