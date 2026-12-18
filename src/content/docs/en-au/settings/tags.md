@@ -25,7 +25,7 @@ An auto tag is a rule that applies tags to books that match.
 | Tags | What to apply |
 | Conditions | What a book must match. Each can be negated or required |
 
-Condition types: Genre, Monitored, Language, Root Folder, Status, Tag, Year (range), Series Type, Author (contains), Narrator (contains), Runtime in minutes (range), and Rating (range).
+Condition types: Genre, Monitored, Language, Root Folder, Status, Tag, Year (range), Series Type, Author (contains), Narrator (contains), Runtime in minutes (range), and Rating (range). Status goes by what the book's badge shows, so a book with files counts as downloaded, and a downloaded book whose files are gone counts as missing files.
 
 **Apply** runs selected rules now. Rules also run when books change.
 
