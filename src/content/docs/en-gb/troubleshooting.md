@@ -107,6 +107,10 @@ ABM refuses a pasted address that isn't exactly what the browser showed after si
 
 You started an older version of ABM against a database a newer version had already upgraded. ABM stops before touching the database, and the container log says "This database was upgraded by a newer version of ABM", with the database's revision. Run that newer version again. To go back to the older one, put back a copy of `/config` from before the upgrade, from your own backups. A [backup](/en-gb/system/backups/) made in ABM can only be restored from inside a running ABM, and the older version won't start on this database. With a restart policy such as `unless-stopped`, Docker keeps restarting the container, and each start stops the same way.
 
+## ABM stops at startup saying another Audiobook Manager holds the lock
+
+Another copy of ABM is already running on the same database. ABM keeps a lock file next to the database, `abm.db.lock` in `/config` by default, and a second copy that finds it held stops before it touches any tasks, so it never marks the running copy's tasks as interrupted. The container log names the lock file and the database. Stop the other copy, or point this one at its own `/config`. The lock ends when the copy holding it exits, even after a crash, so there is never a stale lock to delete and the file is safe to leave in place. It isn't part of a backup, and a restore doesn't need it. On a network share that refuses file locks, ABM logs a warning and starts without this check.
+
 ## Still stuck
 
 Ask in the [ABM Discord](https://discord.gg/qeJRrM6AZ), [open an issue](https://github.com/sunbrolynk/AudioBook-Manager/issues), or email [support@audiobookmanager.com](mailto:support@audiobookmanager.com).
