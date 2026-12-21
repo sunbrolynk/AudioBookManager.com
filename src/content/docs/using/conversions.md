@@ -16,6 +16,8 @@ description: Convert, merge, split and add chapters to audio files, with a queue
 
 Defaults for every job come from [Conversion settings](/settings/conversions/). Each job can override them.
 
+Merging parts that are already AAC (M4A, M4B or AAC) into M4B or M4A copies the audio instead of re-encoding it, so it is fast and the bitrate you pick doesn't apply. The Options panel shows an **Auto-optimized** notice when every book you picked has two or more such files going in and the bitrate isn't **Copy (no re-encode)**.
+
 ## The queue
 
 Jobs wait in a queue and run up to **Concurrent Conversions** at a time (2 by default). Finished jobs move to History, which you can clear.
