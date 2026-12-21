@@ -42,7 +42,7 @@ When one of a row's lookups fails, only an ASIN match is accepted. A book found 
 
 Any other match is still offered as a suggestion, but the row counts under **Needs a look**, starts unticked, and **Select All** leaves it alone until you confirm that match or pick another. An accepted match for a book already in your library counts under **In library**. A **Needs a look** row whose suggestion is a library book asks its library question only once you confirm that match. Until then, ticking it blocks Add as a row that still needs a decision.
 
-A book in several loose files that share a folder with other books, such as an author folder or the folder you scanned, is one row holding every part. Files that differ by a book or volume number stay separate rows. Parts are grouped per format, so a whole-book file beside them is a row of its own, and a bitrate in a file name, such as `128kbps`, is not a part number.
+A book in several loose files that share a folder with other books, such as an author folder or the folder you scanned, is one row holding every part. Files that differ by a book or volume number stay separate rows. Parts are grouped per format, so a whole-book file beside them is a row of its own, and a bitrate, a year or a format label in a file name, such as `128kbps`, `(2019)` or `(M4B)`, is not a part number.
 
 Two formats of one book, such as `Book.mp3` and `Book.m4b`, are one row per format, whether the files sit loose in the folder you scan or in a book folder of their own. Each row imports, removes and measures only its own file. A cover, cue or other non-audio file with the same name goes with the book's file when the book is there in one format, and stays where it is when it is there in two. This holds even when one copy is moved into the library and the other is cleared in the same import. Usually only the copy the book's quality profile ranks highest is offered for import, as described under [Copies in several formats](#copies-in-several-formats).
 
@@ -166,6 +166,10 @@ Delete refuses:
 It also refuses while any import is running, and an import can't start while folders are being deleted. A subfolder ABM can't read is never guessed at: the row fails, naming the folder, and nothing is removed. A row also fails if any of its files are still there afterwards. Deleting leaves every other book's folder alone. A row for a single file removes that file and the non-audio files that share its name exactly, so `Book.mp3` doesn't take `Book.part2.mp3` with it. When another format of the book shares its name, such as `Book.m4b`, the row removes only its own file. If any of those files belongs to a library book, nothing is removed. Deleting the copy of a book that kept other formats hidden brings back the next best one, as described under [Copies in several formats](#copies-in-several-formats).
 
 A folder with no audio is deleted the same way as any other: tick it and choose Delete.
+
+## Importing over a book you have
+
+For a book already in your library that already has files, the Import choice reads **Import and replace your copy**. The import decides whether the files are another copy of the book or parts it is missing, the same way every import does (see [Media Management](/settings/media-management/#importing)). Another copy replaces yours, and once it is in place the old files go to the recycle bin, or are deleted for good when the recycle bin is off. Parts the book is missing are added to it, and a part sent again replaces only that part. If any file of the new copy can't land, or the import fails before it is recorded, your copy is put back as it was and the row fails with "Kept the current copy". The confirm step lists these rows as replacing your current copy, and says whether the old files go to the recycle bin or are deleted for good.
 
 ## Answers other than import
 

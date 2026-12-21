@@ -34,11 +34,13 @@ A download needs an account that is active, doesn't need to sign in again, isn't
 
 ABM asks Audible for download licences one at a time per account, with a short pause between them. The audio itself still downloads in parallel. A download waiting its turn says so on **System > Tasks**. If Audible refuses a licence as throttled, the downloads still waiting on that account stop without asking Audible again. An account on the old device registration is told to sign in again. An up-to-date account is told to try again later and is held for 48 hours, or until it signs in again.
 
-A bulk download or a retry treats an Audible title as already downloaded when its book in ABM has files.
+A download, an Add & Download and their bulk versions treat an Audible title as already downloaded when its book in ABM has files. Before downloading one you already have, ABM asks whether to replace your copy with this one or keep your copy and skip this download. **Replace my copy** downloads it again, and **Keep my copy** skips it. A bulk action says how many of the selected books you already have, lists them, and asks once for all of them: **Replace my copies**, **Keep my copies**, which downloads only the rest, or **Cancel**, which sends nothing. When the page thought a book was missing but the server finds its files on disk, you get the same question. Add & Download still adds the book when you keep your copy.
+
+A replacement swaps the book's whole copy. Once the new file is in place, every old audio file of the book goes to the [recycle bin](/en-ca/settings/media-management/#recycle-bin), or is deleted for good when the bin is off, and the book's file details describe the new copy. An old file that couldn't be moved is listed in the task result. If the recycle bin is on but can't be used, the download stops before anything is placed. A download you didn't ask to replace, for a book that has files by the time it starts, stops before it downloads anything. One that finds files landed while it downloaded, from a scan or another import, replaces them only if the new file ranks higher on the book's quality profile, the book is below its cutoff and the profile allows upgrades. Otherwise nothing is placed, and the download says why, with the quality it downloaded and the quality on disk.
 
 A bulk add stopped from [Tasks](/en-ca/system/tasks/) keeps the books it already added but queues no downloads, not even for those.
 
-The **Audible Library** page lists everything synced. Filter it to All, Not in Library, Downloaded, Wanted or Downloadable Only, or build a custom filter (see [Custom filters](/en-ca/using/library/#custom-filters)).
+The **Audible Library** page lists everything synced. Filter it to All, Not in Library, Downloaded (the book in ABM has files), Wanted or Downloadable Only, or build a custom filter (see [Custom filters](/en-ca/using/library/#custom-filters)).
 
 ## Mirror Audible library to ABM
 
