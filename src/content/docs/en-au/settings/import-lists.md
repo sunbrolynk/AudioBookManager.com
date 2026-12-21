@@ -53,13 +53,15 @@ An excluded book is left out of:
 
 - import list syncs;
 - author and series refreshes with [Monitor New Books](/en-au/using/series-tracking/#monitor-new-books) set to All;
-- the books an author or series add brings in, and a series' **Add All**;
+- the books an author or series add brings in;
+- a series page's **Add Remaining**, **Select to Add** and **Complete Series**, even for books you picked;
+- **Add Series** in a book's add dialog, which leaves out every excluded book in the series, including the first;
 - the [Audible library sync](/en-au/audible/#sync);
 - the retry of a failed Audible download.
 
 An author or series add says how many books it left out as on the exclusion list.
 
-Adding an excluded book yourself still works and takes it off the list. That covers Add Book, Discover, adding one book from an author or series page, and adding or downloading one book from the Audible Library page. The Activity Log records the removal. A Library Import or Manual Import brings the book in and leaves it on the list.
+Adding an excluded book yourself still works and takes it off the list. That covers adding a single book in Add New, Discover, adding one book from an author or series page, and adding or downloading one book from the Audible Library page. The Activity Log records the removal. A Library Import or Manual Import brings the book in and leaves it on the list.
 
 ## Gotchas
 
