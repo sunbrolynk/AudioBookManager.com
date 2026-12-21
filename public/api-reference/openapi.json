@@ -3,7 +3,7 @@
   "info": {
     "title": "Audiobook Manager API",
     "description": "The API behind Audiobook Manager: manage your audiobook library, metadata, downloads and automation.",
-    "version": "0.33.0",
+    "version": "0.36.0",
     "x-logo": {
       "url": "/brand/banner-dark.svg",
       "altText": "AudioBook Manager"
@@ -6010,7 +6010,7 @@
           "Indexers"
         ],
         "summary": "Get Indexers",
-        "description": "List all configured indexers. The API key, cookie and password are never\nreturned; `has_api_key` and `has_cookie` show whether one is stored.\nEach indexer includes a `health` snapshot (status, last error type,\nbackoff end), or null if it has not been tested or searched yet.",
+        "description": "List all configured indexers. The API key and password are never\nreturned; `has_api_key` shows whether a key is stored.\nEach indexer includes a `health` snapshot (status, last error type,\nbackoff end), or null if it has not been tested or searched yet.",
         "operationId": "get_indexers_api_indexers_get",
         "responses": {
           "200": {
@@ -6074,7 +6074,7 @@
           "Indexers"
         ],
         "summary": "Update Indexer",
-        "description": "Update an indexer. Only fields present in the request are changed. A\nblank API key, password or cookie keeps the saved value. Changing the\nimplementation or base URL while leaving a used credential blank is\nrefused with a 400.",
+        "description": "Update an indexer. Only fields present in the request are changed. A\nblank API key or password keeps the saved value. Changing the\nimplementation or base URL while leaving a used credential blank is\nrefused with a 400.",
         "operationId": "update_indexer_api_indexers__indexer_id__put",
         "parameters": [
           {
@@ -6260,7 +6260,7 @@
           "Indexers"
         ],
         "summary": "Test Indexer Unsaved",
-        "description": "Test an indexer configuration before saving it, or an existing indexer\nwhen `indexer_id` is set. With `indexer_id`, a blank API key, cookie,\nusername or password falls back to the saved value, and a newly entered\nsecret is tested against the saved implementation and base URL. Returns\n`success`, `message` and, after a successful Newznab or Torznab test,\nthe available `categories`.",
+        "description": "Test an indexer configuration before saving it, or an existing indexer\nwhen `indexer_id` is set. With `indexer_id`, a blank API key,\nusername or password falls back to the saved value, and a newly entered\nsecret is tested against the saved implementation and base URL. Returns\n`success`, `message` and, after a successful test, the available\n`categories`.",
         "operationId": "test_indexer_unsaved_api_indexers_test_post",
         "requestBody": {
           "content": {
@@ -17143,6 +17143,48 @@
         }
       }
     },
+    "/api/settings/abs/takeover": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Get Abs Takeover",
+        "description": "How many linked books Take over would change in Audiobookshelf.\n\n409 while the connection is missing, off, already taken over or its key can't be read; 502 when Audiobookshelf\ncould not be read in full.",
+        "operationId": "get_abs_takeover_api_settings_abs_takeover_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbsTakeover"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Post Abs Takeover",
+        "description": "Take over: ABM's details win in Audiobookshelf from now on, and a sync pushes them to every linked book.\n\n409 while the connection is missing, off, already taken over or its key can't be read.",
+        "operationId": "post_abs_takeover_api_settings_abs_takeover_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbsTakeoverStarted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/settings/abs/test": {
       "post": {
         "tags": [
@@ -20169,6 +20211,46 @@
           "checks"
         ],
         "title": "AbsStatus"
+      },
+      "AbsTakeover": {
+        "properties": {
+          "books_to_update": {
+            "type": "integer",
+            "title": "Books To Update"
+          }
+        },
+        "type": "object",
+        "required": [
+          "books_to_update"
+        ],
+        "title": "AbsTakeover"
+      },
+      "AbsTakeoverStarted": {
+        "properties": {
+          "taken_over_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Taken Over At"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id",
+            "description": "The sync queued to push ABM's details; null when none was."
+          }
+        },
+        "type": "object",
+        "required": [
+          "taken_over_at",
+          "task_id"
+        ],
+        "title": "AbsTakeoverStarted"
       },
       "AbsTestRequest": {
         "properties": {
@@ -26114,6 +26196,16 @@
           },
           "implementation": {
             "type": "string",
+            "enum": [
+              "SABnzbd",
+              "NZBGet",
+              "UsenetBlackhole",
+              "qBittorrent",
+              "Transmission",
+              "Deluge",
+              "rTorrent",
+              "TorrentBlackhole"
+            ],
             "title": "Implementation",
             "default": "SABnzbd"
           },
@@ -26521,6 +26613,16 @@
         "properties": {
           "implementation": {
             "type": "string",
+            "enum": [
+              "SABnzbd",
+              "NZBGet",
+              "UsenetBlackhole",
+              "qBittorrent",
+              "Transmission",
+              "Deluge",
+              "rTorrent",
+              "TorrentBlackhole"
+            ],
             "title": "Implementation",
             "default": "SABnzbd"
           },
@@ -26664,7 +26766,17 @@
           "implementation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "SABnzbd",
+                  "NZBGet",
+                  "UsenetBlackhole",
+                  "qBittorrent",
+                  "Transmission",
+                  "Deluge",
+                  "rTorrent",
+                  "TorrentBlackhole"
+                ]
               },
               {
                 "type": "null"
@@ -31264,6 +31376,7 @@
           },
           "implementation": {
             "type": "string",
+            "const": "RSSList",
             "title": "Implementation",
             "default": "RSSList"
           },
@@ -32474,6 +32587,10 @@
           },
           "implementation": {
             "type": "string",
+            "enum": [
+              "Newznab",
+              "Torznab"
+            ],
             "title": "Implementation"
           },
           "base_url": {
@@ -32520,17 +32637,6 @@
             ],
             "title": "Api Path",
             "default": "/api"
-          },
-          "cookie": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Cookie"
           },
           "username": {
             "anyOf": [
@@ -32674,26 +32780,6 @@
               }
             ],
             "title": "Retention Days"
-          },
-          "mam_search_type": {
-            "type": "string",
-            "title": "Mam Search Type",
-            "default": "all"
-          },
-          "mam_search_in_description": {
-            "type": "boolean",
-            "title": "Mam Search In Description",
-            "default": false
-          },
-          "mam_search_in_series": {
-            "type": "boolean",
-            "title": "Mam Search In Series",
-            "default": false
-          },
-          "mam_search_in_filenames": {
-            "type": "boolean",
-            "title": "Mam Search In Filenames",
-            "default": false
           }
         },
         "additionalProperties": false,
@@ -32799,10 +32885,6 @@
               }
             ],
             "title": "Api Path"
-          },
-          "has_cookie": {
-            "type": "boolean",
-            "title": "Has Cookie"
           },
           "username": {
             "anyOf": [
@@ -32970,50 +33052,6 @@
             ],
             "title": "Retention Days"
           },
-          "mam_search_type": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Mam Search Type"
-          },
-          "mam_search_in_description": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Mam Search In Description"
-          },
-          "mam_search_in_series": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Mam Search In Series"
-          },
-          "mam_search_in_filenames": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Mam Search In Filenames"
-          },
           "prowlarr_managed": {
             "anyOf": [
               {
@@ -33097,7 +33135,6 @@
           "website_url",
           "has_api_key",
           "api_path",
-          "has_cookie",
           "username",
           "enabled",
           "enable_rss",
@@ -33114,10 +33151,6 @@
           "max_size_mb",
           "min_age_minutes",
           "retention_days",
-          "mam_search_type",
-          "mam_search_in_description",
-          "mam_search_in_series",
-          "mam_search_in_filenames",
           "prowlarr_managed",
           "prowlarr_id",
           "capabilities",
@@ -33127,7 +33160,7 @@
           "health"
         ],
         "title": "IndexerResponse",
-        "description": "A single indexer. Every field is always present; unset values are null.\nThe API key and cookie are never returned; `has_api_key` and\n`has_cookie` show whether one is stored."
+        "description": "A single indexer. Every field is always present; unset values are null.\nThe API key and password are never returned; `has_api_key` shows\nwhether a key is stored."
       },
       "IndexerTestRequest": {
         "properties": {
@@ -33138,6 +33171,10 @@
           },
           "implementation": {
             "type": "string",
+            "enum": [
+              "Newznab",
+              "Torznab"
+            ],
             "title": "Implementation"
           },
           "base_url": {
@@ -33174,17 +33211,6 @@
             "title": "Api Path",
             "default": "/api"
           },
-          "cookie": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Cookie"
-          },
           "username": {
             "anyOf": [
               {
@@ -33219,26 +33245,6 @@
             "type": "integer",
             "title": "Minimum Seeders",
             "default": 1
-          },
-          "mam_search_type": {
-            "type": "string",
-            "title": "Mam Search Type",
-            "default": "all"
-          },
-          "mam_search_in_description": {
-            "type": "boolean",
-            "title": "Mam Search In Description",
-            "default": false
-          },
-          "mam_search_in_series": {
-            "type": "boolean",
-            "title": "Mam Search In Series",
-            "default": false
-          },
-          "mam_search_in_filenames": {
-            "type": "boolean",
-            "title": "Mam Search In Filenames",
-            "default": false
           },
           "indexer_id": {
             "anyOf": [
@@ -33276,7 +33282,11 @@
           "implementation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "Newznab",
+                  "Torznab"
+                ]
               },
               {
                 "type": "null"
@@ -33327,17 +33337,6 @@
               }
             ],
             "title": "Api Path"
-          },
-          "cookie": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Cookie"
           },
           "username": {
             "anyOf": [
@@ -33529,50 +33528,6 @@
               }
             ],
             "title": "Retention Days"
-          },
-          "mam_search_type": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Mam Search Type"
-          },
-          "mam_search_in_description": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Mam Search In Description"
-          },
-          "mam_search_in_series": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Mam Search In Series"
-          },
-          "mam_search_in_filenames": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Mam Search In Filenames"
           }
         },
         "additionalProperties": false,
@@ -37682,15 +37637,9 @@
       "ReleaseProfileCreate": {
         "properties": {
           "name": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 255
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
             "title": "Name"
           },
           "enabled": {
@@ -37749,21 +37698,18 @@
         },
         "additionalProperties": false,
         "type": "object",
+        "required": [
+          "name"
+        ],
         "title": "ReleaseProfileCreate",
         "description": "Fields for creating a release profile."
       },
       "ReleaseProfileUpdate": {
         "properties": {
           "name": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 255
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
             "title": "Name"
           },
           "enabled": {
@@ -37822,6 +37768,9 @@
         },
         "additionalProperties": false,
         "type": "object",
+        "required": [
+          "name"
+        ],
         "title": "ReleaseProfileUpdate",
         "description": "Fields to update on a release profile. Every field is replaced."
       },

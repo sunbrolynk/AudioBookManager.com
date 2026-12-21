@@ -48,6 +48,7 @@ A release profile adds rules on top of quality.
 
 | Field | Meaning |
 |---|---|
+| Name | Required, and unique among release profiles |
 | Enable Profile | On or off |
 | Must Contain | The release must contain at least one term (case insensitive) |
 | Must Not Contain | A release with any of these terms is rejected |
@@ -57,6 +58,8 @@ A release profile adds rules on top of quality.
 | Tags | Apply only to items with a matching tag |
 
 Release profiles are shown as a table.
+
+Unlike Sonarr and Radarr, every release profile has a name. A profile saved without one in an older version is named Release Profile followed by its number when you upgrade; rename it to something clearer.
 
 ## Gotchas
 
