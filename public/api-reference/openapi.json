@@ -3,7 +3,7 @@
   "info": {
     "title": "Audiobook Manager API",
     "description": "The API behind Audiobook Manager: manage your audiobook library, metadata, downloads and automation.",
-    "version": "0.32.0",
+    "version": "0.33.0",
     "x-logo": {
       "url": "/brand/banner-dark.svg",
       "altText": "AudioBook Manager"
@@ -15719,7 +15719,7 @@
           "Settings"
         ],
         "summary": "Get Host Settings",
-        "description": "Get host/network settings.\n\nDB read, defaults, exception fallback, and the back-compat shim\nfor the old 'bind_address' key all live in the library_manager\nhelper. This endpoint is the Pydantic-typed wrapper.",
+        "description": "Get host/network settings: each saved value, else the running config's.",
         "operationId": "get_host_settings_api_settings_general_host_get",
         "responses": {
           "200": {
@@ -17136,48 +17136,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AbsReport"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/settings/abs/takeover": {
-      "get": {
-        "tags": [
-          "Settings"
-        ],
-        "summary": "Get Abs Takeover",
-        "description": "How many linked books Take over would change in Audiobookshelf.\n\n409 while the connection is missing, off, already taken over or its key can't be read; 502 when Audiobookshelf\ncould not be read in full.",
-        "operationId": "get_abs_takeover_api_settings_abs_takeover_get",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AbsTakeover"
-                }
-              }
-            }
-          }
-        }
-      },
-      "post": {
-        "tags": [
-          "Settings"
-        ],
-        "summary": "Post Abs Takeover",
-        "description": "Take over: ABM's details win in Audiobookshelf from now on, and a sync pushes them to every linked book.\n\n409 while the connection is missing, off, already taken over or its key can't be read.",
-        "operationId": "post_abs_takeover_api_settings_abs_takeover_post",
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/AbsTakeoverStarted"
                 }
               }
             }
@@ -20211,46 +20169,6 @@
           "checks"
         ],
         "title": "AbsStatus"
-      },
-      "AbsTakeover": {
-        "properties": {
-          "books_to_update": {
-            "type": "integer",
-            "title": "Books To Update"
-          }
-        },
-        "type": "object",
-        "required": [
-          "books_to_update"
-        ],
-        "title": "AbsTakeover"
-      },
-      "AbsTakeoverStarted": {
-        "properties": {
-          "taken_over_at": {
-            "type": "string",
-            "format": "date-time",
-            "title": "Taken Over At"
-          },
-          "task_id": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Task Id",
-            "description": "The sync queued to push ABM's details; null when none was."
-          }
-        },
-        "type": "object",
-        "required": [
-          "taken_over_at",
-          "task_id"
-        ],
-        "title": "AbsTakeoverStarted"
       },
       "AbsTestRequest": {
         "properties": {
@@ -31113,6 +31031,8 @@
           },
           "port": {
             "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
             "title": "Port"
           },
           "url_base": {
@@ -31130,6 +31050,13 @@
           "ssl_enabled": {
             "type": "boolean",
             "title": "Ssl Enabled"
+          },
+          "ssl_port": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Ssl Port",
+            "default": 3715
           },
           "ssl_cert_path": {
             "type": "string",
@@ -31153,7 +31080,7 @@
           "ssl_key_path"
         ],
         "title": "HostSettings",
-        "description": "Host and network settings. All fields are required when saving."
+        "description": "Host and network settings. Every field but ssl_port is required when saving."
       },
       "IdsSelection": {
         "properties": {
