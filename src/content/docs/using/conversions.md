@@ -16,7 +16,7 @@ description: Convert, merge, split and add chapters to audio files, with a queue
 
 Defaults for every job come from [Conversion settings](/settings/conversions/). Each job can override them.
 
-Merging parts that are already AAC (M4A, M4B or AAC) into M4B or M4A copies the audio instead of re-encoding it, so it is fast and the bitrate you pick doesn't apply. The Options panel shows an **Auto-optimized** notice when every file of every book you picked is AAC, each book has two or more files going in, and the bitrate isn't **Copy (no re-encode)**.
+When you merge books into M4A or M4B at a bitrate, and every file in each picked book is AAC audio with at least two files per book, the Options panel shows an **Auto-optimized** notice and the parts are copied instead of re-encoded. ALAC files are encoded to AAC at the bitrate you pick, and with **Copy (no re-encode)**, files that can't be copied into the format you picked (MP3s into an M4B, say, or files in different codecs) are re-encoded at the **Default Bitrate**, or 128 kbps when that is Copy too.
 
 ## The queue
 
