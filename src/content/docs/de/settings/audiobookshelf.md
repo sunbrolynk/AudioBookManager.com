@@ -24,7 +24,7 @@ Der Key wird verschlüsselt gespeichert und nie wieder angezeigt. Lass das Feld 
 
 ## Was geprüft wird
 
-**Version.** ABM braucht ABS 2.37.0 oder neuer und ist auf 2.37.2 getestet. Ein älterer Server oder einer, der keine Version meldet, die ABM versteht, schlägt mit einem Fehler fehl. Bei einem neueren gibt es eine Warnung, weil ABM darauf nicht getestet ist.
+**Version.** ABM funktioniert mit ABS 2.26.0 oder neuer, der ersten Version mit API-Keys. Ein älterer Server, zurück bis 2.6.0, funktioniert mit einem alten Benutzer-Token: Er bekommt eine Warnung, und du kannst ihn trotzdem testen und speichern. Ein Server, der keine Version meldet, die ABM versteht, schlägt mit einem Fehler fehl.
 
 **Das Konto.** Der API-Key gehört zu einem ABS-Benutzer, und ABM prüft diesen Benutzer.
 

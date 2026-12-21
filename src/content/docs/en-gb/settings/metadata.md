@@ -61,11 +61,11 @@ Shown while Local Storage is on. These backups are separate from the ABM backups
 
 | Setting | Default | Effect |
 |---|---|---|
-| Backup Folder | blank | Where they are kept. Blank uses the default folder inside the backup folder |
+| Backup Folder | blank | Where they are kept. Blank uses the default folder inside the backup folder, and so does a saved folder that can't be created, with a warning in the log. The same folders are refused as for the [ABM backup folder](/en-gb/settings/general/#backups) |
 | Automatic Backups, schedule | off, daily | Work like the schedule under [General](/en-gb/settings/general/#backups) |
 | Backup Retention | 28 days | Age at which automatic backups are removed. 0 keeps them forever. Manual backups are kept |
 | Auto-Export on Backup | on | Send each backup to the export targets after it is made |
-| Export Targets | none picked | Pick the saved targets to use. With none picked, every target marked **Auto** is used |
+| Export Targets | none picked | Pick the saved targets to use. With none picked, every target marked **Auto** is used. Saving with a target picked that wasn't before asks for your current password |
 
 The targets are the ones saved under General > Backups. If every target you picked is deleted, the export turns off instead of going to all of them.
 
@@ -75,7 +75,8 @@ The Tasks page shows the job as **Local Storage Backup**. An ABM backup carries 
 
 ## Gotchas
 
-- Tag writing changes the audio files. Audiobookshelf will see them as modified.
+- Tag writing changes the audio files, and Audiobookshelf sees them as modified. A file that already has every tag and the cover is left as it is, so Audiobookshelf sees no change, and it still counts as written.
+- M4B, M4A, MP4, MP3, FLAC, OGG and Opus files take tags and a cover. A bare AAC or a WMA file can't, so **Write Audio Tags** and **Embed Cover** leave it as it is and say so, instead of failing it.
 - If metadata or a cover cannot be fetched during tag writing, the call returns warnings instead of failing.
 - When a cover could not be embedded because the connection refused it, the book page and the edit dialog show a warning instead of plain success.
 - The **Write Audio Tags** action follows the **Cover Art** tag field, and so do the tag writes ABM does on its own. In the Edit dialog and the series or author edit, the cover goes into the audio files only when **Embed cover** is ticked. **Write All** always embeds it, in the same pass as the tags, and a book with no cover gets the warning "No cover available to embed".

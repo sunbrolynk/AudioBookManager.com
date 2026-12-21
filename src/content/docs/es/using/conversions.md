@@ -24,7 +24,7 @@ Convertir un archivo al formato que ya tiene se rechaza, porque sobrescribiría 
 
 ## Después de una conversión
 
-ABM actualiza los registros de archivos, el tamaño y la calidad del libro, así que un libro convertido muestra su nueva calidad. Si **Delete Original** está activado, los archivos antiguos van a la papelera de conversiones cuando está activada.
+ABM actualiza los registros de archivos, el tamaño y la calidad del libro, así que un libro convertido muestra su nueva calidad. Si **Delete Original** está activado, los archivos antiguos van a la papelera de conversiones cuando está activada. Al borrar el libro también se borran esos originales de la papelera.
 
 Si falla la colocación del resultado (por ejemplo, porque la carpeta de la biblioteca está llena), el trabajo falla y el resultado terminado se conserva en su carpeta de trabajo. El error nombra la carpeta. **Retry** vuelve a empezar el trabajo y descarta ese resultado conservado, así que te pregunta antes. **Clear history** conserva los trabajos que todavía tienen resultados sin colocar.
 

@@ -24,7 +24,7 @@ Convertire un file nel formato che ha già viene rifiutato, perché sovrascriver
 
 ## Dopo una conversione
 
-ABM aggiorna i dati dei file del libro, la dimensione e la qualità, così un libro convertito mostra la sua nuova qualità. Se **Delete Original** è attivo, i vecchi file finiscono nel cestino delle conversioni quando è abilitato.
+ABM aggiorna i dati dei file del libro, la dimensione e la qualità, così un libro convertito mostra la sua nuova qualità. Se **Delete Original** è attivo, i vecchi file finiscono nel cestino delle conversioni quando è abilitato. Eliminando il libro si eliminano anche questi originali dal cestino.
 
 Se mettere a posto il risultato fallisce (per esempio perché la cartella della libreria è piena), il lavoro fallisce e l'output finito resta nella sua cartella di lavoro. L'errore nomina la cartella. **Retry** fa ripartire il lavoro da capo e butta quell'output conservato, quindi prima ti chiede conferma. **Clear history** tiene i lavori che hanno ancora output non sistemato.
 

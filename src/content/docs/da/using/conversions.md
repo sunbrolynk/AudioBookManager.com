@@ -24,7 +24,7 @@ At konvertere en fil til det format, den allerede er i, bliver afvist, fordi det
 
 ## Efter en konvertering
 
-ABM opdaterer bogens filposter, størrelse og kvalitet, så en konverteret bog viser sin nye kvalitet. Er **Delete Original** slået til, ryger de gamle filer i konverteringens papirkurv, når den er slået til.
+ABM opdaterer bogens filposter, størrelse og kvalitet, så en konverteret bog viser sin nye kvalitet. Er **Delete Original** slået til, ryger de gamle filer i konverteringens papirkurv, når den er slået til. Sletter du bogen, slettes de originaler i papirkurven også.
 
 Fejler placeringen af resultatet (fx fordi biblioteksmappen er fuld), fejler jobbet, og det færdige output bliver gemt i dets arbejdsmappe. Fejlen nævner mappen. **Retry** starter jobbet forfra og smider det gemte output væk, så den spørger først. **Clear history** beholder jobs, der stadig har output, som ikke er placeret.
 

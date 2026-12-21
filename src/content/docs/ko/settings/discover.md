@@ -14,9 +14,10 @@ description: Discover 카탈로그의 새로 고침 일정과 스크래핑 한�
 | 설정 | 효과 |
 |---|---|
 | Auto Refresh | 일정에 맞춰 카탈로그를 새로 고쳐요 |
-| Frequency | 매일, 매주, 매월 중에서, 요일과 시간까지 정해요 |
+| Frequency | 매일, 매주, 매월 중에서, 요일과 시간까지 정해요. Day of Month는 1부터 28까지예요. Auto Refresh가 켜져 있고 Use CRON Expression이 꺼져 있을 때만 적용돼요 |
 | Refresh on Startup | ABM이 시작할 때 빈 카탈로그를 채워요 |
-| Use CRON Expression | 간단한 옵션 대신 CRON 식을 써요 |
+| Use CRON Expression(고급) | 간단한 옵션 대신 CRON 식을 써요. Auto Refresh가 켜져 있을 때만 적용돼요 |
+| CRON Expression(고급) | 필드는 다섯 개예요: 분, 시, 일, 월, 요일. `0 3 * * 0`이면 매주 일요일 오전 3시에 실행돼요. **Use CRON Expression**이 켜져 있을 때만 보여요. 읽을 수 없는 식은 저장할 때 거부돼요 |
 
 ## 스크래핑
 

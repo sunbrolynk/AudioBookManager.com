@@ -26,8 +26,10 @@ The database is a SQLite file in `/config`, so there is no database service to s
        image: ghcr.io/sunbrolynk/audiobook-manager:latest
        container_name: audiobook-manager
        restart: unless-stopped
+       stop_grace_period: 35s
        ports:
          - "${PORT:-5173}:5173"
+         # - "3715:3715"   # only if you turn on SSL in Settings > General
        environment:
          TZ: ${TIMEZONE:-${TZ:-UTC}}
          LOCAL_NETWORKS: ${LOCAL_NETWORKS:-}
