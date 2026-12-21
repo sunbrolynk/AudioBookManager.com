@@ -15719,7 +15719,7 @@
           "Settings"
         ],
         "summary": "Get Host Settings",
-        "description": "Get host/network settings.\n\nDB read, defaults, exception fallback, and the back-compat shim\nfor the old 'bind_address' key all live in the library_manager\nhelper. This endpoint is the Pydantic-typed wrapper.",
+        "description": "Get host/network settings: each saved value, else the running config's.",
         "operationId": "get_host_settings_api_settings_general_host_get",
         "responses": {
           "200": {
@@ -31031,6 +31031,8 @@
           },
           "port": {
             "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
             "title": "Port"
           },
           "url_base": {
@@ -31048,6 +31050,13 @@
           "ssl_enabled": {
             "type": "boolean",
             "title": "Ssl Enabled"
+          },
+          "ssl_port": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Ssl Port",
+            "default": 3715
           },
           "ssl_cert_path": {
             "type": "string",
@@ -31071,7 +31080,7 @@
           "ssl_key_path"
         ],
         "title": "HostSettings",
-        "description": "Host and network settings. All fields are required when saving."
+        "description": "Host and network settings. Every field but ssl_port is required when saving."
       },
       "IdsSelection": {
         "properties": {
