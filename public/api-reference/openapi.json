@@ -34728,8 +34728,7 @@
           }
         },
         "type": "object",
-        "title": "MediaManagementSettings",
-        "description": "Media management settings"
+        "title": "MediaManagementSettings"
       },
       "MetadataMode": {
         "type": "string",
