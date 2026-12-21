@@ -77,7 +77,7 @@ The key is stored encrypted and is never shown again. Leave it blank when you sa
 **The account.** The API key belongs to an ABS user, and ABM checks that user.
 
 - **Error until fixed:** the user must be an admin or root user, and must have the Update permission, access to all libraries, access to all tags and access to explicit content.
-- **Warning, still saved:** Upload is off (ABM cannot own covers), or Delete is off (a book you delete in ABM stays in ABS until you turn it on).
+- **Warning, still saved:** Upload is off (ABM cannot own covers), or Delete is off. ABM warns about Delete, but it doesn't remove books from Audiobookshelf. See [Deleting books](#deleting-books).
 
 ## Settings ABM keeps in Audiobookshelf
 
@@ -183,7 +183,7 @@ Take over queues an [Audiobookshelf Sync](#telling-audiobookshelf-about-changed-
 
 A detail ABM has no value for is sent empty, so it clears what Audiobookshelf held. Tags, translators, the published date and the cover are never sent, so tags you set in Audiobookshelf stay.
 
-After Take over, a book's details are pushed again when Audiobookshelf picks up a new `metadata.json` for it whose details differ from the last push, and when a link check links an item to a different book. A book is skipped while a file in its folder is still waiting for Audiobookshelf to pick it up, and pushed once it has been. Each run pushes up to 500 books. When books are left over, because of that limit or because the run ran out of time, another run is queued straight away if this one pushed a book or sent a file. Otherwise the hourly run picks them up. A book Audiobookshelf refuses is logged as a warning in the Audiobookshelf Sync task's log, fails the run, and is pushed again by a later run, after every other book due.
+After Take over, a book's details are pushed again when Audiobookshelf picks up a new `metadata.json` for it whose details differ from the last push, and when a link check links an item to a different book. A book is skipped while a file in its folder is still waiting for Audiobookshelf to pick it up, and pushed once it has been. Each run pushes up to 500 books. When books are left over, because of that limit or because the run ran out of time, another run is queued straight away if this one pushed a book or sent a file. Otherwise the hourly run picks them up. A book Audiobookshelf refuses is logged as a warning in the Audiobookshelf Sync task's log, fails the run, and is pushed again by a later run, after every other book due. No book's details are pushed while Audiobookshelf stores metadata in book folders, because it would overwrite ABM's `metadata.json`. Before pushing, each run reads Audiobookshelf's server settings, and if Store metadata with the item isn't confirmed off, or the connection's last check shows [**Settings not applied** or **Settings set back**](#enforce-now), the run pushes nothing, fails with that reason, and the books stay due for a later run.
 
 ## Status
 
@@ -217,6 +217,11 @@ Once the connection is on and you haven't taken over yet, the Status section als
 - **Settings set back:** a setting had been changed in Audiobookshelf, and ABM set it back.
 - **Settings not confirmed:** ABM sent a change but couldn't read the settings back to confirm it.
 
-## What ABM removes
+## Deleting books
 
-ABM only ever removes the item record from ABS. It never hard-deletes files.
+ABM doesn't remove books from Audiobookshelf and never deletes files through it. What happens there when you [delete a book](/en-gb/using/library/#selection) in ABM depends on **Delete Book Folder**:
+
+- **On:** the files go to the [recycle bin](/en-gb/settings/media-management/#recycle-bin), or are deleted for good when recycling is off. ABM [tells Audiobookshelf](#telling-audiobookshelf-about-changed-files) the files are gone, and once the book's folder is gone, Audiobookshelf marks the book missing. It stays in Audiobookshelf, missing, with every listener's progress, until you remove it there.
+- **Off:** ABM forgets the book and leaves its files alone. The book and its listening progress stay in Audiobookshelf as they were.
+
+When you remove a book in Audiobookshelf, on its own or with the library's items with issues, Audiobookshelf deletes every listener's progress for it. That happens even when ABM put the files in its recycle bin, so restoring them from the bin doesn't bring the progress back.
