@@ -23,7 +23,7 @@ The default root folder is the fallback for new books that nothing more specific
 
 ### Where new books go
 
-A new book with no root folder picked for it goes to the first of these that applies. That covers a book added with **Automatic (author / series root)**, which is where the Add Book dialog starts, a book Monitor New Books finds for an author or series, and a book from an Automatic Library Import:
+A new book with no root folder picked for it goes to the first of these that applies. That covers a book added with **Automatic (author / series root)**, which is where the Add Book dialog and adding from the Audible Library page start, a book Monitor New Books finds for an author or series, and a book from an Automatic Library Import:
 
 1. the series' root folder, if the series has one;
 2. otherwise the author's root folder, if the author has one;

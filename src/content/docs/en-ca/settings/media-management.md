@@ -17,7 +17,23 @@ A root folder can be a link to your library somewhere else. Every disk scan chec
 
 During a library scan, a book refresh, a Library Import or a conversion restore, a root folder that is missing, can't be read or doesn't answer is treated as unavailable: ABM doesn't create it, change its books or mark them missing. A slow network share gets up to 2 minutes to wake for a scan, a refresh task or an import. Refreshing one book from its page, and a restore, wait 10 seconds, so try again once the share is awake. The reason is given with the root's path: it "does not exist", it "cannot be read" (usually folder permissions, such as the PUID and PGID a Docker container runs as), it "is not answering", or it leads into a system folder. A scan reports it as "Library root <reason>: <path>", and an import fails the books going into it with "Root folder <reason>: <path>".
 
-A book's root is the root folder its folder sits in. The default root folder is the fallback for new books that nothing more specific places: a new book with no root picked for it goes to its series' root folder, else its author's, else the default.
+A book's root is worked out from where its folder is: ABM finds the root folder that contains the book's path (the most specific one wins). There is no root setting on a book, and changing a book's path changes its root with it. Completed downloads, Manual Import, Library Import and the Import Workbench each file a book into that book's own root. The Audible library mirror places each new book by its series' root folder, else its author's, else the default, as in [Where new books go](#where-new-books-go), and queues nothing while any root it would use is low on space.
+
+The default root folder is the fallback for new books that nothing more specific places. See [Where new books go](#where-new-books-go).
+
+### Where new books go
+
+A new book with no root folder picked for it goes to the first of these that applies. That covers a book added with **Automatic (author / series root)**, which is where the Add Book dialog and adding from the Audible Library page start, a book Monitor New Books finds for an author or series, and a book from an Automatic Library Import:
+
+1. the series' root folder, if the series has one;
+2. otherwise the author's root folder, if the author has one;
+3. otherwise the default root folder.
+
+An author gets a root when you add it. The Add New dialog asks, unless you have only one root folder, in which case the author takes that one. A series starts as **Inherit from author**, which means it has no root of its own, and you can pick one to override the author. Change either later in the [edit dialog](/en-ca/using/library/#the-edit-dialog). That only decides where books added from now on go. It never moves a book you already have. An author with no root folder yet, such as one first added along with a book, takes the root folder that book lands in.
+
+Removing a root folder clears it from every author and series that used it, so they fall through to the next step.
+
+Manual Import checks free space on each book's own root folder. When a batch goes to more than one root, each root's share is checked against that root, and the message names the root that is short.
 
 ## Folders (advanced)
 
@@ -146,7 +162,9 @@ Library Import follows the same naming settings, including when it adds a book t
 
 A Standard Book format that would still give two files in one folder the same name, case ignored, is refused before any file is copied, moved or renamed. `{Original Filename}` with `CD1/01.mp3` and `CD2/01.mp3` is one example. The import fails with a message naming the file, Rename Files refuses the book, and Organize skips it and says why. An Audible download has no original file name, so `{Original Filename}` names it after the book's title.
 
-When Organize renames a book's audio in a folder it shares with other books, the sidecars named after that audio follow it. A file that belongs to another book in the folder stays as it is, including one named after that book's audio.
+When Organize renames a book's audio in a folder it shares with other books, the sidecars named after that audio follow it. A file that belongs to another book in the folder stays as it is, including one named after that book's audio. A sidecar whose new name is already taken stays where it is, and so does any sidecar that would have taken its old name. Each one is listed in the Organize result in the [Notification Center](/en-ca/system/notifications/).
+
+If a run stopped partway through renaming sidecars, the next Organize gives back any sidecar it left under a temporary name and finishes the rename. One that is empty, or whose name has been taken since, stays under the temporary name. When the run resumes renames that chained names between a book's files, a sidecar only follows if ABM can tell which file it belongs to. Otherwise it stays where it is. Each sidecar left that way is named, with the reason, in the [Notification Center](/en-ca/system/notifications/), where the run shows as a warning, "Organize finished with problems". When the stopped run had already finished renaming files that traded names with each other, their sidecars stay as they are.
 
 The default layout is `Author/Series/Vol 01 - 2004 - Title [ASIN]/Title - (2004) - (MP3).mp3`. A standalone book has no series folder or volume: `Author/2004 - Title [ASIN]/Title - (2004) - (MP3).mp3`. A series book with no position also starts with the year. A year that isn't known is left out, never written as `(Unknown)`.
 

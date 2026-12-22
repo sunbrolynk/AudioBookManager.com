@@ -42,6 +42,8 @@ A bulk add stopped from [Tasks](/en-gb/system/tasks/) keeps the books it already
 
 The **Audible Library** page lists everything synced. Filter it to All, Not in Library, Downloaded (the book in ABM has files), Wanted or Downloadable Only, or build a custom filter (see [Custom filters](/en-gb/using/library/#custom-filters)).
 
+Adding a book from the Audible Library page asks two things, as Add Book does: its root folder and whether it's monitored. The root folder starts on **Automatic (author / series root)**, which places the book as in [Where new books go](/en-gb/settings/media-management/#where-new-books-go), and you only choose one when you have more than one root folder. **Monitored** starts on. **Add to Library** and **Add & Download** on a selection ask the same two things once for every selected book before anything is added. Add & Download skips that question when every selected book is already in your library, since there is nothing new to place. Books you already have still get the replace-or-keep question after that.
+
 ## Mirror Audible library to ABM
 
 Mirror makes your ABM library follow your Audible library.
