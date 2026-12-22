@@ -5,6 +5,12 @@ description: Search for a book and add it as wanted.
 
 **Library > Add New** searches Libex for books and adds the ones you pick. The search matches title, author, series or an ASIN. A **Title** search first lists **Best matches**, Libex's best matches for what you typed. The title results follow, without the books already listed there, 50 at a time. The next 50 load as you scroll, or with **Load more**, until Libex has no more, up to 500.
 
+## Languages and stores
+
+Books in a language you haven't picked under [Languages and Regions](/settings/media-management/#languages-and-regions) are left out of the book results. Author and series results aren't filtered. When some are, **Show N books in other languages** shows them, and **Hide books in other languages** hides them again. Showing them lasts for that one search: a new search, mode or store hides them again. A lookup by ASIN is never filtered, and neither is a book already in your library. A page of results can come back with every book left out while more pages follow, so keep scrolling or show them.
+
+Searches use the home Audible store. If you've ticked extra stores under **Also Search These Audible Stores**, an **Audible store** picker chooses the store, and every mode searches the one you pick. With only the home store set up there is no picker.
+
 ## What adding does
 
 An added book becomes **Wanted** in the root folder and quality profile you chose, and ABM starts searching for it according to the monitor setting. Adding a book that is already in the library is detected by ASIN only. A different edition of the same title is a different ASIN.
@@ -19,6 +25,8 @@ The search has modes for Title, Author, Series, Books by author, Books in series
 | Future Books | Only books not released yet |
 | Missing Books (default) | Books you do not own |
 | None | The catalog only |
+
+Books in a language you haven't picked are skipped, and the task's result says how many. Books in your library aren't affected, so **All Books** still monitors one in any language.
 
 You also pick the root folder (not asked when you have only one), the quality profile, and whether books that appear later are added too (**Monitor New Books**). That is on by default for a series and off for an author. New books it finds go to the series' root folder, else the author's, else the default. See [Media Management](/settings/media-management/#where-new-books-go). An author or series already in your library shows "In Library" with an **Add missing books** action.
 

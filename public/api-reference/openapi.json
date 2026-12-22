@@ -3,7 +3,7 @@
   "info": {
     "title": "Audiobook Manager API",
     "description": "The API behind Audiobook Manager: manage your audiobook library, metadata, downloads and automation.",
-    "version": "0.33.0",
+    "version": "0.36.0",
     "x-logo": {
       "url": "/brand/banner-dark.svg",
       "altText": "AudioBook Manager"
@@ -163,7 +163,7 @@
           "Books"
         ],
         "summary": "Create Book",
-        "description": "Add a new book to wanted list",
+        "description": "Add a new book to wanted list. A series pull-in skips a book on the\nexclusion list and answers 200 with `excluded` set; any other add takes\nthe book off the list.",
         "operationId": "create_book_api_books_post",
         "requestBody": {
           "required": true,
@@ -181,9 +181,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Create Book Api Books Post"
+                  "$ref": "#/components/schemas/BookCreateResponse"
                 }
               }
             }
@@ -831,7 +829,7 @@
           "Books"
         ],
         "summary": "Preview Delete Books",
-        "description": "The files a delete of these books with files would also sweep that ABM doesn't keep as theirs,\nany folder cover included, each under the first book whose folder holds it.",
+        "description": "The files a delete of these books with files would also sweep that ABM doesn't keep as theirs,\nany folder cover included, each under the first book whose folder holds it. A large selection is\nchecked by a background task instead: poll /api/tasks/{task_id}, whose result's `details.books` is the list.",
         "operationId": "preview_delete_books_api_books_delete_preview_post",
         "requestBody": {
           "content": {
@@ -1821,7 +1819,7 @@
           "Authors"
         ],
         "summary": "Get Author Catalog",
-        "description": "Get all books by an author from the AuthorCatalog table.\nShows full catalog with owned status for each book.",
+        "description": "Get all books by an author from the AuthorCatalog table.\nShows full catalog with owned status for each book, leaving out books not in the\nlibrary whose language the setting hides unless `include_other_languages` is set.",
         "operationId": "get_author_catalog_api_authors__author_id__catalog_get",
         "parameters": [
           {
@@ -1832,6 +1830,18 @@
               "type": "integer",
               "title": "Author Id"
             }
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -2680,7 +2690,7 @@
           "Series"
         ],
         "summary": "Get Series Catalog",
-        "description": "Get all books in a series from the local catalog, including books that\nare not in the library.",
+        "description": "Get all books in a series from the local catalog, including books that\nare not in the library, leaving out those whose language the setting hides\nunless `include_other_languages` is set.",
         "operationId": "get_series_catalog_api_series__series_id__catalog_get",
         "parameters": [
           {
@@ -2691,6 +2701,18 @@
               "type": "integer",
               "title": "Series Id"
             }
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -2943,9 +2965,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Add All Series Books Api Series  Series Id  Add All Post"
+                  "$ref": "#/components/schemas/AddAllSeriesBooksResponse"
                 }
               }
             }
@@ -3024,7 +3044,7 @@
           "Series"
         ],
         "summary": "Get Series Books By Asin",
-        "description": "Get all books in a series by series ASIN, including books not yet in the\nlibrary. Fetched directly from the metadata source, so the series does\nnot need to exist locally.",
+        "description": "Get all books in a series by series ASIN, including books not yet in the\nlibrary. Fetched directly from the metadata source, so the series does\nnot need to exist locally. Books not in the library whose language the\nsetting hides are left out unless `include_other_languages` is set.",
         "operationId": "get_series_books_by_asin_api_series_asin__series_asin__books_get",
         "parameters": [
           {
@@ -3036,6 +3056,18 @@
               "pattern": "^[A-Z0-9]{10}$",
               "title": "Series Asin"
             }
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -11213,7 +11245,7 @@
           "Discover"
         ],
         "summary": "Get Discover Catalog",
-        "description": "Get a page of a discover catalog (`new_releases`, `coming_soon`,\n`audible_best` or `recommended`) with server-side sorting and filtering.\n`seed` keeps the order stable when `sort_key` is `random`, and `filters`\nis a JSON string of filter conditions.",
+        "description": "Get a page of a discover catalog (`new_releases`, `coming_soon`,\n`audible_best` or `recommended`) with server-side sorting and filtering.\n`seed` keeps the order stable when `sort_key` is `random`, and `filters`\nis a JSON string of filter conditions. Books not in the library whose\nlanguage the setting hides are left out and counted in `other_language_count`,\nunless `include_other_languages` is set or a Language filter is given.",
         "operationId": "get_discover_catalog_api_discover__catalog_type__get",
         "parameters": [
           {
@@ -11319,6 +11351,18 @@
               "title": "Filters"
             },
             "description": "JSON array of filter objects"
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -11441,7 +11485,7 @@
           "Metadata"
         ],
         "summary": "Search Metadata",
-        "description": "One page of Libex search results, up to 50 a page. `has_more` says whether a later page may hold more; an ASIN lookup and a phrase search have only page 0.",
+        "description": "One page of Libex search results, up to 50 a page. `has_more` says whether a later page may hold more; an ASIN lookup and a phrase search have only page 0. Unless `include_other_languages` is set, books in a language the setting hides are left out and counted in `other_language_count`, so a page can be empty while `has_more` is true. An ASIN lookup is never filtered, and neither is a book in the library.",
         "operationId": "search_metadata_api_metadata_search_get",
         "parameters": [
           {
@@ -11521,6 +11565,36 @@
               "title": "Page"
             },
             "description": "Results page, 50 results to a page"
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Audible store to search (us, uk, de...); the home store when omitted",
+              "title": "Region"
+            },
+            "description": "Audible store to search (us, uk, de...); the home store when omitted"
           }
         ],
         "responses": {
@@ -11568,6 +11642,24 @@
               "title": "Query"
             },
             "description": "Author name"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Audible store to search (us, uk, de...); the home store when omitted",
+              "title": "Region"
+            },
+            "description": "Audible store to search (us, uk, de...); the home store when omitted"
           }
         ],
         "responses": {
@@ -11615,6 +11707,24 @@
               "title": "Query"
             },
             "description": "Series name"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Audible store to search (us, uk, de...); the home store when omitted",
+              "title": "Region"
+            },
+            "description": "Audible store to search (us, uk, de...); the home store when omitted"
           }
         ],
         "responses": {
@@ -12401,7 +12511,7 @@
           "Audible"
         ],
         "summary": "Delete Account",
-        "description": "Delete an Audible account and all its associated library books.",
+        "description": "Delete an Audible account, its credentials and its synced Audible library\ntitles. Books in the ABM library and their files stay.",
         "operationId": "delete_account_api_audible_accounts__account_id__delete",
         "parameters": [
           {
@@ -12420,9 +12530,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Delete Account Api Audible Accounts  Account Id  Delete"
+                  "$ref": "#/components/schemas/DeleteAccountResponse"
                 }
               }
             }
@@ -14659,6 +14767,68 @@
                     }
                   ],
                   "title": "Response Get Default Root Folder Api Settings Root Folders Default Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/locale": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Get Locale",
+        "description": "The home language and store, the extra ones, and every choice offered.",
+        "operationId": "get_locale_api_settings_locale_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocaleSettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Save Locale",
+        "description": "Save the extra languages shown and the extra stores searched.",
+        "operationId": "save_locale_api_settings_locale_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocaleIncludes"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocaleSettingsResponse"
                 }
               }
             }
@@ -17143,6 +17313,48 @@
         }
       }
     },
+    "/api/settings/abs/takeover": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Get Abs Takeover",
+        "description": "How many linked books Take over would change in Audiobookshelf.\n\n409 while the connection is missing, off, already taken over or its key can't be read; 502 when Audiobookshelf\ncould not be read in full.",
+        "operationId": "get_abs_takeover_api_settings_abs_takeover_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbsTakeover"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Post Abs Takeover",
+        "description": "Take over: ABM's details win in Audiobookshelf from now on, and a sync pushes them to every linked book.\n\n409 while the connection is missing, off, already taken over or its key can't be read.",
+        "operationId": "post_abs_takeover_api_settings_abs_takeover_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbsTakeoverStarted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/settings/abs/test": {
       "post": {
         "tags": [
@@ -17667,7 +17879,7 @@
           "System"
         ],
         "summary": "Get Releases",
-        "description": "Fetch GitHub releases for the Updates page",
+        "description": "GitHub releases for the Updates page, fetched fresh on every load; when GitHub fails, the last list it sent is returned with `stale` set and `stale_reason` saying why.",
         "operationId": "get_releases_api_system_releases_get",
         "responses": {
           "200": {
@@ -20170,6 +20382,46 @@
         ],
         "title": "AbsStatus"
       },
+      "AbsTakeover": {
+        "properties": {
+          "books_to_update": {
+            "type": "integer",
+            "title": "Books To Update"
+          }
+        },
+        "type": "object",
+        "required": [
+          "books_to_update"
+        ],
+        "title": "AbsTakeover"
+      },
+      "AbsTakeoverStarted": {
+        "properties": {
+          "taken_over_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Taken Over At"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id",
+            "description": "The sync queued to push ABM's details; null when none was."
+          }
+        },
+        "type": "object",
+        "required": [
+          "taken_over_at",
+          "task_id"
+        ],
+        "title": "AbsTakeoverStarted"
+      },
       "AbsTestRequest": {
         "properties": {
           "url": {
@@ -20450,14 +20702,32 @@
         ],
         "title": "ActionResponse"
       },
+      "AddAllSeriesBook": {
+        "properties": {
+          "asin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asin"
+          }
+        },
+        "additionalProperties": true,
+        "type": "object",
+        "title": "AddAllSeriesBook",
+        "description": "One catalog book to add. Fields beyond the ASIN are passed through as the catalog supplied them."
+      },
       "AddAllSeriesBooksRequest": {
         "properties": {
           "books": {
             "anyOf": [
               {
                 "items": {
-                  "additionalProperties": true,
-                  "type": "object"
+                  "$ref": "#/components/schemas/AddAllSeriesBook"
                 },
                 "type": "array"
               },
@@ -20492,7 +20762,85 @@
         },
         "type": "object",
         "title": "AddAllSeriesBooksRequest",
-        "description": "Catalog books to add to a series; each row is passed through as the catalog supplied it."
+        "description": "Catalog books to add to a series."
+      },
+      "AddAllSeriesBooksResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "added": {
+            "type": "integer",
+            "title": "Added"
+          },
+          "skipped": {
+            "type": "integer",
+            "title": "Skipped"
+          },
+          "excluded": {
+            "type": "integer",
+            "title": "Excluded"
+          },
+          "failed": {
+            "type": "integer",
+            "title": "Failed"
+          },
+          "created": {
+            "items": {
+              "$ref": "#/components/schemas/AddedSeriesBook"
+            },
+            "type": "array",
+            "title": "Created"
+          },
+          "skipped_details": {
+            "items": {
+              "$ref": "#/components/schemas/LeftOutSeriesBook"
+            },
+            "type": "array",
+            "title": "Skipped Details"
+          },
+          "excluded_details": {
+            "items": {
+              "$ref": "#/components/schemas/LeftOutSeriesBook"
+            },
+            "type": "array",
+            "title": "Excluded Details"
+          },
+          "failed_details": {
+            "items": {
+              "$ref": "#/components/schemas/FailedSeriesBook"
+            },
+            "type": "array",
+            "title": "Failed Details"
+          },
+          "catalog_task_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Catalog Task Ids"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "message",
+          "added",
+          "skipped",
+          "excluded",
+          "failed",
+          "created",
+          "skipped_details",
+          "excluded_details",
+          "failed_details",
+          "catalog_task_ids"
+        ],
+        "title": "AddAllSeriesBooksResponse"
       },
       "AddBlocklistRequest": {
         "properties": {
@@ -20599,6 +20947,41 @@
           "title"
         ],
         "title": "AddBlocklistRequest"
+      },
+      "AddedSeriesBook": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "asin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asin"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "title": "AddedSeriesBook"
       },
       "AllSelection": {
         "properties": {
@@ -22724,6 +23107,11 @@
               }
             ],
             "title": "Preference Profile Id"
+          },
+          "series_pull_in": {
+            "type": "boolean",
+            "title": "Series Pull In",
+            "default": false
           }
         },
         "type": "object",
@@ -22733,6 +23121,68 @@
         ],
         "title": "BookCreate",
         "description": "Request model for creating a book"
+      },
+      "BookCreateResponse": {
+        "properties": {
+          "id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "excluded": {
+            "type": "boolean",
+            "title": "Excluded",
+            "default": false
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "log_file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Log File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "success",
+          "message"
+        ],
+        "title": "BookCreateResponse",
+        "description": "The added book, or with `excluded` set and no id when a series pull-in skipped it."
       },
       "BookDeletePreview": {
         "properties": {
@@ -23750,6 +24200,11 @@
           "has_more": {
             "type": "boolean",
             "title": "Has More"
+          },
+          "other_language_count": {
+            "type": "integer",
+            "title": "Other Language Count",
+            "description": "Results on this page left out for their language"
           }
         },
         "type": "object",
@@ -23759,7 +24214,8 @@
           "query",
           "search_type",
           "page",
-          "has_more"
+          "has_more",
+          "other_language_count"
         ],
         "title": "BookSearchResponse",
         "description": "One page of a Libex book search."
@@ -24301,19 +24757,34 @@
       "BooksDeletePreviewResponse": {
         "properties": {
           "books": {
-            "items": {
-              "$ref": "#/components/schemas/BookDeletePreview"
-            },
-            "type": "array",
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/BookDeletePreview"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Books"
+          },
+          "task_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Task Id"
           }
         },
         "type": "object",
-        "required": [
-          "books"
-        ],
         "title": "BooksDeletePreviewResponse",
-        "description": "One entry per requested book that exists, in request order."
+        "description": "`books`: one entry per requested book that exists, in request order. A large selection gets\n`task_id` instead, a background task whose result's `details.books` is that list."
       },
       "BulkAddAndDownloadRequest": {
         "properties": {
@@ -26114,6 +26585,16 @@
           },
           "implementation": {
             "type": "string",
+            "enum": [
+              "SABnzbd",
+              "NZBGet",
+              "UsenetBlackhole",
+              "qBittorrent",
+              "Transmission",
+              "Deluge",
+              "rTorrent",
+              "TorrentBlackhole"
+            ],
             "title": "Implementation",
             "default": "SABnzbd"
           },
@@ -26521,6 +27002,16 @@
         "properties": {
           "implementation": {
             "type": "string",
+            "enum": [
+              "SABnzbd",
+              "NZBGet",
+              "UsenetBlackhole",
+              "qBittorrent",
+              "Transmission",
+              "Deluge",
+              "rTorrent",
+              "TorrentBlackhole"
+            ],
             "title": "Implementation",
             "default": "SABnzbd"
           },
@@ -26664,7 +27155,17 @@
           "implementation": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "enum": [
+                  "SABnzbd",
+                  "NZBGet",
+                  "UsenetBlackhole",
+                  "qBittorrent",
+                  "Transmission",
+                  "Deluge",
+                  "rTorrent",
+                  "TorrentBlackhole"
+                ]
               },
               {
                 "type": "null"
@@ -28884,6 +29385,34 @@
         "title": "DelayProfileUpdate",
         "description": "Fields to update on a delay profile."
       },
+      "DeleteAccountResponse": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "books_removed": {
+            "type": "integer",
+            "title": "Books Removed"
+          },
+          "device_removed": {
+            "type": "boolean",
+            "title": "Device Removed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "message",
+          "books_removed",
+          "device_removed"
+        ],
+        "title": "DeleteAccountResponse"
+      },
       "DeletedAll": {
         "properties": {
           "deleted": {
@@ -30370,6 +30899,41 @@
           "rewritesAudioRefs"
         ],
         "title": "ExtraFileTypeModel"
+      },
+      "FailedSeriesBook": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "asin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asin"
+          },
+          "error": {
+            "type": "string",
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "FailedSeriesBook"
       },
       "FileChaptersEntry": {
         "properties": {
@@ -33423,6 +33987,42 @@
         "title": "IndexerUpdate",
         "description": "Fields to update on an indexer. All fields are optional; only those\npresent are applied."
       },
+      "LeftOutSeriesBook": {
+        "properties": {
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "asin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asin"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "reason"
+        ],
+        "title": "LeftOutSeriesBook",
+        "description": "A book not added, with why: already in the library, or on the exclusion list."
+      },
       "LibexChapterList": {
         "properties": {
           "chapters": {
@@ -33697,6 +34297,87 @@
         "type": "object",
         "title": "LocalStorageMarker",
         "description": "Marks a lookup result answered from Local Storage because the source could not give it."
+      },
+      "LocaleIncludes": {
+        "properties": {
+          "extra_languages": {
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Extra Languages"
+          },
+          "extra_regions": {
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z]{2}$"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Extra Regions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "extra_languages",
+          "extra_regions"
+        ],
+        "title": "LocaleIncludes",
+        "description": "The languages shown and the stores searched besides the home ones."
+      },
+      "LocaleSettingsResponse": {
+        "properties": {
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "extra_languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extra Languages"
+          },
+          "extra_regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extra Regions"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/RegionOption"
+            },
+            "type": "array",
+            "title": "Regions"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "language",
+          "region",
+          "extra_languages",
+          "extra_regions",
+          "regions",
+          "languages"
+        ],
+        "title": "LocaleSettingsResponse",
+        "description": "The home language and store, the extra ones shown and searched, and every choice offered."
       },
       "LogContentResponse": {
         "properties": {
@@ -34571,8 +35252,7 @@
           }
         },
         "type": "object",
-        "title": "MediaManagementSettings",
-        "description": "Media management settings"
+        "title": "MediaManagementSettings"
       },
       "MetadataMode": {
         "type": "string",
@@ -37522,18 +38202,36 @@
         ],
         "title": "RegionCounts"
       },
+      "RegionOption": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "language"
+        ],
+        "title": "RegionOption",
+        "description": "An Audible store and the language it sells in."
+      },
       "ReleaseProfileCreate": {
         "properties": {
           "name": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 255
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
             "title": "Name"
           },
           "enabled": {
@@ -37592,21 +38290,18 @@
         },
         "additionalProperties": false,
         "type": "object",
+        "required": [
+          "name"
+        ],
         "title": "ReleaseProfileCreate",
         "description": "Fields for creating a release profile."
       },
       "ReleaseProfileUpdate": {
         "properties": {
           "name": {
-            "anyOf": [
-              {
-                "type": "string",
-                "maxLength": 255
-              },
-              {
-                "type": "null"
-              }
-            ],
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
             "title": "Name"
           },
           "enabled": {
@@ -37665,6 +38360,9 @@
         },
         "additionalProperties": false,
         "type": "object",
+        "required": [
+          "name"
+        ],
         "title": "ReleaseProfileUpdate",
         "description": "Fields to update on a release profile. Every field is replaced."
       },
