@@ -32,6 +32,8 @@ A book that has translators also shows them in a card after the narrators, on de
 
 A book with files counts as Downloaded, whatever status ABM recorded before. The status filter on the book list goes by the same rule.
 
+The Books filter offers All, Downloaded, Monitored Only, Unmonitored, Missing, Missing Files, Wanted, Upgradable and Multiple Files, on desktop and phone. **Multiple Files** shows the books split across more than one audio file. For any other count, use **Files** in a custom filter (see below).
+
 Open a book for its detail page: files, metadata, history, the quality ABM measured, whether it is explicit or abridged when the metadata source says so, and actions such as Refresh & Scan and the edit dialog (see below). See [Sidecar files](/en-gb/using/sidecars/).
 
 The detail page's **Write files** menu can also write one thing at a time. **Write All** comes first and writes every one of them. Then the audio file writes, **Write Audio Tags** and **Embed Cover**, then the book folder's files: **Create OPF**, **Create NFO**, **Create JSON** (`metadata.json`) and **Create .cue** (Libex's chapters as a [cue sheet](/en-gb/using/chapters/#create-cue)). On a phone these are in the Actions sheet under **Write to folder and files**, in the same order: **Write All**, then the two audio file writes, then the book folder's files, each with the file name it writes. A row for the cover, description or narrators only shows when the book has one. **Write All** writes the audio tags and the cover in one pass, so each audio file is rewritten once. A file that already has every tag and the cover is left as it is. The cover comes from the copy ABM keeps for the book, and is downloaded only when that copy is missing or can't be used.
@@ -94,6 +96,8 @@ Books, authors and series can carry tags. Tags steer indexers, notifications, im
 Library, Series, the Audible Library page and the Calendar let you build a custom filter from conditions. The value for Author, Narrator, Series, Publisher, Language, Genres, Tags, Keywords, Quality Profile, Format and Plans is one editable box with a list of every value already in your library. Typing narrows the list, picking an item sets it, and whatever you type is the value. Press Enter or leave the box to keep typed text even when it matches nothing. The search ignores accents, so `Brontë` also finds `Bronte`. On a phone, the sheet's search box works the same way, and tapping a row picks it.
 
 Monitored, Released, Upgradable and Virtual Voice are Yes or No choices. Genres, Tags, Keywords and Plans match each value on its own. A saved value that contains a comma still matches the way it did before.
+
+On Books, **Files** is the number of audio files a book has, compared with is, greater than or less than. It is only offered on Books.
 
 Discover's custom filters keep a plain text box, because its catalogue is filtered on the server.
 
