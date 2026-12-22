@@ -7,9 +7,13 @@ description: Kommende utgivelser og en iCal-feed.
 
 ## Valg
 
-I månedsvisningen viser hver dag alle bøkene som kommer ut den dagen, og blir høyere så de får plass. Klikk på datoen til en dag for å åpne den dagen i dagsvisningen.
+I måneds-, uke- og prognosevisningen vises hver bok som den samme hendelsen: tittelen med statusfargen i kanten, og forfatter og serie under når **Show Book Info** er på. En dag blir høyere så alle bøkene som kommer ut den dagen, får plass. Klikk på datoen til en dag i hvilken som helst av disse visningene for å åpne dagen i dagsvisningen, hele siden med omslag, oppleser og spilletid for hver bok. Agendaen viser dem også.
 
-Knappen **Calendar Options** gir deg: vis oppføringer på én linje på alle dager med to eller flere bøker i stedet for fra tre, farg hele hendelsen med statusfargen, og vis informasjon om forfatter og serie. **Collapse Books** er på som standard og endrer bare hvordan månedsvisningen tegner bøkene på en dag, aldri hvilke bøker den viser. Når den er på, viser en dag med mer enn én bok hver bok på én linje. Når den er av, viser en dag fulle kort for opptil to bøker og én linje per bok fra tre bøker.
+Knappen **Calendar Options** gir deg:
+
+- **Collapse Multiple Books** (av som standard): bøker fra én serie som kommer ut samme dag, deler én hendelse med serienavnet, plasseringene deres (for eksempel #1-#3) og én status. Hendelsen viser **Downloaded** bare når alle bøkene er lastet ned, **Downloading** når en av dem lastes ned, og **Unmonitored** når ingen av dem overvåkes. Klikk på pilen for å se bøkene én og én. Dagsvisningen og agendaen viser alltid hver bok for seg.
+- **Show Book Info** (på som standard): vis forfatter og serie under hver tittel.
+- **Full Color Events**: farg hele hendelsen med statusfargen i stedet for bare kanten.
 
 ## iCal-feed
 

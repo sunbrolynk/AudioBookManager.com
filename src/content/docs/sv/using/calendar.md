@@ -7,9 +7,13 @@ description: Kommande släpp och ett iCal-flöde.
 
 ## Alternativ
 
-I månadsvyn listar varje dag alla böcker som kommer ut den dagen och växer så att de får plats. Klicka på en dags datum för att öppna dagen i dagsvyn.
+I månads-, vecko- och prognosvyn visas varje bok som samma händelse: titeln med statusfärgen i kanten och författare och serie under den när **Show Book Info** är på. En dag växer så att alla böcker som kommer ut den dagen får plats. Klicka på en dags datum i någon av de här vyerna för att öppna dagen i dagsvyn, hela sidan med varje boks omslag, uppläsare och speltid. Agendan visar dem också.
 
-Knappen **Calendar Options** erbjuder: visa poster på en rad på varje dag med två eller fler böcker i stället för från tre, färga hela händelsen med statusfärgen, och visa information om författare och serie. **Collapse Books** är på som standard och ändrar bara hur månadsvyn ritar en dags böcker, aldrig vilka böcker den listar. När det är på visar en dag med mer än en bok varje bok som en post på en rad. När det är av visar en dag hela kort för upp till två böcker och poster på en rad från tre böcker.
+Knappen **Calendar Options** erbjuder:
+
+- **Collapse Multiple Books** (av som standard): böcker ur en serie som kommer ut samma dag delar en händelse med seriens namn, deras placeringar (till exempel #1-#3) och en status. Händelsen visar **Downloaded** bara när alla böcker är nedladdade, **Downloading** när någon laddas ner och **Unmonitored** när ingen bevakas. Klicka på pilen för att se böckerna en och en. Dagsvyn och agendan visar alltid varje bok för sig.
+- **Show Book Info** (på som standard): visa författare och serie under varje titel.
+- **Full Color Events**: färga hela händelsen med statusfärgen i stället för bara kanten.
 
 ## iCal-flöde
 

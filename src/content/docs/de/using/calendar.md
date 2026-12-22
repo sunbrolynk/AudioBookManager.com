@@ -7,9 +7,13 @@ description: Kommende Erscheinungen und ein iCal-Feed.
 
 ## Optionen
 
-In der Monatsansicht listet jeder Tag alle Bücher, die an dem Tag erscheinen, und wird so hoch, dass sie reinpassen. Klick auf das Datum eines Tages, um ihn in der Tagesansicht zu öffnen.
+In der Monats-, Wochen- und Vorschauansicht erscheint jedes Buch als dasselbe Event: sein Titel mit der Statusfarbe am Rand, darunter Autor und Serie, wenn **Show Book Info** an ist. Ein Tag wird so hoch, dass alle Bücher reinpassen, die an dem Tag erscheinen. Klick in jeder dieser Ansichten auf das Datum eines Tages, um ihn in der Tagesansicht zu öffnen, der ganzen Seite mit Cover, Sprecher und Laufzeit jedes Buchs. Die Agenda zeigt sie auch.
 
-Der Button **Calendar Options** bietet: an jedem Tag mit zwei oder mehr Büchern einzeilige Einträge zeigen statt erst ab drei, das ganze Event in der Statusfarbe einfärben und Infos zu Autor und Serie anzeigen. **Collapse Books** ist standardmäßig an und ändert nur, wie die Monatsansicht die Bücher eines Tages darstellt, nie welche Bücher sie zeigt. Ist es an, zeigt ein Tag mit mehr als einem Buch jedes als einzeiligen Eintrag. Ist es aus, zeigt ein Tag volle Karten für bis zu zwei Bücher und ab drei Büchern einzeilige Einträge.
+Der Button **Calendar Options** bietet:
+
+- **Collapse Multiple Books** (standardmäßig aus): Bücher einer Serie, die am selben Tag erscheinen, teilen sich ein Event mit dem Seriennamen, ihren Positionen (etwa #1-#3) und einem Status. Das Event zeigt **Downloaded** nur, wenn alle Bücher heruntergeladen sind, **Downloading**, sobald eins geladen wird, und **Unmonitored**, wenn keins überwacht wird. Klick auf den Pfeil, um die Bücher einzeln zu sehen. Tagesansicht und Agenda zeigen immer jedes Buch einzeln.
+- **Show Book Info** (standardmäßig an): zeigt Autor und Serie unter jedem Titel.
+- **Full Color Events**: färbt das ganze Event in der Statusfarbe statt nur den Rand.
 
 ## iCal-Feed
 

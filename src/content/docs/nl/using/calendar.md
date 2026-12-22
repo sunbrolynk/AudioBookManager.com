@@ -7,9 +7,13 @@ description: Aankomende releases en een iCal-feed.
 
 ## Opties
 
-In de maandweergave toont elke dag alle boeken die die dag uitkomen en wordt hij groter zodat ze erin passen. Klik op de datum van een dag om die dag in de dagweergave te openen.
+In de maand-, week- en vooruitblikweergave verschijnt elk boek als hetzelfde item: de titel met de statuskleur aan de rand en daaronder de auteur en serie als **Show Book Info** aan staat. Een dag wordt groter zodat alle boeken die die dag uitkomen erin passen. Klik in elk van deze weergaven op de datum van een dag om die dag in de dagweergave te openen, de volledige pagina met cover, verteller en speelduur van elk boek. De agenda toont ze ook.
 
-De knop **Calendar Options** biedt: items van één regel tonen op elke dag met twee of meer boeken in plaats van vanaf drie, het hele item in de statuskleur kleuren, en info over auteur en serie tonen. **Collapse Books** staat standaard aan en verandert alleen hoe de maandweergave de boeken van een dag tekent, nooit welke boeken hij toont. Staat het aan, dan toont een dag met meer dan één boek elk boek als item van één regel. Staat het uit, dan toont een dag volledige kaarten voor maximaal twee boeken en items van één regel vanaf drie.
+De knop **Calendar Options** biedt:
+
+- **Collapse Multiple Books** (standaard uit): boeken uit één serie die op dezelfde dag uitkomen, delen één item met de seriesnaam, hun posities (zoals #1-#3) en één status. Het item toont alleen **Downloaded** als alle boeken gedownload zijn, **Downloading** als er een aan het downloaden is en **Unmonitored** als er geen enkele gevolgd wordt. Klik op de pijl om de boeken één voor één te zien. De dagweergave en de agenda tonen altijd elk boek apart.
+- **Show Book Info** (standaard aan): toon auteur en serie onder elke titel.
+- **Full Color Events**: kleur het hele item in de statuskleur in plaats van alleen de rand.
 
 ## iCal-feed
 

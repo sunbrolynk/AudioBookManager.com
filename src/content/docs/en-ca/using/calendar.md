@@ -5,15 +5,19 @@ description: Upcoming releases and an iCal feed.
 
 **Calendar** shows release dates of the books ABM knows about, coloured by status. Views are month, week, forecast, day and agenda. The week starts on **First Day of Week** and the week view's headers use **Week Column Header**, both from [UI settings](/en-ca/settings/ui/); the Calendar has no start-of-week or time format option of its own. A failed load shows an error with a Retry button instead of an empty month. A book that was downloaded but has no files left shows as Missing Files, the same as in the Library, and the legend has its colour.
 
-![The Calendar in month view: upcoming and recent releases with their covers and status](../../../../assets/docs/calendar.jpg)
+![The Calendar in month view with Collapse Multiple Books on: upcoming and recent releases, each with its status colour](../../../../assets/docs/calendar.jpg)
 
 ![The Calendar on a phone, as an agenda list](../../../../assets/docs/phone-calendar.jpg)
 
 ## Options
 
-In month view, each day lists every book releasing on it and grows to fit them. Click a day's date to open that day in the day view.
+In month, week and forecast views, every book shows as the same event: its title with the status colour on its edge, and its author and series under it when **Show Book Info** is on. A day grows to fit every book releasing on it. Click a day's date in any of these views to open that day in the day view, the full page with each book's cover, narrator and runtime. The agenda shows them too.
 
-The **Calendar Options** button offers: show one-line entries on any day with two or more books instead of from three, colour the whole event with the status colour, and show author and series information. **Collapse Books** is on by default and only changes how month view draws a day's books, never which books it lists. With it on, a day with more than one book shows each as a one-line entry. With it off, a day shows full cards for up to two books and one-line entries from three on.
+The **Calendar Options** button offers:
+
+- **Collapse Multiple Books** (off by default): books from one series releasing on the same day share one event with the series name, their positions (such as #1-#3) and one status. The event shows **Downloaded** only when every book is downloaded, **Downloading** when any book is downloading, and **Unmonitored** when none is monitored. Click its arrow to see the books one by one. The day view and the agenda always list each book.
+- **Show Book Info** (on by default): show the author and series under each title.
+- **Full Color Events**: colour the whole event with the status colour instead of only its edge.
 
 You can also build a custom filter for the calendar. See [Custom filters](/en-ca/using/library/#custom-filters).
 

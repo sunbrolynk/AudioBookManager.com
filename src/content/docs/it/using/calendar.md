@@ -7,9 +7,13 @@ description: Le uscite in arrivo e un feed iCal.
 
 ## Opzioni
 
-Nella vista mese, ogni giorno elenca tutti i libri che escono quel giorno e si allunga per contenerli. Clicca sulla data di un giorno per aprirlo nella vista giorno.
+Nelle viste mese, settimana e previsione, ogni libro appare come lo stesso evento: il titolo con il colore dello stato sul bordo e, sotto, autore e serie quando **Show Book Info** è attivo. Un giorno si allunga per contenere tutti i libri che escono quel giorno. In ognuna di queste viste, clicca sulla data di un giorno per aprirlo nella vista giorno, la pagina completa con copertina, narratore e durata di ogni libro. Anche l'agenda li mostra.
 
-Il pulsante **Calendar Options** offre: mostrare voci su una riga in ogni giorno con due o più libri invece che da tre, colorare l'intero evento con il colore dello stato, e mostrare le informazioni su autore e serie. **Collapse Books** è attivo di default e cambia solo come la vista mese disegna i libri di un giorno, mai quali libri elenca. Se è attivo, un giorno con più di un libro mostra ognuno come voce su una riga. Se è disattivo, un giorno mostra schede complete fino a due libri e voci su una riga da tre in su.
+Il pulsante **Calendar Options** offre:
+
+- **Collapse Multiple Books** (disattivato di default): i libri di una stessa serie che escono lo stesso giorno condividono un evento con il nome della serie, le loro posizioni (ad esempio #1-#3) e un solo stato. L'evento mostra **Downloaded** solo quando tutti i libri sono scaricati, **Downloading** quando uno qualsiasi è in download e **Unmonitored** quando nessuno è monitorato. Clicca sulla sua freccia per vedere i libri uno per uno. La vista giorno e l'agenda mostrano sempre ogni libro separato.
+- **Show Book Info** (attivo di default): mostra autore e serie sotto ogni titolo.
+- **Full Color Events**: colora tutto l'evento con il colore dello stato invece del solo bordo.
 
 ## Feed iCal
 
