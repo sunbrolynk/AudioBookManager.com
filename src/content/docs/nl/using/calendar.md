@@ -9,7 +9,7 @@ description: Aankomende releases en een iCal-feed.
 
 In de maandweergave toont elke dag alle boeken die die dag uitkomen en wordt hij groter zodat ze erin passen. Klik op de datum van een dag om die dag in de dagweergave te openen.
 
-De knop **Calendar Options** biedt: de boeken van een drukke dag als items van één regel tonen, het hele item in de statuskleur kleuren, en info over auteur en serie tonen. **Collapse Books** staat standaard aan en verandert alleen hoe de maandweergave de boeken van een dag tekent, nooit welke boeken hij toont. Staat het aan, dan toont een dag met meer dan één boek elk boek als item van één regel. Staat het uit, dan toont een dag volledige kaarten voor maximaal twee boeken en items van één regel vanaf drie.
+De knop **Calendar Options** biedt: items van één regel tonen op elke dag met twee of meer boeken in plaats van vanaf drie, het hele item in de statuskleur kleuren, en info over auteur en serie tonen. **Collapse Books** staat standaard aan en verandert alleen hoe de maandweergave de boeken van een dag tekent, nooit welke boeken hij toont. Staat het aan, dan toont een dag met meer dan één boek elk boek als item van één regel. Staat het uit, dan toont een dag volledige kaarten voor maximaal twee boeken en items van één regel vanaf drie.
 
 ## iCal-feed
 

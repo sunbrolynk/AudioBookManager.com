@@ -17,7 +17,7 @@ The Dashboard's Coming soon covers today through the next 14 days, counting toda
 
 In month view, each day lists every book releasing on it and grows to fit them. Click a day's date to open that day in the day view.
 
-The **Calendar Options** button offers: show a busy day's books as one-line entries, color the whole event with the status color, and show author and series information. **Collapse Books** is on by default and only changes how month view draws a day's books, never which books it lists. With it on, a day with more than one book shows each as a one-line entry. With it off, a day shows full cards for up to two books and one-line entries from three on.
+The **Calendar Options** button offers: show one-line entries on any day with two or more books instead of from three, color the whole event with the status color, and show author and series information. **Collapse Books** is on by default and only changes how month view draws a day's books, never which books it lists. With it on, a day with more than one book shows each as a one-line entry. With it off, a day shows full cards for up to two books and one-line entries from three on.
 
 You can also build a custom filter for the calendar. See [Custom filters](/using/library/#custom-filters).
 

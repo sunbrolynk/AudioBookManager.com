@@ -9,7 +9,7 @@ description: Próximos lanzamientos y un feed iCal.
 
 En la vista de mes, cada día lista todos los libros que salen ese día y crece para que quepan. Haz clic en la fecha de un día para abrirlo en la vista de día.
 
-El botón **Calendar Options** ofrece: mostrar los libros de un día con muchas salidas como entradas de una línea, colorear todo el evento con el color del estado y mostrar la información del autor y la serie. **Collapse Books** viene activado por defecto y solo cambia cómo la vista de mes dibuja los libros de un día, nunca qué libros lista. Activado, un día con más de un libro muestra cada uno como una entrada de una línea. Desactivado, un día muestra tarjetas completas para hasta dos libros y entradas de una línea a partir de tres.
+El botón **Calendar Options** ofrece: mostrar entradas de una línea en cualquier día con dos o más libros en vez de a partir de tres, colorear todo el evento con el color del estado y mostrar la información del autor y la serie. **Collapse Books** viene activado por defecto y solo cambia cómo la vista de mes dibuja los libros de un día, nunca qué libros lista. Activado, un día con más de un libro muestra cada uno como una entrada de una línea. Desactivado, un día muestra tarjetas completas para hasta dos libros y entradas de una línea a partir de tres.
 
 ## Feed iCal
 

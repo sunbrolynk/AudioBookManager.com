@@ -9,7 +9,7 @@ description: Kommende utgivelser og en iCal-feed.
 
 I månedsvisningen viser hver dag alle bøkene som kommer ut den dagen, og blir høyere så de får plass. Klikk på datoen til en dag for å åpne den dagen i dagsvisningen.
 
-Knappen **Calendar Options** gir deg: vis bøkene på en travel dag som oppføringer på én linje, farg hele hendelsen med statusfargen, og vis informasjon om forfatter og serie. **Collapse Books** er på som standard og endrer bare hvordan månedsvisningen tegner bøkene på en dag, aldri hvilke bøker den viser. Når den er på, viser en dag med mer enn én bok hver bok på én linje. Når den er av, viser en dag fulle kort for opptil to bøker og én linje per bok fra tre bøker.
+Knappen **Calendar Options** gir deg: vis oppføringer på én linje på alle dager med to eller flere bøker i stedet for fra tre, farg hele hendelsen med statusfargen, og vis informasjon om forfatter og serie. **Collapse Books** er på som standard og endrer bare hvordan månedsvisningen tegner bøkene på en dag, aldri hvilke bøker den viser. Når den er på, viser en dag med mer enn én bok hver bok på én linje. Når den er av, viser en dag fulle kort for opptil to bøker og én linje per bok fra tre bøker.
 
 ## iCal-feed
 

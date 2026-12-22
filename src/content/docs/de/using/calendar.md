@@ -9,7 +9,7 @@ description: Kommende Erscheinungen und ein iCal-Feed.
 
 In der Monatsansicht listet jeder Tag alle Bücher, die an dem Tag erscheinen, und wird so hoch, dass sie reinpassen. Klick auf das Datum eines Tages, um ihn in der Tagesansicht zu öffnen.
 
-Der Button **Calendar Options** bietet: die Bücher eines vollen Tages als einzeilige Einträge zeigen, das ganze Event in der Statusfarbe einfärben und Infos zu Autor und Serie anzeigen. **Collapse Books** ist standardmäßig an und ändert nur, wie die Monatsansicht die Bücher eines Tages darstellt, nie welche Bücher sie zeigt. Ist es an, zeigt ein Tag mit mehr als einem Buch jedes als einzeiligen Eintrag. Ist es aus, zeigt ein Tag volle Karten für bis zu zwei Bücher und ab drei Büchern einzeilige Einträge.
+Der Button **Calendar Options** bietet: an jedem Tag mit zwei oder mehr Büchern einzeilige Einträge zeigen statt erst ab drei, das ganze Event in der Statusfarbe einfärben und Infos zu Autor und Serie anzeigen. **Collapse Books** ist standardmäßig an und ändert nur, wie die Monatsansicht die Bücher eines Tages darstellt, nie welche Bücher sie zeigt. Ist es an, zeigt ein Tag mit mehr als einem Buch jedes als einzeiligen Eintrag. Ist es aus, zeigt ein Tag volle Karten für bis zu zwei Bücher und ab drei Büchern einzeilige Einträge.
 
 ## iCal-Feed
 
