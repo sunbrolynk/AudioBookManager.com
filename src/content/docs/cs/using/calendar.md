@@ -7,7 +7,9 @@ description: Nadcházející vydání a kanál iCal.
 
 ## Volby
 
-Tlačítko **Calendar Options** nabízí: sbalit víc knih vycházejících ve stejný den, obarvit celou událost barvou stavu a ukázat informace o autorovi a sérii.
+V měsíčním zobrazení ukazuje každý den všechny knihy, které ten den vycházejí, a zvětší se, aby se vešly. Klikni na datum dne a otevře se ten den v denním zobrazení.
+
+Tlačítko **Calendar Options** nabízí: ukázat knihy rušného dne jako jednořádkové položky, obarvit celou událost barvou stavu a ukázat informace o autorovi a sérii. **Collapse Books** je ve výchozím stavu zapnuté a mění jen to, jak měsíční zobrazení vykreslí knihy dne, nikdy ne to, které knihy ukáže. Když je zapnuté, den s víc než jednou knihou ukáže každou jako jednořádkovou položku. Když je vypnuté, den ukáže plné karty až pro dvě knihy a od tří knih jednořádkové položky.
 
 ## Kanál iCal (iCal feed)
 

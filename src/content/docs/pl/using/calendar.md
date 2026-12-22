@@ -7,7 +7,9 @@ description: Nadchodzące premiery i kanał iCal.
 
 ## Opcje
 
-Przycisk **Calendar Options** daje: zwijanie kilku książek wychodzących tego samego dnia, kolorowanie całego wydarzenia kolorem statusu oraz pokazywanie informacji o autorze i serii.
+W widoku miesiąca każdy dzień pokazuje wszystkie książki, które tego dnia wychodzą, i rośnie, żeby się zmieściły. Kliknij datę dnia, żeby otworzyć go w widoku dnia.
+
+Przycisk **Calendar Options** daje: pokazywanie książek z pracowitego dnia jako jednowierszowych pozycji, kolorowanie całego wydarzenia kolorem statusu oraz pokazywanie informacji o autorze i serii. **Collapse Books** jest domyślnie włączone i zmienia tylko to, jak widok miesiąca rysuje książki dnia, nigdy to, które książki pokazuje. Gdy jest włączone, dzień z więcej niż jedną książką pokazuje każdą jako jednowierszową pozycję. Gdy jest wyłączone, dzień pokazuje pełne karty dla maksymalnie dwóch książek, a od trzech jednowierszowe pozycje.
 
 ## Kanał iCal
 

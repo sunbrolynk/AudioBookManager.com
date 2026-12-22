@@ -7,7 +7,9 @@ description: Próximos lançamentos e um feed iCal.
 
 ## Opções
 
-O botão **Calendar Options** oferece: agrupar vários livros lançados no mesmo dia, colorir o evento inteiro com a cor do status e mostrar informações de autor e série.
+Na visão de mês, cada dia lista todos os livros lançados nele e cresce para caber todos. Clique na data de um dia para abrir esse dia na visão de dia.
+
+O botão **Calendar Options** oferece: mostrar os livros de um dia cheio como itens de uma linha, colorir o evento inteiro com a cor do status e mostrar informações de autor e série. **Collapse Books** vem ligado por padrão e só muda como a visão de mês desenha os livros de um dia, nunca quais livros ela lista. Ligado, um dia com mais de um livro mostra cada um como item de uma linha. Desligado, um dia mostra cartões completos para até dois livros e itens de uma linha a partir de três.
 
 ## Feed iCal
 

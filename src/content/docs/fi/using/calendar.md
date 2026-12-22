@@ -7,7 +7,9 @@ description: Tulevat julkaisut ja iCal-syöte.
 
 ## Valinnat
 
-**Calendar Options** -painike tarjoaa seuraavat: tiivistä samana päivänä julkaistavat kirjat, väritä koko tapahtuma tilan värillä ja näytä tekijän ja sarjan tiedot.
+Kuukausinäkymässä jokainen päivä listaa kaikki sinä päivänä julkaistavat kirjat ja kasvaa, jotta ne mahtuvat. Napsauta päivän päivämäärää, niin päivä avautuu päivänäkymään.
+
+**Calendar Options** -painike tarjoaa seuraavat: näytä kiireisen päivän kirjat yhden rivin merkintöinä, väritä koko tapahtuma tilan värillä ja näytä tekijän ja sarjan tiedot. **Collapse Books** on oletuksena päällä ja muuttaa vain sitä, miten kuukausinäkymä piirtää päivän kirjat, ei koskaan sitä, mitkä kirjat se näyttää. Kun se on päällä, päivä, jolla on useampi kuin yksi kirja, näyttää jokaisen yhden rivin merkintänä. Kun se on pois päältä, päivä näyttää täydet kortit enintään kahdelle kirjalle ja kolmesta kirjasta alkaen yhden rivin merkinnät.
 
 ## iCal-syöte
 
