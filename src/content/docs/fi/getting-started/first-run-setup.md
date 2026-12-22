@@ -70,7 +70,12 @@ Voit valita **Skip for now** ja lisätä työkalun myöhemmin kohdassa **Setting
 
 ## 7. Indexer (valinnainen)
 
-Valitse indexerin tyyppi tai esiasetus, täytä se ja paina **Test** ja **Save**, samoin kuin lataustyökalulla. Vaihe lasketaan valmiiksi, kun yksi indexer on tallennettu. Voit valita **Skip for now** ja lisätä indexereitä myöhemmin kohdassa **Settings > Indexers**. Katso [Indeksoijat](/fi/settings/indexers/).
+Vaihe kysyy ensin, mistä indexerisi tulevat: **Prowlarr** vai **Add indexers yourself**.
+
+- **Prowlarr**: lisäät ABM:n Prowlarriin sovelluksena, ja Prowlarr lähettää ABM:lle indexerisi. Vaihe näyttää, mitä Prowlarrissa tehdään: avaa **Settings > Apps**, paina **+** ja valitse **Readarr**. Liitä **ABM URL** kenttään **Readarr Server** ja **API Key** kenttään **API Key**, ja jätä **Prowlarr Server** osoitteeksi, josta ABM tavoittaa Prowlarrin. Paina sitten **Test** ja **Save**. ABM URL:lla ja API Keyllä on kummallakin kopiointipainike. ABM URL on osoite, jossa sinulla on ABM auki. Jos Prowlarr toimii toisessa kontissa tai toisella koneella, käytä sen sijaan osoitetta, josta Prowlarr tavoittaa ABM:n. Vaihe tarkistaa muutaman sekunnin välein, ja kun Prowlarrin indexerit saapuvat, se kertoo, montako Prowlarr on lähettänyt, ja listaa ne. Siinä lasketaan vain Prowlarrista tulleet indexerit.
+- **Add indexers yourself**: **Add an indexer** avaa lomakkeen. Valitse indexerin tyyppi tai esiasetus, täytä se ja paina **Test** ja **Save**, samoin kuin lataustyökalulla. **Refresh** lataa listan uudelleen. Prowlarr ei ole täällä esiasetuksissa; käytä sille Prowlarr-valintaa.
+
+Kun palaat vaiheeseen, se avautuu siihen valintaan, josta indexerisi tulivat. Vaihe lasketaan valmiiksi, kun ABM:llä on indexer, kummalla tahansa valinnalla. Voit valita **Skip for now** ja lisätä indexereitä myöhemmin kohdassa **Settings > Indexers**. Katso [Indeksoijat](/fi/settings/indexers/).
 
 ## 8. Valmis (Finish)
 

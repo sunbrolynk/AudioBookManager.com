@@ -70,7 +70,12 @@ Puedes usar **Skip for now** y añadir un cliente más tarde en **Settings > Dow
 
 ## 7. Indexador (opcional)
 
-Elige un tipo de indexador o un preajuste, rellénalo y pulsa **Test** y **Save**, igual que con el cliente de descargas. El paso cuenta como hecho en cuanto hay un indexador guardado. Puedes usar **Skip for now** y añadir indexadores más tarde en **Settings > Indexers**. Consulta [Indexadores](/es/settings/indexers/).
+El paso pregunta primero de dónde vienen tus indexadores: **Prowlarr** o **Add indexers yourself**.
+
+- **Prowlarr**: añades ABM como app en Prowlarr, y Prowlarr le envía tus indexadores. El paso muestra qué hacer en Prowlarr: abre **Settings > Apps**, pulsa **+** y elige **Readarr**. Pega la **ABM URL** en **Readarr Server** y la **API Key** en **API Key**, y deja **Prowlarr Server** con la dirección a la que ABM llega a Prowlarr. Luego pulsa **Test** y **Save**. La ABM URL y la API Key tienen cada una un botón para copiar. La ABM URL es la dirección en la que tienes ABM abierto. Si Prowlarr corre en otro contenedor o en otra máquina, usa en su lugar la dirección a la que Prowlarr llega a ABM. El paso lo comprueba cada pocos segundos y, cuando llegan los indexadores de Prowlarr, dice cuántos ha enviado Prowlarr y los lista. Ahí solo cuentan los indexadores de Prowlarr.
+- **Add indexers yourself**: **Add an indexer** abre el formulario. Elige un tipo de indexador o un preajuste, rellénalo y pulsa **Test** y **Save**, igual que con el cliente de descargas. **Refresh** vuelve a cargar la lista. Prowlarr no está entre los preajustes aquí; usa la opción Prowlarr para él.
+
+Cuando vuelves al paso, se abre en la opción de la que vinieron tus indexadores. El paso cuenta como hecho en cuanto ABM tiene un indexador, con cualquiera de las dos opciones. Puedes usar **Skip for now** y añadir indexadores más tarde en **Settings > Indexers**. Consulta [Indexadores](/es/settings/indexers/).
 
 ## 8. Final (Finish)
 

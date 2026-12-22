@@ -70,7 +70,12 @@ Můžeš zvolit **Skip for now** a klienta přidat později v **Settings > Downl
 
 ## 7. Indexer (volitelné)
 
-Vyber typ indexeru nebo předvolbu, vyplň ji a stiskni **Test** a **Save**, stejně jako u stahovacího klienta. Krok se počítá jako hotový, jakmile je uložený jeden indexer. Můžeš zvolit **Skip for now** a indexery přidat později v **Settings > Indexers**. Viz [Indexery](/cs/settings/indexers/).
+Krok se nejdřív zeptá, odkud tvoje indexery přijdou: **Prowlarr**, nebo **Add indexers yourself**.
+
+- **Prowlarr**: přidáš ABM v Prowlarru jako aplikaci a Prowlarr ABM pošle tvoje indexery. Krok ukáže, co v Prowlarru udělat: otevři **Settings > Apps**, stiskni **+** a vyber **Readarr**. Vlož **ABM URL** do **Readarr Server** a **API Key** do **API Key** a **Prowlarr Server** nech jako adresu, na které ABM Prowlarr najde. Pak stiskni **Test** a **Save**. ABM URL i API Key mají tlačítko pro kopírování. ABM URL je adresa, na které máš ABM otevřené. Pokud Prowlarr běží v jiném kontejneru nebo na jiném počítači, použij místo ní adresu, na které ABM najde on. Krok to každých pár sekund kontroluje, a jakmile indexery z Prowlarru dorazí, řekne, kolik jich Prowlarr poslal, a vypíše je. Počítají se tam jen indexery z Prowlarru.
+- **Add indexers yourself**: **Add an indexer** otevře formulář. Vyber typ indexeru nebo předvolbu, vyplň ji a stiskni **Test** a **Save**, stejně jako u stahovacího klienta. **Refresh** seznam znovu načte. Prowlarr tu mezi předvolbami není; použij pro něj volbu Prowlarr.
+
+Když se ke kroku vrátíš, otevře se na volbě, ze které tvoje indexery přišly. Krok se počítá jako hotový, jakmile má ABM nějaký indexer, z kterékoli volby. Můžeš zvolit **Skip for now** a indexery přidat později v **Settings > Indexers**. Viz [Indexery](/cs/settings/indexers/).
 
 ## 8. Hotovo (Finish)
 

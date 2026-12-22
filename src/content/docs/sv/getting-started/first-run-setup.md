@@ -70,7 +70,12 @@ Du kan välja **Skip for now** och lägga till en klient senare under **Settings
 
 ## 7. Indexer (valfritt)
 
-Välj en indexertyp eller en förinställning, fyll i den och tryck på **Test** och **Save**, på samma sätt som med nedladdningsklienten. Steget räknas som klart så snart en indexer är sparad. Du kan välja **Skip for now** och lägga till indexers senare under **Settings > Indexers**. Se [Indexerare](/sv/settings/indexers/).
+Steget frågar först var dina indexers kommer ifrån: **Prowlarr** eller **Add indexers yourself**.
+
+- **Prowlarr**: du lägger till ABM som en app i Prowlarr, och Prowlarr skickar dina indexers till ABM. Steget visar vad du gör i Prowlarr: öppna **Settings > Apps**, tryck på **+** och välj **Readarr**. Klistra in **ABM URL** i **Readarr Server** och **API Key** i **API Key**, och låt **Prowlarr Server** vara adressen där ABM når Prowlarr. Tryck sedan på **Test** och **Save**. ABM URL och API Key har var sin kopieringsknapp. ABM URL är adressen där du har ABM öppet. Kör Prowlarr i en annan container eller på en annan maskin, använd i stället adressen där Prowlarr når ABM. Steget kollar med några sekunders mellanrum, och när indexerna från Prowlarr kommer säger det hur många Prowlarr har skickat och listar dem. Där räknas bara indexers från Prowlarr.
+- **Add indexers yourself**: **Add an indexer** öppnar formuläret. Välj en indexertyp eller en förinställning, fyll i den och tryck på **Test** och **Save**, på samma sätt som med nedladdningsklienten. **Refresh** läser in listan igen. Prowlarr finns inte bland förinställningarna här; använd Prowlarr-valet för det.
+
+När du kommer tillbaka till steget öppnas det på valet dina indexers kom från. Steget räknas som klart så snart ABM har en indexer, oavsett val. Du kan välja **Skip for now** och lägga till indexers senare under **Settings > Indexers**. Se [Indexerare](/sv/settings/indexers/).
 
 ## 8. Klart (Finish)
 

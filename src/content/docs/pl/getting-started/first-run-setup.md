@@ -70,7 +70,12 @@ Możesz wybrać **Skip for now** i dodać klienta później w **Settings > Downl
 
 ## 7. Indekser (opcjonalnie)
 
-Wybierz typ indeksera lub gotowy wzór, wypełnij go, potem **Test** i **Save**, tak samo jak przy kliencie pobierania. Krok liczy się jako zrobiony, gdy zapisany jest jeden indekser. Możesz wybrać **Skip for now** i dodać indeksery później w **Settings > Indexers**. Zobacz [Indeksery](/pl/settings/indexers/).
+Krok najpierw pyta, skąd mają przyjść twoje indeksery: **Prowlarr** czy **Add indexers yourself**.
+
+- **Prowlarr**: dodajesz ABM w Prowlarrze jako aplikację, a Prowlarr wysyła do ABM twoje indeksery. Krok pokazuje, co zrobić w Prowlarrze: otwórz **Settings > Apps**, naciśnij **+** i wybierz **Readarr**. Wklej **ABM URL** do **Readarr Server** i **API Key** do **API Key**, a **Prowlarr Server** zostaw jako adres, pod którym ABM łączy się z Prowlarrem. Potem naciśnij **Test** i **Save**. ABM URL i API Key mają po przycisku kopiowania. ABM URL to adres, pod którym masz otwarte ABM. Jeśli Prowlarr działa w innym kontenerze albo na innej maszynie, użyj zamiast niego adresu, pod którym Prowlarr łączy się z ABM. Krok sprawdza co kilka sekund, a gdy indeksery z Prowlarra dotrą, mówi, ile Prowlarr ich wysłał, i je wypisuje. Liczą się tam tylko indeksery z Prowlarra.
+- **Add indexers yourself**: **Add an indexer** otwiera formularz. Wybierz typ indeksera lub gotowy wzór, wypełnij go, potem **Test** i **Save**, tak samo jak przy kliencie pobierania. **Refresh** wczytuje listę od nowa. Prowlarra nie ma tu wśród gotowych wzorów; użyj dla niego wyboru Prowlarr.
+
+Gdy wrócisz do kroku, otworzy się na wyborze, z którego przyszły twoje indeksery. Krok liczy się jako zrobiony, gdy ABM ma jakiś indekser, z którejkolwiek opcji. Możesz wybrać **Skip for now** i dodać indeksery później w **Settings > Indexers**. Zobacz [Indeksery](/pl/settings/indexers/).
 
 ## 8. Koniec (Finish)
 

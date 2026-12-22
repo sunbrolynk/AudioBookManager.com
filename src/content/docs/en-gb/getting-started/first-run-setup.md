@@ -80,7 +80,12 @@ You can **Skip for now** and add a client later under **Settings > Download Clie
 
 ## 8. Indexer (optional)
 
-Choose an indexer type or preset, fill it in, then **Test** and **Save**, the same way as the download client. The step counts as done once one indexer is saved. You can **Skip for now** and add indexers later under **Settings > Indexers**. See [Indexers](/en-gb/settings/indexers/).
+The step first asks where your indexers come from: **Prowlarr** or **Add indexers yourself**.
+
+- **Prowlarr**: add ABM as an app in Prowlarr, and Prowlarr sends ABM your indexers. The step lists what to do there: open **Settings > Apps**, press **+** and pick **Readarr**. Paste the **ABM URL** into **Readarr Server** and the **API Key** into **API Key**, and leave **Prowlarr Server** as the address ABM reaches Prowlarr at. Then press **Test** and **Save**. The ABM URL and API Key each have a copy button. The ABM URL is the address you have ABM open at. If Prowlarr runs in another container or on another machine, use the address it reaches ABM at instead. The step checks every few seconds, and once Prowlarr's indexers arrive it says how many Prowlarr has sent and lists them. Only indexers from Prowlarr are counted there.
+- **Add indexers yourself**: **Add an indexer** opens the form. Choose an indexer type or preset, fill it in, then **Test** and **Save**, the same way as the download client. **Refresh** reloads the list. Prowlarr isn't one of the presets here; use the Prowlarr choice for it.
+
+When you come back to the step, it opens on the choice your indexers came from. The step counts as done once ABM has an indexer, from either choice. You can **Skip for now** and add indexers later under **Settings > Indexers**. See [Indexers](/en-gb/settings/indexers/).
 
 ## 9. Finish
 
