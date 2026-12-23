@@ -7,9 +7,11 @@ ABM keeps a record of your library's metadata in its own database, and writes it
 
 ## What a refresh changes
 
-A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, narrators, genres, and the cover.
+A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, translators, narrators, genres, and the cover.
 
-A field the source returns empty is left as it is.
+A book's refresh, from its own page or from a series or author page, gets the metadata first and then scans the book's folder for file changes. If the metadata source can't answer, the folder is still scanned and the refresh warns that the metadata wasn't updated, with the reason. Opening a book's page only scans its files.
+
+A field the source returns empty is left as it is. Translators come from the source's list of authors, so a refresh that returns authors but no translator clears them.
 
 ## What you control
 
@@ -17,7 +19,7 @@ A field the source returns empty is left as it is.
 - **Tags, auto tags, monitoring, quality profile choices and the files themselves.** A refresh does not touch them.
 - **A book whose files cannot be read.** It is left alone entirely, and the Tasks page shows why.
 
-Book details such as the title, authors and description come from the source. ABM does not offer hand-editing of them, and none is planned. What you control is how they are kept and where they are written.
+Book details such as the title, authors and description come from the source. A name the source tags as a translator is kept as a translator credit on the book, like a narrator. Other print roles (illustrator, editor, introduction and the like) are not kept, and a role-tagged name never becomes an author. ABM does not offer hand-editing of them, and none is planned. What you control is how they are kept and where they are written.
 
 ## The edit dialog
 
@@ -25,7 +27,7 @@ The edit dialog changes monitoring, quality profile, path and tags, and lets you
 
 ## Sidecars your player reads
 
-ABM writes `cover.jpg`, an `.opf`, `desc.txt` and `reader.txt` beside the audio. Audiobookshelf reads the OPF, cover and text files, so what you chose in ABM is what the player shows. See [Sidecar files](/en-ca/using/sidecars/).
+ABM writes `metadata.json`, an `.nfo`, `cover.jpg`, an `.opf`, `desc.txt` and `reader.txt` beside the audio. Audiobookshelf reads the OPF, cover and text files, so what you chose in ABM is what the player shows. See [Sidecar files](/en-ca/using/sidecars/).
 
 ## Tags written into the audio
 
@@ -33,7 +35,7 @@ ABM can write title, artist, album artist, album, genre, year, comment, narrator
 
 ## Chapters
 
-Comparing the chapters embedded in your files with the published edition's, and writing the published chapters into the files, is planned for a later release. See [Chapters](/en-ca/using/chapters/).
+A book's page compares the chapters embedded in your files with Libex's, and can write Libex's chapters into the files or into a `.cue` sheet. This is not in a released version yet. See [Chapters](/en-ca/using/chapters/).
 
 ## Series and position
 
