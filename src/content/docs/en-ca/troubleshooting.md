@@ -7,9 +7,11 @@ description: Fixes for the problems you are most likely to hit.
 
 An import first stages every file next to its final name, then swaps them in once all of them have arrived. If something fails, ABM puts back what it moved. If it cannot put a part back, that part stays in the book's folder as a hidden file ending in `.abmstage`. It can be the only copy, so ABM keeps it and the error names it.
 
-While any `.abmstage` file is in a book's folder, imports into that folder stop with:
+If ABM is stopped or crashes while it replaces a book's files, the next start finishes the job before any import runs. When the new copy was already saved to the library it is kept and the old files go to the recycle bin, or are deleted for good when the bin is off. Otherwise the new files go back where they came from, or are removed if they were copies, and the old ones go back on their own names. An old file that can't go back is named in the app log and stays as an `.abmstage` file you recover as below. If a replace fails while ABM is running and a file can't go back, the next start tries again too, as long as the record of that replace was saved; the log says which. A file on one of its names that changed since then, such as one a later import put there, is left alone and named in the log. If a book's folder is missing at start, such as a library share that isn't mounted yet, ABM leaves that replace alone until a start where the folder is there. A replace ABM couldn't recover at all is logged too, and its record is kept in `/config/swap-journal` with a `.failed` ending.
 
-> Files left by an interrupted import are in the way. Recover or remove them, then retry.
+While any `.abmstage` file is in a book's folder, ABM refuses to import into that folder, so a later import can't be undone when ABM next starts. That covers completed downloads, Audible downloads, Manual Import, and Library Import adding files to a book you already have. In a Manual Import only that book's files fail, and the rest carry on. An empty `.abmstage` name ABM reserved and never filled doesn't count. The import stops with this message, followed by the names of the files in the way:
+
+> Files left by an interrupted import are in the way. Recover or remove them, then retry:
 
 To recover:
 
