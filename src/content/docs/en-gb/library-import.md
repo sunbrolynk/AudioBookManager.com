@@ -133,7 +133,7 @@ Books are filed into the root folder the scan sits in. When the scan is outside 
 - **Choose Another Folder** with a folder outside every root offers two choices: **Add as a root folder**, which adds it and then scans it, or **Open in Import Workbench**.
 - In the Import Workbench, the root picker starts on **Automatic (author / series root)**. Each new book goes to its series' root folder, else its author's, else the default. You can pick one root for the whole import instead. When the scan is inside a root, that root is used and there is nothing to pick.
 - Every row shows the root it will land in, and you can change it for a single row. A row that adds files to a book already in your library shows **Stays in …** with that book's root.
-- **Choose Another Folder** is disabled while root folders are loading or if they failed to load. **Add Root Folder** is disabled at the same times. If a folder can't be added, the folder browser stays open and the reason is recorded in the [Notification Center](/en-gb/system/notifications/).
+- **Choose Another Folder** is disabled while root folders are loading or if they failed to load. **Add Root Folder** is disabled at the same times. If a folder can't be added, the folder browser stays open and a pop-up message gives the reason.
 - An author with no root folder yet takes the root its first imported book lands in.
 
 ## Copy, move or hardlink

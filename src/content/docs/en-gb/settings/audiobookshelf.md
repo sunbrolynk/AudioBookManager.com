@@ -13,7 +13,7 @@ Until a connection is saved with **Enable** on, this section notes that saving r
 - **Server address:** where your ABS server answers, for example `http://192.168.1.20:13378`. When ABS runs on the same machine as ABM, use that machine's LAN address, or the container name or IP when both run in Docker.
 - **API key:** an API key from an admin user in ABS.
 - **Verify TLS certificate:** on by default. If your server uses a certificate from your own authority, give the path to its CA bundle in **CA bundle path** instead of turning verification off. Leave the path blank to use the system's certificates. While Verify TLS is on, **Save** and **Test** check the path first, even with **Enable** off: a path that isn't the absolute path of a PEM certificate file ABM can read is refused with "The CA bundle must be the absolute path of a PEM certificate file ABM can read."
-- **Test:** runs the checks against what is on screen without saving anything. It changes nothing in Audiobookshelf. Its results are recorded in the [Notification Center](/en-gb/system/notifications/). An address or key the server refuses shows its reason beside **Test**.
+- **Test:** runs the checks against what is on screen without saving anything. It changes nothing in Audiobookshelf. Its result shows as a pop-up message. An address or key the server refuses shows its reason beside **Test**.
 - **Disconnect:** asks you to confirm, then removes the saved address, the key and every root folder pairing.
 
 ## Libraries
@@ -51,7 +51,7 @@ A save is also refused when:
 
 A refused save changes nothing: the connection and the pairings stay as they were.
 
-A refused save tells you why. A refusal about the connection is shown with the connection settings: a failed check, an unsafe address, a wrong or missing API key, a key that has to be entered again after the address changed, or a change made elsewhere while the save was checking. A refusal about a pairing is shown with that root folder, or with the Libraries section when it isn't about one root folder. Any other failure is recorded in the [Notification Center](/en-gb/system/notifications/).
+A refused save tells you why. A refusal about the connection is shown with the connection settings: a failed check, an unsafe address, a wrong or missing API key, a key that has to be entered again after the address changed, or a change made elsewhere while the save was checking. A refusal about a pairing is shown with that root folder, or with the Libraries section when it isn't about one root folder. Any other failure shows as a pop-up message.
 
 To check a pairing, ABM sends each sampled book's ASIN and title to your Audiobookshelf server as a search. File paths are never sent. The pairing check changes nothing in Audiobookshelf.
 
@@ -169,7 +169,7 @@ Until you take over, ABM tells Audiobookshelf about its files and links books to
 
 **Take over** is in the Status section while the connection is on and you haven't taken over yet. It shows how many linked books will take ABM's details, for example "12 books will take ABM's details". To count them, ABM reads every paired library and compares each linked book with what Audiobookshelf lists for it. Names and genres in a different order or case don't count as a difference. If a library can't be read in full, neither the count nor the button is shown. Instead the section says the count could not be loaded because "Audiobookshelf could not be read in full, so the count is not known", with a Retry. The count refreshes when a link check finishes.
 
-Press **Take over** and confirm. ABM's details then replace the ones in Audiobookshelf for every linked book, and from then on ABM's details always win. The row goes away once it is done, the result is recorded in the [Notification Center](/en-gb/system/notifications/), and the [Activity Log](/en-gb/system/activity-log/) gets an entry saying ABM took over Audiobookshelf. There is no undo.
+Press **Take over** and confirm. ABM's details then replace the ones in Audiobookshelf for every linked book, and from then on ABM's details always win. The row goes away once it is done, a pop-up message gives the result, and the [Activity Log](/en-gb/system/activity-log/) gets an entry saying ABM took over Audiobookshelf. There is no undo.
 
 Take over queues an [Audiobookshelf Sync](#telling-audiobookshelf-about-changed-files) that pushes ABM's details to every linked book, not only the ones counted. These are the details ABM sends:
 
@@ -210,7 +210,7 @@ Once the connection is on and you haven't taken over yet, the Status section als
 
 ### Enforce now
 
-**Enforce now** is in the Status section once a connection is saved with **Enable** on. It checks the server and sets the [settings ABM keeps](#settings-abm-keeps-in-audiobookshelf) back right away, instead of waiting for the automatic check. While it runs, the button reads **Enforcing...**, and **Save** and the page's fields can't be used. When it finishes, the Status section shows the new checks and the result goes to the [Notification Center](/en-gb/system/notifications/), with one line for each check that failed. The settings checks are named:
+**Enforce now** is in the Status section once a connection is saved with **Enable** on. It checks the server and sets the [settings ABM keeps](#settings-abm-keeps-in-audiobookshelf) back right away, instead of waiting for the automatic check. While it runs, the button reads **Enforcing...**, and **Save** and the page's fields can't be used. When it finishes, the Status section shows the new checks and a pop-up message gives the result. When a check failed, the result is also recorded in the [Notification Center](/en-gb/system/notifications/), with one line for each check that failed. The settings checks are named:
 
 - **Restart needed:** ABM turned the file watcher back on, and Audiobookshelf has to restart. See [the file watcher](#settings-abm-keeps-in-audiobookshelf).
 - **Settings not applied:** Audiobookshelf took a change but didn't apply it.

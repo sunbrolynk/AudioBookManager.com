@@ -39,15 +39,19 @@ Its buttons take you further:
 
 Following a link closes the Notification Center.
 
-## Every result goes here
+## Where results show
 
-Whatever you do in ABM, the result is recorded in the Notification Center and not on the page you are on: a success, a warning, a failure, or a refusal with the server's reason. A success that you can see is recorded by name, such as "Saved 3 books". Starting a background task records nothing until the task ends, and then the task's own notification says how it went. A mistake in a form stays at the field it is about. That covers a missing required field and a value the server refuses when you save a settings page or a first-run setup step.
+What you do and wait on answers with a short pop-up message on the page you are on. That covers testing an indexer, download client or other connection, adding, saving or deleting something, a grab, starting an import, and every other action that answers right away. The message says whether it worked, with the server's reason when it was refused or failed. A success says what was done by name, such as "Saved 3 books". A mistake in a form stays at the field it is about. That covers a missing required field and a value the server refuses when you save a settings page or a first-run setup step.
+
+When an answer carries more than the message can hold, such as a link, a log file or a list of what failed, it is also recorded in the Notification Center, where you can expand it. A Test All with failures and a series add where some books failed are both recorded there as well.
+
+The Notification Center is for work that runs in the background: the results of tasks such as searches, imports, conversions and backups, scans, automatic lookups, and notices that ABM lost its live connection or lost contact with a scan or an import. A background task you start reports how it went there when it ends.
 
 A button that starts a background task stays busy until that task ends, not just until the server has accepted it. A bulk action stays busy until every task it started has ended. If ABM loses touch with the server while it waits and cannot check the task three times in a row, the button is freed and a single warning, "Lost track of background tasks", links to [Tasks](/system/tasks/) so you can see how they ended.
 
-Two cases have no Notification Center to record in. On the sign-in and first-run setup pages, a result is shown as a short pop-up message instead. And if ABM cannot record a notification at all, even after trying again, it shows the same pop-up so the result is not lost.
+The sign-in and first-run setup pages have no Notification Center, so everything there shows as a pop-up message. And if ABM cannot record a notification at all, even after trying again, it shows the same pop-up message so the result is not lost.
 
-A book, author or series that is saved but whose catalog fill does not start records the warning "Catalog fill not started". An add-all where some books fail records "Some books were not added" with the reasons.
+A book, author or series that is saved but whose catalog fill does not start shows the warning "Catalog fill not started". An add-all where some books fail shows "Some books were not added" and records each book's reason in the Notification Center.
 
 If ABM cannot finish checking your sign-in, the page says why and offers **Retry**, and the login screen shows the same reason.
 
