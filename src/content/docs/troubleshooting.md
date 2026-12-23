@@ -7,6 +7,8 @@ description: Fixes for the problems you are most likely to hit.
 
 An import first stages every file next to its final name, then swaps them in once all of them have arrived. If something fails, ABM puts back what it moved. If it cannot put a part back, that part stays in the book's folder as a hidden file ending in `.abmstage`. It can be the only copy, so ABM keeps it and the error names it.
 
+If ABM is stopped or crashes while it replaces a book's files, the next start finishes the job before any import runs. When the new copy was already saved to the library it is kept and the old files go to the recycle bin, or are deleted for good when the bin is off. Otherwise the new files go back where they came from, or are removed if they were copies, and the old ones go back on their own names. An old file that can't go back is named in the app log and stays as an `.abmstage` file you recover as below. If a replace fails while ABM is running and a file can't go back, the next start tries again too, as long as the record of that replace was saved; the log says which. If a book's folder is missing at start, such as a library share that isn't mounted yet, ABM leaves that replace alone until a start where the folder is there. A replace ABM couldn't recover at all is logged too, and its record is kept in `/config/swap-journal` with a `.failed` ending.
+
 While any `.abmstage` file is in a book's folder, imports into that folder stop with:
 
 > Files left by an interrupted import are in the way. Recover or remove them, then retry.
