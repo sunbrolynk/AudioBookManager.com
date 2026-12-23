@@ -9,7 +9,7 @@ ABM keeps a record of your library's metadata in its own database, and writes it
 
 A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, translators, narrators, genres, and the cover.
 
-A book's refresh, from its own page or from a series or author page, gets the metadata first and then scans the book's folder for file changes. If the metadata source can't answer, the folder is still scanned and the refresh warns that the metadata wasn't updated, with the reason. Opening a book's page only scans its files.
+A book's refresh, from its own page or from a series or author page, gets the metadata first and then scans the book's folder for file changes. If the metadata source can't answer, the folder is still scanned and the refresh warns that the metadata wasn't updated, with the reason. If the files can't be scanned, because the root folder is missing, the naming format can't build the folder or the scan is skipped, the refresh still says whether the metadata was updated, and the book's page shows the new details right away. A skipped scan reports the files as left untouched. Opening a book's page only scans its files.
 
 A field the source returns empty is left as it is. Translators come from the source's list of authors, so a refresh that returns authors but no translator clears them.
 

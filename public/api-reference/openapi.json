@@ -23450,6 +23450,11 @@
             "type": "boolean",
             "title": "Status Changed"
           },
+          "metadata_updated": {
+            "type": "boolean",
+            "title": "Metadata Updated",
+            "default": false
+          },
           "metadata_error": {
             "anyOf": [
               {
@@ -23473,7 +23478,7 @@
           "status_changed"
         ],
         "title": "BookRefreshResponse",
-        "description": "A one-book refresh; ``outcome`` says what the scan did, ``metadata_error`` why metadata was not updated, ``message`` is for display only."
+        "description": "A one-book refresh.\n\n``outcome`` says what the scan did, ``success`` whether it ran. ``metadata_updated`` says the book's metadata was\napplied, ``metadata_error`` why it was not. ``message`` is for display only."
       },
       "BookResponse": {
         "properties": {
