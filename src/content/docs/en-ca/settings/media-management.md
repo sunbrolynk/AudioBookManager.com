@@ -32,6 +32,7 @@ A book's root is the root folder its folder sits in. The default root folder is 
 | Setting | Default | Effect |
 |---|---|---|
 | Skip Free Space Check | off | For when ABM cannot detect free space on a root |
+| Audible download format | M4B | What an Audible download is saved as: M4B, M4A, or Split by chapter (one M4B per chapter). Lossless, the audio is never re-encoded. Add & Download can pick another for each download. See [Adding and downloading](/en-ca/audible/#adding-and-downloading) |
 | Minimum Free Space | 100 (MB) | An import that would leave less than this is refused |
 | Use Hardlinks instead of Copy | on | For completed downloads: hardlink instead of copy, so seeding does not double the space. Needs the same volume. |
 | Library Import | Copy | The default for [Library Import](/en-ca/library-import/): copy, hardlink or move. It only preselects the choice; the Add to Library dialog still greys Hardlink out when a root the import lands in can't use it. |

@@ -3,7 +3,7 @@ title: Audible
 description: Connect Audible accounts, sync, and mirror your library.
 ---
 
-ABM connects to one or more Audible accounts and keeps a copy of each account's library on the **Audible Library** page. Anything you own can be downloaded, decrypted to M4B and imported like any other book. With mirroring on, each sync also adds the books you're missing to ABM and downloads them.
+ABM connects to one or more Audible accounts and keeps a copy of each account's library on the **Audible Library** page. Anything you own can be downloaded, decrypted and imported like any other book. With mirroring on, each sync also adds the books you're missing to ABM and downloads them.
 
 ## Accounts
 
@@ -18,7 +18,7 @@ Add an account under **Settings > Audible**. You can connect more than one. Each
 
 ABM checks the pasted address strictly. It must be https, on the exact sign-in host, with no port and no username or password in it. Something like `https://www.amazon.com:443/...` is refused as an invalid redirect URL. Copy the address exactly as the browser shows it.
 
-Accounts added before the newer sign-in still use an old device registration, and Audible refuses download licences to those as throttled. Waiting doesn't fix it. Such an account shows a warning with the reason on **Settings > Audible**, and downloads and the mirror skip it until you sign in to it again. Books Audible serves without DRM are downloaded as they are, without decryption and without chapter or cover embedding.
+Accounts added before the newer sign-in still use an old device registration, and Audible refuses download licences to those as throttled. Waiting doesn't fix it. Such an account shows a warning with the reason on **Settings > Audible**, and downloads and the mirror skip it until you sign in to it again. Books Audible serves without DRM are downloaded without decryption and still get the chapters and cover.
 
 Every account on **Settings > Audible** can sign in again at any time, not only when its sign-in stops working. Signing in again registers the account afresh and takes the new credentials. It keeps the account's Audible library, its downloaded and imported books, and their links to your ABM library, so you never need to delete an account and add it back. If a sign-in stops working, the account says it needs to sign in again, in Settings and on the health page. Do not delete the account to fix this: deleting it removes its Audible library from ABM (a later sync rebuilds it once the account is added back) and removes its device from Audible.
 
@@ -29,6 +29,18 @@ Each account has an **Enabled** checkbox (a switch on a phone). Turn it off to p
 Sync refreshes each account's library from Audible. Each account also has its own **Sync now** button, which syncs just that account. It is greyed out while the account is disabled or a sync is already running. The Audible settings page shows its progress and result, and reports a failure with the real error. It also runs on a schedule.
 
 A sync leaves podcasts and episodes out and removes any an earlier sync stored. A title that has left your account is marked as no longer in it instead of looking current.
+
+## Adding and downloading
+
+On the **Audible Library** page, **Add** puts a book in your ABM library, and **Add & Download** also downloads it from Audible. Select several books to do either for all of them at once. Both ask for the root folder, the quality profile and whether the book is monitored, as [Add New](/using/add-new/) does. The quality profile starts at **Inherit (use default)**, so the book takes its profile from its series, its author or the default (see [Quality profile inheritance](/using/library/#quality-profile-inheritance)). Picking a profile gives the book its own.
+
+A download also asks for the **Download Format**. It starts at **Audible download format** on [Media Management](/settings/media-management/#importing), which is also what the mirror and every other Audible download use.
+
+- **M4B**: one file, with the chapters and cover embedded.
+- **M4A**: the same file with an `.m4a` extension instead.
+- **Split by chapter (one M4B per chapter)**: one file per chapter, cut at each chapter's start.
+
+Every choice is lossless: the audio is never re-encoded. A split book's files are named with the Standard Book format in [Book Naming](/settings/media-management/#book-naming), so the format has to give each part its own name, which a part token such as `{part:00}` does. When two parts would get the same name, the download fails with "The Standard Book Format gives more than one file the name" and the names. A book with fewer than two usable chapters is kept as one file, and so is a book whose split fails. The task's progress says which happened.
 
 A download needs an account that is active, doesn't need to sign in again, isn't on the old device registration and still lists the book. When more than one active account owns a book, one that Audible is throttling is passed over for one that isn't, unless you picked it. Otherwise the download is refused with "No active, signed-in Audible account currently lists this book". A book that already has a download queued or running isn't queued again, from any button or retry: the single download answers with the existing one, and a bulk request lists it as "Already queued". A single Add & Download whose download cannot be queued still adds the book. It succeeds with no task and the warning "Added to the library, but the download could not be queued" in the [Notification Center](/system/notifications/). A bulk download lists a book that cannot be queued as skipped with the reason "Could not be queued", and its notification says how many could not be queued. When nothing at all was queued, it is a refusal. Every refusal from the Audible Library page (downloads, bulk add, add and download, sync) is recorded in the Notification Center with the reason. When the server answers success but starts no task, the reason is "The server did not start a task" ("Sync did not start" for a sync). A bulk download button stays busy until every download it queued has ended. Adding a book without a download from the dialog records "Added" and the book's title in the Notification Center.
 
