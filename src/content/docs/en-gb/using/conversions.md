@@ -11,7 +11,7 @@ description: Convert, merge, split and add chapters to audio files, with a queue
 |---|---|
 | Convert Format | Re-encodes to M4B, MP3, M4A, FLAC or Opus |
 | Merge Parts | Combines several files into one, with chapters |
-| Split Chapters | Splits one file into a file per chapter. Each part runs from its chapter's start to the next chapter's start, the first from the very beginning and the last to the very end, so no audio is left out. A file whose chapter starts don't rise in order fails with "Can't split: the chapter starts don't rise in order" |
+| Split Chapters | Splits one file into a file per chapter. Each part runs from its chapter's start to the next chapter's start, the first from the very beginning and the last to the very end, so no audio is left out. A file whose chapter starts don't rise in order fails with "Can't split: the chapter starts don't rise in order". With **Copy** quality, an M4B or other AAC file is copied untouched, but an MP3 is re-encoded at its own bitrate, because copying an MP3 cut loses or garbles a split second of audio at the start of each chapter. A constant-bitrate MP3 keeps its rate, a variable-bitrate one is encoded at its average bitrate, and the sample rate and channels stay the same. Each part after the first is decoded from a second before its chapter starts, so every chapter starts clean. An MP3 that can't be read fails with "Can't split:" and the reason |
 | Ensure Chapters | Adds or fixes chapter markers without re-encoding |
 
 Defaults for every job come from [Conversion settings](/en-gb/settings/conversions/). Each job can override them.
