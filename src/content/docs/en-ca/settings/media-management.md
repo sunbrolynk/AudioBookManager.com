@@ -9,16 +9,16 @@ description: Languages and stores, root folders, importing, extra files, recycli
 
 ## Languages and Regions
 
-**Home** shows the home language and Audible store: English and the United States store. Books in the home language are always shown, and searches use the home store unless you pick another.
+**Home** shows the home language and Audible store: English and the United States store. Books in the home language are always shown, and every search covers the home store.
 
-**Also Show These Languages** lists the languages of every Audible store, then any other language your author, series and Discover catalogues hold. A language you tick is shown and added like the home language. **Also Search These Audible Stores** lists the other Audible stores, and each one you tick is offered in a store picker on [Add New](/en-ca/using/add-new/#languages-and-stores). Both are empty by default.
+**Also Show These Languages** lists the languages of every Audible store, then any other language your author, series and Discover catalogues hold. A language you add is shown and added like the home language. **Also Search These Audible Stores** lists the other Audible stores. Each store you add is searched beside the home store everywhere you search for or match a book: [Add New](/en-ca/using/add-new/#languages-and-stores) for books, authors and series, and [Library Import](/en-ca/library-import/#how-a-match-is-accepted)'s scan, match search and other editions. Both are empty by default, so only the home store is searched.
 
 The languages decide what the discovery pages show:
 
 - Add New's search results, an author's catalogue, a series' catalogue and Discover leave out books in other languages, and say how many with **Show N books in other languages**. That shows them until you press **Hide books in other languages**.
 - The [Calendar](/en-ca/using/calendar/#coming-soon-and-recent) leaves them out, with no control to show them.
 - Adding an author or series, **Add missing books** and [Monitor New Books](/en-ca/using/series-tracking/#monitor-new-books) skip them, and the task result says how many were skipped. A series page's **Add Remaining** adds only the books shown by default.
-- The catalogue totals on the Series and Authors lists count only the books in a shown language and the ones you own.
+- An author's or series' totals, its status and whether it's complete count only the books in a shown language, the books with no language listed and the books in your library. That covers the Series and Authors lists and the counts for each series on an author page. Showing the books in other languages on a page doesn't change them.
 
 A book with no language listed is always shown, and so is a language that starts with a shown one, so `English (US)` counts as English. Nothing in your library is ever hidden, whatever its language. A lookup by ASIN on Add New always shows the book. A [Discover](/en-ca/using/discover/) custom filter on Language shows every language, so the filter decides.
 

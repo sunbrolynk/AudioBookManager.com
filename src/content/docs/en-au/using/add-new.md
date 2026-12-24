@@ -7,9 +7,9 @@ description: Search for a book and add it as wanted.
 
 ## Languages and stores
 
-Books in a language you haven't picked under [Languages and Regions](/en-au/settings/media-management/#languages-and-regions) are left out of the book results. Author and series results aren't filtered. When some are, **Show N books in other languages** shows them, and **Hide books in other languages** hides them again. Showing them lasts for that one search: a new search, mode or store hides them again. A lookup by ASIN is never filtered, and neither is a book already in your library. A page of results can come back with every book left out while more pages follow, so keep scrolling or show them.
+Books in a language you haven't picked under [Languages and Regions](/en-au/settings/media-management/#languages-and-regions) are left out of the book results. Author and series results aren't filtered. When some are, **Show N books in other languages** shows them, and **Hide books in other languages** hides them again. Showing them lasts for that one search: a new search or mode hides them again. A lookup by ASIN is never filtered, and neither is a book already in your library. A page of results can come back with every book left out while more pages follow, so keep scrolling or show them.
 
-Searches use the home Audible store. If you've ticked extra stores under **Also Search These Audible Stores**, an **Audible store** picker chooses the store, and every mode searches the one you pick. With only the home store set up there is no picker.
+Every search covers the home Audible store and each store added under **Also Search These Audible Stores**, at once, in every mode. A book found in more than one store is listed once. While more than one store is searched, each result carries a store label, such as US or UK. If a store can't be reached, the other stores' results still show, with a note naming the store that failed and why. Adding a book found in another store fetches its details from that store.
 
 ## What adding does
 

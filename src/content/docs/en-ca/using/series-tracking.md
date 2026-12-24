@@ -19,7 +19,7 @@ Open a series and add its missing books. They enter as wanted with the profile a
 
 ## Status you see
 
-The Series list shows how many of each series' books are downloaded, as `3/7 Books`, where the total counts the books you own and the ones in a shown language, with a colour for Downloading, Continuing, Complete or Missing Books. Open a series to see each book's own status, where a downloaded book with no files on disk reads Missing Files.
+The Series list shows how many of each series' books are downloaded, as `3/7 Books`, where the total counts the books in a shown language, the books with no language listed and the books in your library, with a colour for Downloading, Continuing, Complete or Missing Books. Its status and whether it's complete are counted the same way, and showing the books in other languages on the series page doesn't change them. Open a series to see each book's own status, where a downloaded book with no files on disk reads Missing Files.
 
 ## Gotchas
 

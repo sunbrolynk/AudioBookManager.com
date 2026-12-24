@@ -3068,6 +3068,24 @@
               "title": "Include Other Languages"
             },
             "description": "Also return books in the languages the setting hides"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The Audible store the series is from; left out, the home store",
+              "title": "Region"
+            },
+            "description": "The Audible store the series is from; left out, the home store"
           }
         ],
         "responses": {
@@ -4395,7 +4413,7 @@
           "Library Import"
         ],
         "summary": "Get Other Editions",
-        "description": "Find other editions of the book a scanned row refers to, deduplicated by\nASIN. Searches by title and author, and always includes the row's own\nASIN and its currently selected match.",
+        "description": "Find other editions of the book a scanned row refers to, deduplicated by\nASIN. Searches by title and author in every chosen store, and always includes the row's own\nASIN and its currently selected match.",
         "operationId": "get_other_editions_api_library_import_editions_post",
         "requestBody": {
           "content": {
@@ -11485,7 +11503,7 @@
           "Metadata"
         ],
         "summary": "Search Metadata",
-        "description": "One page of Libex search results, up to 50 a page. `has_more` says whether a later page may hold more; an ASIN lookup and a phrase search have only page 0. Unless `include_other_languages` is set, books in a language the setting hides are left out and counted in `other_language_count`, so a page can be empty while `has_more` is true. An ASIN lookup is never filtered, and neither is a book in the library.",
+        "description": "One page of Libex search results, up to 50 a page. `has_more` says whether a later page may hold more; an ASIN lookup and a phrase search have only page 0. Unless `include_other_languages` is set, books in a language the setting hides are left out and counted in `other_language_count`, so a page can be empty while `has_more` is true. An ASIN lookup is never filtered, and neither is a book in the library. The home store and every extra store chosen are searched at once: page N is each store's page N, `has_more` is true while any store has more, and a store that fails is named in `store_errors`.",
         "operationId": "search_metadata_api_metadata_search_get",
         "parameters": [
           {
@@ -11577,24 +11595,6 @@
               "title": "Include Other Languages"
             },
             "description": "Also return books in the languages the setting hides"
-          },
-          {
-            "name": "region",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Audible store to search (us, uk, de...); the home store when omitted",
-              "title": "Region"
-            },
-            "description": "Audible store to search (us, uk, de...); the home store when omitted"
           }
         ],
         "responses": {
@@ -11627,7 +11627,7 @@
           "Metadata"
         ],
         "summary": "Search Authors",
-        "description": "Authors matching a name, each marked with whether it is already in the library.",
+        "description": "Authors matching a name in every chosen store, each marked with whether it is already in the library.",
         "operationId": "search_authors_api_metadata_search_authors_get",
         "parameters": [
           {
@@ -11642,24 +11642,6 @@
               "title": "Query"
             },
             "description": "Author name"
-          },
-          {
-            "name": "region",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Audible store to search (us, uk, de...); the home store when omitted",
-              "title": "Region"
-            },
-            "description": "Audible store to search (us, uk, de...); the home store when omitted"
           }
         ],
         "responses": {
@@ -11692,7 +11674,7 @@
           "Metadata"
         ],
         "summary": "Search Series",
-        "description": "Series matching a name, each marked with whether it is already in the library.",
+        "description": "Series matching a name in every chosen store, each marked with whether it is already in the library.",
         "operationId": "search_series_api_metadata_search_series_get",
         "parameters": [
           {
@@ -11707,24 +11689,6 @@
               "title": "Query"
             },
             "description": "Series name"
-          },
-          {
-            "name": "region",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ],
-              "description": "Audible store to search (us, uk, de...); the home store when omitted",
-              "title": "Region"
-            },
-            "description": "Audible store to search (us, uk, de...); the home store when omitted"
           }
         ],
         "responses": {
@@ -24205,6 +24169,13 @@
             "type": "integer",
             "title": "Other Language Count",
             "description": "Results on this page left out for their language"
+          },
+          "store_errors": {
+            "items": {
+              "$ref": "#/components/schemas/StoreError"
+            },
+            "type": "array",
+            "title": "Store Errors"
           }
         },
         "type": "object",
@@ -27605,6 +27576,17 @@
             ],
             "title": "Root Folder Id"
           },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
+          },
           "confirmedAsin": {
             "anyOf": [
               {
@@ -30045,6 +30027,17 @@
                 "type": "null"
               }
             ]
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
           }
         },
         "type": "object",
@@ -30227,6 +30220,17 @@
               }
             ],
             "title": "Selected Asin"
+          },
+          "selected_region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Region"
           }
         },
         "type": "object",
@@ -30259,6 +30263,13 @@
           "total": {
             "type": "integer",
             "title": "Total"
+          },
+          "store_errors": {
+            "items": {
+              "$ref": "#/components/schemas/StoreError"
+            },
+            "type": "array",
+            "title": "Store Errors"
           }
         },
         "type": "object",
@@ -30335,6 +30346,13 @@
           "query": {
             "type": "string",
             "title": "Query"
+          },
+          "store_errors": {
+            "items": {
+              "$ref": "#/components/schemas/StoreError"
+            },
+            "type": "array",
+            "title": "Store Errors"
           }
         },
         "type": "object",
@@ -40872,6 +40890,25 @@
           "reason"
         ],
         "title": "SkippedBook"
+      },
+      "StoreError": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "error": {
+            "type": "string",
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "error"
+        ],
+        "title": "StoreError",
+        "description": "An Audible store a search could not reach; the other stores' results still stand."
       },
       "SuccessResponse": {
         "properties": {
