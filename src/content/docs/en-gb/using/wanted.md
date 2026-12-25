@@ -7,7 +7,7 @@ description: Missing books and books below their quality cutoff.
 
 ## Missing
 
-Monitored books with no files. Per row: **Auto Search**, **Interactive Search**, **Manual Import**, **Unmonitor**.
+Monitored books with no files. A book goes on Missing or Cutoff Unmet by its files, the same as its status badge, so no book is on both. The Status filter and sort on both pages go by the badge too. Per row: **Auto Search**, **Interactive Search**, **Manual Import**, **Unmonitor**.
 
 ![Wanted, Missing: monitored books that have no files yet](../../../../assets/docs/wanted-missing.jpg)
 
@@ -19,7 +19,7 @@ ABM also searches missing books on its own. Releases are held by the delay profi
 
 ## Cutoff Unmet
 
-Downloaded books whose quality is still below the cutoff of their profile ("Upgrade Until"). **Search All Cutoff Unmet** searches them. A better copy replaces the old one only when it ranks above it on the ladder.
+Downloaded books whose quality is still below the cutoff of their profile ("Upgrade Until"). **Search All Cutoff Unmet** searches them. Only a copy that ranks above the one on disk is grabbed.
 
 ![Wanted, Cutoff Unmet: books whose files are below their profile's cutoff](../../../../assets/docs/wanted-cutoff.jpg)
 

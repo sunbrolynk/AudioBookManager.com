@@ -29,6 +29,7 @@ The database is a SQLite file in `/config`, so there is no database service to s
        stop_grace_period: 35s
        ports:
          - "${PORT:-5173}:5173"
+         # - "3715:3715"   # only if you turn on SSL in Settings > General
        environment:
          TZ: ${TIMEZONE:-${TZ:-UTC}}
          LOCAL_NETWORKS: ${LOCAL_NETWORKS:-}
