@@ -462,6 +462,9 @@
               }
             }
           },
+          "400": {
+            "description": "The folder can't move there. When a move that failed part way could not put every file back, `stranded` says where each one is."
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -1085,7 +1088,7 @@
           "Books"
         ],
         "summary": "Migrate Library",
-        "description": "Move selected books into a root folder, keeping each book's path\nrelative to whichever configured root it currently sits under.\n\nA selection can span several root folders, so the source is derived from\neach book rather than supplied by the caller.",
+        "description": "Move selected books into a root folder, keeping each book's path\nrelative to whichever configured root it currently sits under. Each line of\n`errors` leads with the book's title. When a move that failed part way could\nnot put every file back, `stranded` says where each one is.\n\nA selection can span several root folders, so the source is derived from\neach book rather than supplied by the caller.",
         "operationId": "migrate_library_api_books_batch_migrate_post",
         "requestBody": {
           "content": {
@@ -1243,6 +1246,9 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "The rename failed. `stranded` says where each file that could not be put back is."
           },
           "422": {
             "description": "Validation Error",
@@ -24717,6 +24723,10 @@
             "type": "integer",
             "title": "Book Id"
           },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
           "error": {
             "type": "string",
             "title": "Error"
@@ -24725,6 +24735,7 @@
         "type": "object",
         "required": [
           "book_id",
+          "title",
           "error"
         ],
         "title": "BulkConversionError",

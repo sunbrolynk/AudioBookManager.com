@@ -24,4 +24,5 @@ Start from the failed task's **View Related Logs**. It shows the operation from 
 
 - SQL Logging and Debug levels are verbose. Turn them off when done.
 - Deleting a log, or clearing them all, asks you to type `delete` to confirm.
+- If **Clear All** can't delete a file, it still clears the rest and shows a warning naming that file. When there are several, the [Notification Center](/en-ca/system/notifications/) lists them.
 - Deleting a log keeps the **View Related Logs** link on the entries that point to it. Opening one says "This log no longer exists. It may have been deleted or cleaned up."

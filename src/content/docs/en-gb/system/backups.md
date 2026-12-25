@@ -25,7 +25,7 @@ Over the API, a backup downloads with `POST /api/settings/general/backup/downloa
 
 Pick one from the list, or upload a backup file (up to 500 MiB). Just before the swap, ABM saves a snapshot of the live database beside it, with any changes not yet written into the database file. A restore that is refused before the swap leaves no copy behind. Restoring cannot be undone. Deleting a backup asks you to type `delete` to confirm.
 
-If a delete is refused, the confirm stays open, the backup stays in the list, and a pop-up message gives the server's reason. Over the API a delete answers 404 for a backup that isn't there, 403 for a path outside the backup folder and 500 if the file can't be removed. A backup that fails to create answers 500.
+If a delete is refused, the confirm stays open, the backup stays in the list, and a pop-up message gives the server's reason. When you delete several and some are refused, the rest are still deleted and the confirm keeps only the refused ones. If more than one was refused, the [Notification Center](/en-gb/system/notifications/) lists each with its reason. Over the API a delete answers 404 for a backup that isn't there, 403 for a path outside the backup folder and 500 if the file can't be removed. A backup that fails to create answers 500.
 
 A restore asks for your current password, since it replaces the whole database. Only encrypted `.backup` files restore. Unencrypted backups from versions before 0.14 are no longer accepted, so make a new backup from a current install. The whole backup is checked before anything is replaced, and one that can't be restored without sending ABM back to first-run setup is refused untouched.
 
