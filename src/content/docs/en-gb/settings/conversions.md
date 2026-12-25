@@ -37,7 +37,7 @@ The two rate and channel lists only accept what the page offers. A bad saved val
 | Opus | libopus | Variable bitrate (on) and Application: Audio (default), VoIP or Low Delay |
 | FLAC | FLAC | Compression level 0 to 12 (5 by default). Bitrate is ignored |
 
-A bitrate of **Copy** skips re-encoding and every codec option.
+A bitrate of **Copy** skips re-encoding and every codec option, except when splitting an MP3, or a FLAC into FLAC files. An MP3 is encoded again at its own bitrate (its average when that varies), sample rate and channels. A FLAC is encoded again without loss, at the compression level above.
 
 ## Chapter handling
 

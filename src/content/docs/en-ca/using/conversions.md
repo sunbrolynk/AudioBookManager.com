@@ -26,9 +26,9 @@ Converting a file to the format it is already in is refused, because it would ov
 
 ## Split Chapters
 
-Each file's title tag is its chapter's name. When Libex has chapters for the book, its names are used, matched in order; otherwise the names come from the original file. The tags ABM writes at the end of the job leave that title alone (see [Audio file tag writing](/en-ca/settings/metadata/#audio-file-tag-writing)). The files are named after the original's title tag, or its file name when it has none, and the chapter number, such as `Title - Chapter 01.m4b`, until you rename them.
+Each file's title tag is its chapter's name. When Libex lists as many chapters for the book as the file has, its names are used, matched in order; otherwise the names come from the original file. The tags ABM writes at the end of the job leave that title alone (see [Audio file tag writing](/en-ca/settings/metadata/#audio-file-tag-writing)). The files are named after the original's title tag, or its file name when it has none, and the chapter number, such as `Title - Chapter 01.m4b`, until you rename them.
 
-A split never leaves a file with no audio in it. A chapter that starts at or after the end of the audio fails the job with "Can't split: a chapter starts at or after the end of the audio". The length of an MP3 or a bare AAC file is only an estimate, so for those the job fails once a file comes out empty, and the error names the chapter and says "no audio was written". Either way nothing is placed in the library, and the original file and the book's records stay as they were.
+A split never leaves a file with no audio in it. A chapter that starts at or after the end of the audio fails the job with an error naming it, such as "Can't split: chapter 4 starts at 30.200s, at or after the end of the audio at 30.000s". The length of an MP3 or a bare AAC file is only an estimate, so for those the job fails once a file comes out empty, and the error names the chapter and says "no readable audio was written". Either way nothing is placed in the library, and the original file and the book's records stay as they were.
 
 ## After a conversion
 
@@ -56,7 +56,7 @@ Two kinds of pause, neither of which cancels anything:
 - **Pause** on a job that is still waiting holds it in the queue, so the next job starts instead. Resume puts it back in its original place in line.
 - **Pause queue** (top of the queue, or the top bar on a phone) stops new jobs from starting and suspends every running job.
 
-A job you paused yourself stays paused when the queue resumes, and across a restart. A job running when ABM stops comes back as paused and does not start by itself. Resume continues from the last finished part for merges, splits and multi-file converts. A single-file convert starts that file again.
+A job you paused yourself stays paused when the queue resumes, and across a restart. A job running when ABM stops comes back as paused and does not start by itself. Resume continues from the last finished part for merges, splits and multi-file converts. A split starts over instead, and says so, if the settings its parts are cut, encoded or named by changed since the pause, or if an ABM update changed how it cuts them. A single-file convert starts that file again.
 
 The 6 hour run limit counts only unpaused time. If the saved queue state cannot be read at start-up, the queue starts paused and says so. Press Resume queue to rewrite it.
 
