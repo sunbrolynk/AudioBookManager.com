@@ -3,7 +3,7 @@ title: Audible
 description: Connect Audible accounts, sync, and mirror your library.
 ---
 
-ABM connects to one or more Audible accounts and keeps a copy of each account's library on the **Audible Library** page. Anything you own can be downloaded, decrypted to M4B and imported like any other book. With mirroring on, each sync also adds the books you're missing to ABM and downloads them.
+ABM connects to one or more Audible accounts and keeps a copy of each account's library on the **Audible Library** page. Anything you own can be downloaded, decrypted to M4B when it has DRM, and imported like any other book. With mirroring on, each sync also adds the books you're missing to ABM and downloads them.
 
 ## Accounts
 
@@ -18,9 +18,9 @@ Add an account under **Settings > Audible**. You can connect more than one. Each
 
 ABM checks the pasted address strictly. It must be https, on the exact sign-in host, with no port and no username or password in it. Something like `https://www.amazon.com:443/...` is refused as an invalid redirect URL. Copy the address exactly as the browser shows it.
 
-Accounts added before the newer sign-in still use an old device registration, and Audible refuses download licences to those as throttled. Waiting doesn't fix it. Such an account shows a warning with the reason on **Settings > Audible**, and downloads and the mirror skip it until you sign in to it again. Books Audible serves without DRM are downloaded as they are, without decryption and without chapter or cover embedding.
+Accounts added before the newer sign-in still use an old device registration, and Audible refuses download licences to those as throttled. Waiting doesn't fix it. Such an account shows a warning with the reason on **Settings > Audible**, and downloads and the mirror skip it until you sign in to it again. Books Audible serves without DRM skip decryption and keep their own format, but get the same chapters and cover as a decrypted download. Chapters come from Libex and replace the ones in Audible's file; when Libex has none, the file keeps its own. The cover is the one your library shows: a cover you set yourself, then a cover image in the book's folder, then the Libex cover, and Audible's own only when there is none of those or the Libex cover can't be fetched. If embedding into a DRM-free file fails, ABM keeps the file as downloaded and the download log says so.
 
-Every account on **Settings > Audible** can sign in again at any time, not only when its sign-in stops working. Signing in again registers the account afresh and takes the new credentials. It keeps the account's Audible library, its downloaded and imported books, and their links to your ABM library, so you never need to delete an account and add it back. If a sign-in stops working, the account says it needs to sign in again, in Settings and on the health page. Do not delete the account to fix this: deleting it removes its Audible library from ABM (a later sync rebuilds it once the account is added back) and removes its device from Audible.
+Every account on **Settings > Audible** can sign in again at any time, not only when its sign-in stops working. Signing in again registers the account afresh and takes the new credentials. It keeps the account's Audible library, its downloaded and imported books, and their links to your ABM library, so you never need to delete an account and add it back. If a sign-in stops working, the account says it needs to sign in again, in Settings and on the health page. Do not delete the account to fix this: deleting it removes its Audible library from ABM (a later sync rebuilds it once the account is added back) and removes its device from Audible. Your books and their files in the ABM library stay. If Audible doesn't confirm the device was removed, the Notification Center says so; remove it from the devices list in your Amazon account. Deleting an account while one of its downloads is running works; the download finishes and lands the book. One still queued fails with "The Audible account this download was queued under has been removed".
 
 Each account has an **Enabled** checkbox (a switch on a phone). Turn it off to pause an account without signing it out. A disabled account shows as Disabled instead of needing to sign in again, keeps its stored sign-in and its library, and syncs, downloads and the health check skip it. Turn it back on, or sign in on it again, and it picks up where it left off. Through the API, `PATCH /api/audible/accounts/{account_id}` with `{"is_active": false}` does the same.
 
@@ -42,6 +42,8 @@ A bulk add stopped from [Tasks](/en-ca/system/tasks/) keeps the books it already
 
 The **Audible Library** page lists everything synced. Filter it to All, Not in Library, Downloaded (the book in ABM has files), Wanted or Downloadable Only, or build a custom filter (see [Custom filters](/en-ca/using/library/#custom-filters)).
 
+Adding a book from the Audible Library page asks two things, as Add Book does: its root folder and whether it's monitored. The root folder starts on **Automatic (author / series root)**, which places the book as in [Where new books go](/en-ca/settings/media-management/#where-new-books-go), and you only choose one when you have more than one root folder. **Monitored** starts on. **Add to Library** and **Add & Download** on a selection ask the same two things once for every selected book before anything is added. Add & Download skips that question when every selected book is already in your library, since there is nothing new to place. Books you already have still get the replace-or-keep question after that.
+
 ## Mirror Audible library to ABM
 
 Mirror makes your ABM library follow your Audible library.
@@ -54,7 +56,7 @@ Mirror makes your ABM library follow your Audible library.
 - A title whose download keeps failing waits longer between tries: 1 hour, then 6, then 24.
 - It also downloads titles you want that have no files yet.
 - Titles removed from Audible stay in ABM.
-- Books you have unmonitored in ABM, and books on the [Import List Exclusions](/en-ca/settings/import-lists/#exclusions), are left out. The sync's message says how many it left out. You can still download any of them yourself.
+- Books you have unmonitored in ABM, and books on the [Import List Exclusions](/en-ca/settings/import-lists/#exclusions), are left out. The sync's message says how many it left out. You can still download any of them yourself, and doing that takes an excluded book off the list. A failed download isn't retried once its book is on the list.
 - An account Audible is throttling is skipped for 48 hours, or until it signs in again. An account on the old device registration is skipped until it signs in again.
 
 ## Settings

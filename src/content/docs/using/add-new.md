@@ -24,7 +24,7 @@ You also pick the root folder (not asked when you have only one), the quality pr
 
 With **Start search** ticked, adding an author or series also searches the books it selects that are already in your library, still wanted and not already downloading, so an add that was cut short or repeated does not leave them unsearched. Automatic searches skip a book that already has a download in flight.
 
-The add runs as a background task, and its progress shows under Running in the [Notification Center](/system/notifications/). If the task cannot be queued, **Add missing books** fails with "Could not queue the task." instead of reporting that books are being added. If a book, author or series is saved but its follow-up catalog fill doesn't start, a warning is recorded in the [Notification Center](/system/notifications/). Add all does the same when some books fail, with the reasons.
+The add runs as a background task, and its progress shows under Running in the [Notification Center](/system/notifications/). If the task cannot be queued, **Add missing books** fails with "Could not queue the task." instead of reporting that books are being added. If a book, author or series is saved but its follow-up catalog fill doesn't start, a warning is recorded in the [Notification Center](/system/notifications/). Add all does the same when some books fail, with the reasons. When every book it would add is on the [exclusion list](/settings/import-lists/#exclusions), it warns that no books were added and says how many are on the list.
 
 ## If search returns nothing
 

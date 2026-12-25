@@ -46,3 +46,7 @@ These apply to every indexer, so follow each indexer's own rules.
 An RSS sync stopped from [Tasks](/en-ca/system/tasks/) leaves the indexer it was reading to be read again on the next sync.
 
 If you know Sonarr: it is the same split between RSS, automatic and interactive search per indexer. There is no separate "test all" for categories.
+
+## Deleting an indexer
+
+Deleting an indexer also removes its cached releases, pending grabs and held releases. Any enabled [release profile](/en-ca/settings/profiles/#release-profiles) limited to that indexer is turned off, and the delete confirmation names those profiles. This is the same whether you delete one indexer, several at once, or Prowlarr removes it.

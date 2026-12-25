@@ -41,7 +41,7 @@ Following a link closes the Notification Center.
 
 ## Every result goes here
 
-Whatever you do in ABM, the result is recorded in the Notification Center and not on the page you are on: a success, a warning, a failure, or a refusal with the server's reason. A success that you can see is recorded by name, such as "Saved 3 books". Starting a background task records nothing until the task ends, and then the task's own notification says how it went. A mistake in a form stays at the field it is about. That covers a missing required field and a value the server refuses when you save a settings page or a first-run setup step.
+Whatever you do in ABM, the result is recorded in the Notification Center and not on the page you are on: a success, a warning, a failure, or a refusal with the server's reason. A success that you can see is recorded by name, such as "Saved 3 books". Starting a background task records nothing until the task ends, and then the task's own notification says how it went. The Delete Preview check behind a big delete is the exception: its dialog shows the result, so only a failed check is recorded. A mistake in a form stays at the field it is about. That covers a missing required field and a value the server refuses when you save a settings page or a first-run setup step.
 
 A button that starts a background task stays busy until that task ends, not just until the server has accepted it. A bulk action stays busy until every task it started has ended. If ABM loses touch with the server while it waits and cannot check the task three times in a row, the button is freed and a single warning, "Lost track of background tasks", links to [Tasks](/en-ca/system/tasks/) so you can see how they ended.
 

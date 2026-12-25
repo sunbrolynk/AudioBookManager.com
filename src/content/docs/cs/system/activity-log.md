@@ -31,8 +31,4 @@ Plánované spuštění, které nemělo co dělat, nezapíše nic. Opakování s
 
 ## Zobrazení logu (View log)
 
-:::caution[Přijde v pozdější verzi]
-Odkazy View log ze záznamů zatím nejsou v žádné vydané verzi.
-:::
-
 Záznamy odkazují na log, ze kterého pocházejí, a otevřou ho na příslušném řádku. Pokud log už neexistuje, záznam ukáže "Log no longer kept".

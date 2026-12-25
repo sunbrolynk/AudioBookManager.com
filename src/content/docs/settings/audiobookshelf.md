@@ -77,7 +77,7 @@ The key is stored encrypted and is never shown again. Leave it blank when you sa
 **The account.** The API key belongs to an ABS user, and ABM checks that user.
 
 - **Error until fixed:** the user must be an admin or root user, and must have the Update permission, access to all libraries, access to all tags and access to explicit content.
-- **Warning, still saved:** Upload is off (ABM cannot own covers), or Delete is off. ABM warns about Delete, but it doesn't remove books from Audiobookshelf. See [Deleting books](#deleting-books).
+- **Warning, still saved:** Upload is off (ABM cannot own covers), or Delete is off ("The Audiobookshelf user's Delete permission is off, so ABM can't remove books from Audiobookshelf until it is turned on."). While it is off, the delete dialog's [Remove from Audiobookshelf](#deleting-books) can't be turned on.
 
 ## Settings ABM keeps in Audiobookshelf
 
@@ -121,7 +121,7 @@ The link check runs:
 - when ABM starts;
 - when you press Run Now on **Audiobookshelf Reconcile** under [System > Tasks](/system/tasks/).
 
-It only runs while **Enable** is on and at least one root folder is paired, and only one runs at a time. Pressing Run Now or saving again while one is already waiting doesn't queue a second. A run that a save didn't start first checks the server the way the [health check](#settings-abm-keeps-in-audiobookshelf) does, and stops there if Audiobookshelf doesn't report a version ABM understands or its answers can't be read. An older server that only gets the version warning is still read. Apart from that check, the link check only reads Audiobookshelf's item lists and changes nothing there.
+It only runs while **Enable** is on and at least one root folder is paired, and only one runs at a time. Pressing Run Now or saving again while one is already waiting doesn't queue a second. A run that a save didn't start first checks the server the way the [health check](#settings-abm-keeps-in-audiobookshelf) does, and stops there if Audiobookshelf doesn't report a version ABM understands or its answers can't be read. An older server that only gets the version warning is still read. Apart from that check, and the [removals still waiting](#deleting-books), which it tries first, the link check only reads Audiobookshelf's item lists and changes nothing there.
 
 When a run reads a paired folder to the end, it forgets the items Audiobookshelf no longer lists in that folder. A folder it didn't read in full keeps its links as they were. Unpairing a root folder drops the links for its folder.
 
@@ -219,9 +219,12 @@ Once the connection is on and you haven't taken over yet, the Status section als
 
 ## Deleting books
 
-ABM doesn't remove books from Audiobookshelf and never deletes files through it. What happens there when you [delete a book](/using/library/#selection) in ABM depends on **Delete Book Folder**:
+ABM never deletes files through Audiobookshelf. When you [delete a book](/using/library/#selection), **Remove from Audiobookshelf** in the delete dialog decides whether its entry there goes too. It starts the same as **Delete Book Folder** and follows it until you change it yourself.
 
-- **On:** the files go to the [recycle bin](/settings/media-management/#recycle-bin), or are deleted for good when recycling is off. ABM [tells Audiobookshelf](#telling-audiobookshelf-about-changed-files) the files are gone, and once the book's folder is gone, Audiobookshelf marks the book missing. It stays in Audiobookshelf, missing, with every listener's progress, until you remove it there.
-- **Off:** ABM forgets the book and leaves its files alone. The book and its listening progress stay in Audiobookshelf as they were.
+- **Remove from Audiobookshelf on:** once the delete is done, ABM removes the book's item from Audiobookshelf. Every listener's progress and bookmarks for that book are lost. The files stay wherever the delete left them, including the [recycle bin](/settings/media-management/#recycle-bin).
+- **Off, with Delete Book Folder on:** the files go to the recycle bin, or are deleted for good when recycling is off. ABM [tells Audiobookshelf](#telling-audiobookshelf-about-changed-files) the files are gone, and once the book's folder is gone, Audiobookshelf marks the book missing. It stays in Audiobookshelf, missing, with every listener's progress, until you remove it there.
+- **Both off:** ABM forgets the book and leaves its files alone. The book and its listening progress stay in Audiobookshelf as they were.
 
-When you remove a book in Audiobookshelf, on its own or with the library's items with issues, Audiobookshelf deletes every listener's progress for it. That happens even when ABM put the files in its recycle bin, so restoring them from the bin doesn't bring the progress back.
+Whenever a book is removed from Audiobookshelf, by ABM or by you, on its own or with the library's items with issues, Audiobookshelf deletes every listener's progress for it. That happens even when ABM put the files in its recycle bin, so restoring them from the bin doesn't bring the progress back.
+
+A book that isn't linked to an Audiobookshelf item has nothing to remove, and an item Audiobookshelf no longer has counts as removed. When Audiobookshelf refuses one item, ABM moves on to the next. Any other problem, such as Audiobookshelf being unreachable or its user's Delete permission being off, stops ABM there and leaves the rest. Either way the books stay deleted in ABM, the delete task records a warning saying what wasn't removed and why, and [System > Status](/system/status/) shows a warning until they are removed. Each [link check](#linking-books-to-audiobookshelf-items) tries the waiting removals again before it reads the libraries, and its log says what it removed. The link check only runs while at least one root folder is paired, so until one is, the removals wait.

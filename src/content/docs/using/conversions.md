@@ -16,6 +16,8 @@ description: Convert, merge, split and add chapters to audio files, with a queue
 
 Defaults for every job come from [Conversion settings](/settings/conversions/). Each job can override them.
 
+When you merge books into M4A or M4B at a bitrate and at least two files go in from each picked book, all of them AAC audio, the Options panel shows an **Auto-optimized** notice and the parts are copied instead of re-encoded. ALAC files are encoded to AAC at the bitrate you pick, and with **Copy (no re-encode)**, files that can't be copied into the format you picked (MP3s into an M4B, say, or files in different codecs) are re-encoded at the **Default Bitrate**, or 128 kbps when that is Copy too.
+
 ## The queue
 
 Jobs wait in a queue and run up to **Concurrent Conversions** at a time (2 by default). Finished jobs move to History, which you can clear.
@@ -35,6 +37,8 @@ ABM refreshes the book's file records, size and quality, so a converted book sho
 If placing the result fails (the library folder is full, say), the job fails and the finished output is kept in its work folder. The error names the folder. **Retry** starts the job over and discards that kept output, so it asks first. **Clear history** keeps jobs that still hold unplaced output.
 
 A conversion that finishes while a library scan is reading that book waits for the scan to move on. If the scan holds the book for more than 10 minutes, the job fails with "Book N is being scanned; gave up waiting…". Nothing in the library changes and the original files stay as they were. The finished output is kept in the job's work folder and the error names the path. Retry the job afterwards.
+
+While a conversion places its output, and again while it removes the originals and updates the book's file records, it locks the book's files, so a rename, delete, tag write or import of the same files waits for it. The files aren't locked while FFmpeg runs, so a long conversion doesn't hold up a rename. If another task keeps the files for more than 10 minutes, the job fails with "Another task kept writing the files of '…' past the wait". When that happens before placing, nothing is placed, the finished output is kept in the job's work folder and the error names the folder. When it happens at the end, the converted output is already in the library, the original files and the book's records are left as they were, and the error names where the converted output is.
 
 ## Restart, cancel and duplicates
 

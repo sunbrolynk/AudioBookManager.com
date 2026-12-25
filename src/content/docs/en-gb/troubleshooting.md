@@ -95,9 +95,11 @@ Check DNS and that a connection is chosen under **Settings > Network** before an
 
 Audible is refusing download licences for the account. This isn't an ownership problem, and the book is still yours.
 
-ABM holds attempts for that account for 48 hours, and the error shows when the hold ends. Nothing is sent to Audible in the meantime. Wait it out, or sign the account in again on the Audible settings page to start fresh.
+If the error says to sign in to the account again, the account still uses an old device registration that Audible refuses licences to. Waiting won't fix it. On **Settings > Audible**, use Re-authenticate (Sign in again on a phone) on that account. Signing in again keeps its Audible library and your downloaded books, so don't delete the account and add it back. The account also shows a warning there until you do.
 
-Running diagnostics during the hold sends nothing either. The download test just reports the hold.
+If the error says to try again later, the account is up to date and Audible is throttling it for now. ABM holds attempts for that account for 48 hours, and the error shows when the hold ends. Nothing is sent to Audible in the meantime. Wait it out, or sign the account in again to start fresh.
+
+Either way, the account's other downloads still waiting for a licence stop without asking Audible again. Running diagnostics sends nothing either. The download test just reports it.
 
 ## Audible says "invalid redirect URL"
 
@@ -106,6 +108,10 @@ ABM refuses a pasted address that isn't exactly what the browser showed after si
 ## ABM stops at startup saying a newer version upgraded the database
 
 You started an older version of ABM against a database a newer version had already upgraded. ABM stops before touching the database, and the container log says "This database was upgraded by a newer version of ABM", with the database's revision. Run that newer version again. To go back to the older one, put back a copy of `/config` from before the upgrade, from your own backups. A [backup](/en-gb/system/backups/) made in ABM can only be restored from inside a running ABM, and the older version won't start on this database. With a restart policy such as `unless-stopped`, Docker keeps restarting the container, and each start stops the same way.
+
+## ABM stops at startup saying another Audiobook Manager holds the lock
+
+Another copy of ABM is already running on the same database. ABM keeps a lock file next to the database, `abm.db.lock` in `/config` by default, and a second copy that finds it held stops before it touches any tasks, so it never marks the running copy's tasks as interrupted. The container log names the lock file and the database. Stop the other copy, or point this one at its own `/config`. The lock ends when the copy holding it exits, even after a crash, so there is never a stale lock to delete and the file is safe to leave in place. It isn't part of a backup, and a restore doesn't need it. On a network share that refuses file locks, ABM logs a warning and starts without this check.
 
 ## Still stuck
 

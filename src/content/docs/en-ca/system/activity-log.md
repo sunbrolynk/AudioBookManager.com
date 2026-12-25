@@ -17,7 +17,7 @@ ABM keeps three kinds of record.
 
 ## What gets recorded
 
-Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders, import lists and so on, grabs (who started them) and grabs that failed on every download client, conversions, Audible download failures, backups and a start-up step that failed.
+Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders, import lists and so on, grabs (who started them) and grabs that failed on every download client, conversions, Audible download failures, backups, a start-up step that failed, and files a book delete left on disk.
 
 Each entry has one category, and the Activity Log filters by them: Authors, Books, Conversions, Downloads, Files, Imports, Series and System.
 
@@ -26,10 +26,6 @@ Each entry has one category, and the Activity Log filters by them: Authors, Book
 Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw error text from a client or service. Objects are named by the name you gave them. Saves of ABM's own settings list which settings changed, not their values. The one exception is the [Audiobookshelf settings ABM keeps](/en-ca/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf): those entries show each setting's old and new value, which is on or off, or for the metadata order, what was wrong with it and that it went back to the default.
 
 ## Quiet by design
-
-:::caution[Coming in a later release]
-Entries for finished background tasks are not in a released version yet.
-:::
 
 A background task's entry names the task and says how it ended:
 
@@ -51,15 +47,15 @@ A scheduled run that did nothing writes nothing. Cover caching is never recorded
 
 A conversion job writes its own entry when it fails, when it is cancelled or restarted, and when it is paused, held or resumed. A failed conversion's entry names the operation and the book. A conversion whose steps after the import failed names those steps, such as Auto-tagging, without the reason. Other failure entries work the same way: a failed grab, Audible download, series or author catalog, or start-up step says what failed, and the reason is in [Log Files](/en-ca/system/logs/).
 
+## Files a delete left on disk
+
+When you delete a book with its files and some of them can't be deleted or moved to the recycle bin, or its root folder is offline (missing, unreadable, not answering, or empty like an unmounted share while the book still has files there), the book is still deleted and an error entry in the Files category says what stayed. Its source is user when you deleted the book, and system when an import list cleanup did. It names the book, its folder and each file left on disk with the reason, up to 5 and then how many more. When the root folder is offline it names the folder and why instead, since ABM can't see the files in it. When every file went but the folder stayed, because something else in it couldn't be deleted or the folder itself couldn't be removed, the entry says the folder was left on disk and why. That covers deleting books from the library, deleting a series or author with their books, deleting a root folder with its books' files, and an import list cleanup set to **Remove Audiobook and Delete Files**. Unlike the other failure entries, this one quotes the reason, because once the book is gone nothing else in ABM points at those files.
+
 ## Retention
 
 **Activity Log Retention** in General deletes entries after 90 days by default. 0 keeps them. Log files have their own retention (30 days).
 
 ## View Related Logs
-
-:::caution[Coming in a later release]
-View Related Logs on Activity Log and Events entries is not in a released version yet.
-:::
 
 An entry written by an operation that keeps its own log, such as a background task, has **View Related Logs**. It opens that log in [Log Files](/en-ca/system/logs/) at the line where the entry was written, or for a failed task, at the log's last warning or error. A task cut off by a restart links its log too. If the operation is still running, the log opens with **Live** on and keeps following it.
 

@@ -31,8 +31,4 @@ Zaplanowane uruchomienie, które nic nie robiło, niczego nie zapisuje. Powtórk
 
 ## Podgląd logu (View log)
 
-:::caution[W późniejszym wydaniu]
-Linków View log przy wpisach nie ma jeszcze w żadnej wydanej wersji.
-:::
-
 Wpisy linkują do logu, z którego pochodzą, i otwierają go na tej linii. Jeśli logu już nie ma, wpis mówi "Log no longer kept".

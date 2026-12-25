@@ -16,13 +16,19 @@ description: Convert, merge, split and add chapters to audio files, with a queue
 
 Defaults for every job come from [Conversion settings](/en-gb/settings/conversions/). Each job can override them.
 
+When you merge books into M4A or M4B at a bitrate and at least two files go in from each picked book, all of them AAC audio, the Options panel shows an **Auto-optimized** notice and the parts are copied instead of re-encoded. ALAC files are encoded to AAC at the bitrate you pick, and with **Copy (no re-encode)**, files that can't be copied into the format you picked (MP3s into an M4B, say, or files in different codecs) are re-encoded at the **Default Bitrate**, or 128 kbps when that is Copy too.
+
 ## The queue
 
 Jobs wait in a queue and run up to **Concurrent Conversions** at a time (2 by default). Finished jobs move to History, which you can clear.
 
-Output is written to a private work folder and placed in the library only when finished. Each file goes in under a temporary name and is renamed into place, so a half-written book never shows up. A free-space check runs before a job starts and again before placement. Source files are never overwritten.
+Output is written to a private work folder and placed in the library only when finished. Each file goes in under a temporary name and is renamed into place, so a half-written book never shows up. A free-space check runs before a job starts and again before placement. Source files are never overwritten, except by Ensure Chapters (see below).
 
 Converting a file to the format it is already in is refused, because it would overwrite the original. The same goes for the format it will be after queued work.
+
+## Ensure Chapters
+
+Ensure Chapters writes new chapters into the book's own files. Each file is rewritten to a temporary copy, checked, then swapped in, and the original stays if the check fails. It follows the same file rules as writing audio tags: a file hardlinked to a seeding download is skipped unless **Write Audio Tags to Hardlinked Files** is on in [Metadata settings](/en-gb/settings/metadata/), and linked and read-only files are always skipped. The job fails only when every file is skipped. On a multi-file book, pause, cancel and shutdown stop it between files. However it ends, the book's file lengths and sizes are measured again. It shows as "Chapters updated" in the Notification Center, the Activity Log and the book's History. Writing Libex's chapters into a book's files works the same way; see [Chapters](/en-gb/using/chapters/).
 
 ## After a conversion
 
@@ -31,6 +37,8 @@ ABM refreshes the book's file records, size and quality, so a converted book sho
 If placing the result fails (the library folder is full, say), the job fails and the finished output is kept in its work folder. The error names the folder. **Retry** starts the job over and discards that kept output, so it asks first. **Clear history** keeps jobs that still hold unplaced output.
 
 A conversion that finishes while a library scan is reading that book waits for the scan to move on. If the scan holds the book for more than 10 minutes, the job fails with "Book N is being scanned; gave up waiting…". Nothing in the library changes and the original files stay as they were. The finished output is kept in the job's work folder and the error names the path. Retry the job afterwards.
+
+While a conversion places its output, and again while it removes the originals and updates the book's file records, it locks the book's files, so a rename, delete, tag write or import of the same files waits for it. The files aren't locked while FFmpeg runs, so a long conversion doesn't hold up a rename. If another task keeps the files for more than 10 minutes, the job fails with "Another task kept writing the files of '…' past the wait". When that happens before placing, nothing is placed, the finished output is kept in the job's work folder and the error names the folder. When it happens at the end, the converted output is already in the library, the original files and the book's records are left as they were, and the error names where the converted output is.
 
 ## Restart, cancel and duplicates
 
@@ -60,4 +68,4 @@ If you know Sonarr: there is nothing like this in the arrs. Think of it as a sma
 
 - Concurrent Conversions times Threads Per Job should not exceed your CPU core count. On Auto, ABM splits the spare cores across the jobs running at once for you.
 - A converted file has a new size and modified time, so Audiobookshelf will rescan it.
-- Converting a file hardlinked to a seeding torrent creates a new file. The seeding copy keeps the old bytes.
+- Converting a file hardlinked to a seeding torrent creates a new file. The seeding copy keeps the old bytes. Ensure Chapters skips such a file instead, unless hardlinked tag writes are on.
