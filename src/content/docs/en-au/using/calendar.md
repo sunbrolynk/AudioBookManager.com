@@ -23,7 +23,7 @@ You can also build a custom filter for the calendar. See [Custom filters](/en-au
 
 ## One event per book
 
-A book in your library shows only as your own, on its own release date. The Calendar never offers to add a catalogue release with the same ASIN, even when your copy is unmonitored, has no release date or has a different one. A library book without a release date doesn't show at all, and an unmonitored one shows only with a filter that includes unmonitored books.
+A book in your library shows only as your own, on its own release date. When it has none, it shows on the date its series' or author's catalogue gives, and that date isn't saved to the book. If the two disagree, the series catalogue's date is used. The Calendar never offers to add a catalogue release with the same ASIN, even when your copy is unmonitored, has no release date or has a different one. A library book with no date in either place doesn't show at all, and an unmonitored one shows only with a filter that includes unmonitored books.
 
 Audible sometimes lists one recording twice under different authors. Two listings with the same title and release date show once when they share an author and have the same narrators, language and length. Lengths within 2% or 3 minutes, whichever is more, count as the same.
 
@@ -35,6 +35,6 @@ Subscribe from a calendar app with the feed URL (copy it, or use **Subscribe in 
 
 - **Include Unmonitored**: include unmonitored books in the feed.
 - **Show as All-Day Events**: events are all-day.
-- Tags: the feed then contains only books with at least one matching tag.
+- **Tags**: has no effect yet. ABM accepts the tags but doesn't filter the feed by them.
 
 The feed URL carries your API key as `apikey=`, which is how a calendar app gets in without signing in. It works from outside your network when the calendar app can reach ABM. Anyone with the URL can use ABM's API, and the Calendar page warns about this: a cloud calendar such as Google holds the URL on its servers. Subscribe only from an app you trust, or keep the feed on your own network. If a URL leaks, regenerate the key under **Settings > General > Security**, then copy the subscribe URL again, because the old one stops working. See [Security and sign-in](/en-au/settings/security/).

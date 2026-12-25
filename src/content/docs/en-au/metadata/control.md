@@ -41,7 +41,7 @@ A book carries its series and position. ABM tracks series as catalogues so it ca
 
 ## Tags and auto tags
 
-Tags are yours. Auto tags apply them by rules (genre, narrator, rating, runtime and more), and can remove them when a book stops matching. Tags then steer profiles, notifications, indexers, import lists and the calendar feed. See [Tags](/en-au/settings/tags/).
+Tags are yours. Auto tags apply them by rules (genre, narrator, rating, runtime and more), and can remove them when a book stops matching. Tags then steer profiles, notifications, indexers and import lists. See [Tags](/en-au/settings/tags/).
 
 ## A growing local record
 
