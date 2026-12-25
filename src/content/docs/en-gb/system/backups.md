@@ -53,7 +53,7 @@ SFTP, SCP, FTPS, FTP, S3 or an rclone remote. Saving a new target, one that now 
 
 SFTP, SCP, FTPS and FTP exports upload under a temporary name (the backup name plus `.part`) and take the real name only once the upload finishes, replacing a backup with the same name, so an interrupted upload never leaves a cut-off backup. A failed upload removes the temporary file, unless the old backup was already removed, in which case the finished `.part` file is kept as the copy on the server.
 
-Each export and each **Test connection** (the check mark on a saved target) writes its own log file, which the result links to, even when it fails. See [Logs](/en-gb/system/logs/).
+Each export and each **Test connection** (the check mark on a saved target) writes its own log file, even when it fails. An export's notification links to its log, and a test's log is under [Log Files](/en-gb/system/logs/).
 
 ### SFTP and SCP host keys
 
