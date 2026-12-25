@@ -59,7 +59,7 @@ An excluded book is left out of:
 
 An author or series add says how many books it left out as on the exclusion list.
 
-Adding an excluded book yourself still works and takes it off the list. That covers adding a single book in Add New, Discover, adding one book from an author or series page, and adding or downloading one book from the Audible Library page. The Activity Log records the removal. A Library Import or Manual Import brings the book in and leaves it on the list.
+Adding an excluded book yourself still works and takes it off the list. That covers adding a single book in Add New or Discover, adding one book from an author or series page, and adding or downloading one book from the Audible Library page. The Activity Log records the removal. A Library Import or Manual Import brings the book in and leaves it on the list.
 
 ## Gotchas
 

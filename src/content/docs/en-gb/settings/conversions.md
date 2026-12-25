@@ -26,7 +26,7 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 | Default Sample Rate | Auto, which passes no rate and leaves it to FFmpeg. Or 22050, 44100 or 48000 Hz, which resamples. Opus only takes certain rates, so 22050 becomes 24000 and 44100 becomes 48000 (the log says so) |
 | Default Channels | Auto, which keeps the source layout. Mono mixes down to one channel for smaller files. Stereo forces two |
 
-The two rate and channel lists only accept what the page offers. A bad saved value loads as Auto.
+**Default Sample Rate** and **Default Channels** only accept the choices on the page. A bad saved value loads as Auto.
 
 ## Codec options
 

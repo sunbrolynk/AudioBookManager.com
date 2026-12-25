@@ -72,7 +72,7 @@ If your download client runs in its own container, its downloads folder has to b
 
 ## First run
 
-Set your timezone with `TIMEZONE` in the compose file. Then open ABM and follow the setup wizard. It creates your login, sets how ABM reaches the internet and where it looks books up, and adds a root folder. Audiobookshelf, a download client and an indexer can be added there too, or later under **Settings > Audiobookshelf**, **Settings > Download Clients** and **Settings > Indexers**. The wizard is covered in [First-run setup](/en-ca/getting-started/first-run-setup/). Environment variables and reverse proxies are covered in [Configuration](/en-ca/configuration/).
+Set your timezone by putting a line such as `TIMEZONE=America/New_York` in a file named `.env` next to `docker-compose.yml`, then run `docker compose up -d` again. Then open ABM and follow the setup wizard. It creates your login, sets how ABM reaches the internet and where it looks books up, and adds a root folder. Audiobookshelf, a download client and an indexer can be added there too, or later under **Settings > Audiobookshelf**, **Settings > Download Clients** and **Settings > Indexers**. The wizard is covered in [First-run setup](/en-ca/getting-started/first-run-setup/). Environment variables and reverse proxies are covered in [Configuration](/en-ca/configuration/).
 
 ## Build from source
 
@@ -108,5 +108,5 @@ Back up `/config` before you upgrade, and skim the update notes first.
 ## Something not right?
 
 - **The page won't load.** Check the port mapping in your compose file, then run `docker logs audiobook-manager`.
-- **Changes are refused from my domain.** ABM refuses changes from an address it isn't reached at. Make your proxy pass the original `Host` header first. If that isn't enough, add your domain to **CORS Allowed Domains** in **Settings > General** (an advanced setting, so turn on **Show Advanced**) and restart ABM. See [Troubleshooting](/en-ca/troubleshooting/).
+- **Live updates don't connect through my domain.** Make your proxy pass websocket upgrades and the original `Host` header first. If that isn't enough, add your domain to **CORS Allowed Domains** in **Settings > General > Security** (an advanced setting, so turn on **Show Advanced**) and restart ABM. See [Troubleshooting](/en-ca/troubleshooting/).
 - **Downloads finish but never import.** Check the folder mapping in the tip above.

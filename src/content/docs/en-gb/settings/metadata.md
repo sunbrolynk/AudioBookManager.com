@@ -17,12 +17,12 @@ The section opens with cards for **Source**, **Status** and **Connection**. **Me
 
 **Enable Local Storage** is off by default and is there for every metadata source. Once it is on, ABM saves every book, author and series a lookup returns, taken from the answers it receives, into a file of its own. It shows cards for **Books**, **Chapters** (books with chapters), **Authors**, **Series** and **Size**, and when it was last backed up. On a phone the counts sit in one **Stored lookups** row, and a count that can't be read shows a dash instead of 0. The totals cover every region, and the regions that hold data are named under them. A file that can't be opened is reported there and never stops lookups. How it is used is on [Your metadata, your control](/en-gb/metadata/control/#local-storage).
 
-Turning it on starts keeping lookups once you save. **Download a Copy** saves the library as a single SQLite file. It works once something is stored and the file can be read.
+Turning it on starts keeping lookups once you save. **Download a Copy** saves Local Storage as a single SQLite file. It works once something is stored and the file can be read.
 
 Turning it off opens a **Turn Off Local Storage** dialog with three optional checkboxes:
 
-- **Export to backup targets first.** Sends the library to your export targets.
-- **Download a copy first.** Saves the library as a SQLite file.
+- **Export to backup targets first.** Sends Local Storage to your export targets.
+- **Download a copy first.** Saves Local Storage as a SQLite file.
 - **Delete Local Storage.** Deleted Local Storage can't be recovered unless you made a copy.
 
 With none ticked, **Turn Off** keeps the local data, and it is used again the next time you turn Local Storage on. Ticking Delete changes the button to **Turn Off and Delete** and asks you to type `delete` before it works.
@@ -43,9 +43,9 @@ Shown while Local Storage is on. These backups are separate from the ABM backups
 
 The targets are the ones saved under General > Backups. If every target you picked is deleted, the export turns off instead of going to all of them.
 
-**Backup Now** runs one straight away while Local Storage can be read. The list shows each backup with **Download**, **Export**, **Restore** and **Delete**. **Restore**, beside **Backup Now**, takes a backup file you upload. Delete always asks you to confirm. Restore asks for your account password when one is set. A restore that fails leaves the current library as it was. If a backup is already gone, or an export can't reach its target, the action reports the reason instead of failing quietly, and nothing else is touched. If the backup folder can't be read, the page still opens and shows the last backup as never.
+**Backup Now** runs one straight away while Local Storage can be read. The list shows each backup with **Download**, **Export**, **Restore** and **Delete**. **Restore**, beside **Backup Now**, takes a backup file you upload. Delete always asks you to confirm. Restore asks for your account password when one is set. A restore that fails leaves the current Local Storage as it was. If a backup is already gone, or an export can't reach its target, the action reports the reason instead of failing quietly, and nothing else is touched. If the backup folder can't be read, the page still opens and shows the last backup as never.
 
-The Tasks page shows the job as **Local Storage Backup**. An ABM backup carries the Local Storage switch and its backup schedule, not the stored lookups, so restoring one turns Local Storage back on without bringing the library back.
+The Tasks page shows the job as **Local Storage Backup**. An ABM backup carries the Local Storage switch and its backup schedule, not the stored lookups, so restoring one turns Local Storage back on without bringing the lookups back.
 
 ## Files
 

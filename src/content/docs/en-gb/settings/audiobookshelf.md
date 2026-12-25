@@ -85,7 +85,7 @@ ABM writes your books' files, covers and metadata itself, so it needs Audiobooks
 
 | Where | Setting | ABM sets it to |
 |---|---|---|
-| Server | Store metadata with the item (`storeMetadataWithItem`) | Off |
+| Server | Store metadata with item (`storeMetadataWithItem`) | Off |
 | Server | Store covers with the item (`storeCoverWithItem`) | Off |
 | Server | Find covers when scanning (`scannerFindCovers`) | Off |
 | Server | Prefer matched metadata (`scannerPreferMatchedMetadata`) | Off |
@@ -183,7 +183,7 @@ Take over queues an [Audiobookshelf Sync](#telling-audiobookshelf-about-changed-
 
 A detail ABM has no value for is sent empty, so it clears what Audiobookshelf held. Tags, translators, the published date and the cover are never sent, so tags you set in Audiobookshelf stay.
 
-After Take over, a book's details are pushed again when Audiobookshelf picks up a new `metadata.json` for it whose details differ from the last push, and when a link check links an item to a different book. A book is skipped while a file in its folder is still waiting for Audiobookshelf to pick it up, and pushed once it has been. Each run pushes up to 500 books. When books are left over, because of that limit or because the run ran out of time, another run is queued straight away if this one pushed a book or sent a file. Otherwise the hourly run picks them up. A book Audiobookshelf refuses is logged as a warning in the Audiobookshelf Sync task's log, fails the run, and is pushed again by a later run, after every other book due. No book's details are pushed while Audiobookshelf stores metadata in book folders, because it would overwrite ABM's `metadata.json`. Before pushing, each run reads Audiobookshelf's server settings, and if Store metadata with the item isn't confirmed off, or the connection's last check shows [**Settings not applied** or **Settings set back**](#enforce-now), the run pushes nothing, fails with that reason, and the books stay due for a later run.
+After Take over, a book's details are pushed again when Audiobookshelf picks up a new `metadata.json` for it whose details differ from the last push, and when a link check links an item to a different book. A book is skipped while a file in its folder is still waiting for Audiobookshelf to pick it up, and pushed once it has been. Each run pushes up to 500 books. When books are left over, because of that limit or because the run ran out of time, another run is queued straight away if this one pushed a book or sent a file. Otherwise the hourly run picks them up. A book Audiobookshelf refuses is logged as a warning in the Audiobookshelf Sync task's log, fails the run, and is pushed again by a later run, after every other book due. No book's details are pushed while Audiobookshelf stores metadata in book folders, because it would overwrite ABM's `metadata.json`. Before pushing, each run reads Audiobookshelf's server settings, and if Store metadata with item isn't confirmed off, or the connection's last check shows [**Settings not applied** or **Settings set back**](#enforce-now), the run pushes nothing, fails with that reason, and the books stay due for a later run.
 
 ## Status
 
@@ -203,6 +203,7 @@ While the connection is turned on, the Status section also shows what the last [
   - **Audiobookshelf items ABM does not manage:** items in a paired library with no ABM book in their folder.
   - **Audiobookshelf items inside or above a book's folder:** an item whose folder holds a book's folder or sits inside one, with how many books it overlaps.
   - **Items Audiobookshelf marks as missing**, with their book when they are linked to one, or "Not linked to a book".
+  - **Items waiting to be removed from Audiobookshelf:** items of books you deleted with **Remove from Audiobookshelf** on that ABM hasn't removed yet.
 
 [System > Status](/en-gb/system/status/) also has an Audiobookshelf row when a connection is turned on. It is refreshed when you save, when you press **Enforce now**, and by the periodic health check, which runs every 6 hours and also sets back any [settings ABM keeps](#settings-abm-keeps-in-audiobookshelf), so it is not a live probe each time you open the page. A connection that is turned off stays quiet there, even if its saved key cannot be read. With the connection turned on, a saved key that ABM can no longer read shows as an error until you enter it again, and a connection that has not been checked yet shows as a warning.
 

@@ -17,7 +17,7 @@ A field the source returns empty is left as it is. Translators come from the sou
 - **Tags, auto tags, monitoring, quality profile choices and the files themselves.** A refresh does not touch them.
 - **A book whose files cannot be read.** It is left alone entirely, and the Tasks page shows why.
 
-Book details such as the title, authors and description come from the source. A name the source tags as a translator is kept as a translator credit on the book, like a narrator. Other print roles (illustrator, editor, introduction and the like) are not kept, and a role-tagged name never becomes an author. ABM does not offer hand-editing of them, and none is planned. What you control is how they are kept and where they are written.
+Book details such as the title, authors and description come from the source. A name the source tags as a translator is kept as a translator credit on the book, like a narrator. Other print roles (illustrator, editor, introduction and the like) are not kept, and a role-tagged name never becomes an author. ABM has no way to edit book details by hand, and none is planned. What you control is how they are kept and where they are written.
 
 ## The edit dialog
 
@@ -25,7 +25,7 @@ The edit dialog changes monitoring, quality profile, path and tags, and lets you
 
 ## Sidecars your player reads
 
-ABM writes `metadata.json`, an `.nfo`, `cover.jpg`, an `.opf`, `desc.txt` and `reader.txt` beside the audio. Audiobookshelf reads the OPF, cover and text files, so what you chose in ABM is what the player shows. See [Sidecar files](/en-au/using/sidecars/).
+ABM writes `metadata.json`, an `.nfo`, `cover.jpg`, an `.opf`, `desc.txt` and `reader.txt` beside the audio. Audiobookshelf reads them, `metadata.json` first, so the player shows ABM's details. See [Sidecar files](/en-au/using/sidecars/).
 
 ## Tags written into the audio
 
@@ -63,7 +63,7 @@ Local Storage is an opt-in copy of everything ABM has looked up, kept in a file 
 
 **Turning it off** lets you export it to your backup targets and download a copy first, in any combination, and keeps the data unless you tick Delete, which also asks you to type `delete`. If a copy fails, nothing is turned off or deleted and Local Storage stays on.
 
-**Backup and restore.** Local Storage has its own backups, on a schedule or by **Backup Now**, kept apart from the ABM backups and never shown in their list. They can be exported to your backup targets, downloaded, restored from the list or from an uploaded file, and deleted. Restoring asks for your password when one is set, and a restore that fails leaves the current library in place. See [Storage Backups](/en-au/settings/metadata/#storage-backups).
+**Backup and restore.** Local Storage has its own backups, on a schedule or by **Backup Now**, kept apart from the ABM backups and never shown in their list. They can be exported to your backup targets, downloaded, restored from the list or from an uploaded file, and deleted. Restoring asks for your password when one is set, and a restore that fails leaves the current Local Storage in place. See [Storage Backups](/en-au/settings/metadata/#storage-backups).
 
 ## Refresh schedules
 

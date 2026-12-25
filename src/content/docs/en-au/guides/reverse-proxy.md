@@ -7,7 +7,7 @@ description: Putting ABM behind nginx, Traefik or Caddy without breaking sign-in
 Putting ABM on the internet, through a reverse proxy or a forwarded port, is not recommended, the same advice the Servarr apps give. To reach it from outside, use a VPN such as WireGuard or Tailscale instead. ABM is built to be safe behind a proxy, but there is no guarantee of security once it's public, and the risk is yours. If you do it anyway, set **Authentication Required** to **Enabled** and keep ABM up to date. This guide is for people who do it anyway.
 :::
 
-Three settings matter, plus the paths to pass. Get them right and sign-in, the websocket and saves all work.
+Three settings matter, plus the paths to pass. Get them right and sign-in and live updates both work.
 
 ## 1. Tell ABM who the proxy is
 
@@ -41,7 +41,7 @@ Pass these paths to ABM as well as `/api`: `/initialize.json`, `/media-cover/`, 
 
 Pass the `Sec-WebSocket-Protocol` header through too.
 
-If your proxy rewrites `Host`, as nginx does by default with `proxy_pass`, live updates won't connect and the web interface can't fetch its key. Either keep `proxy_set_header Host $host;` from the example above, or add ABM's public address to **CORS Allowed Domains** in **Settings > General > Security** and restart ABM. This was already needed before 0.18.
+If your proxy rewrites `Host`, as nginx does by default with `proxy_pass`, live updates may not connect. Either keep `proxy_set_header Host $host;` from the example above, or add ABM's public address to **CORS Allowed Domains** in **Settings > General > Security** and restart ABM.
 
 ## 3. Decide who signs in
 
@@ -110,7 +110,7 @@ Caddy passes websockets and the original `Host` on its own.
 
 To serve under `/abm`, set **URL Base** in General to `/abm` and restart. Have the proxy pass the path on with `/abm` still in it, so in nginx use `location /abm/` with `proxy_pass http://172.20.0.2:5173;` and no path after the port. The paths above then sit under the base too, such as `/abm/api` and `/abm/initialize.json`. ABM still answers at the root, so a wrong URL Base never locks you out. Put your public address in **Application URL**.
 
-If saves fail with `cross_origin_rejected`, the browser's origin does not match. Fix the Host header first. Otherwise add your domain to **CORS Allowed Domains** in Security and restart.
+If signing in fails with `cross_origin_rejected`, the request came from another site's page. Open ABM at its own address and sign in there.
 
 ## Body size
 

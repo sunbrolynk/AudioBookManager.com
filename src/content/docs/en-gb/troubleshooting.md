@@ -48,9 +48,9 @@ Reload the tab. An open page from before the update does not have the API key ye
 
 The subscribe URL now carries the API key. Copy it again from the Calendar page and resubscribe. Regenerating the key also makes the old URL stop working.
 
-## Changes are refused from the browser
+## Live updates don't connect behind a proxy
 
-Make sure the proxy passes the original `Host` header, or sends `X-Forwarded-Host`. See [Configuration](/en-gb/configuration/#reverse-proxy).
+Make sure the proxy passes websocket upgrades, the `Sec-WebSocket-Protocol` header and the original `Host` header. If it can't pass `Host`, add ABM's public address to **CORS Allowed Domains** in **Settings > General > Security** and restart ABM. See [Reverse proxy](/en-gb/guides/reverse-proxy/).
 
 ## Covers disappear, or the page misbehaves behind a proxy
 
@@ -67,7 +67,7 @@ Adds, searches, refreshes and Discover need the metadata source. When ABM can't 
 1. Check the [ABM status page](https://status.audiobookmanager.com) and the [Libex status page](https://status.libexdb.com) to see whether it is down for everyone.
 2. Check that the container can reach the internet, and that a connection is chosen under **Settings > Network**, and that the proxy there is right if you use one.
 3. Try again after a minute.
-4. You can still add and import books by hand meanwhile.
+4. Meanwhile, **Manual Import** still works for books already in your library. With [Local Storage](/en-gb/metadata/control/#local-storage) on, you can also add a book it has a saved copy of.
 
 A background task that hits an outage fails with the reason. It is retried by itself, up to six times or for six hours, whichever comes first.
 
@@ -95,15 +95,15 @@ Check DNS and that a connection is chosen under **Settings > Network** before an
 
 Audible is refusing download licences for the account. This isn't an ownership problem, and the book is still yours.
 
-If the error says to sign in to the account again, the account still uses an old device registration that Audible refuses licences to. Waiting won't fix it. On **Settings > Audible**, use Re-authenticate (Sign in again on a phone) on that account. Signing in again keeps its Audible library and your downloaded books, so don't delete the account and add it back. The account also shows a warning there until you do.
+If the error says to sign in to the account again, the account still uses an old device registration that Audible refuses licences to. Waiting won't fix it. On **Settings > Audible**, use Re-authenticate (Sign in again on a phone) on that account. Signing in again keeps its Audible library and your downloaded books, so don't delete the account and add it back. The account also shows a warning there until you sign in again.
 
 If the error says to try again later, the account is up to date and Audible is throttling it for now. ABM holds attempts for that account for 48 hours, and the error shows when the hold ends. Nothing is sent to Audible in the meantime. Wait it out, or sign the account in again to start fresh.
 
 Either way, the account's other downloads still waiting for a licence stop without asking Audible again. Running diagnostics sends nothing either. The download test just reports it.
 
-## Audible says "invalid redirect URL"
+## ABM refuses the redirect URL
 
-ABM refuses a pasted address that isn't exactly what the browser showed after sign-in. It must be https, on the exact sign-in host, with no port and no username or password. `https://www.amazon.com:443/...` is refused. Start the sign-in again and copy the whole address bar.
+The message "That isn't the exact address from the browser bar" means the address you pasted isn't exactly what the browser showed after sign-in. It must be https, on the exact sign-in host, with no port and no username or password. `https://www.amazon.com:443/...` is refused. Start the sign-in again and copy the whole address bar.
 
 ## ABM stops at startup saying a newer version upgraded the database
 

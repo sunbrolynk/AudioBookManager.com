@@ -33,7 +33,7 @@ Pull down at the top of a page to refresh it.
 
 ## Match Audiobooks page
 
-- On Library Import's results page, the title is Match Audiobooks. It gets smaller below 390 pixels wide and wraps to two lines below 360, so it shows in full.
+- Library Import's results page, the Import Workbench, has the title Match Audiobooks. It gets smaller below 390 pixels wide and wraps to two lines below 360, so it shows in full.
 - The **...** sheet has three groups. Selection holds Select all ready, Deselect unmatched and Join rows. Sort holds the sort choices. Scan holds Rescan for new folders.
 - The bar at the bottom keeps the count of selected folders, Deselect all, Add and Delete. Delete asks you to type `delete` first. A row with no audio only offers Delete. A hidden copy's row and details say which format was kept instead, and its details have **Import this one instead** to keep it in place of that one. See [Picking a copy](/en-au/library-import/#picking-a-copy). Joining is covered under Joining, splitting and adding in Library Import.
 

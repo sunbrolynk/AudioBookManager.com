@@ -7,7 +7,7 @@ description: The queue, history and blocklist.
 
 What your download clients are working on. Row actions include **Grab now**, **Import Now**, **Manual Import** and **Retry Now**, and **Configure remote path mapping** when a finished download sits in a path ABM cannot see. Such a download also gets **Import Now** and **Manual Import**, to use once the path is fixed. **Configure remote path mapping** opens the remote path mappings in [Download Clients](/en-au/settings/download-clients/#remote-path-mappings). When no saved mapping covers the download's path and ABM can work one out, the mapping form opens filled in with it. When a saved mapping already covers the path, correct that one.
 
-**Check for Imports** in the toolbar checks every completed download for something to import, or only the selected rows when some are selected. A row's **Import Now** imports just that row, and the result says how many of the ones you picked were not ready. Import, retry, grab and remove results are recorded in the [Notification Center](/en-au/system/notifications/), a failure with the server's reason. A failed grab lists each download client it tried and why it failed. The button stays busy until the import it started has finished. In the manual import window, a failed scan, stage or import is recorded there too.
+**Check for Imports** in the toolbar checks every completed download for something to import, or only the selected rows when some are selected. The result says how many of the selected downloads were not ready. A row's **Import Now** imports just that row. Import, retry, grab and remove results are recorded in the [Notification Center](/en-au/system/notifications/), a failure with the server's reason. A failed grab lists each download client it tried and why it failed. All the import buttons stay busy until the import you started has finished. In the manual import window, a failed scan, stage or import is recorded there too.
 
 When the download would replace any of the book's files, **Manual Import** asks whether to keep your copy or replace it, and lists the files that would be replaced. **Replace my copy** imports it even when the quality profile ranks it lower. **Keep my copy** leaves the download in the client and says why. A download that only adds parts the book is missing imports without asking. See [Media Management](/en-au/settings/media-management/#importing).
 
@@ -29,4 +29,4 @@ Releases ABM will not grab again, usually because they failed. **Remove from Blo
 
 ## Not the same as Events
 
-These pages are about downloads. The system-wide record of what happened in ABM is the [Activity Log](/en-au/system/activity-log/).
+These pages are about downloads and what happened to your books' files. The system-wide record of what happened in ABM is the [Activity Log](/en-au/system/activity-log/).

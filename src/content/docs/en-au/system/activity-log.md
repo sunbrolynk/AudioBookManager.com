@@ -13,7 +13,7 @@ ABM keeps three kinds of record.
 |---|---|
 | **System > Events** and **System > Activity Log** | The activity log: a database list of things that happened. Events is the severity-filtered view. Activity Log (titled Activity History) filters by category and searches the message, and shows before and after state |
 | **System > Log Files** | Text log files with the full detail. See [Logs](/en-au/system/logs/) |
-| **Activity > History** | Download history only. See [Activity](/en-au/using/activity/) |
+| **Activity > History** | Grabs, imports, failures, and deleted, renamed or moved books. See [Activity](/en-au/using/activity/) |
 
 ## What gets recorded
 
@@ -49,7 +49,7 @@ A conversion job writes its own entry when it fails, when it is cancelled or res
 
 ## Files a delete left on disk
 
-When you delete a book with its files and some of them can't be deleted or moved to the recycle bin, or its root folder is offline (missing, not answering, or empty like an unmounted share while the book still has files there), the book is still deleted and an error entry in the Files category says what stayed. Its source is user when you deleted the book, and system when an import list cleanup did. It names the book, its folder and each file left on disk with the reason, up to 5 and then how many more. When the root folder is offline it names the folder and why instead, since ABM can't see the files in it. When every file went but the folder stayed, because something else in it couldn't be deleted or the folder itself couldn't be removed, the entry says the folder was left on disk and why. That covers deleting books from the library, deleting a series or author with their books, deleting a root folder with its books' files, and an import list cleanup set to **Remove Audiobook and Delete Files**. Unlike the other failure entries, this one quotes the reason, because once the book is gone nothing else in ABM points at those files.
+When you delete a book with its files and some of them can't be deleted or moved to the recycle bin, or its root folder is offline (missing, not answering, there but not listable, or empty like an unmounted share while the book still has files there), the book is still deleted and an error entry in the Files category says what stayed. Its source is user when you deleted the book, and system when an import list cleanup did. It names the book, its folder and each file left on disk with the reason, up to 5 and then how many more. When the root folder is offline it names the folder and why instead, since ABM can't see the files in it. When every file went but the folder stayed, because something else in it couldn't be deleted or the folder itself couldn't be removed, the entry says the folder was left on disk and why. That covers deleting books from the library, deleting a series or author with their books, deleting a root folder with its books' files, and an import list cleanup set to **Remove Audiobook and Delete Files**. Unlike the other failure entries, this one quotes the reason, because once the book is gone nothing else in ABM points at those files.
 
 If ABM can't get into the book's folder, or a folder above it, nothing is deleted and the book is kept. See [Gotchas](/en-au/settings/media-management/#gotchas).
 

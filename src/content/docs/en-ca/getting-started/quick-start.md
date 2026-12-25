@@ -7,7 +7,7 @@ This is the shortest path from a running container to a book being searched for.
 
 ## 1. Sign in
 
-The first visit opens the setup wizard, and its first step creates your login. Until you do, ABM refuses requests. The wizard also covers steps 2 to 4 below, and [First-run setup](/en-ca/getting-started/first-run-setup/) describes each of its steps. How sign-in behaves afterwards is covered in [Security and sign-in](/en-ca/settings/security/).
+The first visit opens the setup wizard, and its first step creates your login. Until you do, ABM refuses requests. The wizard also covers steps 2 to 4 and step 6 below, and [First-run setup](/en-ca/getting-started/first-run-setup/) describes each of its steps. How sign-in behaves afterwards is covered in [Security and sign-in](/en-ca/settings/security/).
 
 ## 2. Choose how ABM reaches the internet
 
