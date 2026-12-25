@@ -19,7 +19,7 @@ Every call under `/api` needs the API key, the way Sonarr and Radarr work. That 
 
 ## Conventions
 
-- Errors come back as `{"detail": ...}`.
+- Errors come back as `{"detail": ...}`. The Sonarr-style indexer tests, `POST /api/v1/indexer/test` and `/testall`, are the exception: their reasons come back in `errorMessage` and can quote the indexer.
 - Secrets are never returned. A response says whether one is set.
 - A state-changing browser request needs a matching origin. Scripts using a key are exempt.
 - Request bodies are capped at 10 MiB (`MAX_REQUEST_BODY_BYTES`). Backup restore and cover upload have larger limits. Over the cap is HTTP 413.

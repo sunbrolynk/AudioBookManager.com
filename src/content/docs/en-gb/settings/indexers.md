@@ -11,7 +11,11 @@ Newznab (usenet), Torznab (torrent), and indexers synced from Prowlarr.
 
 ## Prowlarr
 
-In Prowlarr, go to **Settings > Apps > Add > Readarr** and enter ABM's URL and the API key from **Settings > General > Security**. Prowlarr then syncs its indexers to ABM, and they are marked as managed by Prowlarr. If the name of one of your own indexers contains the tracker's name, ABM keeps yours and skips Prowlarr's copy.
+In Prowlarr, go to **Settings > Apps > Add > Readarr** and enter ABM's URL and the API key from **Settings > General > Security**. For **Prowlarr Server**, enter the address ABM reaches Prowlarr at: ABM connects back to it when you test or save the app, and the test fails if it can't. Prowlarr then syncs its indexers to ABM, and they are marked as managed by Prowlarr.
+
+If the name of one of your own indexers contains the tracker's name as whole words, in upper or lower case, ABM keeps yours and skips Prowlarr's copy. "ABC API" contains "ABC" that way, but "ABCtorrents" doesn't. The [Activity Log](/en-gb/system/activity-log/) says which indexer was skipped and which of yours matched. To get Prowlarr's instead, rename or delete yours.
+
+Prowlarr can only change or delete the indexers it added. When you rename one in Prowlarr, it is renamed in ABM too.
 
 To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM has no MyAnonamouse indexer of its own.
 
@@ -31,6 +35,17 @@ To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM 
 | Tags | all | Use this indexer only for books with a matching tag, in RSS grabs, automatic search and a book's interactive search. An indexer with no tags is used for every book |
 
 A saved API key is never shown again. Leave the field blank on edit to keep it. Changing the URL requires re-entering the secret, so a key cannot be sent to a new address by accident.
+
+## Testing an indexer
+
+**Test** reads the indexer's list of categories, then asks for the newest releases in the ones you chose, the way an RSS sync does. Most indexers list their categories without checking the API key, so the second request is what catches a wrong key. The test fails, and says why, when:
+
+- ABM can't connect to the indexer, or gets back an error or something that isn't a Newznab or Torznab feed.
+- The indexer refuses the API key or the account, or is limiting requests.
+- The indexer lists no categories.
+- There are no releases in the categories you chose. **Categories** still lists the ones the indexer has, so you can correct your choice.
+
+**Test All** runs the same test on every indexer.
 
 ## Options
 
