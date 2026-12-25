@@ -9,7 +9,7 @@ ABM keeps a record of your library's metadata in its own database, and writes it
 
 A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, narrators, genres, and the cover.
 
-Each book is fetched from the Audible store it came from. A book with no store of its own is fetched from its series' or author's store during a series or author refresh, and otherwise from the home store. A store that limits or refuses ABM's lookups costs only its own books: they are reported as failed, and books from your other stores still refresh. The refresh stops when no store answers, or when the store refuses the details or catalog of a series or author being refreshed.
+Each book is fetched from the Audible store it came from. A book with no store of its own is fetched from its series' or author's store during a series or author refresh, and otherwise from the home store. A store that limits or refuses ABM's lookups costs only its own books, series and authors: they are reported as failed with the reason, that store is left out for the rest of the refresh, and everything from your other stores still refreshes. The refresh stops early only when the home store limits or refuses the lookups, or ABM has no usable connection.
 
 A field the source returns empty is left as it is.
 
