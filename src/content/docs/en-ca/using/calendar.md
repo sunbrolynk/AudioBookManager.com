@@ -11,7 +11,7 @@ description: Upcoming releases and an iCal feed.
 
 ## Options
 
-In month, week and forecast views, every book shows as the same event: its title with the status colour on its edge, and its author and series under it when **Show Book Info** is on. A day grows to fit every book releasing on it. Click a day's date in any of these views to open that day in the day view, the full page with each book's cover, narrator and runtime. The agenda shows them too.
+In month, week and forecast views, every book shows as the same event: its title with the status colour on its edge, and its author and series under it when **Show Book Info** is on. A day grows to fit every book releasing on it. Click a day's date in any of these views to open that day in the day view, the full page with each book's cover, narrator and runtime. The agenda shows them too. On a phone, every view is a list of days instead, and the options below work there too.
 
 The **Options** button offers:
 
@@ -20,6 +20,14 @@ The **Options** button offers:
 - **Full Color Events** (off by default): colour the whole event with the status colour instead of only its edge.
 
 You can also build a custom filter for the calendar. See [Custom filters](/en-ca/using/library/#custom-filters).
+
+## One event per book
+
+A book in your library shows only as your own, on its own release date. The Calendar never offers to add a catalogue release with the same ASIN, even when your copy is unmonitored, has no release date or has a different one. A library book without a release date doesn't show at all, and an unmonitored one shows only with a filter that includes unmonitored books.
+
+Audible sometimes lists one recording twice under different authors. Two listings with the same title and release date show once when they share an author and have the same narrators, language and length. Lengths within 2% or 3 minutes, whichever is more, count as the same.
+
+The Dashboard's Coming soon and the iCal feed follow the same rules.
 
 ## iCal feed
 

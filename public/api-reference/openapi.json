@@ -25526,6 +25526,17 @@
             ],
             "title": "Series Position"
           },
+          "series_asin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Series Asin"
+          },
           "series_id": {
             "anyOf": [
               {
@@ -25646,6 +25657,7 @@
           "authors",
           "series_name",
           "series_position",
+          "series_asin",
           "asin"
         ],
         "title": "CalendarBookResponse"
