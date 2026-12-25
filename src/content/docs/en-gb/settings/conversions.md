@@ -57,7 +57,7 @@ A bitrate of **Copy** skips re-encoding and every codec option, except when spli
 | Embed Cover Art | on (JPEG only, for Audiobookshelf) |
 | Cover Art Max Size | 1000x1000 |
 
-Embed Cover Art and Cover Art Max Size apply to Convert Format and Split Chapters. With Embed Cover Art on, the new files get the book's cover, made smaller when it is over the maximum size. With it off, Split Chapters keeps the original's own front cover on every file.
+Embed Cover Art and Cover Art Max Size apply to Convert Format and Split Chapters. With Embed Cover Art on, the new files get the book's cover, made smaller when it is over the maximum size. With it off, Split Chapters keeps the original's own front cover on every MP3, M4B, M4A or FLAC file. For both, when ABM writes tags at the end of the job with the Cover Art tag field in [Metadata settings](/settings/metadata/) on, as it is by default, the book's cover then goes into every file it can tag at full size.
 
 ## File management
 
