@@ -24,7 +24,7 @@ Een bestand converteren naar het formaat dat het al heeft, wordt geweigerd, omda
 
 ## Na een conversie
 
-ABM werkt de bestandsrecords, de grootte en de kwaliteit van het boek bij, zodat een geconverteerd boek zijn nieuwe kwaliteit toont. Staat **Delete Original** aan, dan gaan de oude bestanden naar de prullenbak voor conversies als die aanstaat.
+ABM werkt de bestandsrecords, de grootte en de kwaliteit van het boek bij, zodat een geconverteerd boek zijn nieuwe kwaliteit toont. Staat **Delete Original** aan, dan gaan de oude bestanden naar de prullenbak voor conversies als die aanstaat. Verwijder je het boek, dan worden ook deze originelen in de prullenbak verwijderd.
 
 Mislukt het plaatsen van het resultaat (omdat de bibliotheekmap vol is, bijvoorbeeld), dan mislukt de job en blijft de afgeronde uitvoer in zijn werkmap staan. De foutmelding noemt de map. **Retry** begint de job opnieuw en gooit die bewaarde uitvoer weg, dus het vraagt eerst om bevestiging. **Clear history** laat jobs staan die nog niet-geplaatste uitvoer hebben.
 

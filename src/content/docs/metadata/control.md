@@ -29,11 +29,11 @@ ABM writes `metadata.json`, an `.nfo`, `cover.jpg`, an `.opf`, `desc.txt` and `r
 
 ## Tags written into the audio
 
-ABM can write title, artist, album artist, album, genre, year, comment, narrator and embedded cover art into the audio files themselves, so the data travels with the file. It is off by default. Pick the fields under **Settings > Metadata**. See [Metadata settings](/settings/metadata/).
+ABM can write title, artist, album artist, album, genre, year, comment, narrator and embedded cover art into the audio files themselves, so the data travels with the file. It is on by default. Pick the fields under **Settings > Metadata**. See [Metadata settings](/settings/metadata/).
 
 ## Chapters
 
-Comparing the chapters embedded in your files with the published edition's, and writing the published chapters into the files, is planned for a later release. See [Chapters](/using/chapters/).
+A book's page compares the chapters embedded in your files with Libex's, and can write Libex's chapters into the files or into a `.cue` sheet. This is not in a released version yet. See [Chapters](/using/chapters/).
 
 ## Series and position
 

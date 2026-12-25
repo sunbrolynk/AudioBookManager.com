@@ -18,7 +18,7 @@ The bell's accessible name reads out the same things: the unread count, how many
 
 Top to bottom:
 
-- **Needs attention** appears only when something is open. These are things that stay until they are resolved, such as a book that failed to download or a new ABM version. Each has one button: **Search again** queues a search for that book, and **What's new** opens the Updates page. Others open the page they are about, or the task for one that can be resumed. Clicking the row itself expands it. The **x** on a row dismisses it.
+- **Needs attention** appears only when something is open. These are things that stay until they are resolved, such as a book that failed to download or a new ABM version. Each has one button: **Search again** queues a search for that book, **What's new** opens the Updates page, and **Edit list** opens the edit form of an import list that needs a root folder. Others open the page they are about, or the task for one that can be resumed. Clicking the row itself expands it. The **x** on a row dismisses it.
 - **Running** lists work in progress right now: tasks, downloads and conversions, with progress and time left where known. Click a row to go to it.
 - **Recent** is the newest notifications first, with a count of how many are unread. Clicking one expands it and marks it read. A row also has buttons to mark it read or unread and to delete it. On a phone, swiping a row to the left deletes it too. Deleting a notification does not ask first.
 - **Load older** shows more of the history. When there is nothing older, a note says how many days notifications are kept.

@@ -14,9 +14,10 @@ Jeder Katalog (New Releases, Coming Soon, Audible Best, Recommended) hat einen e
 | Einstellung | Wirkung |
 |---|---|
 | Auto Refresh | Kataloge nach Zeitplan aktualisieren |
-| Frequency | Täglich, wöchentlich oder monatlich, mit Tag und Uhrzeit |
+| Frequency | Täglich, wöchentlich oder monatlich, mit Tag und Uhrzeit. Day of Month geht von 1 bis 28. Gilt nur, solange Auto Refresh an und Use CRON Expression aus ist |
 | Refresh on Startup | Leere Kataloge beim Start von ABM füllen |
-| Use CRON Expression | Ersetzt die einfachen Optionen |
+| Use CRON Expression (erweitert) | Ersetzt die einfachen Optionen. Gilt nur, solange Auto Refresh an ist |
+| CRON Expression (erweitert) | Fünf Felder: Minute, Stunde, Tag im Monat, Monat, Wochentag. `0 3 * * 0` läuft sonntags um 3 Uhr. Erscheint, solange **Use CRON Expression** an ist. Ein Ausdruck, der sich nicht lesen lässt, wird beim Speichern abgelehnt |
 
 ## Scraping
 
