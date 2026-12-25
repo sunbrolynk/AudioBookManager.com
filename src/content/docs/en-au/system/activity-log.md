@@ -47,7 +47,7 @@ A run you start is always recorded, and so is any run you stop. A scheduled run 
 - it finished with errors, unless they were the same errors as the run before it;
 - it changed something, such as a sync or cleanup that added or removed something, a health check whose problems changed, a new ABM version, or a backup.
 
-A scheduled run that did nothing writes nothing. Cover caching is never recorded, and [Tasks](/en-au/system/tasks/) lists those runs. Audible downloads, conversions, catalog population and Organize Books write their own entries, so their task adds one only when it failed before writing its own.
+A scheduled run that did nothing writes nothing. Cover caching is never recorded, and [Tasks](/en-au/system/tasks/) lists those runs. Audible downloads, conversions, catalog population and Organize Books write their own entries, so their task adds one only when it failed before writing its own. When an interrupted Organize Books resumes, its task adds a **task resumed** entry as well.
 
 A conversion job writes its own entry when it fails, when it is cancelled or restarted, and when it is paused, held or resumed. A failed conversion's entry names the operation and the book. A conversion whose steps after the import failed names those steps, such as Auto-tagging, without the reason. Other failure entries work the same way: a failed grab, Audible download, series or author catalog, or start-up step says what failed, and the reason is in [Log Files](/en-au/system/logs/).
 
