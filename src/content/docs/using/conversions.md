@@ -24,6 +24,12 @@ Output is written to a private work folder and placed in the library only when f
 
 Converting a file to the format it is already in is refused, because it would overwrite the original. The same goes for the format it will be after queued work.
 
+## Split Chapters
+
+Each file's title tag is its chapter's name. When Libex has chapters for the book, its names are used, matched in order; otherwise the names come from the original file. The tags ABM writes at the end of the job leave that title alone (see [Audio file tag writing](/settings/metadata/#audio-file-tag-writing)). The files are named after the original's title tag, or its file name when it has none, and the chapter number, such as `Title - Chapter 01.m4b`, until you rename them.
+
+A split never leaves a file with no audio in it. A chapter that starts at or after the end of the audio fails the job with "Can't split: a chapter starts at or after the end of the audio". The length of an MP3 or a bare AAC file is only an estimate, so for those the job fails once a file comes out empty, and the error names the chapter and says "no audio was written". Either way nothing is placed in the library, and the original file and the book's records stay as they were.
+
 ## Ensure Chapters
 
 Ensure Chapters writes new chapters into the book's own files. Each file is rewritten to a temporary copy, checked, then swapped in, and the original stays if the check fails. It follows the same file rules as writing audio tags: a file hardlinked to a seeding download is skipped unless **Write Audio Tags to Hardlinked Files** is on in [Metadata settings](/settings/metadata/), and linked and read-only files are always skipped. The job fails only when every file is skipped. On a multi-file book, pause, cancel and shutdown stop it between files. However it ends, the book's file lengths and sizes are measured again. It shows as "Chapters updated" in the Notification Center, the Activity Log and the book's History. Writing Libex's chapters into a book's files works the same way; see [Chapters](/using/chapters/).

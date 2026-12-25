@@ -31,10 +31,10 @@ A book's root is the root folder its folder sits in. The default root folder is 
 
 | Setting | Default | Effect |
 |---|---|---|
-| Skip Free Space Check | off | For when ABM cannot detect free space on a root |
 | Audible download format | M4B | What an Audible download is saved as: M4B, M4A, or Split by chapter (one M4B per chapter). Lossless, the audio is never re-encoded. Add & Download can pick another for each download. See [Adding and downloading](/en-gb/audible/#adding-and-downloading) |
-| Minimum Free Space | 100 (MB) | An import that would leave less than this is refused |
-| Use Hardlinks instead of Copy | on | For completed downloads: hardlink instead of copy, so seeding does not double the space. Needs the same volume. |
+| Skip Free Space Check (advanced) | off | For when ABM cannot detect free space on a root |
+| Minimum Free Space (advanced) | 100 (MB) | An import that would leave less than this is refused |
+| Use Hardlinks instead of Copy (advanced) | on | For completed downloads: hardlink instead of copy, so seeding does not double the space. Needs the same volume. |
 | Library Import | Copy | The default for [Library Import](/en-gb/library-import/): copy, hardlink or move. It only preselects the choice; the Add to Library dialog still greys Hardlink out when a root the import lands in can't use it. |
 | Import Extra Files | on | Whether non-audio files come along at all. Applies to Library Import, Manual Import and completed downloads |
 | Extra File Extensions (advanced) | empty | More file types to bring along, kept under their own names, for example `srt, lrc`. With or without the dot, separated by commas or spaces. Blocked types, such as executables and partial downloads, can't be saved. Disabled while **Import Extra Files** is off |
@@ -73,13 +73,13 @@ Hardlink is not the same as **Use Hardlinks instead of Copy**. That one is for d
 | Setting | Default | Effect |
 |---|---|---|
 | Unmonitor Deleted Books | off | A book deleted from disk is unmonitored |
-| Change File Date | None | Changes file dates on import and rescan |
-| Enable Recycle Bin | on | Deleted book files, the files an import or download replaces, and the originals a conversion replaces move to one bin instead of being deleted. Off means they are deleted for good |
-| Recycle Bin | empty | Where the bin is. Empty uses `/config/recycle`, with a `media` folder for deleted book files and a `conversions` folder for replaced conversion originals |
-| Recycle Bin Cleanup | 7 (days) | How long items stay, for both folders. 0 disables automatic cleanup |
-| Library Scan Interval | 24 (hours) | Hours between automatic scans. Choices are Disabled, every hour, 6, 12 or 24 hours, or weekly |
-| Watch for Changes | on | Scan when files are added, removed or changed. A root folder the system can't watch, such as one past the inotify watch limit, is logged and skipped instead of stopping startup |
-| Cover Cache Workers | 4 | How many covers are downloaded at once when caching artwork, from 1 to 16 |
+| Change File Date (advanced) | None | Changes file dates on import and rescan |
+| Enable Recycle Bin (advanced) | on | Deleted book files, the files an import or download replaces, and the originals a conversion replaces move to one bin instead of being deleted. Off means they are deleted for good |
+| Recycle Bin (advanced) | empty | Where the bin is. Empty uses `/config/recycle`, with a `media` folder for deleted book files and a `conversions` folder for replaced conversion originals |
+| Recycle Bin Cleanup (advanced) | 7 (days) | How long items stay, for both folders. 0 disables automatic cleanup |
+| Library Scan Interval (advanced) | 24 (hours) | Hours between automatic scans. Choices are Disabled, every hour, 6, 12 or 24 hours, or weekly |
+| Watch for Changes (advanced) | on | Scan when files are added, removed or changed. A root folder the system can't watch, such as one past the inotify watch limit, is logged and skipped instead of stopping startup |
+| Cover Cache Workers (advanced) | 4 | How many covers are downloaded at once when caching artwork, from 1 to 16 |
 
 A scan or refresh treats file extensions in any case (`Chapter 1.MP3`) and files at any depth (`Disc 1/`, `Disc 2/`) as the book's audio. A book whose folder is an author folder is the exception: a rescan takes only its loose files, never the audio of the books in the folders beneath it. A book is left alone when its files can't be read, or when its tracked files still exist somewhere other than the folder searched: nothing is changed, a single-book refresh says "Some files could not be read; book left untouched.", and a library scan counts the book as skipped. A scan also skips a book whose folder is busy with a file transfer or another scan, with the reason "its folder is busy with a file transfer or another scan". That is routine, especially for a Watch for Changes scan during an import, and the next scan picks the book up.
 
@@ -121,7 +121,7 @@ Picking a new folder, in the folder browser or by typing a path, asks right away
 
 ## File names
 
-Rename Files, Organize, Library Import, Manual Import, Audible downloads and conversions all name a book's audio files from the Standard Book format in [Book Naming](#book-naming), so they agree. With the default format a file is named `Title - (Part 01) - (2020) - (MP3).mp3`. A one-file book has no part. An Audible download saved as Split by chapter is a multi-file book, one file per chapter, so its files are numbered like any other. A multi-file book gets `Part 01`, `Part 02` and so on in listening order, padded to at least the width of the file count, and the extension is lowercase. A rename where files trade names, or shift by one, goes through without losing any. A book whose file names don't match the format, or that has an upper-case extension, shows as needing a rename the next time Rename runs.
+Rename Files, Organize, Library Import, Manual Import, Audible downloads and Merge Parts all name a book's audio files from the Standard Book format in [Book Naming](#book-naming), so they agree. The other conversions don't use it: Convert Format keeps each file's own name, and Split Chapters numbers its files by chapter (see [Split Chapters](/en-gb/using/conversions/#split-chapters)). With the default format a file is named `Title - (Part 01) - (2020) - (MP3).mp3`. A one-file book has no part. A multi-file book gets `Part 01`, `Part 02` and so on in listening order, padded to at least the width of the file count, and the extension is lowercase. An Audible download saved as Split by chapter is a multi-file book, one file per chapter, so its files are numbered the same way. A rename where files trade names, or shift by one, goes through without losing any. A book whose file names don't match the format, or that has an upper-case extension, shows as needing a rename the next time Rename runs.
 
 Names are cut to fit the 255-byte filename limit. Only the book title and subtitle are shortened, never the part number, the extension or anything else the format adds, and folder names, split chapter files and sidecars named after the audio get the same treatment, so a folder keeps its ` [ASIN]` tag.
 
@@ -145,7 +145,7 @@ When a book's new folder would sit inside the folder it is in now, Organize make
 
 Library Import follows the same naming settings, including when it adds a book that already sits in a root folder or moves files into a book I already have. With Rename Books off, each file keeps the name it came with. A file whose name would clash with another file in the batch, or with one already in the book's folder (case ignored), takes the name from the format instead, and the import notes which files it did that for. With Rename Books on, files that would get the same name are numbered by position, so Manual Import never skips one.
 
-A Standard Book format that would still give two files in one folder the same name, case ignored, is refused before any file is copied, moved or renamed. `{Original Filename}` with `CD1/01.mp3` and `CD2/01.mp3` is one example. The import fails with a message naming the file, Rename Files refuses the book, and Organize skips it and says why. An Audible download has no original file name, so `{Original Filename}` names it after the book's title.
+A Standard Book format that would still give two files in one folder the same name, case ignored, is refused before any file is copied, moved or renamed. `{Original Filename}` with `CD1/01.mp3` and `CD2/01.mp3` is one example. The import fails with a message naming the file, Rename Files refuses the book, and Organize skips it and says why. An Audible download has no original file name, so `{Original Filename}` gives the book's title, or each chapter's name when the download is split by chapter.
 
 When Organize renames a book's audio in a folder it shares with other books, the sidecars named after that audio follow it. A file that belongs to another book in the folder stays as it is, including one named after that book's audio.
 

@@ -24,6 +24,12 @@ Output is written to a private work folder and placed in the library only when f
 
 Converting a file to the format it is already in is refused, because it would overwrite the original. The same goes for the format it will be after queued work.
 
+## Split Chapters
+
+Each file's title tag is its chapter's name. When Libex has chapters for the book, its names are used, matched in order; otherwise the names come from the original file. The tags ABM writes at the end of the job leave that title alone (see [Audio file tag writing](/en-ca/settings/metadata/#audio-file-tag-writing)). The files are named after the original's title tag, or its file name when it has none, and the chapter number, such as `Title - Chapter 01.m4b`, until you rename them.
+
+A split never leaves a file with no audio in it. A chapter that starts at or after the end of the audio fails the job with "Can't split: a chapter starts at or after the end of the audio". The length of an MP3 or a bare AAC file is only an estimate, so for those the job fails once a file comes out empty, and the error names the chapter and says "no audio was written". Either way nothing is placed in the library, and the original file and the book's records stay as they were.
+
 ## After a conversion
 
 ABM refreshes the book's file records, size and quality, so a converted book shows its new quality. If **Delete Original** is on, the old files go to the `conversions` folder of the [recycle bin](/en-ca/settings/media-management/#recycle-bin) when recycling is on, and are deleted for good when it is off. Deleting the book deletes those binned originals too.

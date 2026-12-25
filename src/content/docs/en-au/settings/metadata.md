@@ -39,6 +39,8 @@ Writes audio tags into the audio files themselves. Tag writing is on by default,
 
 Tag fields, all on by default: Title, Artist (Author), Album Artist (Author), Album (Title/Series), Genre, Year, Comment (Description), Narrator (Composer) and Cover Art.
 
+Files split by chapter keep their chapter's name as the title when ABM tags them at the end of the split, whether they came from [Split Chapters](/en-au/using/conversions/#split-chapters) or an [Audible download](/en-au/audible/#adding-and-downloading). Any tag write after that gives every file the book's title, unless the **Title** field is off.
+
 ## Local Storage
 
 **Enable Local Storage** is off by default and is there for every metadata source. Once it is on, ABM saves every book, author and series a lookup returns, taken from the answers it receives, into a file of its own. It shows the file's size, how many books, authors and series it holds, and when it was last backed up. The totals cover every region, with a breakdown by region when more than one region has data. A file that can't be opened is reported there and never stops lookups. How it is used is on [Your metadata, your control](/en-au/metadata/control/#local-storage).
