@@ -4134,7 +4134,7 @@
           "Library Import"
         ],
         "summary": "Remove Import Folders",
-        "description": "Delete the session's folders named, now, whatever they hold, through the recycle bin.\nA folder that may not be deleted is reported in its own result and does not stop the rest.",
+        "description": "Delete the session's folders named, now, whatever they hold, through the recycle bin. A row holding a file the\nrequest doesn't name stops it all with a 422; any other that may not be deleted is reported in its own result.",
         "operationId": "remove_import_folders_api_library_import_session__session_id__remove_folders_post",
         "parameters": [
           {
