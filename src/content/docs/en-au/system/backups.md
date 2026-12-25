@@ -35,9 +35,11 @@ By default a restore does not bring back your **network and proxy settings** (th
 
 Restoring the security settings (through the API) signs out every session, so you sign in again. Open pages lose their live connection when that happens, and a tab you left open needs a reload. A restore that fails part way also closes open connections, since it may already have swapped the database.
 
-Restoring a backup by name answers 404 if the file is not in the list. A backup that is refused or cannot be decrypted answers 400 with the reason, and the refusal is recorded in the [Activity Log](/en-au/system/activity-log/).
+Restoring a backup by name answers 404 if the file is not in the list. A backup that is refused or cannot be decrypted answers 400 with the reason, as does a restore with nothing to restore, and the refusal is recorded in the [Activity Log](/en-au/system/activity-log/).
 
 A backup made on an older version is upgraded to the current schema as part of the restore, before it replaces the live database, so no restart is needed. A backup from a newer version, or a file that isn't an ABM database, is refused with a 400 and the live database is left untouched. A backup whose contents ABM doesn't recognise is refused with a reason that says it may have been made by a newer version of ABM.
+
+Work that was unfinished when the backup was made is not carried over. Waiting and running tasks, conversions, waiting grabs and delayed releases are ended, so an old backup doesn't start them again. The books behind those grabs and releases stay wanted. A conversion someone had paused stays paused, unless its finished parts are gone. The ended tasks show as cancelled in [Tasks](/en-au/system/tasks/), with the reason.
 
 After a restore, the restored schedules for the ABM backup and the Local Storage backup take effect right away, with no restart.
 
@@ -51,7 +53,7 @@ The library kept by [Local Storage](/en-au/metadata/control/#local-storage) has 
 
 SFTP, SCP, FTPS, FTP, S3 or an rclone remote. Saving a new target, one that now sends backups somewhere else (its type, host, port, TLS check, user name, path, S3 endpoint, bucket, region or access key, or its rclone remote or path), or one whose saved host key you forget, asks for your current password. Changing only a target's name, password, **Auto** mark or on/off, or the backup schedule, doesn't. A target marked **Auto** receives each backup, manual or scheduled, as long as **Auto-Export on Backup** is on under [General](/en-au/settings/general/). A manual **Backup Now** queues the export as a task, and the button stays busy until the export has finished. One export from the list runs at a time, and the **Export** controls of the backups it covers stay busy until it ends. The result is recorded in the [Notification Center](/en-au/system/notifications/), and a backup that is created but not exported records the warning "Backup not exported" there. If an export fails, the error names the target and the reason (could not connect, permission denied for a named folder, a folder that couldn't be created, a server that wouldn't accept the backup in a named folder, path not found, out of space, or a pointer to the log), never a bare "all exports failed". Over the API an export answers 400 when export settings or targets are missing, 404 for a backup or target that doesn't exist, and 502 when the transfer fails, with the per-target results still in the response body. Rclone remote names may use letters, digits, `_`, `.` and `-`. The name stays as you type it and is checked against that rule as you go, with Connect disabled until it passes.
 
-SFTP, SCP, FTPS and FTP exports upload under a temporary name (the backup name plus `.part`) and take the real name only once the upload finishes, replacing a backup with the same name, so an interrupted upload never leaves a cut-off backup. A failed upload removes the temporary file, unless the old backup was already removed, in which case the finished `.part` file is kept as the copy on the server.
+SFTP, SCP, FTPS and FTP exports upload under a temporary name (the backup name plus `.part`) and take the real name only once the upload finishes, replacing a backup with the same name, so an interrupted upload never leaves a cut-off backup. If ABM itself is cut off during an upload, the `.part` file can stay on the target until that backup is sent there again. A failed upload removes the temporary file, unless the old backup was already removed, in which case the finished `.part` file is kept as the copy on the server.
 
 Each export and each **Test connection** (the check mark on a saved target) writes its own log file, which the result links to, even when it fails. See [Logs](/en-au/system/logs/).
 
@@ -61,6 +63,7 @@ ABM trusts the server's host key the first time it connects, saves it on the tar
 
 ## Gotchas
 
+- A backup joins the list only once it is whole. If one is cut off, its temporary folder in the backup folder is removed the next time ABM starts or makes a backup.
 - A retention prune that can't remove one old backup carries on with the rest.
 - A backup whose saved settings can't be read fails before it writes anything, and the error names the reason, such as "The saved backup settings can't be read".
 - The Docker image and your compose file are not in the backup. Keep the compose file.
