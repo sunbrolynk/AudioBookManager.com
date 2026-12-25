@@ -35,9 +35,9 @@ Release notes stay in English in every language.
 
 ### What the Discord workflow can and can't do
 
-- It runs on `pull_request_target`, but it checks out the trusted base commit,
-  never the PR's code, and only for branches in this repository named
-  `translation/<code>` (not `translation/publish-*`).
+- It runs on `pull_request` and only for branches in this repository named
+  `translation/<code>` (not `translation/publish-*`), so a fork's PR never gets
+  the webhook secret. It runs the script from the base commit, not the PR's.
 - The webhook URL lives only in the `DISCORD_TRANSLATION_WEBHOOK_URL` Actions
   secret. It has never been in the repository's history. The script refuses
   any URL that isn't a `discord.com/api/webhooks/` address, checks the webhook
