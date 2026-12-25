@@ -17,7 +17,7 @@ Every list is an RSS feed: an **RSS Link** you supply, with an optional **Websit
 
 | Field | Effect |
 |---|---|
-| Name | Label |
+| Name | Label. Required |
 | Monitor | Whether books it adds are Monitored (the default) or Unmonitored |
 | Auto-Download on Sync | On by default. Each sync searches for the books the list just added and sends what it finds to your download client. Only for a list that adds books monitored |
 | Root Folder | Where they go. A new list starts on the default root folder. Must be one of your configured root folders. Picking any other folder with Browse Folders says so and keeps the root folder that was there. Refresh reloads your root folders and keeps the list's root folder while it is still one of them |

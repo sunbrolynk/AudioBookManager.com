@@ -21,7 +21,7 @@ On Import fires when a completed download is imported, when Manual Import import
 
 | Field | Effect |
 |---|---|
-| Name, Enable | Label and on/off |
+| Name, Enable | Label, required, and on/off |
 | Include covers | Attach the book cover when the agent can |
 | Tags | Fire only for items with a matching tag |
 | Conditions | AND-ed rules on fields such as author or size. A malformed condition passes rather than silencing an alert |

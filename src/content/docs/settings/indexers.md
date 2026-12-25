@@ -19,7 +19,7 @@ To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM 
 
 | Field | Applies to | Effect |
 |---|---|---|
-| Name | all | Label |
+| Name | all | Label. Required |
 | Enable RSS | all | Include in RSS sync |
 | Enable Automatic Search | all | Use for searches ABM starts |
 | Enable Interactive Search | all | Use when you search by hand |

@@ -18,7 +18,7 @@ Once your account exists, you can select any link in the chain, with the mouse o
 
 ## 1. Account
 
-Creates your login and signs you in. You choose a username and a password of at least 8 characters, and you type the password twice.
+Creates your login and signs you in. You choose a username and a password of at least 8 characters, and you type the password twice. Spaces around the username are dropped, and Basic can't use a username with a colon.
 
 | Setting | Default | Effect |
 |---|---|---|
