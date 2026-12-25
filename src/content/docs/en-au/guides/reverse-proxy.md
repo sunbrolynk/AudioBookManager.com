@@ -108,7 +108,7 @@ Caddy passes websockets and the original `Host` on its own.
 
 ## Sub-folder and domain
 
-To serve under `/abm`, set **URL Base** in General to `/abm` and restart. Put your public address in **Application URL**.
+To serve under `/abm`, set **URL Base** in General to `/abm` and restart. Have the proxy pass the path on with `/abm` still in it, so in nginx use `location /abm/` with `proxy_pass http://172.20.0.2:5173;` and no path after the port. The paths above then sit under the base too, such as `/abm/api` and `/abm/initialize.json`. ABM still answers at the root, so a wrong URL Base never locks you out. Put your public address in **Application URL**.
 
 If saves fail with `cross_origin_rejected`, the browser's origin does not match. Fix the Host header first. Otherwise add your domain to **CORS Allowed Domains** in Security and restart.
 

@@ -24,7 +24,7 @@ La clé est stockée chiffrée et n'est plus jamais affichée. Laisse le champ v
 
 ## Ce qui est vérifié
 
-**Version.** ABM demande ABS 2.37.0 ou plus récent et est testé sur 2.37.2. Un serveur plus ancien, ou qui ne signale pas une version qu'ABM comprend, échoue avec une erreur. Un serveur plus récent donne un avertissement, car ABM n'a pas été testé dessus.
+**Version.** ABM fonctionne avec ABS 2.26.0 ou plus récent, la première version avec des clés API. Un serveur plus ancien, jusqu'à 2.6.0, fonctionne avec un ancien jeton utilisateur : il donne un avertissement, et tu peux quand même le tester et l'enregistrer. Un serveur qui ne signale pas une version qu'ABM comprend échoue avec une erreur.
 
 **Le compte.** La clé API appartient à un utilisateur ABS, et ABM vérifie cet utilisateur.
 
