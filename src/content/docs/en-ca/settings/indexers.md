@@ -13,9 +13,9 @@ Newznab (usenet), Torznab (torrent), and indexers synced from Prowlarr.
 
 In Prowlarr, go to **Settings > Apps > Add > Readarr** and enter ABM's URL and the API key from **Settings > General > Security**. For **Prowlarr Server**, enter the address ABM reaches Prowlarr at: ABM connects back to it when you test or save the app, and the test fails if it can't. Prowlarr then syncs its indexers to ABM, and they are marked as managed by Prowlarr.
 
-If the name of one of your own indexers contains the tracker's name as whole words, in upper or lower case, ABM keeps yours and skips Prowlarr's copy. "ABC API" contains "ABC" that way, but "ABCtorrents" doesn't. The [Activity Log](/en-ca/system/activity-log/) says which indexer was skipped and which of yours matched. To get Prowlarr's instead, rename or delete yours.
+If the name of one of your own indexers contains the tracker's name as whole words, in upper or lower case, ABM keeps yours and skips Prowlarr's copy. "ABC API" contains "ABC" that way, but "ABCtorrents" doesn't. The same goes when one of yours has the address Prowlarr gives that tracker. The [Activity Log](/en-ca/system/activity-log/) says which indexer was skipped and which of yours matched. To get Prowlarr's instead, rename yours, or delete it if the address is what matched. Prowlarr's arrives at its next sync if its **Sync Level** is **Full Sync**.
 
-Prowlarr can only change or delete the indexers it added. When you rename one in Prowlarr, it is renamed in ABM too.
+Prowlarr can only change or delete the indexers it added. When you rename one in Prowlarr, it is renamed in ABM too if Prowlarr's **Sync Level** is **Full Sync**.
 
 To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM has no MyAnonamouse indexer of its own.
 
@@ -45,7 +45,11 @@ A saved API key is never shown again. Leave the field blank on edit to keep it. 
 - The indexer lists no categories.
 - There are no releases in the categories you chose. **Categories** still lists the ones the indexer has, so you can correct your choice.
 
+A test that fails for having no categories or no releases doesn't count for or against the indexer's health.
+
 **Test All** runs the same test on every indexer.
+
+After a failure, ABM leaves an indexer alone for a while. Saving a new URL, API Path or API Key ends that wait, so the next search or RSS sync uses the indexer straight away.
 
 ## Options
 
@@ -60,4 +64,4 @@ These apply to every indexer, so follow each indexer's own rules.
 
 An RSS sync stopped from [Tasks](/en-ca/system/tasks/) leaves the indexer it was reading to be read again on the next sync.
 
-If you know Sonarr: it is the same split between RSS, automatic and interactive search per indexer. There is no separate "test all" for categories.
+If you know Sonarr: it is the same split between RSS, automatic and interactive search per indexer.
