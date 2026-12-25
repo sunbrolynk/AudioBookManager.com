@@ -9,7 +9,7 @@ ABM keeps a record of your library's metadata in its own database, and writes it
 
 A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, narrators, genres, and the cover.
 
-Each book is fetched from the Audible store it came from. A book with no store of its own is fetched from its series' or author's store during a series or author refresh, and otherwise from the home store.
+Each book is fetched from the Audible store it came from. A book with no store of its own is fetched from its series' or author's store during a series or author refresh, and otherwise from the home store. A store that limits or refuses ABM's lookups costs only its own books: they are reported as failed, and books from your other stores still refresh. The refresh stops when no store answers, or when the store refuses the details or catalog of a series or author being refreshed.
 
 A field the source returns empty is left as it is.
 
@@ -53,7 +53,7 @@ Everything ABM learns about a book stays in ABM's own SQLite database in `/confi
 
 Local Storage is an opt-in copy of everything ABM has looked up, kept in a file of its own. It is off by default. Turn it on under **Settings > Metadata**; see [Metadata settings](/en-au/settings/metadata/#local-storage). Once it is on, every book, author and series a lookup returns is saved from the answers ABM receives. It is written after the answer has gone back, so it never slows a search. Nothing is removed from it, so it stays your long-term record even after a book leaves your library.
 
-**When the source can't answer.** When the source times out, is down, or says it has no such book, the saved copy answers if it is ready in time. The result carries a **Local Storage** badge with the date it was saved, and **Delisted?** when the source says the book is gone, which means it may have been removed from sale. Searches also add saved matches the source did not return. The badge shows wherever the result does, including the add-book window, the import workbench and the editions list. A rate limit or a lost connection still stops a background run instead of being answered from the saved copy.
+**When the source can't answer.** When the source times out, is down, or says it has no such book, the saved copy answers if it is ready in time. The result carries a **Local Storage** badge with the date it was saved, and **Delisted?** when the source says the book is gone, which means it may have been removed from sale. Searches also add saved matches the source did not return. The badge shows wherever the result does, including the add-book window, the import workbench and the editions list. In a background run, a rate limit or a lost connection is never answered from the saved copy.
 
 **Saved answers are never trusted blindly.**
 

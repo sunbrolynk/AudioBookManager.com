@@ -25898,6 +25898,10 @@
             "type": "string",
             "title": "Source"
           },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
           "cover_url": {
             "anyOf": [
               {
@@ -26082,6 +26086,7 @@
           "calendar_status",
           "monitored",
           "source",
+          "region",
           "cover_url",
           "year",
           "runtime_length_min",
