@@ -21,7 +21,7 @@ Each book is an overview row, a poster or a table line (the view switch is in th
 
 A book that has translators also shows them in a card after the narrators, on desktop and phone.
 
-The Synopsis keeps the formatting of the description Libex sends: paragraphs, line breaks, bold, italics, underline, strikethrough and lists. When Libex has no formatted copy, the plain description shows instead. Books and series already in ABM pick up the formatting on their next refresh, including a book's **Refresh & Scan**.
+The Synopsis keeps the formatting of the book's description: paragraphs, line breaks, bold, italics, underline, strikethrough and lists. When there is no formatted copy, the plain description shows instead. Books and series already in ABM pick up the formatting on their next refresh, including a book's **Refresh & Scan**.
 
 ![The Files and Other files sections of a book's page, with codec, bitrate, size and format](../../../assets/docs/book-files.jpg)
 

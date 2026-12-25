@@ -7,7 +7,7 @@ ABM keeps a record of your library's metadata in its own database, and writes it
 
 ## What a refresh changes
 
-A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, translators, narrators, genres, and the cover.
+A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. One you start yourself always asks for fresh details, even for a book refreshed a few minutes ago. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, translators, narrators, genres, and the cover.
 
 A book's refresh, from its own page or from a series or author page, gets the metadata first and then scans the book's folder for file changes. If the metadata source can't answer, the folder is still scanned and the refresh warns that the metadata wasn't updated, with the reason. If the files can't be scanned, because the root folder is missing, the naming format can't build the folder or the scan is skipped, the refresh still says whether the metadata was updated, and the book's page shows the new details right away. A skipped scan reports the files as left untouched. Opening a book's page only scans its files.
 
@@ -17,7 +17,7 @@ A field the source returns empty is left as it is. Translators come from the sou
 
 - **A cover you chose.** It is locked, and a refresh updates only the automatic cover behind it. See [The cover lock](/metadata/cover-lock/).
 - **Tags, auto tags, monitoring, quality profile choices and the files themselves.** A refresh does not touch them.
-- **A book whose files cannot be read.** It is left alone entirely, and the Tasks page shows why.
+- **A book whose files cannot be read.** Its files are left alone. The Tasks page shows why, or the Notification Center for a single book's refresh.
 
 Book details such as the title, authors and description come from the source. A name the source tags as a translator is kept as a translator credit on the book, like a narrator. Other print roles (illustrator, editor, introduction and the like) are not kept, and a role-tagged name never becomes an author. ABM does not offer hand-editing of them, and none is planned. What you control is how they are kept and where they are written.
 

@@ -33,6 +33,8 @@ On Import fires when a completed download is imported, when Manual Import import
 
 A custom message rewrites the text for an event. Pick a **Format**, a **Cover** (Auto uses the book cover, None, or a Custom URL), write the **Title** and body, and click a variable to insert it. The default template for each event is a starting point. The preview shows the result, and you can send a test through a connection. A custom cover URL has to be a public address; one on your LAN is refused.
 
+`{description}` is the book's full description as plain text on one line, cut to 500 characters. A book without a full description sends its short one. A message in the Email format also carries a plain-text copy for mail apps that don't show HTML, which keeps its lines, list items and table cells apart.
+
 ## Gotchas
 
 - Secrets such as tokens are stored encrypted, blank on edit, and kept when left blank. Changing the destination needs them re-entered.
