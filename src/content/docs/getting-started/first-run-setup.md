@@ -3,7 +3,7 @@ title: First-run setup
 description: The setup wizard on a new install, step by step.
 ---
 
-On a new install, the first visit opens a setup wizard instead of the login page. It walks you through everything ABM needs, one step at a time. Once your account exists, the wizard keeps your place: if you leave or refresh before you finish, ABM brings you back to the step you were on the next time you open ABM, until you press **Go to Library** on the Finish step. An install that was already set up when you upgrade never opens the wizard. Every choice can be changed afterwards in **Settings**.
+On a new install, the first visit opens a setup wizard instead of the login page. It walks you through everything ABM needs, one step at a time. Once your account exists, the wizard keeps your place: if you leave or refresh before you finish, ABM brings you back to the step you were on the next time you open ABM, until you press **Go to Library** on the Finish step. An install that is already set up never opens the wizard. Every choice can be changed afterwards in **Settings**.
 
 A chain of nine links runs across the top. Each link is one step, and the chain tells you where you are:
 
@@ -29,7 +29,7 @@ These are the same settings as on [Security and sign-in](/settings/security/). T
 
 ## 2. Network
 
-Network is the master switch. Nothing ABM sends leaves your machine until you choose a route here, so the Metadata and Audible steps depend on it. **Continue** stays off until the route is complete. The step offers **Skip for now** only if its settings fail to load: it then shows the error with **Retry**, **Back** and **Skip for now**. You can also jump past it in the chain, and it then shows as Later. Until a route is chosen, ABM keeps blocking everything it sends, and the Finish step shows Network as waiting.
+Network is the master switch. Metadata lookups, covers, Audible and most other internet traffic are blocked until you choose a route here, so the Metadata and Audible steps depend on it. **Continue** stays off until the route is complete. The step offers **Skip for now** only if its settings fail to load: it then shows the error with **Retry**, **Back** and **Skip for now**. You can also jump past it in the chain, and it then shows as Later. Until a route is chosen, that traffic stays blocked, and the Finish step shows Network as waiting.
 
 | Choice | What you give ABM |
 |---|---|
@@ -38,7 +38,7 @@ Network is the master switch. Nothing ABM sends leaves your machine until you ch
 | Own VPN container | Nothing to enter. You tick a box saying all of ABM's traffic already leaves through a VPN or proxy container. ABM can't check this |
 | Direct | Nothing to enter. You tick a box saying every service ABM contacts will see your own IP address |
 
-**Continue** saves the route and then shows the **Public IP** check, so you can see the route works before anything goes online. **Change route** lets you pick again. These are the same settings as [Network](/settings/network/).
+**Continue** saves the route and then shows the **Public IP** check, so you can see the route works. **Change route** lets you pick again. These are the same settings as [Network](/settings/network/).
 
 ## 3. Metadata
 

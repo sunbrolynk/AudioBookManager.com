@@ -11,7 +11,7 @@ The first visit opens the setup wizard, and its first step creates your login. U
 
 ## 2. Choose how ABM reaches the internet
 
-In the wizard this is the Network step. Later it is under **Settings > [Network](/en-au/settings/network/)**. Choose how ABM reaches the internet: a proxy, a WireGuard tunnel, your own VPN container or Direct. Nothing goes out until you choose one.
+In the wizard this is the Network step. Later it is under **Settings > [Network](/en-au/settings/network/)**. Choose how ABM reaches the internet: a proxy, a WireGuard tunnel, your own VPN container or Direct. Metadata lookups, covers and Audible are blocked until you choose one.
 
 ## 3. Add a root folder
 

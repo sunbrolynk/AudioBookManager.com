@@ -38,7 +38,7 @@ The opposite case: a proxy that sends no forwarding headers looks like a local c
 
 ## A script, app or tool gets 401 from the API
 
-Every API call needs the API key, including from your own network and when signed in. A login token or the local-address setting no longer gets a tool in. Give it the key from **Settings > General > Security**, as `X-Api-Key` or `?apikey=`, then test with `GET /api/system/status`. Prowlarr and other tools already using the key are unaffected.
+Every API call needs the API key, including from your own network and when signed in. A login token or the local-address setting doesn't get a tool in. Give it the key from **Settings > General > Security**, as `X-Api-Key` or `?apikey=`, then test with `GET /api/system/status`. Prowlarr and other tools already using the key are unaffected.
 
 ## A page stays blank or shows errors after updating
 
@@ -46,7 +46,7 @@ Reload the tab. An open page from before the update does not have the API key ye
 
 ## My calendar subscription stopped updating
 
-The subscribe URL now carries the API key. Copy it again from the Calendar page and resubscribe. Regenerating the key also makes the old URL stop working.
+The subscribe URL carries the API key, so regenerating the key makes the old URL stop working. Copy the URL again from the Calendar page and resubscribe.
 
 ## Live updates don't connect behind a proxy
 

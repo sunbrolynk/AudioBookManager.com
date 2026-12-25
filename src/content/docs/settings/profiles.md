@@ -59,7 +59,7 @@ A release profile adds rules on top of quality.
 
 Release profiles are shown as a table.
 
-Unlike Sonarr and Radarr, every release profile has a name. A profile saved without one in an older version is named Release Profile followed by its number when you upgrade; rename it to something clearer.
+Unlike Sonarr and Radarr, every release profile has a name.
 
 ## Gotchas
 

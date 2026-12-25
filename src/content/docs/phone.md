@@ -69,7 +69,7 @@ Swiping left across the top of a book page, from the cover down to its buttons, 
 
 ## Settings
 
-Settings is a grouped list: Library, Sources and App. Each row is a link with the page's name and what it is for. Download clients, indexers and other entries are full-width cards, with Add in the top bar. A card shows its health as a word beside the dot (Healthy, Recovering, Failing, Critical or Unknown), and tapping it opens the health history. Audible settings are grouped into cards, and Status, Tasks, Activity Log, Log Files and the other System pages are laid out for a phone with an error and a Retry button if a check fails to load.
+Settings is a grouped list: Library, Sources and App. Each row is a link with the page's name and what it is for. Download clients, indexers and other entries are full-width cards, with Add in the top bar. A card shows its health as a word beside the dot (Healthy, Recovering, Failing, Critical or Unknown), and tapping that word or the dot opens the health history. Audible settings are grouped into cards, and Status, Tasks, Activity Log, Log Files and the other System pages are laid out for a phone with an error and a Retry button if a check fails to load.
 
 In Log Files, **Live** and **Refresh** are in the top bar, and with Live on the log keeps scrolling to the newest line.
 

@@ -17,7 +17,7 @@ Open a series and add its missing books. They enter as wanted with the profile a
 
 ## Status you see
 
-The Series list shows how many of each series' books are downloaded, as `3/7 Books`, with a colour for Downloading, Continuing, Complete or Missing Books. Open a series to see each book's own status, where a downloaded book with no files on disk reads Missing Files.
+The Series list shows how many of each series' books are downloaded, as `3/7 Books`, with a color for Downloading, Continuing, Complete or Missing Books. Open a series to see each book's own status, where a downloaded book with no files on disk reads Missing Files.
 
 ## Gotchas
 

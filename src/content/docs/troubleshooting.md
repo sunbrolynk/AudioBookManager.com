@@ -38,7 +38,7 @@ The opposite case: a proxy that sends no forwarding headers looks like a local c
 
 ## A script, app or tool gets 401 from the API
 
-Every API call needs the API key, including from your own network and when signed in. A login token or the local-address setting no longer gets a tool in. Give it the key from **Settings > General > Security**, as `X-Api-Key` or `?apikey=`, then test with `GET /api/system/status`. Prowlarr and other tools already using the key are unaffected.
+Every API call needs the API key, including from your own network and when signed in. A login token or the local-address setting doesn't get a tool in. Give it the key from **Settings > General > Security**, as `X-Api-Key` or `?apikey=`, then test with `GET /api/system/status`. Prowlarr and other tools already using the key are unaffected.
 
 ## A page stays blank or shows errors after updating
 
@@ -46,7 +46,7 @@ Reload the tab. An open page from before the update does not have the API key ye
 
 ## My calendar subscription stopped updating
 
-The subscribe URL now carries the API key. Copy it again from the Calendar page and resubscribe. Regenerating the key also makes the old URL stop working.
+The subscribe URL carries the API key, so regenerating the key makes the old URL stop working. Copy the URL again from the Calendar page and resubscribe.
 
 ## Live updates don't connect behind a proxy
 
@@ -93,13 +93,13 @@ Check DNS and that a connection is chosen under **Settings > Network** before an
 
 ## Audible downloads fail with "throttled"
 
-Audible is refusing download licences for the account. This isn't an ownership problem, and the book is still yours.
+Audible is refusing download licenses for the account. This isn't an ownership problem, and the book is still yours.
 
-If the error says to sign in to the account again, the account still uses an old device registration that Audible refuses licences to. Waiting won't fix it. On **Settings > Audible**, use Re-authenticate (Sign in again on a phone) on that account. Signing in again keeps its Audible library and your downloaded books, so don't delete the account and add it back. The account also shows a warning there until you sign in again.
+If the error says to sign in to the account again, the account still uses an old device registration that Audible refuses licenses to. Waiting won't fix it. On **Settings > Audible**, use Re-authenticate (Sign in again on a phone) on that account. Signing in again keeps its Audible library and your downloaded books, so don't delete the account and add it back. The account also shows a warning there until you sign in again.
 
 If the error says to try again later, the account is up to date and Audible is throttling it for now. ABM holds attempts for that account for 48 hours, and the error shows when the hold ends. Nothing is sent to Audible in the meantime. Wait it out, or sign the account in again to start fresh.
 
-Either way, the account's other downloads still waiting for a licence stop without asking Audible again. Running diagnostics sends nothing either. The download test just reports it.
+Either way, the account's other downloads still waiting for a license stop without asking Audible again. Running diagnostics sends nothing either. The download test just reports it.
 
 ## ABM refuses the redirect URL
 

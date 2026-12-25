@@ -27,7 +27,7 @@ Pick one from the list, or upload a backup file (up to 500 MiB). Just before the
 
 If a delete is refused, the confirm stays open, the backup stays in the list, and the failure is recorded in the [Notification Center](/en-gb/system/notifications/) with the server's reason. Over the API a delete answers 404 for a backup that isn't there, 403 for a path outside the backup folder and 500 if the file can't be removed. A backup that fails to create answers 500.
 
-A restore asks for your current password, since it replaces the whole database. Only encrypted `.backup` files restore. Unencrypted backups from versions before 0.14 are no longer accepted, so make a new backup from a current install. The whole backup is checked before anything is replaced, and one that can't be restored without sending ABM back to first-run setup is refused untouched.
+A restore asks for your current password, since it replaces the whole database. Only encrypted `.backup` files restore. The whole backup is checked before anything is replaced, and one that can't be restored without sending ABM back to first-run setup is refused untouched.
 
 Only one restore runs at a time. A second one, from another tab or a double press of Enter, is refused with "A restore is already running." (HTTP 409).
 

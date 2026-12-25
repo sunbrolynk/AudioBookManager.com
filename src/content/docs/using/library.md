@@ -44,7 +44,7 @@ If you know Sonarr: a book is an episode, a series is a season-and-show in one, 
 
 ## Series
 
-**Library > Series** lists every series as Posters or Overview. Each shows a bar such as `3/7 Books`, coloured Downloading, Continuing (everything released is downloaded and more is coming), Complete, Missing Books or Missing Books (Unmonitored). The filter offers All, Monitored Only, Unmonitored, Missing, Wanted, Complete, One Book Short and Incomplete. Complete, One Book Short and Incomplete list exactly the series that the footer's Complete and Missing Books counts add up to: One Book Short is a series with a single released book still missing, and Incomplete is every series with missing books. A series page shows the whole catalog, including books you don't own. Filter it to All, In Library or Not in Library. **Add Remaining** or **Select to Add** brings the missing books in as wanted, and **Refresh Series** pulls the catalog again. **Monitor New Books** (All or None, chosen in the Add New dialog) decides whether books that come out later are added as wanted. See [Series tracking](/using/series-tracking/).
+**Library > Series** lists every series as Posters or Overview. Each shows a bar such as `3/7 Books`, colored Downloading, Continuing (everything released is downloaded and more is coming), Complete, Missing Books or Missing Books (Unmonitored). The filter offers All, Monitored Only, Unmonitored, Missing, Wanted, Complete, One Book Short and Incomplete. Complete, One Book Short and Incomplete list exactly the series that the footer's Complete and Missing Books counts add up to: One Book Short is a series with a single released book still missing, and Incomplete is every series with missing books. A series page shows the whole catalog, including books you don't own. Filter it to All, In Library or Not in Library. **Add Remaining** or **Select to Add** brings the missing books in as wanted, and **Refresh Series** pulls the catalog again. **Monitor New Books** (All or None, chosen in the Add New dialog) decides whether books that come out later are added as wanted. See [Series tracking](/using/series-tracking/).
 
 ![The Series page: one tile per series with how many books are in the library](../../../assets/docs/series.jpg)
 
@@ -52,7 +52,7 @@ If you know Sonarr: a book is an episode, a series is a season-and-show in one, 
 
 ## Authors
 
-**Library > Authors** lists authors as Posters or Overview, with the same progress colours as Series. The filter offers All, Has Books and No Books. An author page shows their catalog grouped by series, with downloaded and total counts for each series, plus their quality profile, genres and rating. **Refresh Catalog** pulls it again and **Search Author** searches for their wanted books. **Monitor New Books** works the same as for a series, and an author starts at None.
+**Library > Authors** lists authors as Posters or Overview, with the same progress colors as Series. The filter offers All, Has Books and No Books. An author page shows their catalog grouped by series, with downloaded and total counts for each series, plus their quality profile, genres and rating. **Refresh Catalog** pulls it again and **Search Author** searches for their wanted books. **Monitor New Books** works the same as for a series, and an author starts at None.
 
 ![The Authors page: one tile per author](../../../assets/docs/authors.jpg)
 
@@ -97,7 +97,7 @@ Books, authors and series can carry tags. Tags steer indexers, notifications, im
 
 Library, Series, the Audible Library page and the Calendar let you build a custom filter from conditions. The value for Author, Narrator, Series, Publisher, Language, Genres, Tags, Keywords, Quality Profile, Format and Plans is one editable box with a list of every value already in your library. Typing narrows the list, picking an item sets it, and whatever you type is the value. Press Enter or leave the box to keep typed text even when it matches nothing. The search ignores accents, so `Brontë` also finds `Bronte`. On a phone, the sheet's search box works the same way, and tapping a row picks it.
 
-Monitored, Released, Upgradable and Virtual Voice are Yes or No choices. Genres, Tags, Keywords and Plans match each value on its own. A saved value that contains a comma still matches the way it did before.
+Monitored, Released, Upgradable and Virtual Voice are Yes or No choices. Genres, Tags, Keywords and Plans match each value on its own. A saved value that contains a comma is compared with the whole list, joined with commas.
 
 On Books, **Files** is the number of audio files a book has, compared with is, greater than or less than. It is only offered on Books.
 

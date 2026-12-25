@@ -9,7 +9,7 @@ The Notification Center, the bell in the header, is where ABM tells you what hap
 
 - A number on the bell is how many notifications are unread. It shows 99+ past 99. When any unread one is an error, the number turns red.
 - A ring around the bell is work in progress. When ABM knows how far along it is, the ring fills to the average of the running items. When it does not, the ring just spins.
-- A new notification gives the bell a brief flash in its level colour. With reduced motion turned on in your system, that flash is skipped.
+- A new notification gives the bell a brief flash in its level color. With reduced motion turned on in your system, that flash is skipped.
 - If the browser loses its live connection to ABM for more than 10 seconds, the bell turns into a crossed-out bell with a dashed ring. It goes back when the connection returns.
 
 The bell's accessible name reads out the same things: the unread count, how many items are running and their percentage, and whether it is offline.

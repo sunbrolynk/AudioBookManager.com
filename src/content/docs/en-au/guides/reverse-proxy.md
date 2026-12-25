@@ -123,6 +123,6 @@ If large uploads fail with 413, check the proxy's own limit as well as `MAX_REQU
 
 ## Troubleshooting
 
-A blank page, or a "Could not load" message that says the reverse proxy must pass `/initialize.json` (0.19.1 and later report it), means the proxy isn't passing `/initialize.json` to ABM. Pass it, along with the other paths above. Live updates that never connect usually mean the websocket upgrade or the `Sec-WebSocket-Protocol` header isn't getting through.
+A blank page, or a "Could not load" message that says the reverse proxy must pass `/initialize.json`, means the proxy isn't passing `/initialize.json` to ABM. Pass it, along with the other paths above. Live updates that never connect usually mean the websocket upgrade or the `Sec-WebSocket-Protocol` header isn't getting through.
 
 See also [Security and sign-in](/en-au/settings/security/).
