@@ -6256,7 +6256,7 @@
           "Indexers"
         ],
         "summary": "Test Indexer Unsaved",
-        "description": "Test an indexer configuration before saving it, or an existing indexer\nwhen `indexer_id` is set. With `indexer_id`, a blank API key,\nusername or password falls back to the saved value, and a newly entered\nsecret is tested against the saved implementation and base URL. The test\nreads the indexer's capabilities, then searches the given `categories`\nwithout a query. Returns `success`, `message` and the `categories` the\nindexer offers, which are listed even when the search found no releases.",
+        "description": "Test an indexer configuration before saving it, or an existing indexer\nwhen `indexer_id` is set. With `indexer_id`, a blank API key,\nusername or password falls back to the saved value, and a kept secret\nis only sent to the saved implementation and URL. The test\nreads the indexer's capabilities, then searches the given `categories`\nwithout a query. Returns `success`, `message` and the `categories` the\nindexer offers, which are listed even when the search found no releases.",
         "operationId": "test_indexer_unsaved_api_indexers_test_post",
         "requestBody": {
           "content": {
@@ -6424,7 +6424,7 @@
           "Indexers"
         ],
         "summary": "Search All Indexers",
-        "description": "Search all enabled indexers in parallel and merge the results. Torrents\nare sorted by seeders, highest first, and NZBs by age, newest first.",
+        "description": "Search all enabled indexers in parallel and merge the results. Torrents\nare sorted by seeders, highest first, and NZBs by age, newest first.\n`errors` names each indexer that could not be searched and why, or is null.",
         "operationId": "search_all_indexers_api_indexers_search_post",
         "requestBody": {
           "content": {
@@ -6526,7 +6526,7 @@
           "Prowlarr Compatibility"
         ],
         "summary": "Prowlarr System Status",
-        "description": "Identify this instance to Prowlarr. Returns a Readarr-shaped status so\nProwlarr accepts the connection, with `appName` fixed to ABM and\n`instanceName` taken from the host settings. `buildTime` is \"unknown\"\noutside a built image.",
+        "description": "Identify this instance. Returns a Readarr-shaped status, with `appName`\nfixed to ABM and `instanceName` taken from the host settings. `buildTime` is \"unknown\"\noutside a built image.",
         "operationId": "prowlarr_system_status_api_v1_system_status_get",
         "responses": {
           "200": {
@@ -6575,7 +6575,7 @@
           "Prowlarr Compatibility"
         ],
         "summary": "Prowlarr Add Indexer",
-        "description": "Create an indexer from a Prowlarr sync. The payload uses Prowlarr's\nfield-based format. An indexer synced before, known by its id in Prowlarr\nor else by its name, is updated instead of duplicated. When one of the\nuser's own indexers has the tracker's name in it as whole words, nothing\nis added, the Activity Log says so, and the user's own is returned.",
+        "description": "Create an indexer from a Prowlarr sync. The payload uses Prowlarr's\nfield-based format. An indexer synced before, known by its address in\nProwlarr or else by its name, is updated instead of duplicated. When one of\nthe user's own indexers has the same address, or the tracker's name in it as\nwhole words, nothing is added, the Activity Log says so, and the user's own\nis returned.",
         "operationId": "prowlarr_add_indexer_api_v1_indexer_post",
         "requestBody": {
           "content": {
@@ -6689,7 +6689,7 @@
           "Prowlarr Compatibility"
         ],
         "summary": "Prowlarr Update Indexer",
-        "description": "Update an existing indexer from Prowlarr sync.\n\nProwlarr calls this when an indexer's settings have changed\n(e.g. name, URL, categories, priority). Full Sync mode may call\nthis frequently to keep settings aligned. Only an indexer that\ncame from Prowlarr can be updated; any other answers 404.",
+        "description": "Update an existing indexer from Prowlarr sync.\n\nProwlarr calls this when an indexer's settings have changed\n(e.g. name, URL, categories, priority). Full Sync mode may call\nthis frequently to keep settings aligned. Only an indexer that\ncame from Prowlarr can be updated; any other answers 404. An id that\nbelongs to another tracker of the same Prowlarr is left alone, and the\npushed indexer is saved as POST does.",
         "operationId": "prowlarr_update_indexer_api_v1_indexer__indexer_id__put",
         "parameters": [
           {
@@ -6808,6 +6808,9 @@
               }
             }
           },
+          "400": {
+            "description": "The test failed. The body lists the reasons."
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -6837,6 +6840,9 @@
                 "schema": {}
               }
             }
+          },
+          "400": {
+            "description": "At least one indexer failed. The body lists every result, as with a 200."
           }
         }
       }
@@ -6857,6 +6863,9 @@
                 "schema": {}
               }
             }
+          },
+          "400": {
+            "description": "At least one indexer failed. The body lists every result, as with a 200."
           }
         }
       }
@@ -7164,7 +7173,7 @@
           "Download Clients"
         ],
         "summary": "Test Client",
-        "description": "Test a download client connection and return the client version on\nsuccess. Works for a new, unsaved client or, when `client_id` is set, an\nexisting one. With `client_id`, a blank password or API key falls back\nto the saved value, and a newly entered secret is tested against the\nsaved implementation, host, port and TLS settings.",
+        "description": "Test a download client connection and return the client version on\nsuccess. Works for a new, unsaved client or, when `client_id` is set, an\nexisting one. With `client_id`, a blank password or API key falls back\nto the saved value, and a kept secret is only sent to the saved\nimplementation, host, port and TLS settings.",
         "operationId": "test_client_api_download_clients_test_post",
         "requestBody": {
           "content": {
@@ -8065,7 +8074,7 @@
           "Notifications"
         ],
         "summary": "Test Notification Route",
-        "description": "Test a notification configuration before saving it, or a saved\nnotification when `notification_id` is set. With `notification_id`, a\nblank secret field falls back to the saved value, and a newly entered\nsecret is tested against the saved implementation and destination\nfields.",
+        "description": "Test a notification configuration before saving it, or a saved\nnotification when `notification_id` is set. With `notification_id`, a\nblank secret field falls back to the saved value, and a kept secret is\nonly sent to the saved implementation and destination fields.",
         "operationId": "test_notification_route_api_notifications_test_post",
         "requestBody": {
           "content": {

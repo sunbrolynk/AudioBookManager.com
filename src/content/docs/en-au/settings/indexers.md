@@ -47,9 +47,9 @@ A saved API key is never shown again. Leave the field blank on edit to keep it. 
 
 A test that fails for having no categories or no releases doesn't count for or against the indexer's health.
 
-**Test All** runs the same test on every indexer.
+**Test All** runs the same test on every enabled indexer.
 
-After a failure, ABM leaves an indexer alone for a while. Saving a new URL, API Path or API Key ends that wait, so the next search or RSS sync uses the indexer straight away.
+After a failure, ABM leaves an indexer alone for a while. A new URL, API Path, API Key or indexer type, saved in ABM or sent by Prowlarr, ends that wait, so the next search or RSS sync uses the indexer straight away.
 
 ## Options
 
