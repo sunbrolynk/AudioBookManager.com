@@ -20,27 +20,43 @@ Defaults for every job come from [Conversion settings](/en-au/settings/conversio
 
 Jobs wait in a queue and run up to **Concurrent Conversions** at a time (2 by default). Finished jobs move to History, which you can clear.
 
-Output is written to a private work folder and placed in the library only when finished. Each file goes in under a temporary name and is renamed into place, so a half-written book never shows up. A free-space check runs before a job starts and again before placement. Source files are never overwritten.
+Output is written to a private work folder and placed in the library only when finished. Each file goes in under a temporary name and is renamed into place, so a half-written book never shows up. A free-space check runs before a new job starts and again before placement. Source files are never overwritten.
 
-Converting a file to the format it is already in is refused, because it would overwrite the original. The same goes for the format it will be after queued work.
+## Where the new files go
+
+- **Convert Format** puts each new file beside the one it was made from, with the same name and the new extension. A book kept in disc folders keeps them.
+- **Merge Parts** makes one file in the book's folder, named from the Standard Book format in [Book Naming](/en-au/settings/media-management/#book-naming). With **Rename Books** off, it takes the first file's name.
+- **Split Chapters** puts the parts beside the file they were cut from and names them after its title tag, or its file name when it has none, such as `Title - Chapter 01.m4b`. When you split one file of a book that has several, the parts always go by that file's name, because the files of one book usually share a title. The preview reads the number of parts and their names from the file itself. If the file has no chapters, the preview says so, unless **Silence Detection** is on: then the number isn't known until the job runs.
+
+Merge Parts joins the files in the order you'd listen to them, and the preview lists them in that order. The numbers in the file names decide it. When they start over in every disc folder (`CD 1`, `CD 2`), the discs go one after the other. When the names don't settle it, the disc and track numbers in the files' tags do. Files without those go by name.
+
+A new file never replaces one that's already there. If another file has the name a new one would get, such as a `Book.m4b` beside the `Book.mp3` you're converting, the preview marks the book as skipped with "Book.m4b already exists in the … folder; move or rename it first", and no job starts for it. A merged file that would get the name of one of its own parts is skipped too, and so are two files that would both end up with one name. ABM checks the names again when the job starts and when it places the files, and the job fails if one has been taken. A job you resumed that finds a name taken as it starts goes back to paused with the reason instead, and keeps its finished parts. Move or rename the other file, then resume it. When the book has other conversions queued, the preview can't tell which names will be free, so the first check is when the job starts.
+
+Converting a file to the format it is already in is refused, with "Book.mp3 is already in MP3 format". The same goes for the format it will be after queued work.
 
 ## After a conversion
 
-ABM refreshes the book's file records, size and quality, so a converted book shows its new quality. If **Delete Original** is on, the old files go to the `conversions` folder of the [recycle bin](/en-au/settings/media-management/#recycle-bin) when recycling is on, and are deleted for good when it is off. Deleting the book deletes those binned originals too.
+ABM refreshes the book's file records, size and quality, so a converted book shows its new quality. With **Update Library Paths** on, as it is by default, the book lists the new files instead of the originals, and an original you keep stays in its folder (see [Conversion settings](/en-au/settings/conversions/#file-management)).
 
-If placing the result fails (the library folder is full, say), the job fails and the finished output is kept in its work folder. The error names the folder. **Retry** starts the job over and discards that kept output, so it asks first. **Clear history** keeps jobs that still hold unplaced output.
+If **Delete Original** is on, the originals are removed last, once the new files are in place and the book's records are saved. They go to the `conversions` folder of the [recycle bin](/en-au/settings/media-management/#recycle-bin) when recycling is on, and are deleted for good when it is off. Deleting the book deletes those binned originals too. An original is kept when it can't be removed, when it changed while the job ran, or when another book uses it too. If the new files come out shorter than the originals, all the originals are kept. The Activity Log says when originals were kept, and the job's log says why.
+
+The new files are placed all together or not at all. If placing them or saving the book's records fails (the library folder is full, say, or another file has taken one of the names), ABM takes back what it had placed, the originals stay, and the job fails. The finished output is kept in its work folder and the error names the folder. **Retry** starts the job over and discards that kept output, so it asks first. **Clear history** keeps jobs that still hold unplaced output.
 
 A conversion that finishes while a library scan is reading that book waits for the scan to move on. If the scan holds the book for more than 10 minutes, the job fails with "Book N is being scanned; gave up waiting…". Nothing in the library changes and the original files stay as they were. The finished output is kept in the job's work folder and the error names the path. Retry the job afterwards.
+
+From placing its output until the originals are removed, a conversion locks the book's files, so nothing else can rename, delete, tag or import over them at the same moment. Organize, bulk edits, Library Import, Manual Import and Audible downloads wait up to 10 minutes for them. A rename, delete or tag write from a book's page waits up to 30 seconds, then leaves the files alone and says they're busy, so try it again shortly. A finished download is imported on a later check. The files aren't locked while FFmpeg runs, so a long conversion doesn't hold up a rename. Organize skips a book that has a conversion queued, running or paused, and says why. If another task keeps the files for more than 10 minutes, the job fails with "Another task kept writing the files of '…' past the wait". Nothing is placed, the originals and the book's records stay as they were, and the finished output is kept in the job's work folder, which the error names.
 
 ## Restart, cancel and duplicates
 
 A book never has two conversions running at once. If a book already has one queued, running or paused, a new conversion for it waits its turn instead of being refused, and runs on the files the earlier one produces. The queue shows "Waiting for the earlier conversion of this book" on it. The preview shows each book as it will be once the queued conversions finish, with a note like "After the queued convert to MP3".
 
-Only an identical request (same operation and target format) is refused, with "A conversion for this book is already queued or running" (HTTP 409). A bulk request skips that book and lists the reason. Three cases are refused with HTTP 400: merging a book that is already a single file, converting to the format the book will already be after the queued work, and picking files a queued job will replace (pick them after it finishes). If you pick only some of a book's files, only those are converted. If a job can't be handed to the queue, it is marked failed with "The conversion could not be queued" instead of sitting there waiting.
+Only an identical request (same operation and target format) is refused, with "A conversion for this book is already queued or running" (HTTP 409). A bulk request skips that book and lists the reason. Four other cases are refused with HTTP 400, or skipped with the reason in a bulk request: merging a book that is already a single file, converting to the format the book will already be after the queued work, picking files a queued job will replace (pick them after it finishes), and a new file whose name is taken (see [Where the new files go](#where-the-new-files-go)). If you pick only some of a book's files, only those are converted. If a job can't be handed to the queue, it is marked failed with "The conversion could not be queued" instead of sitting there waiting.
 
 Cancelling a conversion's task on the Tasks page releases that book's queue, so the jobs waiting behind it carry on. Stopping a running conversion's task there cancels its job straight away, without finishing the book it is converting.
 
 **Cancel** stops a waiting, running or paused job. **Restart** starts a job over from scratch as a new job with the same settings. It works on a waiting, running, paused or cancelled job, from its row on the Conversions page or the phone sheet, and it asks first because the old job is cancelled and its unfinished output is discarded. The old job stays in History. A failed job has **Retry**, and a finished one can't be restarted. After you start a conversion from a book, each of its jobs has Pause, Resume and Cancel on the Conversions page.
+
+Cancelling while the new files are being placed or saved takes them out again, and the originals stay. If ABM stopped just after placing a job's files, before it saved them, **Cancel** and **Restart** take those files out of the library too, but only while every original is still there and unchanged. Otherwise the new files stay, since they could be the only copy. A cancelled job then lists them in its message, and Restart is refused with the reason. If an original is missing, what was already converted is kept in the job's work folder, and the job's message names the folder.
 
 ## Pause and resume
 
@@ -50,7 +66,7 @@ Two kinds of pause, neither of which cancels anything:
 - **Pause** on a job that is still waiting holds it in the queue, so the next job starts instead. Resume puts it back in its original place in line.
 - **Pause queue** (top of the queue, or the top bar on a phone) stops new jobs from starting and suspends every running job.
 
-A job you paused yourself stays paused when the queue resumes, and across a restart. A job running when ABM stops comes back as paused and does not start by itself. Resume continues from the last finished part for merges, splits and multi-file converts. A single-file convert starts that file again.
+A job you paused yourself stays paused when the queue resumes, and across a restart. A job running when ABM stops comes back as paused and does not start by itself. Resume continues from the last finished part for merges, splits and multi-file converts. A single-file convert starts that file again. If ABM had already placed files for the job before it stopped, Resume takes them out first, under the same rule as Cancel and Restart above. When it can't, because an original is gone or changed or another task is busy with the book's files, the job goes back to paused and says why.
 
 The 6 hour run limit counts only unpaused time. If the saved queue state cannot be read at start-up, the queue starts paused and says so. Press Resume queue to rewrite it.
 

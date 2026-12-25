@@ -22,7 +22,7 @@ Each Libex chapter gets a badge, an icon plus a word:
 
 For a chapter that differs, the badge gives the reason when you point at it: the embedded title, or how many seconds off the embedded start is. On a phone that reason sits under the chapter, and a **Libex** / **Embedded** switch picks which list you see; the embedded list is grouped by file, with extra chapters marked.
 
-Multi-file books are laid end to end on one timeline in filename order, with numbers in order ("Part 2" before "Part 10"). A chapter that continues across a file as "(cont.)" reads back as one chapter. If Libex cannot be reached, you see the embedded list and a line saying why. It never errors the page.
+Multi-file books are laid end to end on one timeline, in the order [Merge Parts](/using/conversions/#where-the-new-files-go) joins them: by the numbers in the file names ("Part 2" before "Part 10"), with one disc after the other in a book kept in disc folders. A chapter that continues across a file as "(cont.)" reads back as one chapter. If Libex cannot be reached, you see the embedded list and a line saying why. It never errors the page.
 
 ## Wrong edition
 

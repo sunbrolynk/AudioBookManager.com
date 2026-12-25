@@ -49,7 +49,7 @@ A run you start is always recorded, and so is any run you stop. A scheduled run 
 
 A scheduled run that did nothing writes nothing. Cover caching is never recorded, and [Tasks](/en-ca/system/tasks/) lists those runs. Audible downloads, conversions, catalog population and Organize Books write their own entries, so their task adds one only when it failed before writing its own.
 
-A conversion job writes its own entry when it fails, when it is cancelled or restarted, and when it is paused, held or resumed. A failed conversion's entry names the operation and the book. A conversion whose steps after the import failed names those steps, such as Auto-tagging, without the reason. Other failure entries work the same way: a failed grab, Audible download, series or author catalog, or start-up step says what failed, and the reason is in [Log Files](/en-ca/system/logs/).
+A conversion job writes its own entry when it fails, when it is cancelled or restarted, and when it is paused, held or resumed. A failed conversion's entry names the operation and the book. A conversion whose steps after the import failed names those steps, such as Auto-tagging, without the reason. One that couldn't remove every original it was set to delete says so, and a book **Auto-Reformat on Import** couldn't convert gets an entry with the reason. Other failure entries work the same way: a failed grab, Audible download, series or author catalog, or start-up step says what failed, and the reason is in [Log Files](/en-ca/system/logs/).
 
 ## Retention
 
