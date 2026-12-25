@@ -11,10 +11,10 @@ Add an account under **Settings > Audible**. You can connect more than one. Each
 
 ### Signing in
 
-1. Pick the marketplace and a display name, then open the Amazon sign-in from ABM.
+1. Pick your **Marketplace**, press **Connect Audible Account**, then **I Understand, Open Amazon Login**. Amazon's page opens in a new tab. If it doesn't, press **Click here to open it again**. If that does nothing, allow pop-ups for ABM in your browser and press it again.
 2. Sign in on Amazon's page. ABM never sees your password.
 3. Amazon sends you to a page that may look blank or say the page can't be found. That's expected. The address looks like `https://www.audible.` and your marketplace's domain, then `/ap/maplanding?` and more. Copy the whole address from the browser's address bar.
-4. Paste it into ABM as the redirect URL.
+4. Paste it into ABM as the **Redirect URL**, add a **Display Name** if you like and press **Complete Login**.
 
 ABM checks the pasted address strictly. It must be https, on the exact sign-in host, with no port and no username or password in it. Something like `https://www.amazon.com:443/...` is refused as an invalid redirect URL. Copy the address exactly as the browser shows it.
 
