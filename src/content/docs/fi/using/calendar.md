@@ -9,11 +9,11 @@ description: Tulevat julkaisut ja iCal-syöte.
 
 Kuukausi-, viikko- ja ennustenäkymässä jokainen kirja näkyy samanlaisena tapahtumana: nimi, jonka reunassa on tilan väri, ja sen alla kirjailija ja sarja, kun **Show Book Info** on päällä. Päivä kasvaa, jotta kaikki sinä päivänä julkaistavat kirjat mahtuvat. Klikkaa päivän päivämäärää missä tahansa näistä näkymistä, niin päivä avautuu päivänäkymään, koko sivulle, jossa on jokaisen kirjan kansi, lukija ja kesto. Agenda näyttää ne myös.
 
-**Calendar Options** -painike tarjoaa:
+**Options**-painike tarjoaa:
 
 - **Collapse Multiple Books** (oletuksena pois): saman sarjan kirjat, jotka julkaistaan samana päivänä, jakavat yhden tapahtuman, jossa on sarjan nimi, kirjojen paikat (esimerkiksi #1-#3) ja yksi tila. Tapahtuma näyttää **Downloaded** vain, kun kaikki kirjat on ladattu, **Downloading**, kun jokin kirja latautuu, ja **Unmonitored**, kun mitään niistä ei seurata. Klikkaa sen nuolta nähdäksesi kirjat yksitellen. Päivänäkymä ja agenda näyttävät aina jokaisen kirjan erikseen.
 - **Show Book Info** (oletuksena päällä): näytä kirjailija ja sarja jokaisen nimen alla.
-- **Full Color Events**: väritä koko tapahtuma tilan värillä eikä vain sen reunaa.
+- **Full Color Events** (oletuksena pois): väritä koko tapahtuma tilan värillä eikä vain sen reunaa.
 
 ## iCal-syöte
 

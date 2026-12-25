@@ -3,7 +3,7 @@ title: Calendar
 description: Upcoming releases and an iCal feed.
 ---
 
-**Calendar** shows release dates of the books ABM knows about, colored by status. Views are month, week, forecast, day and agenda. The week starts on **First Day of Week** and the week view's headers use **Week Column Header**, both from [UI settings](/settings/ui/); the Calendar has no start-of-week or time format option of its own. A failed load shows an error with a Retry button instead of an empty month. A book that was downloaded but has no files left shows as Missing Files, the same as in the Library, and the legend has its colour.
+**Calendar** shows release dates of the books ABM knows about, colored by status. Views are month, week, forecast, day and agenda. The week starts on **First Day of Week** and the week view's headers use **Week Column Header**, both from [UI settings](/settings/ui/); the Calendar has no start-of-week or time format option of its own. A failed load shows an error with a Retry button instead of an empty month. A book that was downloaded but has no files left shows as Missing Files, the same as in the Library, and the legend has its color.
 
 ![The Calendar in month view with Collapse Multiple Books on: upcoming and recent releases, each with its status color](../../../assets/docs/calendar.jpg)
 
@@ -17,11 +17,11 @@ The Dashboard's Coming soon covers today through the next 14 days, counting toda
 
 In month, week and forecast views, every book shows as the same event: its title with the status color on its edge, and its author and series under it when **Show Book Info** is on. A day grows to fit every book releasing on it. Click a day's date in any of these views to open that day in the day view, the full page with each book's cover, narrator and runtime. The agenda shows them too.
 
-The **Calendar Options** button offers:
+The **Options** button offers:
 
 - **Collapse Multiple Books** (off by default): books from one series releasing on the same day share one event with the series name, their positions (such as #1-#3) and one status. The event shows **Downloaded** only when every book is downloaded, **Downloading** when any book is downloading, and **Unmonitored** when none is monitored. Click its arrow to see the books one by one. The day view and the agenda always list each book.
 - **Show Book Info** (on by default): show the author and series under each title.
-- **Full Color Events**: color the whole event with the status color instead of only its edge.
+- **Full Color Events** (off by default): color the whole event with the status color instead of only its edge.
 
 You can also build a custom filter for the calendar. See [Custom filters](/using/library/#custom-filters).
 

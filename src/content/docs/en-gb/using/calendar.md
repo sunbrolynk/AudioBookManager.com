@@ -13,11 +13,11 @@ description: Upcoming releases and an iCal feed.
 
 In month, week and forecast views, every book shows as the same event: its title with the status colour on its edge, and its author and series under it when **Show Book Info** is on. A day grows to fit every book releasing on it. Click a day's date in any of these views to open that day in the day view, the full page with each book's cover, narrator and runtime. The agenda shows them too.
 
-The **Calendar Options** button offers:
+The **Options** button offers:
 
 - **Collapse Multiple Books** (off by default): books from one series releasing on the same day share one event with the series name, their positions (such as #1-#3) and one status. The event shows **Downloaded** only when every book is downloaded, **Downloading** when any book is downloading, and **Unmonitored** when none is monitored. Click its arrow to see the books one by one. The day view and the agenda always list each book.
 - **Show Book Info** (on by default): show the author and series under each title.
-- **Full Color Events**: colour the whole event with the status colour instead of only its edge.
+- **Full Color Events** (off by default): colour the whole event with the status colour instead of only its edge.
 
 You can also build a custom filter for the calendar. See [Custom filters](/en-gb/using/library/#custom-filters).
 
