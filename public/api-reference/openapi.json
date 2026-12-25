@@ -24960,6 +24960,7 @@
           },
           "target_format": {
             "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,10}$",
             "title": "Target Format"
           },
           "bitrate": {
@@ -27587,6 +27588,7 @@
           },
           "target_format": {
             "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,10}$",
             "title": "Target Format"
           },
           "bitrate": {
