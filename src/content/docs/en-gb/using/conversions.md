@@ -28,6 +28,8 @@ Converting a file to the format it is already in is refused, because it would ov
 
 Each file's title tag is its chapter's name. When Libex lists as many chapters for the book as the file has, its names are used, matched in order; otherwise the names come from the original file. The tags ABM writes at the end of the job leave that title alone (see [Audio file tag writing](/en-gb/settings/metadata/#audio-file-tag-writing)). The files are named after the original's title tag, or its file name when it has none, and the chapter number, such as `Title - Chapter 01.m4b`, until you rename them.
 
+Each MP3, M4B, M4A or FLAC file gets the book's cover, or the one inside the original when the book has none.
+
 A split never leaves a file with no audio in it. A chapter that starts at or after the end of the audio fails the job with an error naming it, such as "Can't split: chapter 4 starts at 30.200s, at or after the end of the audio at 30.000s". The length of an MP3 or a bare AAC file is only an estimate, so for those the job fails once a file comes out empty, and the error names the chapter and says "no readable audio was written". Either way nothing is placed in the library, and the original file and the book's records stay as they were.
 
 ## After a conversion
