@@ -149,7 +149,7 @@ This runs as **Audiobookshelf Sync** on [System > Tasks](/system/tasks/). A run 
 - when you save this page;
 - after [Take over](#take-over), and after a link check links an item to a different book once you have taken over.
 
-Each of these queues a run only while **Enable** is on and a file is waiting, a book is due its [details](#take-over) or a library is still owed a scan, and only one runs at a time. There is no Run Now. When ABM changes more than 50,000 files at once, it also asks for a scan of every paired library. While Audiobookshelf refuses one or ABM is [holding it](#renamed-authors-and-series), ABM asks again every hour, only for the libraries that haven't had their scan.
+Each of these queues a run only while **Enable** is on and a file is waiting, a book is due its [details](#take-over) or a library is still owed a scan, and only one runs at a time. There is no Run Now. When ABM changes more than 50,000 files at once, it also asks for a scan of every paired library. While Audiobookshelf refuses one or ABM is [holding it](#renamed-authors-and-series), ABM asks again every hour, only for the libraries that haven't had their scan. Restarting ABM drops a scan that is still waiting.
 
 Every run sets up the next quick send for the soonest file due one, so a file doesn't wait for the hourly run between its first six sends. That send is never sooner than a minute after the run ends. A file on its once-a-day send waits for the hourly run. If Audiobookshelf can't be reached, or the connection is turned off or its API key can't be read, the quick send is dropped and the hourly run picks the files up once Audiobookshelf is back.
 
@@ -159,7 +159,7 @@ Each file Audiobookshelf hasn't picked up gets a reason in the Audiobookshelf Sy
 
 One run gets 10 minutes and sends up to 500 files. Whatever it doesn't reach waits for the next run. A run also ends early, leaving the rest waiting, when Audiobookshelf can't be reached, when the connection is changed while it runs, or when you stop it from [System > Tasks](/system/tasks/).
 
-While the connection is on, [System > Status](/system/status/) shows a warning such as "Audiobookshelf has not picked up 3 files ABM changed. See the Audiobookshelf Sync log for why." It counts every file Audiobookshelf refused or didn't pick up, including one now sent once a day. A file stays counted while ABM sends it again, until Audiobookshelf picks it up or ABM changes that file again.
+While the connection is on, [System > Status](/system/status/) shows a warning such as "Audiobookshelf has not picked up 3 files ABM changed. See the Audiobookshelf Sync log for why." It counts every file Audiobookshelf refused or didn't pick up, including one now sent once a day. A file stays counted while ABM sends it again, until Audiobookshelf picks it up or ABM changes that file again. A file waiting for a [held library scan](#renamed-authors-and-series) isn't counted, and neither is one in the warning for files held over a day.
 
 A run started by saving this page always leaves an entry in the [Activity Log](/system/activity-log/). Any other run leaves one only when it sent a file for the first time, Audiobookshelf picked a file up, it pushed a book's details, the run failed or you stopped it. A failure that repeats the one before leaves none. The entry counts the files sent, picked up, not picked up and held, and after Take over the books pushed, the books still waiting on a file and the books Audiobookshelf refused. A run that only sends again files Audiobookshelf still hasn't picked up leaves no entry, and the System Status warning covers those files. A run that only holds files or scans leaves none either.
 
@@ -169,11 +169,11 @@ After you rename an author or series in Audiobookshelf, it can go on using the o
 
 So ABM checks the names first. While Audiobookshelf still uses an old name, ABM holds the changed files of those books, covers included, and its own scan of that library. Other books' files and other libraries' scans still go out. ABM checks again every hour and sends what it held once Audiobookshelf uses the new name. There is no time limit.
 
-Holding files or scans doesn't fail a run. Its result says how many, such as "2 files and 1 library scan held until Audiobookshelf reloads its names", and so does the task's log. Held files count toward the 500 a run can send.
+Holding files or scans doesn't fail a run. Its result says how many, such as "2 files and 1 library scan held until Audiobookshelf reloads its names", and so does the task's log. A file already sent that is waiting for a held library scan counts as held too. Files held before they are sent count toward the 500 a run can send.
 
-Once a file or scan has been held for over a day, [System > Status](/system/status/) shows a warning such as "Waiting for over a day: 2 files and 1 library scan. Audiobookshelf still uses an old author or series name; restart Audiobookshelf to clear it."
+Once a held file has waited over a day since ABM first changed it, or a library scan has been held that long, [System > Status](/system/status/) shows a warning such as "Waiting for over a day: 2 files and 1 library scan. Audiobookshelf still uses an old author or series name; restart Audiobookshelf to clear it."
 
-ABM can only hold what it sends itself. The same thing can still happen when a book's folder is renamed, when a book gets its first `cover.jpg` or `metadata.json`, when a new book brings the new name of a renamed series, or when a scan is started or scheduled in Audiobookshelf. If Audiobookshelf doesn't give ABM a usable list of names, files and scans go out without the check, and the task's log says so.
+ABM can only hold what it sends itself. The same thing can still happen when a book's folder is renamed, when a book gets its first `cover.jpg` or `metadata.json`, when a new book brings the new name of a renamed series, or when a scan is started or scheduled in Audiobookshelf. If Audiobookshelf doesn't give ABM a usable list of names, files and scans go out without the check, and the task's log says so. A book's files also go out without it while ABM hasn't found the book's item in Audiobookshelf yet.
 
 ## Take over
 
