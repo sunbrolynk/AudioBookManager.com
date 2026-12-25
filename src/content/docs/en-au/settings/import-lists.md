@@ -32,7 +32,7 @@ When the server refuses a save, the form shows its reason.
 
 A feed item titled `Title By Author` is read that way. Any other title is read as a release name, author first: `Maren Ashcombe - The Ashen Court 01 - Bound by Salt [M4B]` is Bound by Salt by Maren Ashcombe, with tags such as `[M4B]`, `(Unabridged)`, `(2021)` and `64kbps` dropped.
 
-ABM looks each item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match".
+ABM looks each item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". A sync ends with a warning when a book was added but its series or author catalogue couldn't be filled, and names the book and the reason.
 
 ## Options
 
@@ -45,7 +45,7 @@ Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, R
 
 ## Exclusions
 
-**Import List Exclusions** blocks a book by **ASIN**, **Title** and **Year**, so a list never adds it again. Use **Lookup ASIN** to fill them in.
+**Import List Exclusions** blocks a book by **ASIN**, **Title** and **Year**, so a list never adds it again. Use **Lookup ASIN** to fill them in. It searches the home store and every extra store you chose under [Languages and Regions](/en-au/settings/media-management/#languages-and-regions), and says when one of them couldn't be checked.
 
 ## Gotchas
 
