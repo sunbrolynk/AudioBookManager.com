@@ -86,7 +86,7 @@ ABM writes your books' files, covers and metadata itself, so it needs Audiobooks
 | Where | Setting | ABM sets it to |
 |---|---|---|
 | Server | Store metadata with item (`storeMetadataWithItem`) | Off |
-| Server | Store covers with the item (`storeCoverWithItem`) | Off |
+| Server | Store covers with item (`storeCoverWithItem`) | Off |
 | Server | Find covers when scanning (`scannerFindCovers`) | Off |
 | Server | Prefer matched metadata (`scannerPreferMatchedMetadata`) | Off |
 | Server | Parse subtitles (`scannerParseSubtitle`) | Off |
