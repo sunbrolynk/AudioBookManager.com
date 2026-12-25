@@ -15,14 +15,14 @@ A quality profile is a ladder of formats, worst at the bottom to best at the top
 
 | Setting | Meaning |
 |---|---|
-| Upgrades Allowed | If off, ABM will not replace a book once it has one |
+| Upgrades Allowed | If off, ABM never searches for or grabs a better copy of a book that has files |
 | Upgrade Until | The cutoff. Once this quality is reached, ABM stops upgrading |
 | Grab off-ladder formats | Grab a format not on the list rather than skip the book |
 | Default profile | The profile used when nothing more specific applies |
 
 One profile is the default. A book uses, in order, its own profile, its primary series' profile, its primary author's profile, then the default. A profile in use cannot be deleted.
 
-A new copy replaces what you have only if the profile allows upgrades, the new rung is on the ladder and enabled, the book is below its cutoff, and the new rung ranks strictly higher.
+A search grabs a release for a book that has files only if the profile allows upgrades, the release's rung is on the ladder and enabled, the book is below its cutoff, and the new rung ranks strictly higher. A completed download, or an Audible download where you didn't choose to replace your copy, replaces what the book has only when it ranks higher, the book is below its cutoff and the profile allows upgrades. A copy at the same rung or lower is turned away as not an upgrade. See [Media Management](/en-gb/settings/media-management/#importing).
 
 If you know Sonarr: this is a quality profile where qualities are audio formats and file layout rather than resolution. Custom formats do not exist. [Release profiles](#release-profiles) cover similar ground.
 
