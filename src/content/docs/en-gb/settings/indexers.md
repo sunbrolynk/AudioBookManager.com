@@ -28,7 +28,7 @@ To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM 
 | Enable Automatic Search | all | Use for searches ABM starts |
 | Enable Interactive Search | all | Use when you search by hand |
 | URL, API Path, API Key | Newznab, Torznab | Where and how to connect. Credentials go in the field, never in the URL |
-| Categories | Newznab, Torznab | Which categories to search |
+| Categories | Newznab, Torznab | Which categories to search. Blank searches every category |
 | Minimum Seeders, Seed Ratio, Seed Time, Minimum Size | torrent | Release limits and seeding goals |
 | Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins |
 | Download Client | all | Send grabs from this indexer to one client. (Any) uses any |
@@ -45,9 +45,7 @@ A saved API key is never shown again. Leave the field blank on edit to keep it. 
 - The indexer lists no categories.
 - There are no releases in the categories you chose. **Categories** still lists the ones the indexer has, so you can correct your choice.
 
-A test that fails for having no categories or no releases doesn't count for or against the indexer's health.
-
-**Test All** runs the same test on every enabled indexer.
+**Test All** runs the same test on every indexer, including disabled ones. Its results count for or against each indexer's health, except a test that fails for having no categories or no releases. **Test** in an indexer's own window doesn't count.
 
 After a failure, ABM leaves an indexer alone for a while. A new URL, API Path, API Key or indexer type, saved in ABM or sent by Prowlarr, ends that wait, so the next search or RSS sync uses the indexer straight away.
 
