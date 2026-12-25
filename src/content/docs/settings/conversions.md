@@ -57,6 +57,8 @@ A bitrate of **Copy** skips re-encoding and every codec option, except when spli
 | Embed Cover Art | on (JPEG only, for Audiobookshelf) |
 | Cover Art Max Size | 1000x1000 |
 
+Embed Cover Art and Cover Art Max Size apply to Convert Format and Split Chapters. With Embed Cover Art on, the new files get the book's cover, made smaller when it is over the maximum size. With it off, Split Chapters keeps the original's own front cover on every file.
+
 ## File management
 
 | Setting | Default | Effect |
