@@ -65,6 +65,8 @@ Manual Import checks free space on each book's own root folder. When a batch goe
 | Chapters, transcripts & playlists | on | .cue, chapter lists, subtitles, lyrics, playlists. File names inside them are rewritten to the renamed audio. |
 | Audible originals & ebooks | off | .aax/.aaxc, vouchers, epub and similar |
 
+The extra files come along even when the folder also holds the same file in another format, such as `Dune.mp3` beside `Dune.m4b`. When the folder holds another book's audio too, only the files named after this book's audio come along.
+
 Partial downloads and executables are never imported. ABM's own `metadata.json` is always handled by ABM.
 
 An import never replaces a file that isn't the book's own. When something already sits at the name a completed download, Manual Import or Library Import would give a file, and it isn't one of that book's files, it is left alone and the import reports the file it skipped. A broken link at that name counts too. An upgrade or a re-download still replaces the book's own copy. Parts added to a book are numbered after the parts it already has. An Audible download that would land on such a file fails and says why, and it keeps the book's own copy until the new file is in place.
