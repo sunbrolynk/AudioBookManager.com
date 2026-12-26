@@ -31,8 +31,4 @@ En planlagt kjøring som ikke hadde noe å gjøre, skriver ingenting. En gjentak
 
 ## Vis logg (View log)
 
-:::caution[Kommer i en senere versjon]
-View log-lenker fra oppføringer er ikke med i en utgitt versjon ennå.
-:::
-
 Oppføringer lenker til loggen de kom fra, og åpner den på riktig linje. Er loggen borte, står det "Log no longer kept" på oppføringen.

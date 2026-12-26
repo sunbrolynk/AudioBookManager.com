@@ -3,10 +3,6 @@ title: Capítulos
 description: Compare os capítulos embutidos de um livro com o Libex e corrija.
 ---
 
-:::caution[Chega em uma versão futura]
-Tudo nesta página, menos os padrões de conversão, ainda não está em nenhuma versão lançada.
-:::
-
 A página de detalhes de um livro mostra os capítulos que o Libex tem ao lado dos capítulos realmente embutidos nos seus arquivos. O Libex é a referência. A pergunta que essa visualização responde é se os seus arquivos têm o que o Libex diz que deveriam ter.
 
 ## Lendo a comparação

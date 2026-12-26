@@ -57,4 +57,4 @@ Det finnes ingen utestenging. Mislykkede forsøk logges, slås sammen per adress
 
 ## Hemmeligheter
 
-Passord og nøkler som ABM lagrer for indekserere, klienter og tilkoblinger, krypteres med en app-hemmelighet. Sett `APP_SECRET` for å holde nøkkelen unna config-disken. Finnes ingen av dem, genererer ABM `/config/app_secret`. Passord for proxy og eksportmål lagres som ren tekst.
+Passord og nøkler som ABM lagrer for indekserere, klienter og tilkoblinger, krypteres med en app-hemmelighet. Sett `APP_SECRET` for å holde nøkkelen unna config-disken. Finnes ingen av dem, genererer ABM `/config/app_secret`.

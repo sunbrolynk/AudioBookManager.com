@@ -3,10 +3,6 @@ title: Chapters
 description: Compare a book's embedded chapters with Libex and fix them.
 ---
 
-:::caution[Coming in a later release]
-Everything on this page except the conversion defaults is not in a released version yet.
-:::
-
 ![A book's Libex chapters beside its embedded ones, each marked Matches, Differs, Missing or Extra](../../../assets/docs/book-chapters.jpg)
 
 A book's detail page shows the chapters Libex has next to the chapters actually embedded in your files. Libex is the reference. The question the view answers is whether your files carry what Libex says they should.
@@ -33,7 +29,7 @@ Libex timings fit only the edition they describe. If your audio length differs f
 Replaces the chapters in every audio file with Libex's, after you confirm. It runs as a chapter job in the [conversion queue](/using/conversions/), without re-encoding. If the book already has another conversion queued or running, the update waits behind it. A second Update for the same book is refused while the first is still queued or running. When it finishes it shows as "Chapters updated" in the Notification Center, the Activity Log and the book's History.
 
 - Each file is rewritten to a temporary file, checked, then swapped in. The check requires that it is readable, not shorter than the original by more than 0.5 seconds or 1 percent, whichever is larger, in the same codec, and carries exactly the number of chapters asked for. On a failed check the original stays.
-- It follows the same file rules as writing audio tags. A hardlinked file, such as one shared with a seeding download, is skipped unless **Write Audio Tags to Hardlinked Files** is on in [Metadata settings](/settings/metadata/). Linked and read-only files are always skipped. Skipped files are named in the job's events, and the job fails when no file could be written.
+- It follows the same file rules as writing audio tags. A hardlinked file, such as one shared with a seeding download, is skipped unless **Write Audio Tags to Hardlinked Files** is on in [Metadata settings](/settings/metadata/). Symlinks and read-only files are always skipped. Skipped files are named in the job's events, and the job fails when no file could be written.
 - The edition is checked again just before writing. If it no longer matches, nothing is written.
 - If a job stops partway, files already rewritten stay rewritten. The error says "N of M files already updated". Run Update again after fixing the cause. Pause and shutdown stop it between files, the same as cancel.
 - Unavailable, with the reason shown: the chapters already match, no ASIN or no Libex chapters, Libex gives no running time, wrong edition, an unreadable file, every file refused by the file rules, or conversions turned off in [Conversion settings](/settings/conversions/).

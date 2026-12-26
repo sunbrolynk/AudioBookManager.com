@@ -9,15 +9,15 @@ No. Audiobookshelf is the player and ABM is the librarian. Point both at the sam
 
 ## Where does the metadata come from?
 
-[Libex](https://libexdb.com), an open metadata service for Audible data. ABM refreshes it on a schedule, and a cover you picked yourself can be locked so a refresh leaves it alone.
+[Libex](https://libexdb.com), an open metadata service for Audible data. ABM refreshes it on a schedule, and a cover you picked yourself is locked, so a refresh leaves it alone.
 
 ## Do I need a separate database?
 
-No. ABM keeps everything in one SQLite file in `/config`. There is nothing else to run.
+No. ABM keeps your library and settings in one SQLite file in `/config`. [Local Storage](/en-ca/metadata/control/#local-storage), if you turn it on, gets a file of its own there. There is nothing else to run.
 
 ## Can I reach it from outside my network?
 
-Yes, on 0.17.0 or later, but I don't recommend putting ABM on the internet, the same advice the Servarr apps give. A VPN such as WireGuard or Tailscale is the safer way in. Every API call needs the API key, from anywhere. For the web interface, a new install requires sign-in from every address, and an existing install lets your local network skip it by default. Setting **Authentication Required** to **Enabled** makes everyone sign in, your own LAN included. Behind nginx, Traefik or Caddy, set `TRUSTED_PROXIES` to the proxy's address. Stored credentials are encrypted. See the [reverse proxy guide](/en-ca/guides/reverse-proxy/) and [Configuration](/en-ca/configuration/#reverse-proxy).
+Yes, on 0.17.0 or later, but I don't recommend putting ABM on the internet, the same advice the Servarr apps give. A VPN such as WireGuard or Tailscale is the safer way in. Every API call needs the API key, from anywhere. The web interface asks for sign-in from every address, unless you chose **Skip on local network** in the setup wizard. Setting **Authentication Required** to **Enabled** makes everyone sign in, your own LAN included. Behind nginx, Traefik or Caddy, set `TRUSTED_PROXIES` to the proxy's address. Stored credentials are encrypted. See the [reverse proxy guide](/en-ca/guides/reverse-proxy/) and [Configuration](/en-ca/configuration/#reverse-proxy).
 
 ## Which download clients work?
 
@@ -41,7 +41,7 @@ No. That data comes from the metadata source and ABM does not hand-edit it. What
 
 ## Can ABM write chapters, descriptions and tags where Audiobookshelf reads them?
 
-It writes `cover.jpg`, an `.opf`, `desc.txt` and `reader.txt`, and can write tags into the audio. Chapter comparison against the published edition and `.cue` files are planned for a later release. See [Sidecar files](/en-ca/using/sidecars/).
+It writes `metadata.json`, an `.nfo`, `cover.jpg`, an `.opf`, `desc.txt` and `reader.txt`, and can write tags into the audio. It can also compare a book's chapters with Libex, write Libex's chapters into the audio, and write a `.cue` sheet. See [Sidecar files](/en-ca/using/sidecars/) and [Chapters](/en-ca/using/chapters/).
 
 ## Can I convert my files?
 

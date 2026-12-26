@@ -33,7 +33,7 @@ ABM kan skriva titel, artist, albumartist, album, genre, år, kommentar, uppläs
 
 ## Kapitel
 
-Att jämföra kapitlen som är inbäddade i dina filer med den publicerade utgåvans, och att skriva de publicerade kapitlen i filerna, är planerat till en senare version. Se [Kapitel](/sv/using/chapters/).
+Se [Kapitel](/sv/using/chapters/).
 
 ## Serie och plats
 

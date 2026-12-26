@@ -26,7 +26,7 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 | Default Sample Rate | Auto, which passes no rate and leaves it to FFmpeg. Or 22050, 44100 or 48000 Hz, which resamples. Opus only takes certain rates, so 22050 becomes 24000 and 44100 becomes 48000 (the log says so) |
 | Default Channels | Auto, which keeps the source layout. Mono mixes down to one channel for smaller files. Stereo forces two |
 
-The two rate and channel lists only accept what the page offers. A bad saved value loads as Auto.
+**Default Sample Rate** and **Default Channels** only accept the choices on the page. A bad saved value loads as Auto.
 
 ## Codec options
 
@@ -37,13 +37,16 @@ The two rate and channel lists only accept what the page offers. A bad saved val
 | Opus | libopus | Variable bitrate (on) and Application: Audio (default), VoIP or Low Delay |
 | FLAC | FLAC | Compression level 0 to 12 (5 by default). Bitrate is ignored |
 
-A bitrate of **Copy** skips re-encoding and every codec option, except when splitting an MP3, or a FLAC into FLAC files. An MP3 is encoded again at its own bitrate (its average when that varies), sample rate and channels. A FLAC is encoded again without loss, at the compression level above.
+A bitrate of **Copy** skips re-encoding and every codec option, with two exceptions:
+
+- Splitting an MP3, or a FLAC into FLAC files. An MP3 is encoded again at its own bitrate (its average when that varies), sample rate and channels. A FLAC is encoded again without loss, at the compression level above.
+- A merge whose files can't be copied into the format you picked (MP3s into an M4B, say, or files in different codecs). It re-encodes at the Default Bitrate, or 128 kbps when that is Copy too (see [Conversions](/en-ca/using/conversions/)).
 
 ## Chapter handling
 
 | Setting | Default | Effect |
 |---|---|---|
-| Default Chapter Behaviour | Auto | Preserve if they exist, generate if not. Others: preserve only, always generate, none |
+| Default Chapter Behaviour | Auto | Preserve if they exist, generate if not. Others: preserve only, always generate, and No chapters, which drops the existing chapters |
 | Chapter Naming Format | `Chapter {n}` | Names the chapters ABM has to make up. `{n}` is the number and `{title}` the source file's name. Chapter titles from the files or from Libex are kept |
 | Silence Detection | off | For a file with no chapters, ABM makes chapters at the longest pauses in the audio. It is used by Split Chapters and by Ensure Chapters on a single file when Libex has no chapters. Off, a split of such a file fails |
 | Target Chapter Length | 600 s | Shown when Silence Detection is on, 60 s or more. Each chapter ends at the longest pause within half this length either side of it, or at this length if there is no pause. A short tail joins the last chapter, and the chapters cover the whole file |

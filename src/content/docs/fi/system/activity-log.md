@@ -31,8 +31,4 @@ Ajastettu ajo, joka ei tehnyt mitään, ei kirjoita mitään. Saman virheen tois
 
 ## Lokin näyttäminen (View log)
 
-:::caution[Tulossa myöhempään julkaisuun]
-Merkinnöistä lähtevät View log -linkit eivät ole vielä missään julkaistussa versiossa.
-:::
-
 Merkinnät linkittävät lokiin, josta ne ovat peräisin, ja avaavat sen kyseiseltä riviltä. Jos loki on poistunut, merkinnässä lukee "Log no longer kept".
