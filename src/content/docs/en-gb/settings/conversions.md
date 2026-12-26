@@ -41,7 +41,7 @@ A bitrate of **Copy** skips re-encoding and every codec option, with three excep
 
 - A merge to FLAC. It is encoded again at the compression level above, so the file gives the whole book's length. That loses no quality.
 - A merge whose files the new format can't hold, such as MP3s into an M4B. It re-encodes at the Default Bitrate, or 128 kbps when that is Copy too.
-- A merge whose files weren't made the same way. They are encoded alike at a quality that matches theirs. See [Conversions](/en-gb/using/conversions/#where-the-new-files-go).
+- A merge whose files weren't made the same way, or where the length of one can't be measured. They are encoded alike at a quality that matches theirs. See [Conversions](/en-gb/using/conversions/#where-the-new-files-go).
 
 ## Chapter handling
 
