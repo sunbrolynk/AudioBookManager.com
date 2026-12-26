@@ -31,6 +31,8 @@ If writing a sidecar, an audio tag or auto-tagging fails after an import, the bo
 
 A cover you chose yourself is locked. See [The cover lock](/metadata/cover-lock/).
 
+When ABM puts a book's cover into the audio files, or [uploads it to Audiobookshelf](/settings/audiobookshelf/#covers), it takes the cover you chose, else the image in the book's folder, else the automatic one. An image in the folder that is a symlink is ignored, so put a real image file there.
+
 ## On import
 
 Importing also brings across a book's existing non-audio files, governed by **Media Management > Importing**. When the source has an `.opf`, a description or a narrator file, ABM takes at most one of each and names them `desc.txt` and `reader.txt`. A destination that already exists is left alone, and a new cover is never written over an existing `cover.*`.
