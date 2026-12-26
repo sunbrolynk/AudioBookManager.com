@@ -479,7 +479,7 @@
           "Books"
         ],
         "summary": "Refresh Book",
-        "description": "Refresh a single book by scanning its directory for new files.",
+        "description": "Refresh a single book's metadata, then scan its directory for file changes.\n\nPass metadata=false to only scan the files.",
         "operationId": "refresh_book_api_books__book_id__refresh_post",
         "parameters": [
           {
@@ -489,6 +489,16 @@
             "schema": {
               "type": "integer",
               "title": "Book Id"
+            }
+          },
+          {
+            "name": "metadata",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Metadata"
             }
           }
         ],
@@ -6836,7 +6846,7 @@
           "Download Clients"
         ],
         "summary": "Add Client",
-        "description": "Add a new download client.",
+        "description": "Add a new download client. A blackhole folder that is or holds a system folder, a root folder, the\nrecycle bin or a folder ABM keeps its own files in is refused with a 422.",
         "operationId": "add_client_api_download_clients_post",
         "requestBody": {
           "content": {
@@ -6923,7 +6933,7 @@
           "Download Clients"
         ],
         "summary": "Edit Client",
-        "description": "Update an existing download client. Changing its implementation, host,\nport or TLS settings with a used credential left blank is refused with a 400.",
+        "description": "Update an existing download client. Changing its implementation, host,\nport or TLS settings with a used credential left blank is refused with a 400.\nA changed blackhole folder is checked as it is for a new client.",
         "operationId": "edit_client_api_download_clients__client_id__put",
         "parameters": [
           {
@@ -16327,7 +16337,7 @@
           "Settings"
         ],
         "summary": "Save Security Settings",
-        "description": "Save security settings once the current password is confirmed.\nPassword is hashed before storage. Send password only when changing it.\nChanging it, or the auth method, signs out every other session; the caller\ngets a fresh session cookie only when the resulting method is Forms.",
+        "description": "Save security settings once the current password is confirmed.\nPassword is hashed before storage. Send password only when changing it.\nChanging it, the username or the auth method signs out every other session;\nthe caller gets a fresh session cookie only when the resulting method is\nForms. Forms and Basic need a username and a password.",
         "operationId": "save_security_settings_api_settings_general_security_put",
         "requestBody": {
           "content": {
@@ -21001,6 +21011,17 @@
             ],
             "title": "Summary"
           },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
+          },
           "publisher": {
             "anyOf": [
               {
@@ -22162,6 +22183,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
           "enabled": {
@@ -22254,7 +22276,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -23428,6 +23451,22 @@
           "status_changed": {
             "type": "boolean",
             "title": "Status Changed"
+          },
+          "metadata_updated": {
+            "type": "boolean",
+            "title": "Metadata Updated",
+            "default": false
+          },
+          "metadata_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata Error"
           }
         },
         "type": "object",
@@ -23441,7 +23480,7 @@
           "status_changed"
         ],
         "title": "BookRefreshResponse",
-        "description": "A one-book rescan; ``outcome`` says what the scan did, ``message`` is for display only."
+        "description": "A one-book refresh.\n\n``outcome`` says what the scan did, ``success`` whether it ran. ``metadata_updated`` says the book's metadata was\napplied, ``metadata_error`` why it was not. ``message`` is for display only."
       },
       "BookResponse": {
         "properties": {
@@ -23599,6 +23638,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -24203,6 +24253,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -25870,6 +25931,17 @@
             ],
             "title": "Summary"
           },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
+          },
           "publisher": {
             "anyOf": [
               {
@@ -26399,6 +26471,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
           "implementation": {
@@ -26962,7 +27035,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -31641,6 +31715,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name",
             "default": "RSS List"
           },
@@ -31752,7 +31827,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -31927,7 +32003,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -32853,6 +32930,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
           "implementation": {
@@ -33541,7 +33619,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -35782,6 +35861,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
           "implementation": {
@@ -36162,7 +36242,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -40027,6 +40108,17 @@
             ],
             "title": "Description"
           },
+          "description_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Html"
+          },
           "book_count": {
             "type": "integer",
             "title": "Book Count"
@@ -40164,6 +40256,7 @@
           "name",
           "asin",
           "description",
+          "description_html",
           "book_count",
           "downloaded_count",
           "downloading_count",
@@ -40423,16 +40516,6 @@
       },
       "SetupRequest": {
         "properties": {
-          "username": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Username"
-          },
-          "password": {
-            "type": "string",
-            "minLength": 8,
-            "title": "Password"
-          },
           "auth_method": {
             "type": "string",
             "enum": [
@@ -40448,14 +40531,23 @@
               "local_disabled"
             ],
             "title": "Auth Required"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "title": "Password"
           }
         },
         "type": "object",
         "required": [
-          "username",
-          "password",
           "auth_method",
-          "auth_required"
+          "auth_required",
+          "username",
+          "password"
         ],
         "title": "SetupRequest",
         "description": "Initial admin account creation. Only valid on a genuinely fresh install."

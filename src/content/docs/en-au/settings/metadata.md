@@ -35,7 +35,7 @@ Shown while Local Storage is on. These backups are separate from the ABM backups
 
 | Setting | Default | Effect |
 |---|---|---|
-| Backup Folder | blank | Where they are kept. Blank uses the default folder inside the backup folder, and so does a saved folder that can't be created, with a warning in the log. The same folders are refused as for the [ABM backup folder](/en-au/settings/general/#backups) |
+| Backup Folder | blank | Where they are kept. Blank uses the default folder inside the backup folder, and so does a saved folder that can't be created, with a warning in the log. The same folders are refused as for the [ABM backup folder](/en-au/settings/general/#backups), and a blank field is checked where it falls back to |
 | Automatic Backups, schedule | off, daily | Work like the schedule under [General](/en-au/settings/general/#backups) |
 | Backup Retention | 28 days | Age at which automatic backups are removed. 0 keeps them forever. Manual backups are kept |
 | Auto-Export on Backup | on | Send each backup to the export targets after it is made |
@@ -43,7 +43,7 @@ Shown while Local Storage is on. These backups are separate from the ABM backups
 
 The targets are the ones saved under General > Backups. If every target you picked is deleted, the export turns off instead of going to all of them.
 
-**Backup Now** runs one straight away while Local Storage can be read. The list shows each backup with **Download**, **Export**, **Restore** and **Delete**. **Restore**, beside **Backup Now**, takes a backup file you upload. Delete always asks you to confirm. Restore asks for your account password when one is set. A restore that fails leaves the current Local Storage as it was. If a backup is already gone, or an export can't reach its target, the action reports the reason instead of failing quietly, and nothing else is touched. If the backup folder can't be read, the page still opens and shows the last backup as never.
+**Backup Now** runs one straight away while Local Storage can be read. The list shows each backup with **Download**, **Export**, **Restore** and **Delete**. **Restore**, beside **Backup Now**, takes a backup file you upload. Delete always asks you to confirm. Restore asks for your account password when one is set. A restore that fails leaves the current Local Storage as it was. If a backup is already gone, or an export can't reach its target, the action reports the reason instead of failing quietly, and nothing else is touched. If the backup folder can't be read, the page still opens and shows the last backup as never. If the saved Storage Backups settings can't be read, the page shows an error, and saving them is refused with that reason and changes nothing.
 
 The Tasks page shows the job as **Local Storage Backup**. An ABM backup carries the Local Storage switch and its backup schedule, not the stored lookups, so restoring one turns Local Storage back on without bringing the lookups back.
 

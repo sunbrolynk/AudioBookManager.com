@@ -15,7 +15,7 @@ Which fields show depends on the client.
 
 | Field | Effect |
 |---|---|
-| Name | Label |
+| Name | Label. Required |
 | Host, Port, URL Base | Where the client listens |
 | Use SSL, Verify TLS certificate | HTTPS and whether the certificate is checked |
 | Username, Password, API Key | Credentials. A saved secret is never shown |
@@ -28,7 +28,9 @@ Which fields show depends on the client.
 
 **Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off.
 
-For Blackhole, removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`), and an entry that is, or holds, a root folder, the recycle bin, a backup folder or ABM's own data is never deleted.
+For Blackhole, removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`) or one that is itself a root folder, the recycle bin, a backup folder or another folder ABM keeps its own files in, and an entry that is, or holds, one of those is never deleted.
+
+**Test** and **Save** refuse a Torrent, NZB or Watch folder that is, or holds, a system folder, a root folder, the recycle bin, a backup folder, the [Conversion Folder](/en-au/settings/conversions/#general) or another folder ABM keeps its own files in. A folder inside a system folder is refused too. The message names the folder and says why. Use a folder that holds only downloads. If a saved client already has such a folder, you can still save its other settings, but **Test** fails and names the folder.
 
 Test also checks that ABM can see the folder the client saves to. That is the Directory as you entered it when one is set, otherwise the save path the client reports:
 

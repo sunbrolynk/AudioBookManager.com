@@ -19,7 +19,7 @@ An auto tag is a rule that applies tags to books that match.
 
 | Field | Effect |
 |---|---|
-| Name | Label |
+| Name | Label. Required |
 | Enable | On or off |
 | Remove Tags Automatically | When a book stops matching, take the tags off |
 | Tags | What to apply |
