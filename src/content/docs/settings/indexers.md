@@ -45,7 +45,7 @@ A saved API key is never shown again. Leave the field blank on edit to keep it. 
 - The indexer lists no categories.
 - There are no releases in the categories you chose. **Categories** still lists the ones the indexer has, so you can correct your choice.
 
-**Test All** runs the same test on every indexer, including disabled ones. Its results count for or against each indexer's health, except a test that fails for having no categories or no releases. **Test** in an indexer's own window doesn't count.
+**Test All** runs the same test on every indexer, including disabled ones. Its results count for or against each indexer's health, except a test that fails for having no categories or no releases. The API's `POST /api/indexers/test-all` tests only enabled indexers. **Test** in an indexer's own window doesn't count.
 
 After a failure, ABM leaves an indexer alone for a while. Another failure during that time, such as a failed test, makes the wait longer only when the indexer itself asks for a longer one. A new URL, API Path, API Key or indexer type, saved in ABM or sent by Prowlarr, ends that wait, so the next search or RSS sync uses the indexer straight away.
 
