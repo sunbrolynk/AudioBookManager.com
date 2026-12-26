@@ -12,7 +12,7 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 | Setting | Default | Effect |
 |---|---|---|
 | Enable Conversions | on | Off, creating, bulk queuing or retrying a conversion is refused with HTTP 409, a job already queued fails with a message saying so, and **Auto-Reformat on Import** queues nothing |
-| Conversion Folder | empty | Scratch space. Empty uses the system temp folder. If you move this folder while a conversion is paused, ABM keeps the finished parts, but the job starts over when you resume it |
+| Conversion Folder | empty | Scratch space. Empty uses the system temp folder. If you move this folder while a conversion is paused, ABM keeps the finished parts, but the job starts over when you resume it. It never deletes the moved parts, so remove them yourself when the job is done |
 | Concurrent Conversions | 2 | 1 to 4. Keep this times **Threads Per Job** at or below your core count. The page warns when it's higher |
 | Threads Per Job | Auto | FFmpeg threads for each job, in Advanced view. Auto leaves two cores for ABM and splits the rest across the jobs running at once, so 8 cores and 2 concurrent jobs gives 3 threads each. Or pick a fixed count |
 | Process Priority | Normal | Low keeps the rest of the system responsive. High finishes sooner |
