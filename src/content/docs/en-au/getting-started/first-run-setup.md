@@ -3,7 +3,7 @@ title: First-run setup
 description: The setup wizard on a new install, step by step.
 ---
 
-On a new install, the first visit opens a setup wizard instead of the login page. It walks you through everything ABM needs, one step at a time. Once your account exists, the wizard keeps your place: if you leave or refresh before you finish, ABM brings you back to the step you were on the next time you open ABM, until you press **Go to Library** on the Finish step. An install that was already set up when you upgrade never opens the wizard. Every choice can be changed afterwards in **Settings**.
+On a new install, the first visit opens a setup wizard instead of the login page. It walks you through everything ABM needs, one step at a time. Once your account exists, the wizard keeps your place: if you leave or refresh before you finish, ABM brings you back to the step you were on the next time you open ABM, until you press **Go to Library** on the Finish step. An install that is already set up never opens the wizard. Every choice can be changed afterwards in **Settings**.
 
 A chain of nine links runs across the top. Each link is one step, and the chain tells you where you are:
 
@@ -29,7 +29,7 @@ These are the same settings as on [Security and sign-in](/en-au/settings/securit
 
 ## 2. Network
 
-Network is the master switch. Nothing ABM sends leaves your machine until you choose a route here, so the Metadata and Audible steps depend on it. **Continue** stays off until the route is complete. The step offers **Skip for now** only if its settings fail to load: it then shows the error with **Retry**, **Back** and **Skip for now**. You can also jump past it in the chain, and it then shows as Later. Until a route is chosen, ABM keeps blocking everything it sends, and the Finish step shows Network as waiting.
+Network is the master switch. Metadata lookups, covers, Audible and most other internet traffic are blocked until you choose a route here, so the Metadata and Audible steps depend on it. **Continue** stays off until the route is complete. The step offers **Skip for now** only if its settings fail to load: it then shows the error with **Retry**, **Back** and **Skip for now**. You can also jump past it in the chain, and it then shows as Later. Until a route is chosen, that traffic stays blocked, and the Finish step shows Network as waiting.
 
 | Choice | What you give ABM |
 |---|---|
@@ -38,7 +38,7 @@ Network is the master switch. Nothing ABM sends leaves your machine until you ch
 | Own VPN container | Nothing to enter. You tick a box saying all of ABM's traffic already leaves through a VPN or proxy container. ABM can't check this |
 | Direct | Nothing to enter. You tick a box saying every service ABM contacts will see your own IP address |
 
-**Continue** saves the route and then shows the **Public IP** check, so you can see the route works before anything goes online. **Change route** lets you pick again. These are the same settings as [Network](/en-au/settings/network/).
+**Continue** saves the route and then shows the **Public IP** check, so you can see the route works. **Change route** lets you pick again. These are the same settings as [Network](/en-au/settings/network/).
 
 ## 3. Metadata
 
@@ -50,7 +50,7 @@ Choose where ABM looks books up. This comes before your folders because the firs
 | Hosted | ABM asks the public Libex instance at libexdb.com |
 | Self-hosted | ABM asks your own Libex server. Enter its **Server URL**. **Test** checks it without saving |
 
-There is also a **Local Storage** checkbox. It keeps a permanent, encrypted, local record of every book ABM looks up, searches, adds, imports or sees in Discover, and it works with all three sources. Once it is on, it can only be turned off in **Settings > Metadata**.
+There is also a **Local Storage** checkbox. It keeps a permanent local record of every book ABM looks up, searches, adds, imports or sees in Discover, and it works with all three sources. Once it is on, it can only be turned off in **Settings > Metadata**.
 
 **Continue** saves the source, and turns Local Storage on if you ticked it. If the chosen source can't reach out yet, for example Built-in with no route chosen, the step says why. See [Choosing a metadata source](/en-au/metadata/choosing-a-source/). If the step's settings fail to load, it shows the error with **Retry**, **Back** and **Skip for now**, and you can set the source later under **Settings > Metadata**.
 
@@ -62,7 +62,7 @@ You can **Skip for now** and connect Audible later under **Settings > Audible**.
 
 ## 5. Root folder
 
-A root folder is where ABM keeps your books. Pick the folder your audiobooks live in, or where new ones should go. It should be the same folder your player (Audiobookshelf, for example) reads. You can browse the server's folders, and create a new one in the browser. The folder you pick here becomes the default root folder. If you come back and pick a different folder while the default root folder holds no books, that root folder moves to the new folder in one step. It keeps its Audiobookshelf pairing, tag rules and Import Lists, and you can narrow it to a folder inside it, for example from `/data` to `/data/audiobooks`. If the new folder is refused, nothing changes. Picking a folder that is already a root folder makes it the default. Otherwise the new folder is added beside your other root folders, and none is removed. The step has no **Skip for now**, but you can jump past it in the chain, and it then shows as Later. You can add more roots later under **Settings > Media Management**.
+A root folder is where ABM keeps your books. Pick the folder your audiobooks live in, or where new ones should go. It should be the same folder your player (Audiobookshelf, for example) reads. You can browse the server's folders, and create a new one there. The folder you pick here becomes the default root folder. If you come back and pick a different folder while the default root folder holds no books, that root folder moves to the new folder in one step. It keeps its Audiobookshelf pairing, tag rules and Import Lists, and you can narrow it to a folder inside it, for example from `/data` to `/data/audiobooks`. If the new folder is refused, nothing changes. Picking a folder that is already a root folder makes it the default. Otherwise the new folder is added beside your other root folders, and none is removed. The step has no **Skip for now**, but you can jump past it in the chain, and it then shows as Later. You can add more roots later under **Settings > Media Management**.
 
 ## 6. Audiobookshelf (optional)
 

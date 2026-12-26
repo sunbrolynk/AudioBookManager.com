@@ -33,7 +33,7 @@ ABM può scrivere titolo, artista, artista dell'album, album, genere, anno, comm
 
 ## Capitoli
 
-Confrontare i capitoli incorporati nei tuoi file con quelli dell'edizione pubblicata, e scrivere i capitoli pubblicati nei file, è previsto per una release successiva. Vedi [Capitoli](/it/using/chapters/).
+Vedi [Capitoli](/it/using/chapters/).
 
 ## Serie e posizione
 

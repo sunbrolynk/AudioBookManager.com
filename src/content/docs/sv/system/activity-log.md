@@ -31,8 +31,4 @@ En schemalagd körning som inte hade något att göra skriver ingenting. En uppr
 
 ## Visa logg (View log)
 
-:::caution[Kommer i en senare version]
-Länkar till loggen från poster finns inte i någon släppt version än.
-:::
-
 Poster länkar till loggen de kom från och öppnar den på rätt rad. Om loggen är borta säger posten "Log no longer kept".

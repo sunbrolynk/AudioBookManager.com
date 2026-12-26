@@ -57,4 +57,4 @@ Não existe bloqueio de conta. As tentativas que falharam vão para o log, são 
 
 ## Segredos
 
-As senhas e chaves que o ABM guarda para indexadores, clientes e conexões são criptografadas com um segredo do app. Defina `APP_SECRET` para manter a chave fora do disco de configuração. Se nenhum dos dois existir, o ABM gera `/config/app_secret`. As senhas de proxy e de destinos de exportação são guardadas em texto simples.
+As senhas e chaves que o ABM guarda para indexadores, clientes e conexões são criptografadas com um segredo do app. Defina `APP_SECRET` para manter a chave fora do disco de configuração. Se nenhum dos dois existir, o ABM gera `/config/app_secret`.

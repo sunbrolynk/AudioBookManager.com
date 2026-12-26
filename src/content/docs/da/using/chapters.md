@@ -3,10 +3,6 @@ title: Kapitler
 description: Sammenlign en bogs indlejrede kapitler med Libex, og ret dem.
 ---
 
-:::caution[Kommer i en senere udgivelse]
-Alt på denne side undtagen standarderne for konvertering er ikke med i en udgivet version endnu.
-:::
-
 En bogs detaljeside viser de kapitler, Libex har, ved siden af de kapitler, der faktisk er indlejret i dine filer. Libex er referencen. Spørgsmålet, visningen svarer på, er, om dine filer indeholder det, Libex siger, de burde.
 
 ## Sådan læser du sammenligningen

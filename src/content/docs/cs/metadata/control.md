@@ -33,7 +33,7 @@ ABM umí zapsat název, umělce, umělce alba, album, žánr, rok, komentář, i
 
 ## Kapitoly
 
-Porovnávání kapitol vložených ve tvých souborech s kapitolami vydané edice a zapisování vydaných kapitol do souborů je plánované na pozdější verzi. Viz [Kapitoly](/cs/using/chapters/).
+Viz [Kapitoly](/cs/using/chapters/).
 
 ## Série a pořadí
 

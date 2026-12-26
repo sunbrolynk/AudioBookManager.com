@@ -15,7 +15,7 @@ I don't recommend putting ABM on the internet, the same advice the Servarr apps 
 
 | Setting | Default | Effect |
 |---|---|---|
-| Bind Address | `*` | Address to listen on. Needs a restart |
+| Bind Address | `0.0.0.0` | Address to listen on. `*` and `0.0.0.0` both mean every interface. Needs a restart |
 | Port Number | 5173 | Needs a restart |
 | URL Base | empty | A path prefix, for reverse proxy sub-folders such as `/audiobook-manager`. Letters, digits and `. _ ~ / -` only. ABM still answers at the root too. Needs a restart |
 | Instance Name | Audiobook Manager | Fills `{instance_name}` in notifications and is the name Prowlarr sees. Needs a restart |
