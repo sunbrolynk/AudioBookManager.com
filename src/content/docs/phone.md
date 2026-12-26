@@ -57,7 +57,7 @@ A book's description starts as a short plain preview. **More** opens the whole d
 
 ## Other pages
 
-- Calendar is a day-by-day list. The view picker sets the period. Agenda is not offered.
+- Calendar is a day-by-day list. The view picker sets the period. Agenda is not offered. **Options** has the same [three settings](/using/calendar/#options) as the desktop page. With **Collapse Multiple Books** on, books from one series releasing on the same day share one row, and tapping it lists them. The day view always lists each book.
 - Conversions has Queue and History tabs. Pause queue is an icon in the top bar beside the plus button. Tap a job for its progress and source files, and a failed job has Retry on its row.
 - Add New opens a sheet with the book's cover. When the book is in a series, **Add whole series** adds every book in it.
 - The Dashboard shows the totals in a grid, with New, Wanted and Coming tabs below it and a short summary of series completion and your most-heard narrator.
