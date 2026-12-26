@@ -27525,6 +27525,7 @@
           },
           "target_format": {
             "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,10}$",
             "title": "Target Format",
             "default": "m4b"
           },
@@ -28115,6 +28116,7 @@
           },
           "defaultFormat": {
             "type": "string",
+            "pattern": "^[A-Za-z0-9]{1,10}$",
             "title": "Defaultformat",
             "default": "m4b"
           },
