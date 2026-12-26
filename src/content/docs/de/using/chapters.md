@@ -3,10 +3,6 @@ title: Kapitel
 description: Die eingebetteten Kapitel eines Buchs mit Libex vergleichen und korrigieren.
 ---
 
-:::caution[Kommt in einem späteren Release]
-Bis auf die Konvertierungs-Standards ist nichts auf dieser Seite schon in einer veröffentlichten Version drin.
-:::
-
 Die Detailseite eines Buchs zeigt die Kapitel, die Libex hat, neben den Kapiteln, die tatsächlich in deinen Dateien eingebettet sind. Libex ist die Referenz. Die Ansicht beantwortet die Frage, ob deine Dateien das enthalten, was laut Libex drin sein sollte.
 
 ## Den Vergleich lesen

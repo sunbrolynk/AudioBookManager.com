@@ -48,15 +48,18 @@ A release profile adds rules on top of quality.
 
 | Field | Meaning |
 |---|---|
+| Name | Required, and unique among release profiles |
 | Enable Profile | On or off |
 | Must Contain | The release must contain at least one term (case insensitive) |
 | Must Not Contain | A release with any of these terms is rejected |
 | Preferred | Terms that score a release up or down. Write `/regex/` to use a regular expression |
 | Narration language | Restrict to a language |
-| Indexer | Apply to one indexer, or any |
+| Indexer | Apply to one indexer, or any. Deleting that indexer turns the profile off and sets it back to any indexer, keeping its terms |
 | Tags | Apply only to items with a matching tag |
 
 Release profiles are shown as a table.
+
+Unlike Sonarr and Radarr, every release profile has a name.
 
 ## Gotchas
 

@@ -3,10 +3,6 @@ title: Kapitel
 description: Jämför en boks inbäddade kapitel med Libex och rätta dem.
 ---
 
-:::caution[Kommer i en senare version]
-Allt på den här sidan utom standardvalen för konverteringar finns inte i någon släppt version än.
-:::
-
 En boks detaljsida visar kapitlen som Libex har bredvid kapitlen som faktiskt är inbäddade i dina filer. Libex är referensen. Frågan vyn svarar på är om dina filer innehåller det som Libex säger att de ska.
 
 ## Läsa jämförelsen

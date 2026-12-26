@@ -7,17 +7,19 @@ ABM keeps a record of your library's metadata in its own database, and writes it
 
 ## What a refresh changes
 
-A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, narrators, genres, and the cover.
+A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. One you start yourself always asks for fresh details, even for a book refreshed a few minutes ago. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, translators, narrators, genres, and the cover.
 
-A field the source returns empty is left as it is.
+A book's refresh, from its own page or from a series or author page, gets the metadata first and then scans the book's folder for file changes. If the metadata source can't answer, the folder is still scanned and the refresh warns that the metadata wasn't updated, with the reason. If the files can't be scanned, because the root folder is missing, the naming format can't build the folder or the scan is skipped, the refresh still says whether the metadata was updated, and the book's page shows the new details right away. A skipped scan reports the files as left untouched. Opening a book's page only scans its files.
+
+A field the source returns empty is left as it is. Translators come from the source's list of authors, so a refresh that returns authors but no translator clears them.
 
 ## What you control
 
 - **A cover you chose.** It is locked, and a refresh updates only the automatic cover behind it. See [The cover lock](/en-ca/metadata/cover-lock/).
 - **Tags, auto tags, monitoring, quality profile choices and the files themselves.** A refresh does not touch them.
-- **A book whose files cannot be read.** It is left alone entirely, and the Tasks page shows why.
+- **A book whose files cannot be read.** Its files are left alone. The Tasks page shows why, or the Notification Center for a single book's refresh.
 
-Book details such as the title, authors and description come from the source. ABM does not offer hand-editing of them, and none is planned. What you control is how they are kept and where they are written.
+Book details such as the title, authors and description come from the source. A name the source tags as a translator is kept as a translator credit on the book, like a narrator. Other print roles (illustrator, editor, introduction and the like) are not kept, and a role-tagged name never becomes an author. ABM has no way to edit book details by hand, and none is planned. What you control is how they are kept and where they are written.
 
 ## The edit dialog
 
@@ -25,7 +27,7 @@ The edit dialog changes monitoring, quality profile, path and tags, and lets you
 
 ## Sidecars your player reads
 
-ABM writes `cover.jpg`, an `.opf`, `desc.txt` and `reader.txt` beside the audio. Audiobookshelf reads the OPF, cover and text files, so what you chose in ABM is what the player shows. See [Sidecar files](/en-ca/using/sidecars/).
+ABM writes `metadata.json`, an `.nfo`, `cover.jpg`, an `.opf`, `desc.txt` and `reader.txt` beside the audio. Audiobookshelf reads them, `metadata.json` first, so the player shows ABM's details. See [Sidecar files](/en-ca/using/sidecars/).
 
 ## Tags written into the audio
 
@@ -33,7 +35,7 @@ ABM can write title, artist, album artist, album, genre, year, comment, narrator
 
 ## Chapters
 
-Comparing the chapters embedded in your files with the published edition's, and writing the published chapters into the files, is planned for a later release. See [Chapters](/en-ca/using/chapters/).
+A book's page compares the chapters embedded in your files with Libex's, and can write Libex's chapters into the files or into a `.cue` sheet. See [Chapters](/en-ca/using/chapters/).
 
 ## Series and position
 
@@ -63,7 +65,7 @@ Local Storage is an opt-in copy of everything ABM has looked up, kept in a file 
 
 **Turning it off** lets you export it to your backup targets and download a copy first, in any combination, and keeps the data unless you tick Delete, which also asks you to type `delete`. If a copy fails, nothing is turned off or deleted and Local Storage stays on.
 
-**Backup and restore.** Local Storage has its own backups, on a schedule or by **Backup Now**, kept apart from the ABM backups and never shown in their list. They can be exported to your backup targets, downloaded, restored from the list or from an uploaded file, and deleted. Restoring asks for your password when one is set, and a restore that fails leaves the current library in place. See [Storage Backups](/en-ca/settings/metadata/#storage-backups).
+**Backup and restore.** Local Storage has its own backups, on a schedule or by **Backup Now**, kept apart from the ABM backups and never shown in their list. They can be exported to your backup targets, downloaded, restored from the list or from an uploaded file, and deleted. Restoring asks for your password when one is set, and a restore that fails leaves the current Local Storage in place. See [Storage Backups](/en-ca/settings/metadata/#storage-backups).
 
 ## Refresh schedules
 

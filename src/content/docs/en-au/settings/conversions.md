@@ -23,10 +23,10 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 |---|---|
 | Default Output Format | M4B (also MP3, M4A, FLAC, Opus) |
 | Default Bitrate | 128 kbps (64, 96, 128, 192, 256, or Copy, which doesn't re-encode where it can avoid it) |
-| Default Sample Rate | Auto, which passes no rate and leaves it to FFmpeg. Or 22050, 44100 or 48000 Hz, which resamples. Opus only takes certain rates, so 22050 becomes 24000 and 44100 becomes 48000 (the log says so) |
+| Default Sample Rate | Auto, which keeps the file's own rate. When the new format doesn't take that rate, ABM uses the next one up that it does, or its highest. Or 22050, 44100 or 48000 Hz, which resamples. Opus only takes certain rates, so 22050 becomes 24000 and 44100 becomes 48000 (the log says so) |
 | Default Channels | Auto, which keeps the source layout. Mono mixes down to one channel for smaller files. Stereo forces two |
 
-The two rate and channel lists only accept what the page offers. A bad saved value loads as Auto.
+**Default Sample Rate** and **Default Channels** only accept the choices on the page. A bad saved value loads as Auto.
 
 ## Codec options
 
@@ -37,13 +37,17 @@ The two rate and channel lists only accept what the page offers. A bad saved val
 | Opus | libopus | Variable bitrate (on) and Application: Audio (default), VoIP or Low Delay |
 | FLAC | FLAC | Compression level 0 to 12 (5 by default). Bitrate is ignored |
 
-A bitrate of **Copy** skips re-encoding and every codec option. Merges have exceptions. A merge to FLAC is encoded again at the compression level above, so the file gives the whole book's length. That loses no quality. Files that differ from each other, or that the new format can't hold, are encoded too. See [Conversions](/en-au/using/conversions/#where-the-new-files-go).
+A bitrate of **Copy** skips re-encoding and every codec option, with three exceptions, all for merges:
+
+- A merge to FLAC. It is encoded again at the compression level above, so the file gives the whole book's length. That loses no quality.
+- A merge whose files the new format can't hold, such as MP3s into an M4B. It re-encodes at the Default Bitrate, or 128 kbps when that is Copy too.
+- A merge whose files weren't made the same way. They are encoded alike at a quality that matches theirs. See [Conversions](/en-au/using/conversions/#where-the-new-files-go).
 
 ## Chapter handling
 
 | Setting | Default | Effect |
 |---|---|---|
-| Default Chapter Behaviour | Auto | Preserve if they exist, generate if not. Others: preserve only, always generate, none |
+| Default Chapter Behaviour | Auto | Preserve if they exist, generate if not. Others: preserve only, always generate, and No chapters, which drops the existing chapters |
 | Chapter Naming Format | `Chapter {n}` | Names the chapters ABM has to make up. `{n}` is the number and `{title}` the source file's name. Chapter titles from the files or from Libex are kept |
 | Silence Detection | off | For a file with no chapters, ABM makes chapters at the longest pauses in the audio. It is used by Split Chapters and by Ensure Chapters on a single file when Libex has no chapters. Off, such a file can't be split |
 | Target Chapter Length | 600 s | Shown when Silence Detection is on, 60 s or more. Each chapter ends at the longest pause within half this length either side of it, or at this length if there is no pause. A short tail joins the last chapter, and the chapters cover the whole file |

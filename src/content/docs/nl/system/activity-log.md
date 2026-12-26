@@ -31,8 +31,4 @@ Een geplande run die niks te doen had, schrijft niks. Een herhaling van dezelfde
 
 ## Log bekijken
 
-:::caution[Komt in een latere release]
-Links naar het log vanuit regels zitten nog niet in een uitgebrachte versie.
-:::
-
 Regels linken naar het log waar ze vandaan komen en openen het op die regel. Is het log weg, dan staat er bij de regel "Log no longer kept".

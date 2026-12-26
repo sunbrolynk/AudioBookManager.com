@@ -9,7 +9,7 @@ The Notification Center, the bell in the header, is where ABM tells you what hap
 
 - A number on the bell is how many notifications are unread. It shows 99+ past 99. When any unread one is an error, the number turns red.
 - A ring around the bell is work in progress. When ABM knows how far along it is, the ring fills to the average of the running items. When it does not, the ring just spins.
-- A new notification gives the bell a brief flash in its level colour. With reduced motion turned on in your system, that flash is skipped.
+- A new notification gives the bell a brief flash in its level color. With reduced motion turned on in your system, that flash is skipped.
 - If the browser loses its live connection to ABM for more than 10 seconds, the bell turns into a crossed-out bell with a dashed ring. It goes back when the connection returns.
 
 The bell's accessible name reads out the same things: the unread count, how many items are running and their percentage, and whether it is offline.
@@ -41,7 +41,7 @@ Following a link closes the Notification Center.
 
 ## Every result goes here
 
-Whatever you do in ABM, the result is recorded in the Notification Center and not on the page you are on: a success, a warning, a failure, or a refusal with the server's reason. A success that you can see is recorded by name, such as "Saved 3 books". Starting a background task records nothing until the task ends, and then the task's own notification says how it went. A mistake in a form stays at the field it is about. That covers a missing required field and a value the server refuses when you save a settings page or a first-run setup step.
+Whatever you do in ABM, the result is recorded in the Notification Center and not on the page you are on: a success, a warning, a failure, or a refusal with the server's reason. A success says what was done, such as "Saved 3 books". Starting a background task records nothing until the task ends, and then the task's own notification says how it went. The Delete Preview check behind a big delete is the exception: its dialog shows the result, so only a failed check is recorded. A mistake in a form stays at the field it is about. That covers a missing required field and a value the server refuses when you save a settings page or a first-run setup step.
 
 A button that starts a background task stays busy until that task ends, not just until the server has accepted it. A bulk action stays busy until every task it started has ended. If ABM loses touch with the server while it waits and cannot check the task three times in a row, the button is freed and a single warning, "Lost track of background tasks", links to [Tasks](/system/tasks/) so you can see how they ended.
 
@@ -57,4 +57,4 @@ Old notifications are removed by the daily log cleanup, after **30 days** by def
 
 ## How it differs from the Activity Log
 
-Notifications are what you get told, and you can clear them. The [Activity Log](/system/activity-log/) is the permanent record of what happened, and clearing the Notification Center does not touch it.
+Notifications are what you get told, and you can clear them. The [Activity Log](/system/activity-log/) is the record of what happened, kept for 90 days by default, and clearing the Notification Center does not touch it.

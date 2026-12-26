@@ -14,6 +14,8 @@ Každá kniha je řádek přehledu, plakát nebo řádek tabulky (přepínač zo
 - **Missing Files**: kniha se stáhla, ale její soubory už nejsou tam, kde je ABM čeká.
 - **Unmonitored**: ABM ji nechává být.
 
+Filtr seznamu Books nabízí All, Downloaded, Monitored Only, Unmonitored, Missing, Missing Files, Wanted, Upgradable a Multiple Files, na počítači i na telefonu. **Multiple Files** ukazuje knihy rozdělené do více než jednoho zvukového souboru. Pro jakýkoli jiný počet použij **Files** ve vlastním filtru.
+
 Otevři knihu a uvidíš její detail: soubory, metadata, historii, kvalitu, kterou ABM naměřil, a akce jako Refresh & Scan a dialog úprav (viz níže). Viz [Doprovodné soubory](/cs/using/sidecars/).
 
 Stránka s detailem umí zapsat i jeden soubor (OPF, NFO nebo metadata.json), zvukové tagy, vloženou obálku nebo **Write All**. V telefonu je najdeš v listu Actions pod **Write to folder and files**.

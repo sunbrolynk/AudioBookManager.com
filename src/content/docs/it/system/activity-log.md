@@ -31,8 +31,4 @@ Un'esecuzione pianificata che non ha fatto niente non scrive niente. La ripetizi
 
 ## Vedere il log
 
-:::caution[In arrivo in una release successiva]
-I link "View log" dalle voci non sono ancora in una versione rilasciata.
-:::
-
 Le voci rimandano al log da cui provengono e lo aprono a quella riga. Se il log non c'è più, la voce dice "Log no longer kept".
