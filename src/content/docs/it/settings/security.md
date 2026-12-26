@@ -57,4 +57,4 @@ Non c'è un blocco dell'account. I tentativi falliti vengono registrati, raggrup
 
 ## Segreti
 
-Password e chiavi che ABM salva per indexer, client e connessioni sono cifrate con una chiave segreta dell'app. Imposta `APP_SECRET` per tenere la chiave fuori dal disco di configurazione. Se non c'è né l'una né l'altro, ABM genera `/config/app_secret`. Le password dei proxy e delle destinazioni di esportazione sono salvate in chiaro.
+Password e chiavi che ABM salva per indexer, client e connessioni sono cifrate con una chiave segreta dell'app. Imposta `APP_SECRET` per tenere la chiave fuori dal disco di configurazione. Se non c'è né l'una né l'altro, ABM genera `/config/app_secret`.

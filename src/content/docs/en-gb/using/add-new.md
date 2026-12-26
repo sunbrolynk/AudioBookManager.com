@@ -9,11 +9,15 @@ description: Search for a book and add it as wanted.
 
 Books in a language you haven't picked under [Languages and Regions](/en-gb/settings/media-management/#languages-and-regions) are left out of the book results. Author and series results aren't filtered. When some books are left out, **Show N books in other languages** shows them, and **Hide books in other languages** hides them again. Showing them lasts for that one search: a new search or mode hides them again. A lookup by ASIN is never filtered, and neither is a book already in your library. A page of results can come back with every book left out while more pages follow, so keep scrolling or show them.
 
-Every search covers the home Audible store and each store added under **Also Search These Audible Stores**, at once, in every mode. A book found in more than one store is listed once. While more than one store is searched, each result carries a store label, such as US or UK. If a store can't be reached, the other stores' results still show, with a note naming the store that failed and why. Adding a book found in another store fetches its details from that store.
+Every search covers the home Audible store and each store added under **Also Search These Audible Stores**, at once, in every mode. A book found in more than one store is listed once. While more than one store is searched, each result carries a store label, such as US or UK. If a store can't be reached, the other stores' results still show, with a note naming the store that failed and why. With [Local Storage](/en-gb/metadata/control/#local-storage) on, its saved books show too, and the note still names it. Adding a book found in another store fetches its details from that store.
 
 ## What adding does
 
 An added book becomes **Wanted** in the root folder and quality profile you chose, and ABM starts searching for it according to the monitor setting. Adding a book that is already in the library is detected by ASIN only. A different edition of the same title is a different ASIN.
+
+## The book's description
+
+The Add dialog shows the book's description with its formatting from Libex: paragraphs, bold, italics and lists. It does so whether you add from this search, [Discover](/en-gb/using/discover/), the [Calendar](/en-gb/using/calendar/), a series' missing books or the [Audible library](/en-gb/audible/). A series shows its own description, formatted the same way.
 
 ## Author and series search
 
@@ -28,11 +32,11 @@ The search has modes for Title, Author, Series, Books by author, Books in series
 
 Books in a language you haven't picked are skipped, and the task's result says how many. Books in your library aren't affected, so **All Books** still monitors one in any language.
 
-You also pick the root folder, the quality profile, and whether books that appear later are added too (**Monitor New Books**). That is on by default for a series and off for an author. An author or series already in your library shows "In Library" with an **Add missing books** action.
+You also pick the root folder (not asked when you have only one), the quality profile, and whether books that appear later are added too (**Monitor New Books**). That is on by default for a series and off for an author. New books it finds go to the series' root folder, else the author's, else the default. See [Media Management](/en-gb/settings/media-management/#where-new-books-go). An author or series already in your library shows "In Library" with an **Add missing books** action.
 
 With **Start search** ticked, adding an author or series also searches the books it selects that are already in your library, still wanted and not already downloading, so an add that was cut short or repeated does not leave them unsearched. Automatic searches skip a book that already has a download in flight.
 
-The add runs as a background task, and its progress shows under Running in the [Notification Center](/en-gb/system/notifications/). If the task cannot be queued, **Add missing books** fails with "Could not queue the task." instead of reporting that books are being added. If a book, author or series is saved but its follow-up catalogue fill doesn't start, a warning is recorded in the [Notification Center](/en-gb/system/notifications/). Add all does the same when some books fail, with the reasons.
+The add runs as a background task, and its progress shows under Running in the [Notification Center](/en-gb/system/notifications/). If the task cannot be queued, **Add missing books** fails with "Could not queue the task." instead of reporting that books are being added. If a book, author or series is saved but its follow-up catalogue fill doesn't start, a warning is recorded in the [Notification Center](/en-gb/system/notifications/). Add all does the same when some books fail, with the reasons. When every book it would add is on the [exclusion list](/en-gb/settings/import-lists/#exclusions), it warns that no books were added and says how many are on the list.
 
 ## If search returns nothing
 

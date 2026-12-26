@@ -14,6 +14,8 @@ description: 책, 작가, 시리즈, 그리고 ABM이 그 상태를 추적하는
 - **Missing Files**: 다운로드는 했지만 파일이 ABM이 예상하는 자리에 더 이상 없어요.
 - **Unmonitored**: ABM이 건드리지 않아요.
 
+Books 필터에는 All, Downloaded, Monitored Only, Unmonitored, Missing, Missing Files, Wanted, Upgradable, Multiple Files가 있고, 컴퓨터와 휴대폰 모두에서 쓸 수 있어요. **Multiple Files**는 오디오 파일이 두 개 이상으로 나뉜 책을 보여줘요. 다른 개수로 거르려면 사용자 지정 필터에서 **Files**를 쓰세요.
+
 책을 열면 상세 페이지가 나와요: 파일, 메타데이터, 기록, ABM이 측정한 품질, 그리고 Refresh & Scan과 편집 대화 상자(아래 참고) 같은 작업이 있어요. [사이드카 파일](/ko/using/sidecars/)을 보세요.
 
 상세 페이지에서는 파일 하나(OPF, NFO, metadata.json), 오디오 태그, 표지 삽입, 또는 **Write All**도 쓸 수 있어요. 휴대폰에서는 Actions 시트의 **Write to folder and files**에 있어요.

@@ -41,18 +41,32 @@ ABM looks each item up in the metadata source. A book is added only when the mat
 | RSS Sync Interval | 12 (hours) | How often lists sync. 0 turns syncing off |
 | Clean Library Level | Disabled | What happens to a book when it leaves the list |
 
-Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, Remove Audiobook and Keep Files, Remove Audiobook and Delete Files. The last one deletes files. Pick it only if you mean it.
+Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, Remove Audiobook and Keep Files, Remove Audiobook and Delete Files. The last one deletes files. Pick it only if you mean it. Files it can't remove are named in an [Activity Log](/system/activity-log/#files-a-delete-left-on-disk) entry.
 
 ## Exclusions
 
-**Import List Exclusions** blocks a book by **ASIN**, **Title** and **Year**, so a list never adds it again. Use **Lookup ASIN** to fill them in. It searches the home store and every extra store you chose under [Languages and Regions](/settings/media-management/#languages-and-regions), and says when one of them couldn't be checked.
+**Import List Exclusions** keeps a book out of everything ABM adds on its own. Each entry has an **ASIN**, **Title** and **Year**. Use **Lookup ASIN** to fill them in. It searches the home store and every extra store you chose under [Languages and Regions](/settings/media-management/#languages-and-regions). If none of them has the book, it says when one of them couldn't be checked. Only the ASIN is matched, so another book with the same title still comes in.
+
+An excluded book is left out of:
+
+- import list syncs;
+- author and series refreshes with [Monitor New Books](/using/series-tracking/#monitor-new-books) set to All;
+- the books an author or series add brings in;
+- a series page's **Add Remaining**, **Select to Add** and **Complete Series**, even for books you picked;
+- **Add Series** in a book's add dialog, which leaves out every excluded book in the series, including the first;
+- the [Audible library sync](/audible/#sync);
+- the retry of a failed Audible download.
+
+An author or series add says how many books it left out as on the exclusion list.
+
+Adding an excluded book yourself still works and takes it off the list. That covers adding a single book in Add New or Discover, adding one book from an author or series page, and adding or downloading one book from the Audible Library page. The Activity Log records the removal. A Library Import or Manual Import brings the book in and leaves it on the list.
 
 ## Gotchas
 
 - A root folder a list adds books to can't be removed while the list uses it. Move the list to another root folder first. See [Root Folders](/settings/media-management/#root-folders).
-- A list whose folder is no longer one of your root folders, such as one removed in an earlier version, says so on its card and in its edit form. The edit form starts with no root folder and can't be saved until you pick one. If the list adds books automatically, its sync skips it before fetching the feed, adds nothing and writes **List skipped** with the reason to the sync's log. While it is also enabled, the Notification Center raises one **Import list needs a root folder** item with an **Edit list** button that opens the list's edit form, and [System Status](/system/status/) lists it as an error. The item clears when you pick a root folder, turn the list or its automatic adding off, delete the list or add that folder as a root folder. The list never falls back to the default root.
+- A list whose folder is no longer one of your root folders says so on its card and in its edit form. The edit form starts with no root folder and can't be saved until you pick one. If the list adds books automatically, its sync skips it before fetching the feed, adds nothing and writes **List skipped** with the reason to the sync's log. While it is also enabled, the Notification Center raises one **Import list needs a root folder** item with an **Edit list** button that opens the list's edit form, and [System Status](/system/status/) lists it as an error. The item clears when you pick a root folder, turn the list or its automatic adding off, delete the list or add that folder as a root folder. The list never falls back to the default root.
 - A saved cookie is never shown again. Leave the Cookie field blank on edit to keep it. Changing the RSS link requires entering the cookie again, so it cannot be sent to a new address by accident. A saved RSS link shows only its site, like `https://tracker.example.com/***`, because the rest of the link can carry your passkey. Leave it as it is to keep the saved link, or enter the full link to replace it. A partly edited one is refused. If the app key changes and the link can't be read, the list says so and you enter the link again.
-- MyAnonamouse feeds aren't supported. Saving a list whose RSS link or website is on MyAnonamouse is refused, and a feed that redirects there is refused when it syncs. When ABM starts or restores a backup, it deletes any RSS list whose link or website is on MyAnonamouse, including one made with an older version's MAM preset, and writes each one it deletes to the [Activity Log](/system/activity-log/). A list of the old MyAnonamouse type is deleted by the update itself and gets no Activity Log entry. A list whose RSS link can't be read, such as after the app key changes, and whose website isn't on MyAnonamouse can't be checked, so ABM keeps it and notes that in the [logs](/system/logs/). Once the link can be read again, the next start deletes it if it is on MyAnonamouse. Add MyAnonamouse in Prowlarr instead. See [Indexers](/settings/indexers/#prowlarr).
-- RSS links are stored encrypted. After rolling back to an older ABM version, enter your RSS links again.
-- A list saved by an older version with its Monitor set to monitored adds its books monitored. The API accepts only `monitored` or `unmonitored` for Monitor.
+- MyAnonamouse feeds aren't supported. Saving a list whose RSS link or website is on MyAnonamouse is refused, and a feed that redirects there is refused when it syncs. When ABM starts or restores a backup, it deletes any RSS list whose link or website is on MyAnonamouse and writes each one it deletes to the [Activity Log](/system/activity-log/). A list whose RSS link can't be read, such as after the app key changes, and whose website isn't on MyAnonamouse can't be checked, so ABM keeps it and notes that in the [logs](/system/logs/). Once the link can be read again, the next start deletes it if it is on MyAnonamouse. Add MyAnonamouse in Prowlarr instead. See [Indexers](/settings/indexers/#prowlarr).
+- RSS links are stored encrypted.
+- The API accepts only `monitored` or `unmonitored` for Monitor.
 - Lists fire the notifications On Import List Synced and On Import List New Items. See [Connect](/settings/connect/).

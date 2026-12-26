@@ -3,10 +3,6 @@ title: Rozdziały
 description: Porównaj osadzone rozdziały książki z Libex i je popraw.
 ---
 
-:::caution[W późniejszym wydaniu]
-Wszystkiego na tej stronie poza domyślnymi ustawieniami konwersji nie ma jeszcze w żadnej wydanej wersji.
-:::
-
 Strona ze szczegółami książki pokazuje rozdziały, które ma Libex, obok rozdziałów faktycznie osadzonych w twoich plikach. Libex jest punktem odniesienia. Widok odpowiada na pytanie, czy twoje pliki mają w sobie to, co według Libex powinny.
 
 ## Jak czytać porównanie

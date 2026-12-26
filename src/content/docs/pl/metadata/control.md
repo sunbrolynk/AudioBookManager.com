@@ -33,7 +33,7 @@ ABM potrafi zapisać tytuł, wykonawcę, wykonawcę albumu, album, gatunek, rok,
 
 ## Rozdziały
 
-Porównywanie rozdziałów osadzonych w twoich plikach z rozdziałami wydania opublikowanego i zapisywanie opublikowanych rozdziałów w plikach jest planowane na późniejsze wydanie. Zobacz [Rozdziały](/pl/using/chapters/).
+Zobacz [Rozdziały](/pl/using/chapters/).
 
 ## Seria i pozycja
 
