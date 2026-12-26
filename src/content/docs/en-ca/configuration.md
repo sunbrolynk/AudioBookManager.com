@@ -9,9 +9,9 @@ Most settings live in the web UI under **Settings**. These are set in the enviro
 
 | Variable | Default | What it does |
 |---|---|---|
-| `PORT` | `5173` | Web interface port. |
+| `PORT` | `5173` | The port you open ABM on. The compose file maps it to port 5173 in the container. |
 | `TIMEZONE` or `TZ` | `UTC` | Your local timezone, for example `America/New_York`. `TZ` works as is, and if both are set, `TIMEZONE` wins. A blank value counts as not set, and an invalid zone falls back to `UTC` with a warning in the log. Every time in the app follows this zone. |
-| `LOCAL_NETWORKS` | empty | Extra CIDR networks that skip sign-in. Comma-separated. |
+| `LOCAL_NETWORKS` | empty | Extra CIDR networks that count as local. Comma-separated. |
 | `TRUSTED_PROXIES` | empty | CIDR networks of reverse proxies trusted to set `X-Forwarded-For` and `X-Real-IP`. |
 | `APP_SECRET` | auto | Encryption root for stored credentials. Generated to `/config/app_secret` on first run when unset. Set it to keep the key off the config disk. |
 | `DOCS_ENABLED` | `true` | Serves the API docs at `/api/docs`, `/api/redoc` and `/api/openapi.json`. `false` removes them. |
@@ -41,7 +41,7 @@ TRUSTED_PROXIES=172.20.0.5
 - Keep it as narrow as you can. Use the proxy's own address, not a broad Docker subnet.
 - A proxy on the same host needs `TRUSTED_PROXIES=127.0.0.1`.
 - Only the client the proxy names in `X-Forwarded-For` or `X-Real-IP` counts as the client.
-- Pass the original `Host` header through (nginx: `proxy_set_header Host $host;`) or send `X-Forwarded-Host`. A browser request that changes something is refused unless its origin matches the address ABM is reached at, or a domain in the CORS allowed domains.
+- Pass the original `Host` header through (nginx: `proxy_set_header Host $host;`) or send `X-Forwarded-Host`. Without either, live updates may not connect. Adding ABM's public address to **CORS Allowed Domains** fixes that too.
 - A proxy that sends no forwarding headers is caught and made to sign in, but the fix is to send `X-Forwarded-For` (or set Authentication Required to Enabled). See [Security](/en-ca/settings/security/#reverse-proxies).
 
 If sign-in is being asked for when it should not be, see [Troubleshooting](/en-ca/troubleshooting/).
@@ -51,4 +51,4 @@ If sign-in is being asked for when it should not be, see [Troubleshooting](/en-c
 - Sign-in modes, API keys and the content security policy: [Security and sign-in](/en-ca/settings/security/).
 - A full proxy walkthrough: [Reverse proxy](/en-ca/guides/reverse-proxy/).
 - `BACKUP_RESTORE_UPLOAD_MAX_BYTES` (default 500 MiB) caps backup restore uploads.
-- Everything else is under **Settings** in the app. See [Settings overview](/en-ca/settings/media-management/).
+- Everything else is under **Settings** in the app, starting with [Media Management](/en-ca/settings/media-management/).

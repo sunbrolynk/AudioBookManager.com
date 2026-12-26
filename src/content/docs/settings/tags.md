@@ -25,9 +25,15 @@ An auto tag is a rule that applies tags to books that match.
 | Tags | What to apply |
 | Conditions | What a book must match. Each can be negated or required |
 
-Condition types: Genre, Monitored, Language, Root Folder, Status, Tag, Year (range), Series Type, Author (contains), Narrator (contains), Runtime in minutes (range), and Rating (range).
+Condition types: Genre, Monitored, Language, Root Folder, Status, Tag, Year (range), Series Type, Author (contains), Narrator (contains), Runtime in minutes (range), and Rating (range). Status goes by what the book's badge shows, so a book with files counts as downloaded, and a downloaded book whose files are gone counts as missing files.
 
 **Apply** runs selected rules now. Rules also run when books change.
+
+## Tags and Audiobookshelf
+
+ABM's tags stay in ABM. ABM never writes them into your book files, including the `metadata.json` it writes for Audiobookshelf, and never sends them to Audiobookshelf. Tags you set in Audiobookshelf are separate: ABM doesn't read or change them, and nothing ABM writes clears them when Audiobookshelf scans.
+
+I recommend managing tags in ABM only. If you also keep tags in Audiobookshelf, the two sets stay separate, and keeping them in step is up to you.
 
 ## Gotchas
 

@@ -7,11 +7,11 @@ This is the shortest path from a running container to a book being searched for.
 
 ## 1. Sign in
 
-The first visit opens the setup wizard, and its first step creates your login. Until you do, ABM refuses requests. The wizard also covers steps 2 to 4 below, and [First-run setup](/en-au/getting-started/first-run-setup/) describes each of its steps. How sign-in behaves afterwards is covered in [Security and sign-in](/en-au/settings/security/).
+The first visit opens the setup wizard, and its first step creates your login. Until you do, ABM refuses requests. The wizard also covers steps 2 to 4 and step 6 below, and [First-run setup](/en-au/getting-started/first-run-setup/) describes each of its steps. How sign-in behaves afterwards is covered in [Security and sign-in](/en-au/settings/security/).
 
 ## 2. Choose how ABM reaches the internet
 
-In the wizard this is the Network step. Later it is under **Settings > [Network](/en-au/settings/network/)**. Choose how ABM reaches the internet: a proxy, a WireGuard tunnel, your own VPN container or Direct. Nothing goes out until you choose one.
+In the wizard this is the Network step. Later it is under **Settings > [Network](/en-au/settings/network/)**. Choose how ABM reaches the internet: a proxy, a WireGuard tunnel, your own VPN container or Direct. Metadata lookups, covers and Audible are blocked until you choose one.
 
 ## 3. Add a root folder
 
@@ -19,7 +19,7 @@ A root folder is where ABM keeps books. Add it under **Settings > Media Manageme
 
 ## 4. Add an indexer and a download client
 
-- **Settings > Indexers**: Newznab, Torznab, MyAnonamouse, or Prowlarr. See [Indexers](/en-au/settings/indexers/).
+- **Settings > Indexers**: Newznab, Torznab, or Prowlarr. Add MyAnonamouse in Prowlarr. See [Indexers](/en-au/settings/indexers/).
 - **Settings > Download Clients**: Deluge, qBittorrent, Transmission, rTorrent, SABnzbd, NZBGet or Blackhole. See [Download Clients](/en-au/settings/download-clients/).
 
 If the client runs in another container, check that it and ABM see the downloads folder at the same path, or add a remote path mapping.
@@ -43,4 +43,4 @@ A book you add is wanted until a file for it is imported. Wanted books appear un
 
 **Activity > Queue** shows what is downloading. **Activity > History** shows what was grabbed and imported. When something goes wrong, [Troubleshooting](/en-au/troubleshooting/) and the [Tasks](/en-au/system/tasks/) page are the places to look.
 
-![The Dashboard: library totals, recent activity and recently added books](../../../../assets/docs/dashboard.jpg)
+![The Dashboard: library totals, new books, coming soon, missing books and series completion](../../../../assets/docs/dashboard.jpg)

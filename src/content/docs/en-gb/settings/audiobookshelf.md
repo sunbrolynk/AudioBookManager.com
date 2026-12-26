@@ -77,7 +77,7 @@ The key is stored encrypted and is never shown again. Leave it blank when you sa
 **The account.** The API key belongs to an ABS user, and ABM checks that user.
 
 - **Error until fixed:** the user must be an admin or root user, and must have the Update permission, access to all libraries, access to all tags and access to explicit content.
-- **Warning, still saved:** Upload is off (ABM cannot [own covers](#covers)), or Delete is off (a book you delete in ABM stays in ABS until you turn it on).
+- **Warning, still saved:** Upload is off (ABM cannot [own covers](#covers)), or Delete is off ("The Audiobookshelf user's Delete permission is off, so ABM can't remove books from Audiobookshelf until it is turned on."). While it is off, the delete dialog's [Remove from Audiobookshelf](#deleting-books) can't be turned on.
 
 ## Settings ABM keeps in Audiobookshelf
 
@@ -85,8 +85,8 @@ ABM writes your books' files, covers and metadata itself, so it needs Audiobooks
 
 | Where | Setting | ABM sets it to |
 |---|---|---|
-| Server | Store metadata with the item (`storeMetadataWithItem`) | Off |
-| Server | Store covers with the item (`storeCoverWithItem`) | Off |
+| Server | Store metadata with item (`storeMetadataWithItem`) | Off |
+| Server | Store covers with item (`storeCoverWithItem`) | Off |
 | Server | Find covers when scanning (`scannerFindCovers`) | Off |
 | Server | Prefer matched metadata (`scannerPreferMatchedMetadata`) | Off |
 | Server | Parse subtitles (`scannerParseSubtitle`) | Off |
@@ -121,7 +121,7 @@ The link check runs:
 - when ABM starts;
 - when you press Run Now on **Audiobookshelf Reconcile** under [System > Tasks](/en-gb/system/tasks/).
 
-It only runs while **Enable** is on and at least one root folder is paired, and only one runs at a time. Pressing Run Now or saving again while one is already waiting doesn't queue a second. A run that a save didn't start first checks the server the way the [health check](#settings-abm-keeps-in-audiobookshelf) does, and stops there if Audiobookshelf doesn't report a version ABM understands or its answers can't be read. An older server that only gets the version warning is still read. Apart from that check, the link check only reads Audiobookshelf's item lists and changes nothing there.
+It only runs while **Enable** is on and at least one root folder is paired, and only one runs at a time. Pressing Run Now or saving again while one is already waiting doesn't queue a second. A run that a save didn't start first checks the server the way the [health check](#settings-abm-keeps-in-audiobookshelf) does, and stops there if Audiobookshelf doesn't report a version ABM understands or its answers can't be read. An older server that only gets the version warning is still read. Apart from that check, and the [removals still waiting](#deleting-books), which it tries first, the link check only reads Audiobookshelf's item lists and changes nothing there.
 
 After [Take over](#take-over), it also reads the [covers](#covers) of linked items that have changed since it last looked, to check that Audiobookshelf still shows ABM's.
 
@@ -155,7 +155,7 @@ Each of these queues a run only while **Enable** is on and a file is waiting or 
 
 Every run sets up the next quick send for the soonest file due one, so a file doesn't wait for the hourly run between its first six sends. That send is never sooner than a minute after the run ends. A file on its once-a-day send waits for the hourly run. If Audiobookshelf can't be reached, or the connection is turned off or its API key can't be read, the quick send is dropped and the hourly run picks the files up once Audiobookshelf is back.
 
-A file Audiobookshelf refuses or doesn't pick up is sent again by a later run, once a wait that starts at two minutes and doubles after each send has passed. After six sends it is sent once a day, until Audiobookshelf picks it up. If ABM changes the file again, its count starts over. A file in a root folder that is no longer paired is dropped. A library scan Audiobookshelf refuses doesn't end the run: that library's files wait for the next one. A run in which Audiobookshelf refused a file, a library scan, a book's details or its cover, or a cover couldn't be read, shows as **Failed** on [System > Tasks](/en-gb/system/tasks/), with each refusal listed.
+A file Audiobookshelf refuses or doesn't pick up is sent again by a later run, once a wait that starts at two minutes and doubles after each send has passed. After six sends it is sent once a day, until Audiobookshelf picks it up. If ABM changes the file again, its count starts over. A file in a root folder that is no longer paired is dropped. A library scan Audiobookshelf refuses doesn't end the run: that library's files wait for the next run. A run in which Audiobookshelf refused a file, a library scan, a book's details or its cover, or a cover couldn't be read, shows as **Failed** on [System > Tasks](/en-gb/system/tasks/), with each refusal listed.
 
 Each file Audiobookshelf hasn't picked up gets a reason in the Audiobookshelf Sync task's log, such as no item for its folder, no entry for the file, an entry whose inode, modified time or size doesn't match the file on disk, an item that isn't the one ABM expected, a file list ABM couldn't read, or Audiobookshelf refusing the send, the library scan or the read-back, with the status or error it answered. Up to the fifth send the reason is logged as info. From the sixth send on, it is a warning, once a day. When a run checked more than one file in a library, Audiobookshelf picked up none of them, and they all failed for the same reason, a further warning says so, with the Audiobookshelf version. That usually means the problem is in Audiobookshelf or in how ABM reaches it, not in the files. See [Logs](/en-gb/system/logs/).
 
@@ -187,7 +187,7 @@ Take over queues an [Audiobookshelf Sync](#telling-audiobookshelf-about-changed-
 
 A detail ABM has no value for is sent empty, so it clears what Audiobookshelf held. Tags, translators and the published date are never sent, so tags you set in Audiobookshelf stay.
 
-After Take over, a book's details are pushed again when Audiobookshelf picks up a new `metadata.json` for it whose details differ from the last push, and when a link check links an item to a different book. A book is skipped while a file in its folder is still waiting for Audiobookshelf to pick it up, and pushed once it has been. Each run pushes up to 500 books. When books are left over, because of that limit or because the run ran out of time, another run is queued straight away if this one pushed a book, uploaded a cover, found a book with no cover or sent a file. Otherwise the hourly run picks them up. A run you stop never queues another. A book Audiobookshelf refuses is logged as a warning in the Audiobookshelf Sync task's log, fails the run, and is pushed again by a later run, after every other book due. No book's details are pushed while Audiobookshelf stores metadata in book folders, because it would overwrite ABM's `metadata.json`. Before pushing, each run reads Audiobookshelf's server settings, and if Store metadata with the item isn't confirmed off, or the connection's last check shows [**Settings not applied** or **Settings set back**](#enforce-now), the run pushes nothing, fails with that reason, and the books stay due for a later run.
+After Take over, a book's details are pushed again when Audiobookshelf picks up a new `metadata.json` for it whose details differ from the last push, and when a link check links an item to a different book. A book is skipped while a file in its folder is still waiting for Audiobookshelf to pick it up, and pushed once it has been. Each run pushes up to 500 books. When books are left over, because of that limit or because the run ran out of time, another run is queued straight away if this one pushed a book, uploaded a cover, found a book with no cover or sent a file. Otherwise the hourly run picks them up. A run you stop never queues another. A book Audiobookshelf refuses is logged as a warning in the Audiobookshelf Sync task's log, fails the run, and is pushed again by a later run, after every other book due. No book's details are pushed while Audiobookshelf stores metadata in book folders, because it would overwrite ABM's `metadata.json`. Before pushing, each run reads Audiobookshelf's server settings, and if Store metadata with item isn't confirmed off, or the connection's last check shows [**Settings not applied** or **Settings set back**](#enforce-now), the run pushes nothing, fails with that reason, and the books stay due for a later run.
 
 ### Covers
 
@@ -201,7 +201,7 @@ A cover is uploaded again:
 
 To spot another cover, the link check looks at which file Audiobookshelf shows for the item. If the item has changed since its cover last matched, the link check also reads the cover back and compares it with the one ABM uploaded, so an upload under the same file name is noticed too. That is the last thing it does, in what is left of its 10 minutes, and a cover it doesn't reach is read by the next link check. When it can't read one, it shows as **Completed with errors** on [System > Tasks](/en-gb/system/tasks/), and the next link check reads that cover after the others. When Audiobookshelf hands its files to a proxy (`USE_X_ACCEL`) that ABM doesn't go through, covers can't be read back, so one you upload in Audiobookshelf from a `.jpeg` file isn't noticed.
 
-A change to a book's cover that doesn't write a `cover.jpg`, such as a folder that already has its own `cover.*` file, doesn't reach Audiobookshelf. No cover is uploaded while Audiobookshelf stores covers in book folders, because with Store covers with the item on, an upload is written into the book's folder and deletes the other `cover.*` files there. That is why ABM [keeps it off](#settings-abm-keeps-in-audiobookshelf). When covers are due, each run reads Audiobookshelf's server settings, and if Store covers with the item isn't confirmed off, or the connection's last check shows [**Settings not applied** or **Settings set back**](#enforce-now), the run uploads no cover, fails with that reason, and the books stay due for a later run.
+A change to a book's cover that doesn't write a `cover.jpg`, such as a folder that already has its own `cover.*` file, doesn't reach Audiobookshelf. No cover is uploaded while Audiobookshelf stores covers in book folders, because with Store covers with item on, an upload is written into the book's folder and deletes the other `cover.*` files there. That is why ABM [keeps it off](#settings-abm-keeps-in-audiobookshelf). When covers are due, each run reads Audiobookshelf's server settings, and if Store covers with item isn't confirmed off, or the connection's last check shows [**Settings not applied** or **Settings set back**](#enforce-now), the run uploads no cover, fails with that reason, and the books stay due for a later run.
 
 Covers are uploaded in the same run as the details, up to 500 per run. A cover Audiobookshelf refuses, or one ABM can't read, is logged as a warning in the Audiobookshelf Sync task's log and fails the run. Either is tried again by a later run, after every other cover due. If the image in the book's folder can't be read or isn't a usable image, or the folder itself can't be read, ABM doesn't send another cover in its place: the book waits until its cover can be read. When Audiobookshelf answers with a server error or takes too long over a book's details or its cover, the run ends there, and the next one tries that book after the others. Details go before covers, unless the last failure was over a book's details. Then covers go first, so one book that keeps failing holds up neither.
 
@@ -220,11 +220,12 @@ While the connection is turned on, the Status section also shows what the last [
   - **Books not linked to Audiobookshelf**, each linking to the book, with one of these reasons:
     - "Audiobookshelf has no item in this folder": the last check read the book's folder in full and found no item there.
     - "The Audiobookshelf item in this folder has a different ASIN".
-    - "This book's folder path can't be matched in Audiobookshelf": the book sits at the root folder itself or its folder has an unusual name.
+    - "This book's folder path can't be matched in Audiobookshelf (it sits at the root folder itself or has an unusual name)".
     - "Not read by a completed check": no check has read the book's folder in full yet. That happens before the first check, when the last check stopped early, or when the book arrived after it.
   - **Audiobookshelf items ABM does not manage:** items in a paired library with no ABM book in their folder.
   - **Audiobookshelf items inside or above a book's folder:** an item whose folder holds a book's folder or sits inside one, with how many books it overlaps.
   - **Items Audiobookshelf marks as missing**, with their book when they are linked to one, or "Not linked to a book".
+  - **Items waiting to be removed from Audiobookshelf:** items of books you deleted with **Remove from Audiobookshelf** on that ABM hasn't removed yet.
 
 [System > Status](/en-gb/system/status/) also has an Audiobookshelf row when a connection is turned on. It is refreshed when you save, when you press **Enforce now**, and by the periodic health check, which runs every 6 hours and also sets back any [settings ABM keeps](#settings-abm-keeps-in-audiobookshelf), so it is not a live probe each time you open the page. A connection that is turned off stays quiet there, even if its saved key cannot be read. With the connection turned on, a saved key that ABM can no longer read shows as an error until you enter it again, and a connection that has not been checked yet shows as a warning.
 
@@ -239,6 +240,14 @@ Once the connection is on and you haven't taken over yet, the Status section als
 - **Settings set back:** a setting had been changed in Audiobookshelf, and ABM set it back.
 - **Settings not confirmed:** ABM sent a change but couldn't read the settings back to confirm it.
 
-## What ABM removes
+## Deleting books
 
-ABM only ever removes the item record from ABS. It never hard-deletes files.
+ABM never deletes files through Audiobookshelf. When you [delete a book](/en-gb/using/library/#selection), **Remove from Audiobookshelf** in the delete dialog decides whether its entry there goes too. It starts the same as **Delete Book Folder** and follows it until you change it yourself.
+
+- **Remove from Audiobookshelf on:** once the delete is done, ABM removes the book's item from Audiobookshelf. Every listener's progress and bookmarks for that book are lost. The files stay wherever the delete left them, including the [recycle bin](/en-gb/settings/media-management/#recycle-bin).
+- **Off, with Delete Book Folder on:** the files go to the recycle bin, or are deleted for good when recycling is off. ABM [tells Audiobookshelf](#telling-audiobookshelf-about-changed-files) the files are gone, and once the book's folder is gone, Audiobookshelf marks the book missing. It stays in Audiobookshelf, missing, with every listener's progress, until you remove it there.
+- **Both off:** ABM forgets the book and leaves its files alone. The book and its listening progress stay in Audiobookshelf as they were.
+
+Whenever a book is removed from Audiobookshelf, by ABM or by you, on its own or with the library's items with issues, Audiobookshelf deletes every listener's progress for it. That happens even when ABM put the files in its recycle bin, so restoring them from the bin doesn't bring the progress back.
+
+A book that isn't linked to an Audiobookshelf item has nothing to remove, and an item Audiobookshelf no longer has counts as removed. When Audiobookshelf refuses one item, ABM moves on to the next. Any other problem, such as Audiobookshelf being unreachable or its user's Delete permission being off, stops ABM there and leaves the rest. Either way the books stay deleted in ABM, the delete task records a warning saying what wasn't removed and why, and [System > Status](/en-gb/system/status/) shows a warning until they are removed. Each [link check](#linking-books-to-audiobookshelf-items) tries the waiting removals again before it reads the libraries, and its log says what it removed. The link check only runs while at least one root folder is paired, so until one is, the removals wait.

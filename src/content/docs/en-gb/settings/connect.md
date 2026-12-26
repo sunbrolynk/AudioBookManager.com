@@ -7,13 +7,15 @@ description: Notifications, media servers and custom scripts.
 
 ## Agents
 
-**Notification agents**: Discord, Slack, Telegram, Pushover, Pushbullet, Simplepush, ntfy, Gotify, Notifiarr, Email, SendGrid, Webhook and Apprise. **Media servers**: Jellyfin and Emby. **Other**: Custom Script. Audiobookshelf is not a Connect agent.
+**Notification Agents**: Discord, Slack, Telegram, Pushover, Pushbullet, Simplepush, ntfy, Gotify, Notifiarr, Email, SendGrid, Webhook and Apprise. **Media Servers**: Jellyfin and Emby. **Other**: Custom Script. Audiobookshelf is not a Connect agent.
 
 ## Events
 
 Each connection chooses which events fire it.
 
 On Grab, On Import, On Upgrade, On Conversion, On Health Issue, On Health Restored, On Task Failed, On Application Update, On Grab Failed, On Import Failed, On Download Failed, On Conversion Failed, On Import List Synced, On Import List New Items, On Audible Download Done, On Audible Download Failed.
+
+On Import fires when a completed download is imported, when Manual Import imports a book, when an Audible download finishes and is added, and when Library Import imports a book from outside every root folder. A joined row in Library Import fires it too when any of its files sits outside the root folder its folder is in. A completed download that replaces the book's whole copy with one that ranks higher fires On Upgrade instead. Any other replace, such as a part sent again, fires On Import. Scans never fire it, and neither does adding books that are already in a root folder. See [Library Import](/en-gb/library-import/).
 
 ## Per connection
 
@@ -29,7 +31,9 @@ On Grab, On Import, On Upgrade, On Conversion, On Health Issue, On Health Restor
 
 ## Custom messages
 
-A custom message rewrites the text for an event. Pick a **Format**, a **Cover** (Auto uses the book cover, None, or a Custom URL), write the **Title** and body, and click a variable to insert it. The default template for each event is a starting point. The preview shows the result, and you can send a test through a connection. A custom cover URL has to be a public address; one on your LAN is refused.
+A custom message rewrites the text for an event. Pick a **Format**, a **Cover** (Auto uses the book cover, None, or a Custom URL), write the **Title** and body, and click a variable to insert it. The default template for each event is a starting point. If every variable on a line of the body is empty, that line is left out, so a book with no quality won't show a bare "Quality:" line. The preview shows the result, and you can send a test through a connection. A custom cover URL has to be a public address; one on your LAN is refused.
+
+`{description}` is the book's full description as plain text on one line, cut to 500 characters. A book without a full description sends its short one. A message in the Email format also carries a plain-text copy for mail apps that don't show HTML, which keeps its lines, list items and table cells apart.
 
 ## Gotchas
 
