@@ -6560,7 +6560,7 @@
           "Prowlarr Compatibility"
         ],
         "summary": "Prowlarr List Indexers",
-        "description": "List all indexers in Prowlarr-compatible format. Prowlarr uses this\nduring sync to decide which indexers to add, update or remove.",
+        "description": "List all indexers in Prowlarr-compatible format. Prowlarr uses this\nduring sync to decide which indexers to add, update or remove. The id of\nan indexer that came from Prowlarr is made from its address there. It isn't\nthe id `/api/indexers` uses, and it stays the same when ABM is reset or restored.",
         "operationId": "prowlarr_list_indexers_api_v1_indexer_get",
         "responses": {
           "200": {
@@ -6699,7 +6699,7 @@
           "Prowlarr Compatibility"
         ],
         "summary": "Prowlarr Update Indexer",
-        "description": "Update an existing indexer from Prowlarr sync.\n\nProwlarr calls this when an indexer's settings have changed\n(e.g. name, URL, categories, priority). Full Sync mode may call\nthis frequently to keep settings aligned. Only an indexer that\ncame from Prowlarr can be updated; any other answers 404. An id that\nbelongs to another tracker of the same Prowlarr is left alone, and the\npushed indexer is saved as POST does.",
+        "description": "Update an existing indexer from Prowlarr sync.\n\nProwlarr calls this when an indexer's settings have changed\n(e.g. name, URL, categories, priority). Full Sync mode may call\nthis frequently to keep settings aligned. Only an indexer that\ncame from Prowlarr can be updated; any other answers 404.",
         "operationId": "prowlarr_update_indexer_api_v1_indexer__indexer_id__put",
         "parameters": [
           {
