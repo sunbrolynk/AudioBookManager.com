@@ -17,7 +17,7 @@ ABM keeps three kinds of record.
 
 ## What gets recorded
 
-Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders, import lists and so on, grabs (who started them) and grabs that failed on every download client, conversions, Audible download failures, backups, a start-up step that failed, and files a book delete left on disk.
+Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders, import lists and so on, indexers from Prowlarr skipped because you have your own, grabs (who started them) and grabs that failed on every download client, conversions, Audible download failures, backups, a start-up step that failed, and files a book delete left on disk.
 
 Each entry has one category, and the Activity Log filters by them: Authors, Books, Conversions, Downloads, Files, Imports, Series and System.
 
@@ -45,7 +45,7 @@ A run you start is always recorded, and so is any run you stop. A scheduled run 
 
 A scheduled run that did nothing writes nothing. Cover caching is never recorded, and [Tasks](/system/tasks/) lists those runs. Audible downloads, conversions, catalog population and Organize Books write their own entries, so their task adds one only when it failed before writing its own.
 
-A conversion job writes its own entry when it fails, when it is cancelled or restarted, and when it is paused, held or resumed. A failed conversion's entry names the operation and the book. A conversion whose steps after the import failed names those steps, such as Auto-tagging, without the reason. Other failure entries work the same way: a failed grab, Audible download, series or author catalog, or start-up step says what failed, and the reason is in [Log Files](/system/logs/).
+A conversion job writes its own entry when it fails, when it is cancelled or restarted, and when it is paused, held or resumed. A failed conversion's entry names the operation and the book. A conversion whose steps after the import failed names those steps, such as Auto-tagging, without the reason. One that couldn't remove every original it was set to delete says so, one whose merged file isn't as long as its original files together says that, and that they were kept when **Delete Original** was on, and a book **Auto-Reformat on Import** couldn't convert gets an entry with the reason. Other failure entries work the same way: a failed grab, Audible download, series or author catalog, or start-up step says what failed, and the reason is in [Log Files](/system/logs/).
 
 ## Files a delete left on disk
 

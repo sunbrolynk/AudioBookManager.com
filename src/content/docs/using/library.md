@@ -68,7 +68,7 @@ Deleting a series or author also deletes the books it has in the library. The di
 
 Going back from a book, series or author page puts **Books**, **Series**, **Authors** and **Audible Library** back where you left them, with the item you opened where it was. That works in every view and on a phone. Opening a list from the menu, or reloading it, starts at the top.
 
-Ctrl+H and Ctrl+E jump to the top and bottom of the Books list in any view. Press `?` for every keyboard shortcut.
+Ctrl+H and Ctrl+E jump to the top and bottom of the Books list in any view. On a settings page with unsaved changes, Ctrl+S (Cmd+S on a Mac) saves them, even while you're typing in a field. It does nothing while a dialog is open. Press `?` for every keyboard shortcut.
 
 ## Quality profile inheritance
 
@@ -95,7 +95,7 @@ The **Root Folder** field is hidden when you have only one root folder. The writ
 
 ## Tags
 
-Books, authors and series can carry tags. Tags steer indexers, notifications, import lists and profiles, and filter the calendar feed. See [Tags](/settings/tags/).
+Books, authors and series can carry tags. Tags steer indexers, notifications, import lists and profiles. See [Tags](/settings/tags/).
 
 ## Custom filters
 
