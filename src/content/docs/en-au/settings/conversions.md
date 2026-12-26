@@ -22,7 +22,7 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 | Setting | Default |
 |---|---|
 | Default Output Format | M4B (also MP3, M4A, FLAC, Opus) |
-| Default Bitrate | 128 kbps (64, 96, 128, 192, 256, or Copy for no re-encode) |
+| Default Bitrate | 128 kbps (64, 96, 128, 192, 256, or Copy, which doesn't re-encode where it can avoid it) |
 | Default Sample Rate | Auto, which passes no rate and leaves it to FFmpeg. Or 22050, 44100 or 48000 Hz, which resamples. Opus only takes certain rates, so 22050 becomes 24000 and 44100 becomes 48000 (the log says so) |
 | Default Channels | Auto, which keeps the source layout. Mono mixes down to one channel for smaller files. Stereo forces two |
 
@@ -37,7 +37,7 @@ The two rate and channel lists only accept what the page offers. A bad saved val
 | Opus | libopus | Variable bitrate (on) and Application: Audio (default), VoIP or Low Delay |
 | FLAC | FLAC | Compression level 0 to 12 (5 by default). Bitrate is ignored |
 
-A bitrate of **Copy** skips re-encoding and every codec option. A merge to FLAC is the exception: it is encoded again at the compression level above, so the file gives the whole book's length. That loses no quality.
+A bitrate of **Copy** skips re-encoding and every codec option. Merges have exceptions. A merge to FLAC is encoded again at the compression level above, so the file gives the whole book's length. That loses no quality. Files that differ from each other, or that the new format can't hold, are encoded too. See [Conversions](/en-au/using/conversions/#where-the-new-files-go).
 
 ## Chapter handling
 
