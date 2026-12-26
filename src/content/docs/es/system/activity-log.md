@@ -31,8 +31,4 @@ Una ejecución programada que no tuvo nada que hacer no escribe nada. Repetir el
 
 ## Ver el registro
 
-:::caution[Llega en una versión posterior]
-Los enlaces para ver el registro desde las entradas todavía no están en ninguna versión publicada.
-:::
-
 Las entradas enlazan al registro del que salieron y lo abren en esa línea. Si el registro ya no existe, la entrada dice "Log no longer kept".

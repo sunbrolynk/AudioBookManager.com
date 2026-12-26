@@ -18,4 +18,4 @@ description: Calendar, date formats, theme and colour options.
 | Theme | Auto (follows your OS), Light or Dark |
 | Enable Color-Impaired Mode | Alters the colour coding so statuses are easier to tell apart |
 
-The defaults are in the app. These settings are shared by everyone using the instance.
+These settings are kept in your browser, so each browser and phone has its own.

@@ -14,6 +14,8 @@ description: 書、作者和系列，以及 ABM 怎麼追蹤它們的狀態。
 - **Missing Files**：這本書下載過，但它的檔案已經不在 ABM 預期的地方了。
 - **Unmonitored**：ABM 不會去動它。
 
+Books 的篩選器提供 All, Downloaded, Monitored Only, Unmonitored, Missing, Missing Files, Wanted, Upgradable 和 Multiple Files，電腦和手機上都有。**Multiple Files** 會顯示分成多個音訊檔的書。要依其他數量篩選，就在自訂篩選器裡用 **Files**。
+
 打開一本書就能看到它的詳細資料頁：檔案、中繼資料、歷史、ABM 測得的品質，以及 Refresh & Scan 和編輯對話框（見下方）等動作。請看〈[附屬檔案](/zh-tw/using/sidecars/)〉。
 
 詳細頁面也可以單獨寫一個檔案（OPF、NFO 或 metadata.json）、音訊標籤、內嵌封面，或是 **Write All**。在手機上，這些都在 Actions 面板的 **Write to folder and files** 底下。

@@ -9,7 +9,7 @@ A series in ABM is a catalogue: every book Libex knows in it, with the ones you 
 
 ## Monitor New Books
 
-Each series and author has a **Monitor New Books** choice, All or None. You set it in the [Add New](/en-au/using/add-new/) dialog when you add one, and again from the same dialog for one already in your library. It starts at All for a series and None for an author. When a refresh finds a book that was not in the catalogue before, All adds it as wanted and None leaves it. The first time a catalogue is built nothing counts as new. The choice is saved on the series or author, and refreshes apply it. The series and author pages don't show it.
+Each series and author has a **Monitor New Books** choice, All or None. You set it in the [Add New](/en-au/using/add-new/) dialog when you add one, and again from the same dialog for one already in your library. It starts at All for a series and None for an author. When a refresh finds a book that was not in the catalogue before, All adds it as wanted and None leaves it. The first time a catalogue is built nothing counts as new. The choice is saved on the series or author, and refreshes apply it. The series and author pages don't show it. A book on the [Import List Exclusions](/en-au/settings/import-lists/#exclusions) is never added this way. The books it adds go to the series' root folder, else the author's, else the default root folder; see [Media Management](/en-au/settings/media-management/#where-new-books-go).
 
 ## Filling gaps
 

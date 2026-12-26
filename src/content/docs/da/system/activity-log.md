@@ -31,8 +31,4 @@ En planlagt kørsel, der ikke havde noget at lave, skriver ingenting. En gentage
 
 ## Se loggen (View log)
 
-:::caution[Kommer i en senere udgivelse]
-View log-links fra poster er ikke med i en udgivet version endnu.
-:::
-
 Poster linker til den log, de kom fra, og åbner den på den linje. Er loggen væk, siger posten "Log no longer kept".

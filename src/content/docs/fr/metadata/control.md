@@ -33,7 +33,7 @@ ABM peut écrire le titre, l'artiste, l'artiste de l'album, l'album, le genre, l
 
 ## Chapitres
 
-Comparer les chapitres intégrés à tes fichiers avec ceux de l'édition publiée, et écrire les chapitres publiés dans les fichiers, est prévu pour une version ultérieure. Voir [Chapitres](/fr/using/chapters/).
+Voir [Chapitres](/fr/using/chapters/).
 
 ## Série et position
 

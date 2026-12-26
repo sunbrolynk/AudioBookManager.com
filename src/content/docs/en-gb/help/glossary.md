@@ -21,7 +21,7 @@ description: Terms, for new users and for people coming from the arrs.
 
 **Hardlink**: a second name for the same file on the same filesystem. No extra space.
 
-**Import Workbench**: the page-name behind Library Import. Scan, match, add.
+**Import Workbench**: the page where Library Import shows its matches, headed Match Audiobooks.
 
 **Indexer**: a site ABM searches for releases.
 
@@ -37,9 +37,9 @@ description: Terms, for new users and for people coming from the arrs.
 
 **Remote path mapping**: translates the path your download client sees into the path ABM sees.
 
-**Root folder**: a directory ABM keeps books in.
+**Root folder**: a directory ABM keeps books in. A book's root is the one its folder sits in.
 
-**Sidecar**: a small file beside the audio: cover, OPF, description, narrator, cue.
+**Sidecar**: a small file beside the audio: cover, OPF, NFO, description, narrator, cue.
 
 **Step-up password**: asking for your password again before a sensitive change.
 
@@ -47,4 +47,4 @@ description: Terms, for new users and for people coming from the arrs.
 
 ## If you know Sonarr
 
-Episode is book. Series is both Sonarr's series and a catalogue of books. Quality is format plus single or multi-file. Custom formats become release profiles. Activity, Wanted, Calendar and System work the same way.
+Episode is book. Series is both Sonarr's series and a catalogue of books. Quality is format plus single or multi-file. There are no custom formats; release profiles do a similar job. Activity, Wanted, Calendar and System work the same way.

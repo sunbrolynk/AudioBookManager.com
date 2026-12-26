@@ -7,7 +7,7 @@ description: Notifications, media servers and custom scripts.
 
 ## Agents
 
-**Notification agents**: Discord, Slack, Telegram, Pushover, Pushbullet, Simplepush, ntfy, Gotify, Notifiarr, Email, SendGrid, Webhook and Apprise. **Media servers**: Jellyfin and Emby. **Other**: Custom Script. Audiobookshelf is not a Connect agent.
+**Notification Agents**: Discord, Slack, Telegram, Pushover, Pushbullet, Simplepush, ntfy, Gotify, Notifiarr, Email, SendGrid, Webhook and Apprise. **Media Servers**: Jellyfin and Emby. **Other**: Custom Script. Audiobookshelf is not a Connect agent.
 
 ## Events
 

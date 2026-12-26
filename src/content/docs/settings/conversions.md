@@ -26,7 +26,7 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 | Default Sample Rate | Auto, which passes no rate and leaves it to FFmpeg. Or 22050, 44100 or 48000 Hz, which resamples. Opus only takes certain rates, so 22050 becomes 24000 and 44100 becomes 48000 (the log says so) |
 | Default Channels | Auto, which keeps the source layout. Mono mixes down to one channel for smaller files. Stereo forces two |
 
-The two rate and channel lists only accept what the page offers. A bad saved value loads as Auto.
+**Default Sample Rate** and **Default Channels** only accept the choices on the page. A bad saved value loads as Auto.
 
 ## Codec options
 
@@ -37,7 +37,7 @@ The two rate and channel lists only accept what the page offers. A bad saved val
 | Opus | libopus | Variable bitrate (on) and Application: Audio (default), VoIP or Low Delay |
 | FLAC | FLAC | Compression level 0 to 12 (5 by default). Bitrate is ignored |
 
-A bitrate of **Copy** skips re-encoding and every codec option.
+A bitrate of **Copy** skips re-encoding and every codec option. A merge whose files can't be copied into the format you picked (MP3s into an M4B, say, or files in different codecs) is the exception: it re-encodes at the Default Bitrate, or 128 kbps when that is Copy too (see [Conversions](/using/conversions/)).
 
 ## Chapter handling
 

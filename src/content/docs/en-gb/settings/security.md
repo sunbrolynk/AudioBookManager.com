@@ -10,11 +10,13 @@ The **Security** section of **Settings > General** controls who can use ABM and 
 | Setting | Default | Choices |
 |---|---|---|
 | Authentication | Forms (Login Page) | None, Basic (Browser Popup), Forms (Login Page), External (Reverse Proxy) |
-| Authentication Required | Disabled for Local Addresses | Enabled (Always), Disabled for Local Addresses, Disabled (Not Recommended) |
+| Authentication Required | Enabled (Always), unless you pick **Skip on local network** in the setup wizard | Enabled (Always), Disabled for Local Addresses, Disabled (Not Recommended) |
 | Username, New Password, Confirm New Password | | Leave the password blank to keep the current one. Setting a new password signs out every other session and closes open live connections, so a stale tab must reload and sign in again. Changing the sign-in method does the same. The tab you saved from stays signed in under Forms |
 | Certificate Validation | Enabled | Enabled, Disabled for Local Addresses, Disabled (Not Recommended) |
-| Local Networks | empty | Extra CIDR ranges whose clients skip sign-in |
+| Local Networks | empty | Extra CIDR ranges that count as local |
 | CORS Allowed Domains | empty | Other origins allowed to call the API from a browser. Needs a restart |
+
+**Certificate Validation**, **Local Networks** and **CORS Allowed Domains** show with **Show Advanced**.
 
 The two modes of **Authentication Required** you will use:
 
@@ -37,7 +39,7 @@ Behind a proxy, set `TRUSTED_PROXIES` so ABM knows which forwarding headers to b
 
 A proxy that sends no forwarding headers looks like a local client, so ABM would let everyone behind it in. ABM catches this two ways:
 
-- A same-origin browser request whose origin isn't the address it reached ABM on marks that address as a proxy. It is remembered across restarts, per address (an IPv6 /64 counts as one), in a short list of recent addresses, and requests from it must sign in from then on.
+- When ABM's own page is open at one address in the browser but its request reaches ABM under another, ABM marks the address the request came from as a proxy. That address is remembered across restarts, per address (an IPv6 /64 counts as one), in a short list of recent addresses, and requests from it must sign in from then on.
 - A request addressed to a public name or IP makes just that one request sign in. It isn't remembered, so one stray request can't lock out everyone behind a shared Docker address. Names ending `.home`, `.lan`, `.local`, `.internal`, `.localdomain` or `.home.arpa`, and ABM's own addresses, count as local.
 
 **System > Status** shows a Reverse Proxy warning with the fix (for a public name it stays for an hour), and **Settings > General > Security** has a **Detected Reverse Proxies** row where you can clear what was remembered after confirming your password. `/api/health` stays public, so the Docker healthcheck is unaffected. To fix it, add the proxy to `TRUSTED_PROXIES` and make it send `X-Forwarded-For`, or set Authentication Required to Enabled.
@@ -58,11 +60,9 @@ Send it as `X-Api-Key` or an `apikey` parameter. Every API call needs it, includ
 
 ## Browser writes
 
-The sign-in and first-run setup requests are refused with a 403 when they carry another site's `Origin` or `Referer`. Scripts that send neither header still work.
+Every API call that changes something needs the API key, whatever site or script it comes from. An `Origin` header isn't needed. Signing in and first-run setup work without the key, so a request to them that the browser marks as coming from another site is refused with a 403 and `cross_origin_rejected`. Browsers only mark requests sent over HTTPS or to localhost. The same goes for `/initialize.json`, which gives the web interface its key. The live-update connection turns away other sites' pages too, even with the key. Scripts are not affected.
 
-A browser request that changes something is refused with `cross_origin_rejected` unless its origin matches the address ABM is reached at, a trusted proxy's forwarded host, or a CORS allowed domain. API-key requests are not affected.
-
-With **Basic (Browser Popup)** selected, ABM checks the username and password against your account, and a wrong pair is refused. A script that changes something with Basic credentials needs to send an `Origin` header that matches, or use the API key instead.
+With **Basic (Browser Popup)** selected, ABM checks the username and password against your account, and a wrong pair is refused. Basic credentials only open the web interface. They never open the API.
 
 Under Basic, the `/login` page has no username or password form. It says "This server signs in through your browser" and has a **Sign in** button that brings the browser prompt back. Live updates connect straight after you sign in. Session cookies are not accepted and `POST /api/auth/login` answers 409, so use the Basic credentials in the browser and the API key for scripts.
 
@@ -76,4 +76,4 @@ There is no lockout. Failed attempts are written line by line to the security lo
 
 ## Secrets
 
-Passwords and keys that ABM stores for indexers, clients and connections are encrypted with an app secret. Set `APP_SECRET` to keep the key off the config disk. If neither exists, ABM generates `/config/app_secret`. Proxy and export-target passwords are stored as plain text.
+Passwords and keys that ABM stores for indexers, clients and connections are encrypted with an app secret. Set `APP_SECRET` to keep the key off the config disk. If it isn't set, ABM uses the key in `/config/app_secret` and creates that file on first run. The proxy password and the remote passwords and S3 secret keys of backup export targets are encrypted the same way. If a saved password can't be decrypted (the key changed, or a backup was restored onto another instance), it is never sent, and Test and Export tell you to re-enter it. Tracker passkeys in RSS URLs and the tokens in Telegram, Discord, Slack and Notifiarr URLs are masked in the logs. A failed database call is logged without the SQL and values it would print, and the error lines of a traceback cut any URL back to its server address. A database error while ABM is starting up still prints its SQL to Docker output.

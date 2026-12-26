@@ -14,6 +14,8 @@ Elk boek is een overzichtsrij, een poster of een regel in een tabel (de weergave
 - **Missing Files**: het boek is gedownload, maar de bestanden staan niet meer waar ABM ze verwacht.
 - **Unmonitored**: ABM laat het met rust.
 
+Het filter van Books biedt All, Downloaded, Monitored Only, Unmonitored, Missing, Missing Files, Wanted, Upgradable en Multiple Files, op de computer en op de telefoon. **Multiple Files** toont de boeken die over meer dan één audiobestand verdeeld zijn. Voor elk ander aantal gebruik je **Files** in een eigen filter.
+
 Open een boek voor de detailpagina: bestanden, metadata, geschiedenis, de kwaliteit die ABM gemeten heeft, en acties zoals Refresh & Scan en het bewerkdialoogvenster (zie hieronder). Zie [Sidecarbestanden](/nl/using/sidecars/).
 
 De detailpagina kan ook één los bestand schrijven (OPF, NFO of metadata.json), de audiotags, de ingesloten cover of **Write All**. Op een telefoon staan die in het Actions-blad onder **Write to folder and files**.
