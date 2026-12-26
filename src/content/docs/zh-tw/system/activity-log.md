@@ -31,8 +31,4 @@ General 裡的 **Activity Log Retention** 預設在 90 天後刪除項目，設�
 
 ## 檢視記錄檔（View log）
 
-:::caution[後續版本推出]
-從紀錄連到記錄檔的功能還沒有出現在任何已發行的版本裡。
-:::
-
 紀錄會連到它來源的記錄檔，並直接開在那一行。如果記錄檔已經不在了，紀錄會顯示「Log no longer kept」。

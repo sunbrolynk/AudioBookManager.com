@@ -3,10 +3,6 @@ title: Kapitoly
 description: Porovnej kapitoly vložené v knize s Libexem a oprav je.
 ---
 
-:::caution[Přijde v pozdější verzi]
-Nic na téhle stránce kromě výchozích hodnot převodů zatím není v žádné vydané verzi.
-:::
-
 Stránka s detailem knihy ukazuje kapitoly z Libexu vedle kapitol, které jsou skutečně vložené v tvých souborech. Libex je měřítko. Pohled odpovídá na otázku, jestli tvoje soubory obsahují to, co by podle Libexu obsahovat měly.
 
 ## Jak číst porovnání
