@@ -18,6 +18,7 @@ If you know Sonarr: it is the same idea as System > Status plus Health on one pa
 ## Gotchas
 
 - A disabled download client is not treated as unhealthy.
+- After an indexer or download client fails, ABM leaves it alone for a while. When that wait ends, its status can be unknown, because nothing has reached it since. ABM still uses it, and the next search, RSS sync or download check shows how it does. To find out sooner, run **Test All** on its settings page.
 - An Audible account that needs to sign in again appears here as well as on the Audible settings page.
 - An enabled import list that adds books automatically but points at a folder that isn't one of your root folders appears here as an error. See [Import Lists](/en-gb/settings/import-lists/#gotchas).
 - When the Audiobookshelf connection is turned on, a check that finds an Audiobookshelf setting changed behind ABM's back sets it back and shows a warning listing what changed. If that included turning Audiobookshelf's file watcher back on, a second warning says "Restart Audiobookshelf, then press Enforce now." It stays until you press **Enforce now** or save the Audiobookshelf settings. If ABM sent a change it couldn't confirm, a warning lists the settings ABM sent. See [Settings ABM keeps in Audiobookshelf](/en-gb/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf).

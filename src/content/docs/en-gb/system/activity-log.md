@@ -17,7 +17,7 @@ ABM keeps three kinds of record.
 
 ## What gets recorded
 
-Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders, import lists and so on, grabs (who started them) and grabs that failed on every download client, conversions, Audible download failures, backups, a start-up step that failed, and files a book delete left on disk.
+Finished background tasks (one summary row each), manual changes to clients, indexers, profiles, tags, notifications, root folders, import lists and so on, indexers from Prowlarr skipped because you have your own, grabs (who started them) and grabs that failed on every download client, conversions, Audible download failures, backups, a start-up step that failed, and files a book delete left on disk.
 
 Each entry has one category, and the Activity Log filters by them: Authors, Books, Conversions, Downloads, Files, Imports, Series and System.
 
