@@ -7,7 +7,11 @@ ABM keeps a record of your library's metadata in its own database, and writes it
 
 ## What a refresh changes
 
-A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, translators, narrators, genres, and the cover.
+A refresh (a book's **Refresh & Scan**, an author refresh, a series refresh) asks the metadata source again and applies what comes back. One you start yourself always asks for fresh details, even for a book refreshed a few minutes ago. Fields it overwrites when the source has a value: title, subtitle, year and release date, rating, runtime, language, publisher, description, authors, translators, narrators, genres, and the cover.
+
+A book's refresh, from its own page or from a series or author page, gets the metadata first and then scans the book's folder for file changes. If the metadata source can't answer, or the book's own store limits or refuses the lookup, the folder is still scanned and the refresh warns that the metadata wasn't updated, with the reason. If the files can't be scanned, because the root folder is missing, the naming format can't build the folder or the scan is skipped, the refresh still says whether the metadata was updated, and the book's page shows the new details right away. A skipped scan reports the files as left untouched. Opening a book's page only scans its files.
+
+Each book is fetched from the Audible store it came from. A book with no store of its own is fetched from its series' or author's store during a series or author refresh, and otherwise from the home store. A book its own store doesn't have is looked for in the other Audible stores, and it is reported as missing from every region only when every store said so. A store that limits or refuses ABM's lookups costs only its own books, series and authors: they are reported as failed with the reason, that store is left out for the rest of the refresh, and everything from your other stores still refreshes. A refresh of many books stops early only when the home store limits or refuses the lookups, or ABM has no usable connection. When the home store ends it, that refresh keeps the details it already fetched.
 
 A field the source returns empty is left as it is. Translators come from the source's list of authors, so a refresh that returns authors but no translator clears them.
 
@@ -15,7 +19,7 @@ A field the source returns empty is left as it is. Translators come from the sou
 
 - **A cover you chose.** It is locked, and a refresh updates only the automatic cover behind it. See [The cover lock](/en-gb/metadata/cover-lock/).
 - **Tags, auto tags, monitoring, quality profile choices and the files themselves.** A refresh does not touch them.
-- **A book whose files cannot be read.** It is left alone entirely, and the Tasks page shows why.
+- **A book whose files cannot be read.** Its files are left alone. The Tasks page shows why, or the Notification Center for a single book's refresh.
 
 Book details such as the title, authors and description come from the source. A name the source tags as a translator is kept as a translator credit on the book, like a narrator. Other print roles (illustrator, editor, introduction and the like) are not kept, and a role-tagged name never becomes an author. ABM has no way to edit book details by hand, and none is planned. What you control is how they are kept and where they are written.
 
@@ -51,7 +55,7 @@ Everything ABM learns about a book stays in ABM's own SQLite database in `/confi
 
 Local Storage is an opt-in copy of everything ABM has looked up, kept in a file of its own. It is off by default. Turn it on under **Settings > Metadata**; see [Metadata settings](/en-gb/settings/metadata/#local-storage). Once it is on, every book, author and series a lookup returns is saved from the answers ABM receives. It is written after the answer has gone back, so it never slows a search. Nothing is removed from it, so it stays your long-term record even after a book leaves your library.
 
-**When the source can't answer.** When the source times out, is down, or says it has no such book, the saved copy answers if it is ready in time. The result carries a **Local Storage** badge with the date it was saved, and **Delisted?** when the source says the book is gone, which means it may have been removed from sale. Searches also add saved matches the source did not return. The badge shows wherever the result does, including the add-book window, the import workbench and the editions list. A rate limit or a lost connection still stops a background run instead of being answered from the saved copy.
+**When the source can't answer.** When the source times out, is down, or says it has no such book, the saved copy answers if it is ready in time. The result carries a **Local Storage** badge with the date it was saved, and **Delisted?** when the source says the book is gone, which means it may have been removed from sale. Searches also add saved matches the source did not return. The badge shows wherever the result does, including the add-book window, the import workbench and the editions list. In a background run, a rate limit or a lost connection is never answered from the saved copy.
 
 **Saved answers are never trusted blindly.**
 

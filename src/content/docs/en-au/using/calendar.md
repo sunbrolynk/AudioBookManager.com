@@ -11,7 +11,7 @@ description: Upcoming releases and an iCal feed.
 
 ## Coming soon and recent
 
-The Dashboard's Coming soon covers 14 days, today included. In the API, `GET /api/calendar/recent` looks back from today the same way. Books come from your library and from the series and author catalogues, and only monitored books are listed. Each book appears once, even when it shows up in more than one of them. Editions of the same title by the same first author releasing on the same date are collapsed into one row: the copy in your library wins, then the edition in your preferred language. A book with no title or no author is never merged with another. No book is hidden because of its language.
+The Dashboard's Coming soon covers 14 days, today included. In the API, `GET /api/calendar/recent` looks back from today the same way. Books come from your library and from the series and author catalogues, and only monitored books are listed. Each book appears once, even when it shows up in more than one of them. Editions of the same title by the same first author releasing on the same date are collapsed into one row: the copy in your library wins, then the edition in your home language. A book with no title or no author is never merged with another. A catalogue book in a language you haven't picked under [Languages and Regions](/en-au/settings/media-management/#languages-and-regions) is left out of the Calendar and the iCal feed, and there is no control to show it. A book in your library, and one with no language listed, always shows.
 
 ## Options
 
