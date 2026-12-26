@@ -57,4 +57,4 @@ Nie ma blokady konta. Nieudane próby są logowane, zwijane per adres w Activity
 
 ## Sekrety
 
-Hasła i klucze, które ABM przechowuje dla indekserów, klientów i połączeń, są szyfrowane sekretem aplikacji. Ustaw `APP_SECRET`, jeśli nie chcesz trzymać klucza na dysku z konfiguracją. Jeśli nie ma ani jednego, ani drugiego, ABM generuje `/config/app_secret`. Hasła do proxy i celów eksportu są przechowywane jako zwykły tekst.
+Hasła i klucze, które ABM przechowuje dla indekserów, klientów i połączeń, są szyfrowane sekretem aplikacji. Ustaw `APP_SECRET`, jeśli nie chcesz trzymać klucza na dysku z konfiguracją. Jeśli nie ma ani jednego, ani drugiego, ABM generuje `/config/app_secret`.

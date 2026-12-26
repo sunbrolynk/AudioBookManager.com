@@ -38,7 +38,7 @@ The opposite case: a proxy that sends no forwarding headers looks like a local c
 
 ## A script, app or tool gets 401 from the API
 
-Every API call needs the API key, including from your own network and when signed in. A login token or the local-address setting no longer gets a tool in. Give it the key from **Settings > General > Security**, as `X-Api-Key` or `?apikey=`, then test with `GET /api/system/status`. Prowlarr and other tools already using the key are unaffected.
+Every API call needs the API key, including from your own network and when signed in. A login token or the local-address setting doesn't get a tool in. Give it the key from **Settings > General > Security**, as `X-Api-Key` or `?apikey=`, then test with `GET /api/system/status`. Prowlarr and other tools already using the key are unaffected.
 
 ## A page stays blank or shows errors after updating
 
@@ -46,11 +46,11 @@ Reload the tab. An open page from before the update does not have the API key ye
 
 ## My calendar subscription stopped updating
 
-The subscribe URL now carries the API key. Copy it again from the Calendar page and resubscribe. Regenerating the key also makes the old URL stop working.
+The subscribe URL carries the API key, so regenerating the key makes the old URL stop working. Copy the URL again from the Calendar page and resubscribe.
 
-## Changes are refused from the browser
+## Live updates don't connect behind a proxy
 
-Make sure the proxy passes the original `Host` header, or sends `X-Forwarded-Host`. See [Configuration](/en-ca/configuration/#reverse-proxy).
+Make sure the proxy passes websocket upgrades, the `Sec-WebSocket-Protocol` header and the original `Host` header. If it can't pass `Host`, add ABM's public address to **CORS Allowed Domains** in **Settings > General > Security** and restart ABM. See [Reverse proxy](/en-ca/guides/reverse-proxy/).
 
 ## Covers disappear, or the page misbehaves behind a proxy
 
@@ -67,7 +67,7 @@ Adds, searches, refreshes and Discover need the metadata source. When ABM can't 
 1. Check the [ABM status page](https://status.audiobookmanager.com) and the [Libex status page](https://status.libexdb.com) to see whether it is down for everyone.
 2. Check that the container can reach the internet, and that a connection is chosen under **Settings > Network**, and that the proxy there is right if you use one.
 3. Try again after a minute.
-4. You can still add and import books by hand meanwhile.
+4. Meanwhile, **Manual Import** still works for books already in your library. With [Local Storage](/en-ca/metadata/control/#local-storage) on, you can also add a book it has a saved copy of.
 
 A background task that hits an outage fails with the reason. It is retried by itself, up to six times or for six hours, whichever comes first.
 
@@ -95,17 +95,23 @@ Check DNS and that a connection is chosen under **Settings > Network** before an
 
 Audible is refusing download licences for the account. This isn't an ownership problem, and the book is still yours.
 
-ABM holds attempts for that account for 48 hours, and the error shows when the hold ends. Nothing is sent to Audible in the meantime. Wait it out, or sign the account in again on the Audible settings page to start fresh.
+If the error says to sign in to the account again, the account still uses an old device registration that Audible refuses licences to. Waiting won't fix it. On **Settings > Audible**, use Re-authenticate (Sign in again on a phone) on that account. Signing in again keeps its Audible library and your downloaded books, so don't delete the account and add it back. The account also shows a warning there until you sign in again.
 
-Running diagnostics during the hold sends nothing either. The download test just reports the hold.
+If the error says to try again later, the account is up to date and Audible is throttling it for now. ABM holds attempts for that account for 48 hours, and the error shows when the hold ends. Nothing is sent to Audible in the meantime. Wait it out, or sign the account in again to start fresh.
 
-## Audible says "invalid redirect URL"
+Either way, the account's other downloads still waiting for a licence stop without asking Audible again. Running diagnostics sends nothing either. The download test just reports it.
 
-ABM refuses a pasted address that isn't exactly what the browser showed after sign-in. It must be https, on the exact sign-in host, with no port and no username or password. `https://www.amazon.com:443/...` is refused. Start the sign-in again and copy the whole address bar.
+## ABM refuses the redirect URL
+
+The message "That isn't the exact address from the browser bar" means the address you pasted isn't exactly what the browser showed after sign-in. It must be https, on the exact sign-in host, with no port and no username or password. `https://www.amazon.com:443/...` is refused. Start the sign-in again and copy the whole address bar.
 
 ## ABM stops at startup saying a newer version upgraded the database
 
 You started an older version of ABM against a database a newer version had already upgraded. ABM stops before touching the database, and the container log says "This database was upgraded by a newer version of ABM", with the database's revision. Run that newer version again. To go back to the older one, put back a copy of `/config` from before the upgrade, from your own backups. A [backup](/en-ca/system/backups/) made in ABM can only be restored from inside a running ABM, and the older version won't start on this database. With a restart policy such as `unless-stopped`, Docker keeps restarting the container, and each start stops the same way.
+
+## ABM stops at startup saying another Audiobook Manager holds the lock
+
+Another copy of ABM is already running on the same database. ABM keeps a lock file next to the database, `abm.db.lock` in `/config` by default, and a second copy that finds it held stops before it touches any tasks, so it never marks the running copy's tasks as interrupted. The container log names the lock file and the database. Stop the other copy, or point this one at its own `/config`. The lock ends when the copy holding it exits, even after a crash, so there is never a stale lock to delete and the file is safe to leave in place. It isn't part of a backup, and a restore doesn't need it. On a network share that refuses file locks, ABM logs a warning and starts without this check.
 
 ## Still stuck
 

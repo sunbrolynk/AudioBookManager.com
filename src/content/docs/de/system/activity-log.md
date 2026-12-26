@@ -31,8 +31,4 @@ Ein geplanter Lauf, der nichts zu tun hatte, schreibt nichts. Eine Wiederholung 
 
 ## Log ansehen
 
-:::caution[Kommt in einem späteren Release]
-Links von Einträgen zum Log sind noch in keiner veröffentlichten Version drin.
-:::
-
 Einträge verlinken auf das Log, aus dem sie stammen, und öffnen es an der passenden Zeile. Ist das Log weg, steht beim Eintrag "Log no longer kept".

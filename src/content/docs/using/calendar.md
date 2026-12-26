@@ -3,15 +3,15 @@ title: Calendar
 description: Upcoming releases and an iCal feed.
 ---
 
-**Calendar** shows release dates of the books ABM knows about, colored by status. Views are month, week, forecast, day and agenda. The week starts on **First Day of Week** and the week view's headers use **Week Column Header**, both from [UI settings](/settings/ui/); the Calendar has no start-of-week or time format option of its own. A failed load shows an error with a Retry button instead of an empty month. A book that was downloaded but has no files left shows as Missing Files, the same as in the Library, and the legend has its colour.
+**Calendar** shows release dates of the books ABM knows about, colored by status. Views are month, week, forecast, day and agenda. The week starts on **First Day of Week** and the week view's headers use **Week Column Header**, both from [UI settings](/settings/ui/); the Calendar has no start-of-week or time format option of its own. A failed load shows an error with a Retry button instead of an empty month. A book that was downloaded but has no files left shows as Missing Files, the same as in the Library, and the legend has its color.
 
 ![The Calendar in month view: upcoming and recent releases with their covers and status](../../../assets/docs/calendar.jpg)
 
-![The Calendar on a phone, as an agenda list](../../../assets/docs/phone-calendar.jpg)
+![The Calendar on a phone, as a day-by-day list](../../../assets/docs/phone-calendar.jpg)
 
 ## Coming soon and recent
 
-The Dashboard's Coming soon covers today through the next 14 days, counting today as the first day, and recent mirrors it looking back. Books come from your library and from the series and author catalogs, and only monitored books are listed. Each book appears once, even when it shows up in more than one of them. Editions of the same title by the same first author releasing on the same date are collapsed into one row: the copy in your library wins, then the edition in your preferred language. A book with no title or no author is never merged with another. No book is hidden because of its language.
+The Dashboard's Coming soon covers 14 days, today included. In the API, `GET /api/calendar/recent` looks back from today the same way. Books come from your library and from the series and author catalogs, and only monitored books are listed. Each book appears once, even when it shows up in more than one of them. Editions of the same title by the same first author releasing on the same date are collapsed into one row: the copy in your library wins, then the edition in your preferred language. A book with no title or no author is never merged with another. No book is hidden because of its language.
 
 ## Options
 
