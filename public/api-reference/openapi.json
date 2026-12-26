@@ -479,7 +479,7 @@
           "Books"
         ],
         "summary": "Refresh Book",
-        "description": "Refresh a single book by scanning its directory for new files.",
+        "description": "Refresh a single book's metadata, then scan its directory for file changes.\n\nPass metadata=false to only scan the files.",
         "operationId": "refresh_book_api_books__book_id__refresh_post",
         "parameters": [
           {
@@ -489,6 +489,16 @@
             "schema": {
               "type": "integer",
               "title": "Book Id"
+            }
+          },
+          {
+            "name": "metadata",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Metadata"
             }
           }
         ],
@@ -17143,7 +17153,7 @@
           "Settings"
         ],
         "summary": "Get Abs Takeover",
-        "description": "How many linked books Take over would change in Audiobookshelf.\n\n409 while the connection is missing, off, already taken over or its key can't be read; 502 when Audiobookshelf\ncould not be read in full.",
+        "description": "How many linked books' details Take over would change in Audiobookshelf, and how many covers it would replace.\n\n409 while the connection is missing, off, already taken over or its key can't be read; 502 when Audiobookshelf\ncould not be read in full.",
         "operationId": "get_abs_takeover_api_settings_abs_takeover_get",
         "responses": {
           "200": {
@@ -17163,7 +17173,7 @@
           "Settings"
         ],
         "summary": "Post Abs Takeover",
-        "description": "Take over: ABM's details win in Audiobookshelf from now on, and a sync pushes them to every linked book.\n\n409 while the connection is missing, off, already taken over or its key can't be read.",
+        "description": "Take over: ABM's details and covers win in Audiobookshelf from now on, and a sync sends them to every linked book.\n\nCovers chosen in Audiobookshelf are replaced, and this can't be undone.\n\n409 while the connection is missing, off, already taken over or its key can't be read.",
         "operationId": "post_abs_takeover_api_settings_abs_takeover_post",
         "responses": {
           "200": {
@@ -20211,11 +20221,17 @@
           "books_to_update": {
             "type": "integer",
             "title": "Books To Update"
+          },
+          "covers_to_replace": {
+            "type": "integer",
+            "title": "Covers To Replace",
+            "description": "Linked items showing a cover from outside their own folder in Audiobookshelf, which Take over replaces with ABM's."
           }
         },
         "type": "object",
         "required": [
-          "books_to_update"
+          "books_to_update",
+          "covers_to_replace"
         ],
         "title": "AbsTakeover"
       },
@@ -20236,7 +20252,7 @@
               }
             ],
             "title": "Task Id",
-            "description": "The sync queued to push ABM's details; null when none was."
+            "description": "The sync queued to send ABM's details and covers; null when none was."
           }
         },
         "type": "object",
@@ -21000,6 +21016,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -23428,6 +23455,22 @@
           "status_changed": {
             "type": "boolean",
             "title": "Status Changed"
+          },
+          "metadata_updated": {
+            "type": "boolean",
+            "title": "Metadata Updated",
+            "default": false
+          },
+          "metadata_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata Error"
           }
         },
         "type": "object",
@@ -23441,7 +23484,7 @@
           "status_changed"
         ],
         "title": "BookRefreshResponse",
-        "description": "A one-book rescan; ``outcome`` says what the scan did, ``message`` is for display only."
+        "description": "A one-book refresh.\n\n``outcome`` says what the scan did, ``success`` whether it ran. ``metadata_updated`` says the book's metadata was\napplied, ``metadata_error`` why it was not. ``message`` is for display only."
       },
       "BookResponse": {
         "properties": {
@@ -23599,6 +23642,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -24203,6 +24257,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -25869,6 +25934,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -40027,6 +40103,17 @@
             ],
             "title": "Description"
           },
+          "description_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Html"
+          },
           "book_count": {
             "type": "integer",
             "title": "Book Count"
@@ -40164,6 +40251,7 @@
           "name",
           "asin",
           "description",
+          "description_html",
           "book_count",
           "downloaded_count",
           "downloading_count",

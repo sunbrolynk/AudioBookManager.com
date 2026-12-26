@@ -11,9 +11,11 @@ A sidecar is a small file beside the audio. Audiobookshelf and other players rea
 | `<audio file name>.nfo` | The title, author, narrator and series lines Audiobookshelf reads. Named after the book's first audio file, or after the book when it has no audio. ABM always overwrites it | None, always written |
 | `cover.jpg` | The book's cover. Not written when the folder already has a `cover.*` | Cover image |
 | `.opf` | Metadata in OPF form, with translators marked as translators. Named after the book's first audio file (for example `Dune.opf`), or after the book when it has no audio | Book info |
-| `desc.txt` | The description, without HTML. Skipped when there is none | Description |
+| `desc.txt` | The description as plain text, without HTML. Skipped when there is none | Description |
 | `reader.txt` | The narrators. Skipped when there are none | Narrator |
 | `<audio file name>.cue` | A cue sheet of Libex's chapters, named like the `.opf`. Written only when you ask for it, and skipped with the reason when the audio is not Libex's edition or Libex has no chapters. See [Chapters](/en-au/using/chapters/#create-cue) | None, written on request |
+
+Every description ABM writes, in `desc.txt`, `metadata.json`, the `.opf` and `.nfo`, the audio tags and what it sends to Audiobookshelf, is plain text. Only real HTML tags are removed, so text in angle brackets such as `Book 1 <of 3>` is kept.
 
 Together with the folder layout, these are the files Audiobookshelf reads for a book's details, so it sees the same book ABM does.
 
@@ -30,6 +32,8 @@ If writing a sidecar, an audio tag or auto-tagging fails after an import, the bo
 ## The cover is special
 
 A cover you chose yourself is locked. See [The cover lock](/en-au/metadata/cover-lock/).
+
+When ABM puts a book's cover into the audio files, or [uploads it to Audiobookshelf](/en-au/settings/audiobookshelf/#covers), it takes the cover you chose, else the image in the book's folder, else the automatic one. An image in the folder that is a symlink is ignored, so put a real image file there.
 
 ## On import
 
