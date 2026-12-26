@@ -77,7 +77,7 @@ Title, description, authors, narrators and similar fields come from the metadata
 
 ## A book shows Missing Files
 
-The book was downloaded but its files are not where ABM looks. Check the mount and permissions, then run **Refresh & Scan**. A scan leaves a book untouched when its folder cannot be read, and the task shows as **Completed with errors** and lists the reason.
+The book was downloaded but its files are not where ABM looks. Check the mount and permissions, then run **Refresh & Scan**. When its folder cannot be read, the refresh leaves the book's files alone and says why. A library scan does the same, and its task shows as **Completed with errors** and lists the reason.
 
 ## Imports stop with "Files left by an interrupted import"
 
@@ -111,7 +111,7 @@ You started an older version of ABM against a database a newer version had alrea
 
 ## ABM stops at startup saying another Audiobook Manager holds the lock
 
-Another copy of ABM is already running on the same database. ABM keeps a lock file next to the database, `abm.db.lock` in `/config` by default, and a second copy that finds it held stops before it touches any tasks, so it never marks the running copy's tasks as interrupted. The container log names the lock file and the database. Stop the other copy, or point this one at its own `/config`. The lock ends when the copy holding it exits, even after a crash, so there is never a stale lock to delete and the file is safe to leave in place. It isn't part of a backup, and a restore doesn't need it. On a network share that refuses file locks, ABM logs a warning and starts without this check.
+Another copy of ABM is already running on the same database. ABM keeps a lock file next to the database, `abm.db.lock` in `/config` by default, and a second copy that finds it held stops before it upgrades the database or touches any tasks, so it never marks the running copy's tasks as interrupted. The container log names the lock file and the database. Stop the other copy, or point this one at its own `/config`. The lock ends when the copy holding it exits, even after a crash, so there is never a stale lock to delete and the file is safe to leave in place. It isn't part of a backup, and a restore doesn't need it. On a network share that refuses file locks, ABM logs a warning and starts without this check.
 
 ## Still stuck
 
