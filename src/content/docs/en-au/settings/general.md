@@ -47,7 +47,7 @@ See [Logs](/en-au/system/logs/) and the [Activity Log](/en-au/system/activity-lo
 
 | Setting | Default | Effect |
 |---|---|---|
-| Backup Folder | `/config/backups` | Where backups go. If the saved folder can't be created, such as on an unmounted share, backups go to the default folder and the log says why. A system folder, ABM's data folder or a folder holding it, a folder that is, holds or sits inside a recycle bin or root folder, or one that is, or sits inside, a Blackhole client's folder is refused with the reason. The folder already in use isn't checked again when you save other backup settings |
+| Backup Folder | `/config/backups` | Where backups go. If the saved folder can't be created, such as on an unmounted share, backups go to the default folder and the log says why. A system folder, ABM's data folder or a folder holding it, a folder that is, holds or sits inside a recycle bin or root folder, or one that is, or sits inside, a Blackhole client's folder is refused with the reason. The Local Storage backup folder is checked too when it follows this one, and so is the default folder when you clear the field. The folder already in use isn't checked again when you save other backup settings |
 | Automatic Backups | off | Scheduled backups |
 | Schedule Frequency | Daily | Daily, weekly or monthly, with day and time. Or Use Cron Expression. Day of Week is 0 to 6 from Sunday (a cron `0` is Sunday too) and Day of Month is 1 to 28; anything else is refused with HTTP 422. A schedule or cron expression ABM cannot build is refused with HTTP 400 that names the field, and nothing is saved |
 | Backup Retention | 28 days | 0 keeps forever |
