@@ -12,7 +12,7 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 | Setting | Default | Effect |
 |---|---|---|
 | Enable Conversions | on | Off, creating, bulk queuing or retrying a conversion is refused with HTTP 409, a job already queued fails with a message saying so, and **Auto-Reformat on Import** queues nothing |
-| Conversion Folder | empty | Scratch space. Empty uses the system temp folder |
+| Conversion Folder | empty | Scratch space. Empty uses the system temp folder. If you move this folder while a conversion is paused, ABM keeps the finished parts, but the job starts over when you resume it. It never deletes the moved parts, so remove them yourself when the job is done |
 | Concurrent Conversions | 2 | 1 to 4. Keep this times **Threads Per Job** at or below your core count. The page warns when it's higher |
 | Threads Per Job | Auto | FFmpeg threads for each job, in Advanced view. Auto leaves two cores for ABM and splits the rest across the jobs running at once, so 8 cores and 2 concurrent jobs gives 3 threads each. Or pick a fixed count |
 | Process Priority | Normal | Low keeps the rest of the system responsive. High finishes sooner |
@@ -37,7 +37,10 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 | Opus | libopus | Variable bitrate (on) and Application: Audio (default), VoIP or Low Delay |
 | FLAC | FLAC | Compression level 0 to 12 (5 by default). Bitrate is ignored |
 
-A bitrate of **Copy** skips re-encoding and every codec option. A merge whose files can't be copied into the format you picked (MP3s into an M4B, say, or files in different codecs) is the exception: it re-encodes at the Default Bitrate, or 128 kbps when that is Copy too (see [Conversions](/en-au/using/conversions/)).
+A bitrate of **Copy** skips re-encoding and every codec option, with two exceptions:
+
+- A merge to FLAC. It is encoded again at the compression level above, so the file gives the whole book's length. That loses no quality.
+- A merge whose files can't be copied into the format you picked (MP3s into an M4B, say, or files in different codecs). It re-encodes at the Default Bitrate, or 128 kbps when that is Copy too (see [Conversions](/en-au/using/conversions/)).
 
 ## Chapter handling
 
@@ -45,7 +48,7 @@ A bitrate of **Copy** skips re-encoding and every codec option. A merge whose fi
 |---|---|---|
 | Default Chapter Behaviour | Auto | Preserve if they exist, generate if not. Others: preserve only, always generate, and No chapters, which drops the existing chapters |
 | Chapter Naming Format | `Chapter {n}` | Names the chapters ABM has to make up. `{n}` is the number and `{title}` the source file's name. Chapter titles from the files or from Libex are kept |
-| Silence Detection | off | For a file with no chapters, ABM makes chapters at the longest pauses in the audio. It is used by Split Chapters and by Ensure Chapters on a single file when Libex has no chapters. Off, a split of such a file fails |
+| Silence Detection | off | For a file with no chapters, ABM makes chapters at the longest pauses in the audio. It is used by Split Chapters and by Ensure Chapters on a single file when Libex has no chapters. Off, such a file can't be split |
 | Target Chapter Length | 600 s | Shown when Silence Detection is on, 60 s or more. Each chapter ends at the longest pause within half this length either side of it, or at this length if there is no pause. A short tail joins the last chapter, and the chapters cover the whole file |
 | Chapter Image Handling | Keep in file | Or remove, or extract to a folder |
 
@@ -62,8 +65,8 @@ A bitrate of **Copy** skips re-encoding and every codec option. A merge whose fi
 | Setting | Default | Effect |
 |---|---|---|
 | Delete Original | off | Default for each job, overridable. Originals go to the conversions folder of the [recycle bin](/en-au/settings/media-management/#recycle-bin), or are deleted for good when recycling is off |
-| Update Library Paths | on | Book records follow the converted files |
-| Auto-Reformat on Import | off | Converts newly imported books that arrive in another format, using the defaults above |
+| Update Library Paths | on | Book records follow the converted files. Off, the book keeps listing its original files, unless the job has **Delete Original** on: its records follow the new files then, even when ABM keeps the originals because it couldn't count the audio |
+| Auto-Reformat on Import | off | Converts newly imported books that arrive in another format, using the defaults above. A book it can't convert is skipped, such as one with some files already in that format, or one whose new file would have a name that's [already taken](/en-au/using/conversions/#where-the-new-files-go). The Activity Log and the book's History say why |
 | Backup Original Metadata | off | Before converting, writes a JSON file to a `.metadata_backup` folder inside the book's folder. It lists each original file's name, format and size, plus the tags and chapters embedded in it |
 
 ## Advanced FFmpeg
