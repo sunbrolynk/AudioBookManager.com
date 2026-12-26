@@ -38177,7 +38177,7 @@
           "removed"
         ],
         "title": "RemoveFolderResult",
-        "description": "`removed` means the folder is no longer there, whether this call took it or it was already gone."
+        "description": "`removed` means the folder is no longer there, whether this call took it or it was already gone. A row that\ngained files while its own were being deleted is not `removed` and stays in the session."
       },
       "RemoveFoldersRequest": {
         "properties": {
@@ -39685,6 +39685,12 @@
             "type": "boolean",
             "title": "Matchpickedbyhand",
             "description": "Whether the user chose `selectedMatch` over the match the row started on.",
+            "default": false
+          },
+          "matchChoiceSaved": {
+            "type": "boolean",
+            "title": "Matchchoicesaved",
+            "description": "Whether an earlier save already took this pick or confirmation of `selectedMatch`, so it doesn't replace a match saved since.",
             "default": false
           },
           "monitor": {
