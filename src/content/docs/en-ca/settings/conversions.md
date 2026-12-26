@@ -23,7 +23,7 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 |---|---|
 | Default Output Format | M4B (also MP3, M4A, FLAC, Opus) |
 | Default Bitrate | 128 kbps (64, 96, 128, 192, 256, or Copy, which doesn't re-encode where it can avoid it) |
-| Default Sample Rate | Auto, which keeps the file's own rate. When the new format doesn't take that rate, ABM uses the next one up that it does, or its highest. Or 22050, 44100 or 48000 Hz, which resamples. Opus only takes certain rates, so 22050 becomes 24000 and 44100 becomes 48000 (the log says so) |
+| Default Sample Rate | Auto, which keeps the file's own rate. When the new format doesn't take that rate, ABM uses the next one up that it does, or its highest. Or 22050, 44100 or 48000 Hz, which resamples, except when Copy merges lossless files. Opus only takes certain rates, so 22050 becomes 24000 and 44100 becomes 48000 (the log says so) |
 | Default Channels | Auto, which keeps the source layout. Mono mixes down to one channel for smaller files. Stereo forces two |
 
 **Default Sample Rate** and **Default Channels** only accept the choices on the page. A bad saved value loads as Auto.
