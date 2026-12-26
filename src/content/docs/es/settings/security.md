@@ -57,4 +57,4 @@ No hay bloqueo de cuenta. Los intentos fallidos se registran, se agrupan por dir
 
 ## Secretos
 
-Las contraseñas y claves que ABM guarda para indexadores, clientes y conexiones se cifran con un secreto de la aplicación. Define `APP_SECRET` para que la clave no esté en el disco de configuración. Si no existe ninguno de los dos, ABM genera `/config/app_secret`. Las contraseñas del proxy y de los destinos de exportación se guardan en texto plano.
+Las contraseñas y claves que ABM guarda para indexadores, clientes y conexiones se cifran con un secreto de la aplicación. Define `APP_SECRET` para que la clave no esté en el disco de configuración. Si no existe ninguno de los dos, ABM genera `/config/app_secret`.

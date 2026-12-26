@@ -33,7 +33,7 @@ ABM kann Titel, Interpret, Album-Interpret, Album, Genre, Jahr, Kommentar, Sprec
 
 ## Kapitel
 
-Die in deinen Dateien eingebetteten Kapitel mit denen der veröffentlichten Ausgabe zu vergleichen und die veröffentlichten Kapitel in die Dateien zu schreiben, ist für ein späteres Release geplant. Siehe [Kapitel](/de/using/chapters/).
+Siehe [Kapitel](/de/using/chapters/).
 
 ## Serie und Position
 

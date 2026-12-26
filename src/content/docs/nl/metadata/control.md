@@ -33,7 +33,7 @@ ABM kan titel, artiest, albumartiest, album, genre, jaar, commentaar, verteller 
 
 ## Hoofdstukken
 
-De hoofdstukken in je bestanden vergelijken met die van de gepubliceerde uitgave, en de gepubliceerde hoofdstukken in de bestanden schrijven, staat gepland voor een latere release. Zie [Hoofdstukken](/nl/using/chapters/).
+Zie [Hoofdstukken](/nl/using/chapters/).
 
 ## Serie en positie
 

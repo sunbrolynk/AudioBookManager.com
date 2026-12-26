@@ -33,7 +33,7 @@ Pull down at the top of a page to refresh it.
 
 ## Match Audiobooks page
 
-- On Library Import's results page, the title is Match Audiobooks. It gets smaller below 390 pixels wide and wraps to two lines below 360, so it shows in full.
+- Library Import's results page, the Import Workbench, has the title Match Audiobooks. It gets smaller below 390 pixels wide and wraps to two lines below 360, so it shows in full.
 - The **...** sheet has three groups. Selection holds Select all ready, Deselect unmatched and Join rows. Sort holds the sort choices. Scan holds Rescan for new folders.
 - The bar at the bottom keeps the count of selected folders, Deselect all, Add and Delete. Delete asks you to type `delete` first. A row with no audio only offers Delete. A hidden copy's row and details say which format was kept instead, and its details have **Import this one instead** to keep it in place of that one. See [Picking a copy](/library-import/#picking-a-copy). Joining is covered under Joining, splitting and adding in Library Import.
 
@@ -44,6 +44,8 @@ In selection mode, tapping a row selects it. The selection bar replaces the bott
 ## Book, series and author pages
 
 A book page has Search, Interactive, Import (Convert once it has files) and Refresh at the top, with Edit and an Actions sheet next to them, and Overview, Files, Chapters and History tabs below. The Overview tab lists the authors, narrators and, when the book has them, translators. On a series page, tapping a book you don't own opens its actions.
+
+Swiping left across the top of a book page, from the cover down to its buttons, opens the next book, and swiping right opens the previous one, in the same order as the [arrows on the desktop page](/using/library/#books). The Actions sheet lists the same two books first, under **Other books**. A swipe that starts at the very left edge of the screen is left to the browser's back gesture.
 
 ![A book's page on a phone](../../assets/docs/phone-book.jpg)
 
@@ -67,7 +69,7 @@ A book page has Search, Interactive, Import (Convert once it has files) and Refr
 
 ## Settings
 
-Settings is a grouped list: Library, Sources and App. Each row is a link with the page's name and what it is for. Download clients, indexers and other entries are full-width cards, with Add in the top bar. A card shows its health as a word beside the dot (Healthy, Recovering, Failing, Critical or Unknown), and tapping it opens the health history. Audible settings are grouped into cards, and Status, Tasks, Activity Log, Log Files and the other System pages are laid out for a phone with an error and a Retry button if a check fails to load.
+Settings is a grouped list: Library, Sources and App. Each row is a link with the page's name and what it is for. Download clients, indexers and other entries are full-width cards, with Add in the top bar. A card shows its health as a word beside the dot (Healthy, Recovering, Failing, Critical or Unknown), and tapping that word or the dot opens the health history. Audible settings are grouped into cards, and Status, Tasks, Activity Log, Log Files and the other System pages are laid out for a phone with an error and a Retry button if a check fails to load.
 
 In Log Files, **Live** and **Refresh** are in the top bar, and with Live on the log keeps scrolling to the newest line.
 

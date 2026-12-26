@@ -33,7 +33,7 @@ O ABM pode gravar título, artista, artista do álbum, álbum, gênero, ano, com
 
 ## Capítulos
 
-Comparar os capítulos embutidos nos seus arquivos com os da edição publicada, e gravar os capítulos publicados nos arquivos, está previsto para uma versão futura. Veja [Capítulos](/pt-br/using/chapters/).
+Veja [Capítulos](/pt-br/using/chapters/).
 
 ## Série e posição
 
