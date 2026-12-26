@@ -23,6 +23,8 @@ A scan of a folder that is, or leads into, a system folder (`/bin`, `/boot`, `/l
 
 An import that finishes with some books failed is recorded in the [Notification Center](/en-au/system/notifications/) as a warning, "Import finished with problems". An import where nothing could be imported is recorded as a failed task. The same applies to a manual import from the Queue.
 
+If an Audible store limits or refuses ABM's lookups, or can't be reached, while the import fetches the books' details, only the rows matched in that store fail, each with the reason. The import ends early only when the home store limits or refuses the lookups, or ABM has no usable connection. An import that ends before any book is placed brings in nothing, so run it again later. If it ends while the series and author catalogs are filling, your books are already in.
+
 ## How a match is accepted
 
 The scan accepts a match only when the files confirm it:
