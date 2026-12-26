@@ -57,4 +57,4 @@ Il n'y a pas de verrouillage de compte. Les tentatives échouées sont journalis
 
 ## Secrets
 
-Les mots de passe et les clés qu'ABM stocke pour les indexeurs, les clients et les connexions sont chiffrés avec un secret de l'app. Définis `APP_SECRET` pour garder la clé hors du disque de configuration. Si aucun des deux n'existe, ABM génère `/config/app_secret`. Les mots de passe du proxy et des destinations d'export sont stockés en clair.
+Les mots de passe et les clés qu'ABM stocke pour les indexeurs, les clients et les connexions sont chiffrés avec un secret de l'app. Définis `APP_SECRET` pour garder la clé hors du disque de configuration. Si aucun des deux n'existe, ABM génère `/config/app_secret`.

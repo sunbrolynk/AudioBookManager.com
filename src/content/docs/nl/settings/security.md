@@ -57,4 +57,4 @@ Er is geen lockout. Mislukte pogingen worden gelogd, per adres samengevoegd in h
 
 ## Geheimen
 
-Wachtwoorden en sleutels die ABM opslaat voor indexers, clients en koppelingen worden versleuteld met een app-secret. Zet `APP_SECRET` om de sleutel van de configschijf te houden. Bestaat geen van beide, dan genereert ABM `/config/app_secret`. Wachtwoorden van proxy's en exportdoelen worden als platte tekst opgeslagen.
+Wachtwoorden en sleutels die ABM opslaat voor indexers, clients en koppelingen worden versleuteld met een app-secret. Zet `APP_SECRET` om de sleutel van de configschijf te houden. Bestaat geen van beide, dan genereert ABM `/config/app_secret`.

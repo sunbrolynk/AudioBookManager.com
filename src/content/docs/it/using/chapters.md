@@ -3,10 +3,6 @@ title: Capitoli
 description: Confronta i capitoli incorporati di un libro con Libex e sistemali.
 ---
 
-:::caution[In arrivo in una release successiva]
-Tutto quello che c'è in questa pagina, tranne i valori predefiniti delle conversioni, non è ancora in una versione rilasciata.
-:::
-
 La pagina di dettaglio di un libro mostra i capitoli che ha Libex accanto ai capitoli davvero incorporati nei tuoi file. Libex è il riferimento. La domanda a cui risponde la vista è se i tuoi file contengono quello che Libex dice che dovrebbero contenere.
 
 ## Leggere il confronto
