@@ -11,7 +11,7 @@ description: Convert, merge, split and add chapters to audio files, with a queue
 |---|---|
 | Convert Format | Re-encodes to M4B, MP3, M4A, FLAC or Opus |
 | Merge Parts | Combines several files into one, with chapters |
-| Split Chapters | Splits one file into a file per chapter |
+| Split Chapters | Splits one file into a file per chapter. Each part runs from its chapter's start to the next chapter's start, the first from the very beginning and the last to the very end, so no audio is left out. A file whose chapter starts don't rise in order fails with "Can't split: the chapter starts don't rise in order" |
 | Ensure Chapters | Adds or fixes chapter markers without re-encoding |
 
 Defaults for every job come from [Conversion settings](/settings/conversions/). Each job can override them.
@@ -25,6 +25,14 @@ Jobs wait in a queue and run up to **Concurrent Conversions** at a time (2 by de
 Output is written to a private work folder and placed in the library only when finished. Each file goes in under a temporary name and is renamed into place, so a half-written book never shows up. A free-space check runs before a job starts and again before placement. Source files are never overwritten, except by Ensure Chapters (see below).
 
 Converting a file to the format it is already in is refused, because it would overwrite the original. The same goes for the format it will be after queued work.
+
+## Split Chapters
+
+Each file's title tag is its chapter's name. When Libex lists as many chapters for the book as the file has, its names are used, matched in order; otherwise the names come from the original file. The tags ABM writes at the end of the job leave that title alone (see [Audio file tag writing](/settings/metadata/#audio-file-tag-writing)). The files are named after the original's title tag, or its file name when it has none, and the chapter number, such as `Title - Chapter 01.m4b`, until you rename them.
+
+With Embed Cover Art on, each MP3, M4B, M4A or FLAC file gets the book's cover, or the front cover inside the original when the book has none. With it off, each file keeps the original's own. When ABM writes tags at the end of the job with the Cover Art tag field on, as it does by default, every file it can tag then gets the book's cover at full size, if the book has one. To keep the split's covers, turn off Cover Art under Tag Fields in [Metadata settings](/settings/metadata/).
+
+A split never leaves a file with no audio in it. A chapter that starts at or after the end of the audio fails the job with an error naming it, such as "Can't split: chapter 4 starts at 30.200s, at or after the end of the audio at 30.000s". The length of an MP3 or a bare AAC file is only an estimate, so for those the job fails once a file comes out empty, and the error names the chapter and says "no readable audio was written". Either way nothing is placed in the library, and the original file and the book's records stay as they were.
 
 ## Ensure Chapters
 
@@ -58,7 +66,7 @@ There are three ways to pause, and none of them cancels anything:
 - **Pause** on a job that is still waiting holds it in the queue, so the next job starts instead. Resume puts it back in its original place in line.
 - **Pause queue** (top of the queue, or the top bar on a phone) stops new jobs from starting and suspends every running job.
 
-A job you paused yourself stays paused when the queue resumes, and across a restart. A job running when ABM stops comes back as paused and does not start by itself. Resume continues from the last finished part for merges, splits and multi-file converts. A single-file convert starts that file again.
+A job you paused yourself stays paused when the queue resumes, and across a restart. A job running when ABM stops comes back as paused and does not start by itself. Resume continues from the last finished part for merges, splits and multi-file converts. A split starts over instead, and says so, if the cover its parts get, or the settings they are cut, encoded or named by, changed since the pause, or if an ABM update changed how it cuts them. A single-file convert starts that file again.
 
 The 6 hour run limit counts only unpaused time. If the saved queue state cannot be read at start-up, the queue starts paused and says so. Press Resume queue to rewrite it.
 

@@ -479,7 +479,7 @@
           "Books"
         ],
         "summary": "Refresh Book",
-        "description": "Refresh a single book by scanning its directory for new files.",
+        "description": "Refresh a single book's metadata, then scan its directory for file changes.\n\nPass metadata=false to only scan the files.",
         "operationId": "refresh_book_api_books__book_id__refresh_post",
         "parameters": [
           {
@@ -489,6 +489,16 @@
             "schema": {
               "type": "integer",
               "title": "Book Id"
+            }
+          },
+          {
+            "name": "metadata",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Metadata"
             }
           }
         ],
@@ -21001,6 +21011,17 @@
             ],
             "title": "Summary"
           },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
+          },
           "publisher": {
             "anyOf": [
               {
@@ -23428,6 +23449,22 @@
           "status_changed": {
             "type": "boolean",
             "title": "Status Changed"
+          },
+          "metadata_updated": {
+            "type": "boolean",
+            "title": "Metadata Updated",
+            "default": false
+          },
+          "metadata_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata Error"
           }
         },
         "type": "object",
@@ -23441,7 +23478,7 @@
           "status_changed"
         ],
         "title": "BookRefreshResponse",
-        "description": "A one-book rescan; ``outcome`` says what the scan did, ``message`` is for display only."
+        "description": "A one-book refresh.\n\n``outcome`` says what the scan did, ``success`` whether it ran. ``metadata_updated`` says the book's metadata was\napplied, ``metadata_error`` why it was not. ``message`` is for display only."
       },
       "BookResponse": {
         "properties": {
@@ -23599,6 +23636,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -24204,6 +24252,17 @@
             ],
             "title": "Summary"
           },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
+          },
           "publisher": {
             "anyOf": [
               {
@@ -24640,10 +24699,37 @@
             "title": "Monitored",
             "default": true
           },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
+          },
           "replace_existing": {
             "type": "boolean",
             "title": "Replace Existing",
             "default": false
+          },
+          "download_format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "m4b",
+                  "m4a",
+                  "chapters"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Download Format"
           }
         },
         "type": "object",
@@ -24687,6 +24773,17 @@
             "type": "boolean",
             "title": "Monitored",
             "default": true
+          },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
           }
         },
         "type": "object",
@@ -25869,6 +25966,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -34986,6 +35094,16 @@
             "type": "integer",
             "title": "Coverbackfillworkers",
             "default": 4
+          },
+          "audibleDownloadFormat": {
+            "type": "string",
+            "enum": [
+              "m4b",
+              "m4a",
+              "chapters"
+            ],
+            "title": "Audibledownloadformat",
+            "default": "m4b"
           }
         },
         "type": "object",
@@ -40027,6 +40145,17 @@
             ],
             "title": "Description"
           },
+          "description_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Html"
+          },
           "book_count": {
             "type": "integer",
             "title": "Book Count"
@@ -40164,6 +40293,7 @@
           "name",
           "asin",
           "description",
+          "description_html",
           "book_count",
           "downloaded_count",
           "downloading_count",
@@ -40515,6 +40645,17 @@
             "title": "Monitored",
             "default": true
           },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
+          },
           "account_id": {
             "anyOf": [
               {
@@ -40530,6 +40671,22 @@
             "type": "boolean",
             "title": "Replace Existing",
             "default": false
+          },
+          "download_format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "m4b",
+                  "m4a",
+                  "chapters"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Download Format"
           }
         },
         "type": "object",
@@ -40552,6 +40709,17 @@
             "type": "boolean",
             "title": "Monitored",
             "default": true
+          },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
           }
         },
         "type": "object",

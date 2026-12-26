@@ -77,6 +77,8 @@ Writes audio tags into the audio files themselves. Tag writing is on by default,
 
 The **Tag Fields** show once **Write Audio Tags** is on, all on by default: Title, Artist (Author), Album Artist (Author), Album (Title/Series), Genre, Year, Comment (Description), Narrator (Composer) and Cover Art.
 
+Files split by chapter keep their chapter's name as the title when ABM tags them at the end of the split, whether they came from [Split Chapters](/using/conversions/#split-chapters) or an [Audible download](/audible/#adding-and-downloading). Any tag write after that gives every file the book's title, unless the **Title** field is off.
+
 ## Gotchas
 
 - Tag writing changes the audio files, and Audiobookshelf sees them as modified. A file that already has every tag and the cover is left as it is, so Audiobookshelf sees no change, and it still counts as written.
