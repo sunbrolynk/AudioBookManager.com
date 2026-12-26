@@ -460,6 +460,9 @@
               }
             }
           },
+          "400": {
+            "description": "The folder can't move there. When a move that failed part way could not put every file back, `stranded` says where each one is."
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -479,7 +482,7 @@
           "Books"
         ],
         "summary": "Refresh Book",
-        "description": "Refresh a single book by scanning its directory for new files.",
+        "description": "Refresh a single book's metadata, then scan its directory for file changes.\n\nPass metadata=false to only scan the files.",
         "operationId": "refresh_book_api_books__book_id__refresh_post",
         "parameters": [
           {
@@ -489,6 +492,16 @@
             "schema": {
               "type": "integer",
               "title": "Book Id"
+            }
+          },
+          {
+            "name": "metadata",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true,
+              "title": "Metadata"
             }
           }
         ],
@@ -1083,7 +1096,7 @@
           "Books"
         ],
         "summary": "Migrate Library",
-        "description": "Move selected books into a root folder, keeping each book's path\nrelative to whichever configured root it currently sits under.\n\nA selection can span several root folders, so the source is derived from\neach book rather than supplied by the caller.",
+        "description": "Move selected books into a root folder, keeping each book's path\nrelative to whichever configured root it currently sits under. Each line of\n`errors` leads with the book's title. When a move that failed part way could\nnot put every file back, `stranded` says where each one is.\n\nA selection can span several root folders, so the source is derived from\neach book rather than supplied by the caller.",
         "operationId": "migrate_library_api_books_batch_migrate_post",
         "requestBody": {
           "content": {
@@ -1241,6 +1254,9 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "The rename failed. `stranded` says where each file that could not be put back is."
           },
           "422": {
             "description": "Validation Error",
@@ -21001,6 +21017,17 @@
             ],
             "title": "Summary"
           },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
+          },
           "publisher": {
             "anyOf": [
               {
@@ -23428,6 +23455,22 @@
           "status_changed": {
             "type": "boolean",
             "title": "Status Changed"
+          },
+          "metadata_updated": {
+            "type": "boolean",
+            "title": "Metadata Updated",
+            "default": false
+          },
+          "metadata_error": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metadata Error"
           }
         },
         "type": "object",
@@ -23441,7 +23484,7 @@
           "status_changed"
         ],
         "title": "BookRefreshResponse",
-        "description": "A one-book rescan; ``outcome`` says what the scan did, ``message`` is for display only."
+        "description": "A one-book refresh.\n\n``outcome`` says what the scan did, ``success`` whether it ran. ``metadata_updated`` says the book's metadata was\napplied, ``metadata_error`` why it was not. ``message`` is for display only."
       },
       "BookResponse": {
         "properties": {
@@ -23599,6 +23642,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -24203,6 +24257,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -25006,6 +25071,10 @@
             "type": "integer",
             "title": "Book Id"
           },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
           "error": {
             "type": "string",
             "title": "Error"
@@ -25014,6 +25083,7 @@
         "type": "object",
         "required": [
           "book_id",
+          "title",
           "error"
         ],
         "title": "BulkConversionError",
@@ -25869,6 +25939,17 @@
               }
             ],
             "title": "Summary"
+          },
+          "summary_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Html"
           },
           "publisher": {
             "anyOf": [
@@ -40027,6 +40108,17 @@
             ],
             "title": "Description"
           },
+          "description_html": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description Html"
+          },
           "book_count": {
             "type": "integer",
             "title": "Book Count"
@@ -40164,6 +40256,7 @@
           "name",
           "asin",
           "description",
+          "description_html",
           "book_count",
           "downloaded_count",
           "downloading_count",

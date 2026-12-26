@@ -37,5 +37,6 @@ I recommend managing tags in ABM only. If you also keep tags in Audiobookshelf, 
 
 ## Gotchas
 
-- A rule that refers to a deleted tag or root folder is skipped entirely, in both directions, so a broken rule never mistags or strips tags.
+- Deleting a tag or removing a root folder also deletes every auto-tag condition that names it. A rule with other conditions keeps running on those. A rule left with no conditions, or with no tags to apply, is deleted too.
+- A rule that still refers to a tag or root folder that no longer exists is skipped entirely, in both directions, so a broken rule never mistags or strips tags.
 - Remove Tags Automatically only removes tags that this rule would add.

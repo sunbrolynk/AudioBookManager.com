@@ -47,6 +47,8 @@ A book page has Search, Interactive, Import (Convert once it has files) and Refr
 
 Swiping left across the top of a book page, from the cover down to its buttons, opens the next book, and swiping right opens the previous one, in the same order as the [arrows on the desktop page](/en-au/using/library/#books). The Actions sheet lists the same two books first, under **Other books**. A swipe that starts at the very left edge of the screen is left to the browser's back gesture.
 
+A book's description starts as a short plain preview. **More** opens the whole description with its formatting (paragraphs, bold, italics and lists), and **Less** closes it again. The Add sheet's description works the same way.
+
 ![A book's page on a phone](../../../assets/docs/phone-book.jpg)
 
 ![A series page on a phone](../../../assets/docs/phone-series-detail.jpg)

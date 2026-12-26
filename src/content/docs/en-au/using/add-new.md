@@ -9,6 +9,10 @@ description: Search for a book and add it as wanted.
 
 An added book becomes **Wanted** in the root folder and quality profile you chose, and ABM starts searching for it according to the monitor setting. Adding a book that is already in the library is detected by ASIN only. A different edition of the same title is a different ASIN.
 
+## The book's description
+
+The Add dialog shows the book's description with its formatting from Libex: paragraphs, bold, italics and lists. It does so whether you add from this search, [Discover](/en-au/using/discover/), the [Calendar](/en-au/using/calendar/), a series' missing books or the [Audible library](/en-au/audible/). A series shows its own description, formatted the same way.
+
 ## Author and series search
 
 The search has modes for Title, Author, Series, Books by author, Books in series and ASIN. Author and Series find authors and series themselves; Books by author and Books in series find books. Adding an author or series builds its catalogue and adds its books as wanted according to **Monitor**:
@@ -24,7 +28,8 @@ You also pick the root folder (not asked when you have only one), the quality pr
 
 With **Start search** ticked, adding an author or series also searches the books it selects that are already in your library, still wanted and not already downloading, so an add that was cut short or repeated does not leave them unsearched. Automatic searches skip a book that already has a download in flight.
 
-The add runs as a background task, and its progress shows under Running in the [Notification Center](/en-au/system/notifications/). If the task cannot be queued, **Add missing books** fails with "Could not queue the task." instead of reporting that books are being added. If a book, author or series is saved but its follow-up catalogue fill doesn't start, a warning is recorded in the [Notification Center](/en-au/system/notifications/). Add all does the same when some books fail, with the reasons. When every book it would add is on the [exclusion list](/en-au/settings/import-lists/#exclusions), it warns that no books were added and says how many are on the list.
+The add runs as a background task, and its progress shows under Running in the [Notification Center](/en-au/system/notifications/). If the task cannot be queued, **Add missing books** fails with "Could not queue the task." instead of reporting that books are being added. If a book, author or series is saved but its follow-up catalogue fill doesn't start, a warning says so. Add all shows a warning when some books fail, and records each book's reason in the [Notification Center](/en-au/system/notifications/).
+When every book it would add is on the [exclusion list](/en-au/settings/import-lists/#exclusions), it warns that no books were added and says how many are on the list.
 
 ## If search returns nothing
 
