@@ -186,6 +186,16 @@
               }
             }
           },
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookCreateResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
