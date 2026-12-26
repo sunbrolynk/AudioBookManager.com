@@ -18,7 +18,7 @@ Each Libex chapter gets a badge, an icon plus a word:
 
 For a chapter that differs, the badge gives the reason when you point at it: the embedded title, or how many seconds off the embedded start is. On a phone that reason sits under the chapter, and a **Libex** / **Embedded** switch picks which list you see; the embedded list is grouped by file, with extra chapters marked.
 
-Multi-file books are laid end to end on one timeline in filename order, with numbers in order ("Part 2" before "Part 10"). A chapter that continues across a file as "(cont.)" reads back as one chapter. If Libex cannot be reached, you see the embedded list and a line saying why. It never errors the page.
+Multi-file books are laid end to end on one timeline, in the order [Merge Parts](/using/conversions/#where-the-new-files-go) joins them: by the numbers in the file names ("Part 2" before "Part 10"), with one disc after the other in a book kept in disc folders. A chapter that continues across a file as "(cont.)" reads back as one chapter. If Libex cannot be reached, you see the embedded list and a line saying why. It never errors the page.
 
 ## Wrong edition
 
@@ -28,7 +28,7 @@ Libex timings fit only the edition they describe. If your audio length differs f
 
 Replaces the chapters in every audio file with Libex's, after you confirm. It runs as a chapter job in the [conversion queue](/using/conversions/), without re-encoding. If the book already has another conversion queued or running, the update waits behind it. A second Update for the same book is refused while the first is still queued or running. When it finishes it shows as "Chapters updated" in the Notification Center, the Activity Log and the book's History.
 
-- Each file is rewritten to a temporary file, checked, then swapped in. The check requires that it is readable, not shorter than the original by more than 0.5 seconds or 1 percent, whichever is larger, in the same codec, and carries exactly the number of chapters asked for. On a failed check the original stays.
+- Each file is rewritten to a temporary file, checked, then swapped in. The check requires that it is readable, holds exactly the same audio, is in the same codec, and carries exactly the number of chapters asked for. If the check fails, or the original can't be read to its end, the original stays.
 - It follows the same file rules as writing audio tags. A hardlinked file, such as one shared with a seeding download, is skipped unless **Write Audio Tags to Hardlinked Files** is on in [Metadata settings](/settings/metadata/). Symlinks and read-only files are always skipped. Skipped files are named in the job's events, and the job fails when no file could be written.
 - The edition is checked again just before writing. If it no longer matches, nothing is written.
 - If a job stops partway, files already rewritten stay rewritten. The error says "N of M files already updated". Run Update again after fixing the cause. Pause and shutdown stop it between files, the same as cancel.
