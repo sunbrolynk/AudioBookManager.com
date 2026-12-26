@@ -31,8 +31,4 @@ Une exécution planifiée qui n'a rien eu à faire n'écrit rien. La répétitio
 
 ## Voir le journal
 
-:::caution[Prévu pour une version ultérieure]
-Les liens « View log » depuis les entrées ne sont pas encore dans une version publiée.
-:::
-
 Les entrées renvoient au journal dont elles viennent et l'ouvrent à la bonne ligne. Si le journal n'existe plus, l'entrée affiche « Log no longer kept ».

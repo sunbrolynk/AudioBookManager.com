@@ -57,4 +57,4 @@ ABM posílá hlavičku Content-Security-Policy, pokud není nastavené `SECURITY
 
 ## Tajné údaje
 
-Hesla a klíče, které si ABM ukládá pro indexery, klienty a připojení, se šifrují tajným klíčem aplikace. Nastav `APP_SECRET`, pokud nechceš mít klíč na disku s konfigurací. Pokud neexistuje ani jedno, ABM vygeneruje `/config/app_secret`. Hesla k proxy a k cílům exportu se ukládají jako prostý text.
+Hesla a klíče, které si ABM ukládá pro indexery, klienty a připojení, se šifrují tajným klíčem aplikace. Nastav `APP_SECRET`, pokud nechceš mít klíč na disku s konfigurací. Pokud neexistuje ani jedno, ABM vygeneruje `/config/app_secret`.

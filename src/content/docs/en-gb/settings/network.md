@@ -3,7 +3,7 @@ title: Network
 description: How ABM reaches the internet, with a proxy, a WireGuard tunnel or a direct connection.
 ---
 
-**Settings > Network** decides how ABM reaches the internet. Every outgoing request goes through the one connection you choose here, including Audible, metadata lookups, cover images, the update check and notifications. Nothing leaves until you choose one.
+**Settings > Network** decides how ABM reaches the internet. Audible, metadata lookups, cover images, the update check and most notifications go through the one connection you choose here, and they are blocked until you choose one. Indexer searches, mail and file transfers use your own IP unless you route them too (see [Routing](#routing)). Addresses on your own network are always reached directly.
 
 ![Settings, Network: proxy, WireGuard, connection, routing and public IP](../../../../assets/docs/settings-network.jpg)
 
@@ -14,7 +14,7 @@ description: How ABM reaches the internet, with a proxy, a WireGuard tunnel or a
 | Use Proxy | off | Make the proxy below available as a connection |
 | Proxy Type | HTTP | HTTP, HTTPS, SOCKS5 or SOCKS5 (remote DNS), which sends DNS lookups through the proxy too |
 | Hostname, Port | empty | Proxy address |
-| Username, Password | empty | Optional |
+| Username, Password | empty | Optional. The password is stored encrypted with the app key. If it can't be decrypted, Test Connection asks you to re-enter it |
 | Test Connection | | Test Proxy checks the proxy. It needs a hostname |
 
 SOCKS4 is not supported. If a saved proxy still uses it, switch it to another type before saving. Testing and saving the proxy don't ask for your password.
@@ -49,7 +49,7 @@ Routing is shown with **Show Advanced**.
 | Excluded Services | empty | Indexer hosts that always use your own IP, even while indexer searches are routed. A host covers its subdomains. Use it for a tracker that locks your session to one IP |
 | LAN Hosts | empty | Hosts on your LAN that ABM always reaches directly: an IP address, a private range such as `192.168.1.0/24`, or a host name. Public addresses are refused |
 
-An rclone remote ABM doesn't recognise is blocked rather than guessed at. A cover or metadata lookup blocked by these rules is retried once a connection allows it, and shows that it was blocked instead of looking missing.
+An rclone remote ABM doesn't recognise is blocked rather than guessed at. A cover or metadata lookup blocked by these rules is tried again later, when a connection allows it, and shows that it was blocked instead of looking missing.
 
 ## Public IP
 
@@ -59,4 +59,4 @@ The on/off settings are checkboxes on desktop and switches on a phone.
 
 ## API
 
-The Network settings are `GET` and `PUT /api/settings/network`. The proxy test is `POST /api/settings/network/proxy/test` and `DELETE /api/settings/network/wireguard` removes the config. None of them take `current_password`, the delete takes no body, and the request bodies refuse fields they don't know. The old `/api/settings/general/proxy*` and `/api/audible/diagnostics/public-ip` routes are gone. See the [API reference](/en-gb/api-reference/).
+The Network settings are `GET` and `PUT /api/settings/network`. The proxy test is `POST /api/settings/network/proxy/test` and `DELETE /api/settings/network/wireguard` removes the config. None of them take `current_password`, the delete takes no body, and the request bodies refuse fields they don't know. See the [API reference](/en-gb/api-reference/).

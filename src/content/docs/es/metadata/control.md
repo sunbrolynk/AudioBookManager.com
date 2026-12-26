@@ -33,7 +33,7 @@ ABM puede escribir el título, el artista, el artista del álbum, el álbum, el 
 
 ## Capítulos
 
-Comparar los capítulos incrustados en tus archivos con los de la edición publicada, y escribir los capítulos publicados en los archivos, está previsto para una versión posterior. Consulta [Capítulos](/es/using/chapters/).
+Consulta [Capítulos](/es/using/chapters/).
 
 ## Serie y posición
 

@@ -3,10 +3,6 @@ title: Kappaleet
 description: Vertaa kirjan upotettuja kappaleita Libexiin ja korjaa ne.
 ---
 
-:::caution[Tulossa myöhempään julkaisuun]
-Mikään tämän sivun asioista muunnosten oletuksia lukuun ottamatta ei ole vielä missään julkaistussa versiossa.
-:::
-
 Kirjan tietosivu näyttää Libexin tuntemat kappaleet tiedostoihisi oikeasti upotettujen kappaleiden vieressä. Libex on vertailukohta. Näkymä vastaa kysymykseen, sisältävätkö tiedostosi sen, mitä Libexin mukaan niissä pitäisi olla.
 
 ## Vertailun lukeminen

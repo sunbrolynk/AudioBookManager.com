@@ -14,6 +14,8 @@ Hver bog er en oversigtsrække, en plakat eller en tabellinje (visningsskiftet l
 - **Missing Files**: bogen er hentet, men dens filer ligger ikke længere der, hvor ABM forventer dem.
 - **Unmonitored**: ABM lader den være.
 
+Filteret på Books tilbyder All, Downloaded, Monitored Only, Unmonitored, Missing, Missing Files, Wanted, Upgradable og Multiple Files, på computer og telefon. **Multiple Files** viser de bøger, der er delt over mere end én lydfil. Til ethvert andet antal bruger du **Files** i et brugerdefineret filter.
+
 Åbn en bog for at se dens detaljeside: filer, metadata, historik, den kvalitet, ABM har målt, og handlinger som Refresh & Scan og redigeringsdialogen (se nedenfor). Se [Sidecar-filer](/da/using/sidecars/).
 
 Detaljesiden kan også skrive en enkelt fil (OPF, NFO eller metadata.json), lydtags, det indlejrede omslag eller **Write All**. På en telefon ligger de i Actions-arket under **Write to folder and files**.
