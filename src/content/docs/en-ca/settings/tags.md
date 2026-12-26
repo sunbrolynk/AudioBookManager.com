@@ -9,7 +9,7 @@ These are ABM's labels, not the details stored in your audio files.
 
 ## Tags
 
-A tag is one word: lowercase, no spaces, no commas, up to 100 characters. Entering `Sci-Fi` makes `sci-fi`. Tags go on books, authors and series, and are matched by indexers, delay and release profiles, import lists, Connect agents and the calendar feed.
+A tag is one word: lowercase, no spaces, no commas, up to 100 characters. Entering `Sci-Fi` makes `sci-fi`. Tags go on books, authors and series, and are matched by indexers, delay and release profiles, import lists and Connect agents.
 
 If you know Sonarr: tags work the same way. A profile with a tag applies only to things carrying it.
 

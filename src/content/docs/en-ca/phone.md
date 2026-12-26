@@ -47,6 +47,8 @@ A book page has Search, Interactive, Import (Convert once it has files) and Refr
 
 Swiping left across the top of a book page, from the cover down to its buttons, opens the next book, and swiping right opens the previous one, in the same order as the [arrows on the desktop page](/en-ca/using/library/#books). The Actions sheet lists the same two books first, under **Other books**. A swipe that starts at the very left edge of the screen is left to the browser's back gesture.
 
+A book's description starts as a short plain preview. **More** opens the whole description with its formatting (paragraphs, bold, italics and lists), and **Less** closes it again. The Add sheet's description works the same way.
+
 ![A book's page on a phone](../../../assets/docs/phone-book.jpg)
 
 ![A series page on a phone](../../../assets/docs/phone-series-detail.jpg)
@@ -55,7 +57,7 @@ Swiping left across the top of a book page, from the cover down to its buttons, 
 
 ## Other pages
 
-- Calendar is a day-by-day list. The view picker sets the period. Agenda is not offered.
+- Calendar is a day-by-day list. The view picker sets the period. Agenda is not offered. **Options** has the same [three settings](/en-ca/using/calendar/#options) as the desktop page. With **Collapse Multiple Books** on, books from one series releasing on the same day share one row, and tapping it lists them. The day view always lists each book.
 - Conversions has Queue and History tabs. Pause queue is an icon in the top bar beside the plus button. Tap a job for its progress and source files, and a failed job has Retry on its row.
 - Add New opens a sheet with the book's cover. When the book is in a series, **Add whole series** adds every book in it.
 - The Dashboard shows the totals in a grid, with New, Wanted and Coming tabs below it and a short summary of series completion and your most-heard narrator.

@@ -7,7 +7,13 @@ description: Les sorties à venir et un flux iCal.
 
 ## Options
 
-Le bouton **Calendar Options** propose : regrouper plusieurs livres qui sortent le même jour, colorer tout l'événement avec la couleur du statut, et afficher les infos d'auteur et de série.
+En vue mois, semaine et prévisions, chaque livre s'affiche comme le même événement : son titre avec la couleur du statut sur le bord et, en dessous, l'auteur et la série quand **Show Book Info** est activé. Un jour s'agrandit pour contenir tous les livres qui sortent ce jour-là. Dans chacune de ces vues, clique sur la date d'un jour pour l'ouvrir dans la vue jour, la page complète avec la couverture, le narrateur et la durée de chaque livre. L'agenda les affiche aussi.
+
+Le bouton **Options** propose :
+
+- **Collapse Multiple Books** (désactivé par défaut) : les livres d'une même série qui sortent le même jour partagent un seul événement avec le nom de la série, leurs positions (par exemple #1-#3) et un seul statut. L'événement affiche **Downloaded** seulement quand tous les livres sont téléchargés, **Downloading** quand l'un d'eux est en cours de téléchargement, et **Unmonitored** quand aucun n'est surveillé. Clique sur sa flèche pour voir les livres un par un. La vue jour et l'agenda affichent toujours chaque livre séparément.
+- **Show Book Info** (activé par défaut) : affiche l'auteur et la série sous chaque titre.
+- **Full Color Events** (désactivé par défaut) : colore tout l'événement avec la couleur du statut au lieu de seulement son bord.
 
 ## Flux iCal
 
