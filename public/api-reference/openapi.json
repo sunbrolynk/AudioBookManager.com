@@ -40912,7 +40912,7 @@
           "error"
         ],
         "title": "StoreError",
-        "description": "An Audible store a search could not reach; the other stores' results still stand."
+        "description": "An Audible store whose results may be incomplete, and why."
       },
       "SuccessResponse": {
         "properties": {

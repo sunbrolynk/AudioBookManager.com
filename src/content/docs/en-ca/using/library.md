@@ -48,7 +48,7 @@ If you know Sonarr: a book is an episode, a series is a season-and-show in one, 
 
 ## Authors
 
-**Library > Authors** lists authors as Posters or Overview, with the same progress colours as Series. The filter offers All, Has Books and No Books. An author page shows their catalogue grouped by series, with downloaded and total counts for each series, counted the same way as the [Series list](/en-ca/using/series-tracking/#status-you-see), plus their quality profile, genres and rating. **Refresh Catalogue** pulls it again and **Search Author** searches for their wanted books. **Monitor New Books** works the same as for a series, and an author starts at None.
+**Library > Authors** lists authors as Posters or Overview, with the same progress colours as Series. The filter offers All, Has Books and No Books. An author page shows their catalogue grouped by series, with downloaded and total counts for each series, counted the same way as the [Series list](/en-ca/using/series-tracking/#status-you-see), plus their quality profile, genres and rating. **Refresh Catalog** pulls it again and **Search Author** searches for their wanted books. **Monitor New Books** works the same as for a series, and an author starts at None.
 
 ![The Authors page: one tile per author](../../../../assets/docs/authors.jpg)
 
