@@ -41,7 +41,7 @@ Readarr は本とオーディオブックをまとめて扱っていましたが
 
 ## ABM は Audiobookshelf が読む場所にチャプター、説明、タグを書き込めますか？
 
-`cover.jpg`、`.opf`、`desc.txt`、`reader.txt` を書き出し、音声にタグも書き込めます。公開版とのチャプター比較と `.cue` ファイルは、今後のリリースで予定しています。[サイドカーファイル](/ja/using/sidecars/)を見てください。
+`cover.jpg`、`.opf`、`desc.txt`、`reader.txt` を書き出し、音声にタグも書き込めます。[サイドカーファイル](/ja/using/sidecars/)を見てください。
 
 ## ファイルを変換できますか？
 

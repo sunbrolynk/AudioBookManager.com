@@ -57,4 +57,4 @@ Der er ingen udelukkelse. Mislykkede forsøg bliver logget, samlet pr. adresse i
 
 ## Hemmeligheder
 
-Adgangskoder og nøgler, som ABM gemmer til indeksere, klienter og forbindelser, er krypteret med en app-hemmelighed. Sæt `APP_SECRET`, hvis nøglen ikke skal ligge på config-disken. Findes ingen af dem, genererer ABM `/config/app_secret`. Adgangskoder til proxy og eksportmål bliver gemt som almindelig tekst.
+Adgangskoder og nøgler, som ABM gemmer til indeksere, klienter og forbindelser, er krypteret med en app-hemmelighed. Sæt `APP_SECRET`, hvis nøglen ikke skal ligge på config-disken. Findes ingen af dem, genererer ABM `/config/app_secret`.

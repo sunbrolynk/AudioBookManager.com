@@ -14,6 +14,8 @@ description: 本、著者、シリーズと、ABM がそのステータスをど
 - **Missing Files**：ダウンロードはしたけれど、ファイルが ABM の想定する場所にもうありません。
 - **Unmonitored**：ABM は何もしません。
 
+Books のフィルターには All, Downloaded, Monitored Only, Unmonitored, Missing, Missing Files, Wanted, Upgradable、Multiple Files があり、パソコンでもスマホでも使えます。**Multiple Files** は、複数の音声ファイルに分かれている本を表示します。ほかの数で絞り込むときは、カスタムフィルターで **Files** を使ってください。
+
 本を開くと詳細ページが表示されます。ファイル、メタデータ、履歴、ABM が測った品質、それに Refresh & Scan や編集ダイアログ（下を見てください）などのアクションがあります。[サイドカーファイル](/ja/using/sidecars/)を見てください。
 
 詳細ページからは、ファイル1つ（OPF、NFO、metadata.json）、オーディオタグ、カバーの埋め込み、または **Write All** も書き込めます。スマホでは Actions シートの **Write to folder and files** にあります。
