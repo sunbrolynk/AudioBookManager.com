@@ -23,7 +23,7 @@ Each entry has one category, and the Activity Log filters by them: Authors, Book
 
 ## Privacy
 
-Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw error text from a client or service. Objects are named by the name you gave them. Saves of ABM's own settings list which settings changed, not their values. The one exception is the [Audiobookshelf settings ABM keeps](/en-au/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf): those entries show each setting's old and new value, which is on or off, or for the metadata order, what was wrong with it and that it went back to the default.
+Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw error text from a client or service. Objects are named by the name you gave them. Saves of ABM's own settings list which settings changed, not their values. There are two exceptions. The first is the [Audiobookshelf settings ABM keeps](/en-au/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf): those entries show each setting's old and new value, which is on or off, or for the metadata order, what was wrong with it and that it went back to the default. The second is a delete that [left files on disk](#files-a-delete-left-on-disk): those entries give full folder and file paths and why each stayed, which can include the user ABM runs as. Read them before you share them.
 
 ## Quiet by design
 
