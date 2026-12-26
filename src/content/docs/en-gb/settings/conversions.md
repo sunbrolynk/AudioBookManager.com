@@ -62,7 +62,7 @@ A bitrate of **Copy** skips re-encoding and every codec option. A merge to FLAC 
 | Setting | Default | Effect |
 |---|---|---|
 | Delete Original | off | Default for each job, overridable. Originals go to the conversions folder of the [recycle bin](/en-gb/settings/media-management/#recycle-bin), or are deleted for good when recycling is off |
-| Update Library Paths | on | Book records follow the converted files. Off, the book keeps listing its original files, unless the job has **Delete Original** on: the originals are gone then, so its records follow the new files anyway |
+| Update Library Paths | on | Book records follow the converted files. Off, the book keeps listing its original files, unless the job has **Delete Original** on: its records follow the new files then, even when ABM keeps the originals because it couldn't count the audio |
 | Auto-Reformat on Import | off | Converts newly imported books that arrive in another format, using the defaults above. A book it can't convert is skipped, such as one with some files already in that format, or one whose new file would have a name that's [already taken](/en-gb/using/conversions/#where-the-new-files-go). The Activity Log and the book's History say why |
 | Backup Original Metadata | off | Before converting, writes a JSON file to a `.metadata_backup` folder inside the book's folder. It lists each original file's name, format and size, plus the tags and chapters embedded in it |
 
