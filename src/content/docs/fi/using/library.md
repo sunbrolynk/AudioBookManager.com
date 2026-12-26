@@ -14,6 +14,8 @@ Jokainen kirja on yleiskatsausrivi, juliste tai taulukon rivi (näkymän vaihto 
 - **Missing Files**: kirja on ladattu, mutta sen tiedostot eivät enää ole siellä, missä ABM odottaa niiden olevan.
 - **Unmonitored**: ABM jättää sen rauhaan.
 
+Books-listan suodatin tarjoaa vaihtoehdot All, Downloaded, Monitored Only, Unmonitored, Missing, Missing Files, Wanted, Upgradable ja Multiple Files, sekä tietokoneella että puhelimella. **Multiple Files** näyttää kirjat, jotka on jaettu useampaan kuin yhteen äänitiedostoon. Muuta määrää varten käytä **Files**-kenttää omassa suodattimessa.
+
 Avaa kirja nähdäksesi sen tietosivun: tiedostot, metatiedot, historia, ABM:n mittaama laatu sekä toiminnot, kuten Refresh & Scan ja muokkausikkuna (katso alta). Katso [Sivutiedostot](/fi/using/sidecars/).
 
 Tietosivulta voi kirjoittaa myös yksittäisen tiedoston (OPF, NFO tai metadata.json), äänitagit, upotetun kansikuvan tai **Write All**. Puhelimessa ne ovat Actions-arkissa kohdassa **Write to folder and files**.

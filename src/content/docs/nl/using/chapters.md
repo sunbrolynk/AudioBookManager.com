@@ -3,10 +3,6 @@ title: Hoofdstukken
 description: Vergelijk de ingesloten hoofdstukken van een boek met Libex en verbeter ze.
 ---
 
-:::caution[Komt in een latere release]
-Alles op deze pagina behalve de conversiestandaarden zit nog niet in een uitgebrachte versie.
-:::
-
 De detailpagina van een boek toont de hoofdstukken die Libex heeft naast de hoofdstukken die echt in je bestanden zitten. Libex is de referentie. De vraag die deze weergave beantwoordt: bevatten je bestanden wat er volgens Libex in hoort te zitten?
 
 ## De vergelijking lezen

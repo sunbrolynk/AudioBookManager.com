@@ -33,7 +33,7 @@ ABM kan skrive titel, kunstner, albumkunstner, album, genre, år, kommentar, opl
 
 ## Kapitler
 
-At sammenligne kapitlerne i dine filer med den udgivne udgaves og skrive de udgivne kapitler ind i filerne er planlagt til en senere udgivelse. Se [Kapitler](/da/using/chapters/).
+Se [Kapitler](/da/using/chapters/).
 
 ## Serie og position
 

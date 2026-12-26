@@ -57,4 +57,4 @@ Det finns ingen utelåsning. Misslyckade försök loggas, slås ihop per adress 
 
 ## Hemligheter
 
-Lösenord och nycklar som ABM sparar för indexerare, klienter och anslutningar krypteras med en apphemlighet. Sätt `APP_SECRET` om du vill hålla nyckeln borta från config-disken. Om ingen av dem finns genererar ABM `/config/app_secret`. Lösenord för proxy och exportmål sparas i klartext.
+Lösenord och nycklar som ABM sparar för indexerare, klienter och anslutningar krypteras med en apphemlighet. Sätt `APP_SECRET` om du vill hålla nyckeln borta från config-disken. Om ingen av dem finns genererar ABM `/config/app_secret`.
