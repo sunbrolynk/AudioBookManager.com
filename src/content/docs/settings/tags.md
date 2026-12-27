@@ -40,4 +40,4 @@ I recommend managing tags in ABM only. If you also keep tags in Audiobookshelf, 
 - Deleting a tag or removing a root folder also deletes every auto-tag condition that names it. A rule with other conditions keeps running on those. A rule left with no conditions, or with no tags to apply, is deleted too.
 - A rule that still refers to a tag or root folder that no longer exists is skipped entirely, in both directions, so a broken rule never mistags or strips tags.
 - **Remove Tags Automatically** takes off only the tags the rule itself applies, including one you or an import list put on the book.
-- Renaming a tag renames it on the import lists, indexers and Connect agents that use it.
+- Tags are renamed through the [API](/system/api/). That also renames them on the import lists, indexers and Connect agents that use it.
