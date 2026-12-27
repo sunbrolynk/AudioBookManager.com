@@ -18756,9 +18756,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Complete Auth Api Settings Rclone Auth Complete Post"
+                  "$ref": "#/components/schemas/RemoteChange"
                 }
               }
             }
@@ -18846,9 +18844,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Delete Remote Api Settings Rclone Remotes  Name  Delete"
+                  "$ref": "#/components/schemas/RemoteChange"
                 }
               }
             }
@@ -22497,6 +22493,12 @@
               }
             ],
             "title": "Current Password"
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -38241,6 +38243,49 @@
         ],
         "title": "ReleaseProfileUpdate",
         "description": "Fields to update on a release profile. Every field is replaced."
+      },
+      "RemoteChange": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "remote_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remote Name",
+            "description": "The connected account's name"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning",
+            "description": "Present when the change was saved but the rclone config file could not be updated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "message"
+        ],
+        "title": "RemoteChange",
+        "description": "A cloud account that was connected or deleted."
       },
       "RemoveFolderResult": {
         "properties": {

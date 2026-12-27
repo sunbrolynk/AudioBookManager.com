@@ -56,8 +56,10 @@ See [Logs](/system/logs/) and the [Activity Log](/system/activity-log/).
 
 If the saved backup settings can't be read, this section says so and shows the defaults. Until you save new ones, no ABM backup is made: each one fails with that reason, such as "The saved backup settings can't be read", before it writes anything. ABM removes no folder in that time either. See [Gotchas](/settings/media-management/#gotchas).
 
-To repair them, set what you want, add your export targets again with their passwords, and save. Save needs at least one change from the defaults. It replaces everything saved before, export targets and their stored passwords and keys included. If your Local Storage backups went to those targets, their export turns off, so pick the targets again under [Storage Backups](/settings/metadata/#storage-backups).
+To repair them, set what you want, the backup folder included, add your export targets again with their passwords, and save. That replaces everything saved before, export targets and their stored passwords and keys included. You can save the defaults as they are too. If you've only changed another section, the first save covers just that one, so save again for the backup settings. If you picked targets for your Local Storage backups, those picks are cleared and their export turns off. Pick the targets again and turn **Auto-Export on Backup** back on under [Storage Backups](/settings/metadata/#storage-backups).
 
-Connecting or deleting a cloud storage account can work while ABM can't update its rclone config file, such as when the disk is full. The message then says what was done and adds "The rclone config file could not be updated. ABM tries again the next time it uses rclone and when it starts." You don't have to connect or delete the account again.
+If the Local Storage backup settings can't be updated during a save here, your backup settings are still saved. A warning says that deleted export targets couldn't be taken out of the Local Storage ones.
+
+Connecting or deleting a cloud storage account can work while ABM can't update its rclone config file, such as when the disk is full. The message then says what was done and that the file is behind. ABM removes the outdated file and writes a new one the next time it uses rclone. If it can't remove it either, the file still holds what was saved before, a deleted account's access included, until ABM next uses rclone or starts and can update it. You don't have to connect or delete the account again.
 
 See [Backups](/system/backups/).

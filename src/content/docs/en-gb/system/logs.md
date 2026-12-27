@@ -17,6 +17,7 @@ description: Log files, levels, retention and rotation.
   - sign-outs, password confirmations, rejected API keys and refused requests;
   - first-run setup and every save of the [Security](/en-gb/settings/security/) settings;
   - an API key that was regenerated, replaced or restored;
+  - [backup settings that couldn't be read](/en-gb/settings/general/#backups) being replaced;
   - every session being signed out, after a new password, another sign-in method or a restore that brought back the backup's security settings;
   - the host key of an SFTP or SCP export target being trusted, refused or forgotten;
   - reverse proxies being detected or cleared;

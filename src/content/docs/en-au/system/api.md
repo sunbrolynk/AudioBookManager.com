@@ -15,6 +15,7 @@ Every call under `/api` needs the API key, the way Sonarr and Radarr work. The e
 - `GET /api/system/status` with your key is the quickest way to test it. A missing or wrong key is a 401.
 - Covers, Local Storage downloads and log downloads are not under `/api`: `/media-cover/...`, `/backup/metadata-store/...` and `/logfile`. They open with your sign-in or with the key.
 - An ABM backup downloads with `POST /api/settings/general/backup/download/{filename}`. Downloading or exporting a backup, and queueing a `backup_export` task, need your account password as `current_password` when one is set. See [Backups](/en-au/system/backups/#your-password).
+- `GET /api/settings/general/backup` answers 200 with the defaults and `settings_unreadable` set to `true` when the [saved backup settings can't be read](/en-au/settings/general/#backups). `PUT /api/settings/general/backup` takes `settings_unreadable` as `false` or left out, and replaces the unreadable settings. `true` is refused with HTTP 422, because those are defaults you haven't chosen. The answer has a `warning` when the settings were saved but the Local Storage backup settings couldn't be updated.
 - Under Basic, the web interface takes the Basic credentials, and `POST /api/auth/login` answers 409. The API still takes the key.
 
 ## Conventions
