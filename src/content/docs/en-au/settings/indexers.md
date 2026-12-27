@@ -66,6 +66,8 @@ When an indexer has its own **Minimum Age**, **Retention** or **Maximum Size**, 
 
 The limits cover automatic searches and RSS syncs. When the wait of a [delay profile](/en-au/settings/profiles/#delay-profiles) ends, only size and retention are checked again. When a limit rules out a release that matches a book you want, the log of the search or sync names the release and the limit. A release that was too young is taken by a later RSS sync once it is old enough, as long as the indexer's feed still lists it. While a **Minimum Age** is set, a usenet release without a readable date is always skipped. The limits don't stop you from grabbing a release yourself in **Interactive Search**.
 
+After a break, such as an outage, an RSS sync reads each feed back to the last sync, up to 10 pages for each indexer. When it can't get that far, the task and its log name the period that may have been missed, so you can search for your wanted books. An indexer's first sync reads only the newest page and grabs nothing from it.
+
 An RSS sync stopped from [Tasks](/en-au/system/tasks/) leaves the indexer it was reading to be read again on the next sync.
 
 If you know Sonarr: it is the same split between RSS, automatic and interactive search per indexer.
