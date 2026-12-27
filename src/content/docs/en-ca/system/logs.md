@@ -13,7 +13,16 @@ description: Log files, levels, retention and rotation.
 - [Activity Log and Events](/en-ca/system/activity-log/#view-related-logs) entries that came with a log have **View Related Logs**, which opens the log here at that entry's line.
 - **Back** on a log opened from another page, such as through **View Related Logs**, returns to that page. A log opened from this list, or from a pasted link, goes back to the list.
 - The main log is `app.log`. It rolls at start-up, at least hourly and at 10 MiB. Old files are kept for **Log File Retention** (30 days by default).
-- A separate security log carries one line per sign-in attempt for fail2ban and similar tools.
+- A separate security log carries one line per sign-in attempt for fail2ban and similar tools. It also records:
+  - sign-outs, password confirmations, rejected API keys and refused requests;
+  - first-run setup and every save of the [Security](/en-ca/settings/security/) settings;
+  - an API key that was regenerated, replaced or restored;
+  - every session being signed out, after a new password, another sign-in method or a restore that brought back the backup's security settings;
+  - the host key of an SFTP or SCP export target being trusted, refused or forgotten;
+  - reverse proxies being detected or cleared;
+  - signing in to an Audible account.
+
+  A change to settings, keys or sessions is recorded once it is saved, so a save that fails leaves no line.
 - Levels are set under **Settings > General > Logging**.
 
 ## Reading a problem

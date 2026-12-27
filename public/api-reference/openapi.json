@@ -15895,7 +15895,7 @@
           "Settings"
         ],
         "summary": "Update Backup Settings",
-        "description": "Update backup configuration settings.\n\nA blank remote_password/s3_secret_key keeps the secret saved under the\nsame target id; a new target must supply the one its export type uses.",
+        "description": "Update backup configuration settings.\n\nA blank remote_password/s3_secret_key keeps the secret saved under the\nsame target id; a new target must supply the one its export type uses.\nSaved settings that can't be read are replaced.",
         "operationId": "update_backup_settings_api_settings_general_backup_put",
         "requestBody": {
           "content": {
@@ -22579,6 +22579,12 @@
             "type": "array",
             "title": "Export Targets",
             "default": []
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "The saved settings can't be read, so these are the defaults; saving replaces them",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -28760,6 +28766,7 @@
           },
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
           "asin": {

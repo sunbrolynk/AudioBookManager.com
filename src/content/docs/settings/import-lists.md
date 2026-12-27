@@ -45,7 +45,7 @@ Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, R
 
 ## Exclusions
 
-**Import List Exclusions** keeps a book out of everything ABM adds on its own. Each entry has an **ASIN**, **Title** and **Year**. Use **Lookup ASIN** to fill them in. Only the ASIN is matched, so another book with the same title still comes in.
+**Import List Exclusions** keeps a book out of everything ABM adds on its own. Each entry has an **ASIN**, **Title** and **Year**. Use **Lookup ASIN** to fill them in. The ASIN and title are required, and spaces before and after them are dropped. Only the ASIN is matched, so another book with the same title still comes in.
 
 An excluded book is left out of:
 

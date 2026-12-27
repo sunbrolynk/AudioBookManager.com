@@ -54,6 +54,10 @@ See [Logs](/en-gb/system/logs/) and the [Activity Log](/en-gb/system/activity-lo
 | Auto-Export on Backup | on | After each manual or scheduled backup, send it to export targets marked Auto |
 | Export Targets | none | Remote destinations: SFTP, SCP, FTPS, FTP, S3 or rclone. Saving a new target, or one that now sends backups somewhere else, asks for your current password. Deleting an rclone remote asks you to type `delete` |
 
-If the saved backup settings can't be read, a backup fails with that reason, such as "The saved backup settings can't be read", before it writes anything, and ABM removes no folder until they can be read. See [Gotchas](/en-gb/settings/media-management/#gotchas).
+If the saved backup settings can't be read, this section says so and shows the defaults. Until you save new ones, no ABM backup is made: each one fails with that reason, such as "The saved backup settings can't be read", before it writes anything. ABM removes no folder in that time either. See [Gotchas](/en-gb/settings/media-management/#gotchas).
+
+To repair them, set what you want, add your export targets again with their passwords, and save. Save needs at least one change from the defaults. It replaces everything saved before, export targets and their stored passwords and keys included. If your Local Storage backups went to those targets, their export turns off, so pick the targets again under [Storage Backups](/en-gb/settings/metadata/#storage-backups).
+
+Connecting or deleting a cloud storage account can work while ABM can't update its rclone config file, such as when the disk is full. The message then says what was done and adds "The rclone config file could not be updated. ABM tries again the next time it uses rclone and when it starts." You don't have to connect or delete the account again.
 
 See [Backups](/en-gb/system/backups/).
