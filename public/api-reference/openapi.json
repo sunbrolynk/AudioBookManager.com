@@ -37532,7 +37532,7 @@
           "path_mapping_suggestion"
         ],
         "title": "QueueItemResponse",
-        "description": "One queue row: an active client download, a job from the client's\nhistory (SABnzbd/NZBGet: finished, failed or post-processing), a pending\ngrab or a delay-profile hold. Fields that do not apply to a row's kind\nare null."
+        "description": "One queue row: an active client download, a job from the client's\nhistory (SABnzbd/NZBGet: finished, failed or post-processing), a pending\ngrab or a held release. Fields that do not apply to a row's kind\nare null."
       },
       "QueuePollErrorResponse": {
         "properties": {
@@ -37602,7 +37602,7 @@
           "reconciled"
         ],
         "title": "QueueResponse",
-        "description": "The queue: client downloads, pending grabs and delay-profile holds."
+        "description": "The queue: client downloads, pending grabs and held releases."
       },
       "QueueStatsResponse": {
         "properties": {
