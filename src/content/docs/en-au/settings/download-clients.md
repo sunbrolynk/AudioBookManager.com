@@ -26,7 +26,7 @@ Which fields show depends on the client.
 | Remove from Client, Also Delete Files, Remove Failed | What ABM removes from the client after import or failure |
 | Queue Page Remove Action | What removing a row on the Queue page does: dismiss from ABM only, remove from the client and keep files, or remove and delete files |
 
-**Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off.
+**Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off. A grab waits up to a day when no enabled client for it can be reached; see [Activity](/en-au/using/activity/#when-no-download-client-can-be-reached).
 
 For Blackhole, removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`), and an entry that is, or holds, a root folder, the recycle bin, a backup folder or ABM's own data is never deleted.
 
@@ -43,10 +43,12 @@ The path goes through your remote path mappings once before ABM looks for it. If
 | Setting | Default | Effect |
 |---|---|---|
 | Enable | on | Import finished downloads automatically |
-| Redownload Failed | on | Blocklist a failed release and search again, for a monitored book that isn't downloaded and has no other download in progress |
-| Redownload Failed from Interactive Search | on | Same, for releases you picked by hand |
+| Redownload Failed | on | When a download fails, search for another release, for a monitored book that isn't downloaded and has no other download in progress |
+| Redownload Failed from Interactive Search | on | The same for a release you picked yourself in Interactive Search. Turn it off and ABM doesn't search for another one. It only applies while Redownload Failed is on |
 
-When a replacement search fails with an error, or no indexer answers it, ABM keeps it and tries again after about 5 minutes, then less often, at most about an hour apart. A replacement search that hasn't run yet because ABM restarted, or because of an error before the search, is kept too and runs at the next check. The result of the Completed Download Check says how many replacement searches are waiting. A kept search is dropped if the book has been unmonitored, downloaded or grabbed again by then.
+While **Enable** is on, a failed release goes on the [Blocklist](/en-au/using/activity/#blocklist) whichever way the two redownload settings are set.
+
+When a replacement search fails with an error, or no indexer answers it, ABM keeps it and tries again after about 5 minutes, then less often, at most about an hour apart. A replacement search that hasn't run yet because ABM restarted, or because of an error before the search, is kept too and runs at the next check. The result of the Completed Download Check says how many replacement searches are waiting. A kept search is dropped if by then the book has been deleted, unmonitored, downloaded or grabbed again, or Redownload Failed has been turned off.
 
 When a finished download holds the same book more than once, in different formats, ABM imports only one copy: the format the book's quality profile ranks highest, then a single file over one split into several, then the higher bitrate, then the bigger copy, then the order M4B, M4A, MP3, FLAC, OGG, Opus, AAC, WMA. A step is skipped when it isn't known for every copy. Matching the download to a book measures one copy too, picked the same way with the default quality profile. Library Import picks between copies in a folder by the same order. ABM leaves the other copies in the download; they are deleted only if **Also Delete Files** removes the download after import. A single file beside a set of parts counts as a second copy only when their runtimes agree; otherwise they are parts of one book. The cover and other extra files still come along with the copy ABM takes. When the download's folder also holds audio from another book, only extra files named after the imported audio come along.
 

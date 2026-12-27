@@ -15,6 +15,14 @@ While a library scan is reading a book, or another task is writing its files, **
 
 Removing a row, from the row, a selection, a phone action sheet or the details view, always asks first. The confirmation can also remove the download from its client, and add the release to the blocklist (only when it is removed from the client). The release goes on the blocklist first, so it stays there even if the removal then fails, such as when the client can't be reached or its saved password can't be read. The error then says that the release is blocklisted. A manual Remove ignores seed goals. When the removal also deletes the files, you type `delete` to confirm. The default for **Remove from download client** follows **Queue Page Remove Action** in the download client's settings: dismiss from ABM only, remove from the client and keep files, or remove from the client and delete files. See [Download Clients](/en-ca/settings/download-clients/).
 
+### When no download client can be reached
+
+When every enabled client for a release is offline, times out, answers with a server error or is in its back-off, the grab waits in the Queue. ABM tries it again about every minute for up to a day, and those tries use up no attempts. **Retry Now** tries straight away.
+
+If any client refuses the grab, because of its login, its certificate or the release itself, the grab fails at once. A refusal while a waiting grab is retried counts as an attempt instead, and the grab fails after 50 of them.
+
+**Grab now** on a held release works the same way. When no client can be reached, the release is no longer held and waits as a grab instead.
+
 ### When a grab is cut off
 
 If ABM stops while it's sending a release to a download client, or before it has saved the grab, it asks that client about it before sending it again. It looks at everything the client holds, in every category, and asks even when the client is disabled. While the client can't answer, ABM keeps asking for up to a day. A grab waiting for a retry uses up no attempts in that time, and grabbing the same release again is refused.
@@ -26,10 +34,10 @@ If ABM stops while it's sending a release to a download client, or before it has
 ABM can't tell when:
 
 - the client is a Blackhole folder;
-- the client has been deleted or renamed, or hasn't answered for a day;
-- it's a torrent whose hash ABM didn't have, and no download in the client clearly matches it;
+- the client has been deleted, renamed or moved to another address, or hasn't answered for a day;
+- it's a torrent ABM sent without knowing its hash;
 - SABnzbd or NZBGet may already have dropped it from its history;
-- the client only has a download with a similar name, or one that could be from an earlier grab of the same release.
+- SABnzbd or NZBGet only has a download with a similar name, one that finished in the day before ABM sent the release, or one that could be from an earlier grab of it.
 
 ## History
 
@@ -41,7 +49,7 @@ The filter has All, Grabbed, Imported, Failed, Deleted, Renamed, Organized and I
 
 ## Blocklist
 
-Releases ABM will not grab again, usually because they failed. **Remove from Blocklist** lets one back in. **Redownload Failed** in download handling adds a failed release here and searches again.
+Releases ABM will not grab again, usually because they failed. **Remove from Blocklist** lets one back in. A download that fails in the client is added here even when **Redownload Failed** is off. That setting only decides whether ABM searches for another release. See [Download Clients](/en-ca/settings/download-clients/#completed-download-handling).
 
 ## Not the same as Events
 
