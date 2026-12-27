@@ -32,7 +32,7 @@ To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM 
 | Minimum Seeders, Seed Ratio, Seed Time | torrent | Release limits and seeding goals |
 | Minimum Size, Maximum Size | all | Skip this indexer's releases outside these sizes, in MB. Blank or 0 is no limit |
 | Minimum Age, Retention | Newznab | Skip this indexer's releases younger than this many minutes, or older than this many days. Blank or 0 is no limit |
-| Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases that are otherwise equal |
+| Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases that are otherwise equal, and then the title does, from A to Z |
 | Download Client | all | Send grabs from this indexer to one client. (Any) uses any |
 | Tags | all | Use this indexer only for books with a matching tag, in RSS grabs, automatic search and a book's interactive search. An indexer with no tags is used for every book |
 
@@ -60,11 +60,11 @@ These apply to every indexer.
 | Minimum Age | 0 (minutes) | Skip usenet releases younger than this. 0 is no limit |
 | Retention | 0 (days) | Skip usenet releases older than this. 0 is no limit |
 | Maximum Size | 0 (MB) | Skip usenet and torrent releases larger than this. 0 is no limit |
-| RSS Sync Interval | 15 (minutes) | How often RSS is polled. Follow each indexer's own rules |
+| RSS Sync Interval | 15 (minutes) | How often RSS is polled. 0 turns RSS sync off. Follow each indexer's own rules |
 
-When an indexer has its own **Minimum Age**, **Retention** or **Maximum Size**, the stricter of the two limits applies.
+When an indexer has its own **Minimum Age**, **Retention** or **Maximum Size**, the stricter of the two limits applies. **Minimum Age** can be at most 525600 minutes, which is a year. None of the limits can be negative.
 
-The limits cover automatic searches, RSS syncs and releases held by a [delay profile](/en-ca/settings/profiles/#delay-profiles). The log of the search or sync names each release it skipped and the limit that did it. A release that was too young is taken by a later RSS sync once it is old enough, as long as the indexer's feed still lists it. The limits don't stop you from grabbing a release yourself in **Interactive Search**.
+The limits cover automatic searches and RSS syncs. When the wait of a [delay profile](/en-ca/settings/profiles/#delay-profiles) ends, only size and retention are checked again. When a limit rules out a release that matches a book you want, the log of the search or sync names the release and the limit. A release that was too young is taken by a later RSS sync once it is old enough, as long as the indexer's feed still lists it. While a **Minimum Age** is set, a usenet release without a readable date is always skipped. The limits don't stop you from grabbing a release yourself in **Interactive Search**.
 
 An RSS sync stopped from [Tasks](/en-ca/system/tasks/) leaves the indexer it was reading to be read again on the next sync.
 
