@@ -60,6 +60,8 @@ These apply to every indexer, so follow each indexer's own rules.
 | Maximum Size | 0 (MB) | 0 is no limit |
 | RSS Sync Interval | 15 (minutes) | How often RSS is polled |
 
+After an indexer was down, the next RSS sync looks back to the last one that read its feed, so releases from the outage are still picked up as long as the feed lists them.
+
 An RSS sync stopped from [Tasks](/en-gb/system/tasks/) leaves the indexer it was reading to be read again on the next sync.
 
 If you know Sonarr: it is the same split between RSS, automatic and interactive search per indexer.
