@@ -8952,7 +8952,7 @@
           "Pending Holds"
         ],
         "summary": "Grab Pending Hold",
-        "description": "Force-grab a held release now, bypassing its remaining delay.",
+        "description": "Force-grab a held release now, bypassing its remaining delay. When no\ndownload client can be reached, `success` and `confirmed` are false and the\ngrab waits as a pending grab instead of a held one. `confirmed` is also false\nwhen ABM can't tell whether the client got the release.",
         "operationId": "grab_pending_hold_api_pending_holds__hold_id__grab_post",
         "parameters": [
           {
@@ -9770,7 +9770,7 @@
           "Grab"
         ],
         "summary": "Grab From Search",
-        "description": "Grab a release from interactive search results. Send the full release\ndata from the search result. A download client is chosen, the release is\nsent to it and recorded as grabbed. Returns `success`, `message`,\n`client_name` and `client_download_id`.",
+        "description": "Grab a release from interactive search results. Send the full release\ndata from the search result. A download client is chosen, the release is\nsent to it and recorded as grabbed. Returns `success`, `message`,\n`client_name` and `client_download_id`. When an earlier send of the release\nis still downloading, or was cut off and the client has it or can't say,\nnothing is sent again and `duplicate` is true. `confirmed` is false when\nABM can't tell whether the client got it. Grabbing it once more after that\nsends it again.",
         "operationId": "grab_from_search_api_grab_post",
         "requestBody": {
           "content": {
@@ -10531,7 +10531,7 @@
           "Queue"
         ],
         "summary": "Retry Pending",
-        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired or reached\nthe attempt limit, or stays `pending`. It is `cancelled` when the grab was\ncancelled or deleted during the retry; `success` is then true if a client\nhad already taken the download. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
+        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired or reached\nthe attempt limit, or stays `pending`. It is `cancelled` when the grab was\ncancelled or deleted during the retry; `success` is then true if a client\nhad already taken the download. `confirmed` is false when ABM can't tell\nwhether the client got the release. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
         "operationId": "retry_pending_api_queue_pending__grab_id__retry_post",
         "parameters": [
           {
@@ -12338,16 +12338,17 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "pattern": "^$|[^,\\s]"
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "Filter by tags (comma-separated)",
+              "description": "Only library books with at least one of these tags. Tag names, not ids, separated by commas or spaces; case is ignored. A name no tag has matches nothing. Series and author catalog releases have no tags, so they are left out. Omitted or empty, the feed is not filtered by tag.",
               "title": "Tags"
             },
-            "description": "Filter by tags (comma-separated)"
+            "description": "Only library books with at least one of these tags. Tag names, not ids, separated by commas or spaces; case is ignored. A name no tag has matches nothing. Series and author catalog releases have no tags, so they are left out. Omitted or empty, the feed is not filtered by tag."
           }
         ],
         "responses": {
@@ -17509,7 +17510,7 @@
           "System"
         ],
         "summary": "Scheduler Status",
-        "description": "Get scheduler status and scheduled jobs, including disabled ones",
+        "description": "Get scheduler status and scheduled jobs, including disabled ones; `schedule_failed` marks a job that is not running because scheduling it failed",
         "operationId": "scheduler_status_api_system_scheduler_get",
         "responses": {
           "200": {
