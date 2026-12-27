@@ -17510,7 +17510,7 @@
           "System"
         ],
         "summary": "Scheduler Status",
-        "description": "Get scheduler status and scheduled jobs, including disabled ones",
+        "description": "Get scheduler status and scheduled jobs, including disabled ones; `schedule_failed` marks a job that is not running because scheduling it failed",
         "operationId": "scheduler_status_api_system_scheduler_get",
         "responses": {
           "200": {
