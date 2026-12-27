@@ -12328,16 +12328,17 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "pattern": "^$|[^,\\s]"
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "Filter by tags (comma-separated)",
+              "description": "Only library books with at least one of these tags. Tag names, not ids, separated by commas or spaces; case is ignored. A name no tag has matches nothing. Series and author catalog releases have no tags, so they are left out. Omitted or empty, the feed is not filtered by tag.",
               "title": "Tags"
             },
-            "description": "Filter by tags (comma-separated)"
+            "description": "Only library books with at least one of these tags. Tag names, not ids, separated by commas or spaces; case is ignored. A name no tag has matches nothing. Series and author catalog releases have no tags, so they are left out. Omitted or empty, the feed is not filtered by tag."
           }
         ],
         "responses": {

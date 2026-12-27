@@ -39,6 +39,8 @@ Subscribe from a calendar app with the feed URL (copy it, or use **Subscribe in 
 
 - **Include Unmonitored**: include unmonitored books in the feed.
 - **Show as All-Day Events**: events are all-day.
-- **Tags**: has no effect yet. ABM accepts the tags but doesn't filter the feed by them.
+- **Tags**: only include books in your library that have at least one of these tags. Type tag names separated by commas or spaces; upper and lower case don't matter. Leave it empty to include everything. Releases from series and author catalogs have no tags, so they are left out when you fill this in. If no book has a matching tag, the feed is empty.
+
+The tags are part of the feed URL. If you change them here, copy the URL again. If you rename a tag, update it here and copy the URL again, because the old name no longer matches.
 
 The feed URL carries your API key as `apikey=`, which is how a calendar app gets in without signing in. It works from outside your network when the calendar app can reach ABM. Anyone with the URL can use ABM's API, and the Calendar page warns about this: a cloud calendar such as Google holds the URL on its servers. Subscribe only from an app you trust, or keep the feed on your own network. If a URL leaks, regenerate the key under **Settings > General > Security**, then copy the subscribe URL again, because the old one stops working. See [Security and sign-in](/en-gb/settings/security/).
