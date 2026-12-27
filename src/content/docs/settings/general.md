@@ -30,7 +30,7 @@ In Docker, publish the Port Number in your compose file, and the SSL Port too wh
 | Setting | Default |
 |---|---|
 | Log Level | Info |
-| Console Log Level | Info. What the console, or `docker logs`, shows. Follows **Log Level** until it is saved |
+| Console Log Level | Info. What the console, or `docker logs`, shows |
 | Log File Retention | 30 days, 0 keeps forever, 365 at most |
 | Activity Log Retention | 90 days, 0 keeps forever, 365 at most |
 | Book History Retention | 0 (keep), 365 at most |
