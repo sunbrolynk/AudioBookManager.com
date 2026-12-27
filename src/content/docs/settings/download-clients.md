@@ -50,6 +50,10 @@ When a replacement search fails with an error, or no indexer answers it, ABM kee
 
 When a finished download holds the same book more than once, in different formats, ABM imports only one copy: the format the book's quality profile ranks highest, then a single file over one split into several, then the higher bitrate, then the bigger copy, then the order M4B, M4A, MP3, FLAC, OGG, Opus, AAC, WMA. A step is skipped when it isn't known for every copy. Matching the download to a book measures one copy too, picked the same way with the default quality profile. Library Import picks between copies in a folder by the same order. ABM leaves the other copies in the download; they are deleted only if **Also Delete Files** removes the download after import. A single file beside a set of parts counts as a second copy only when their runtimes agree; otherwise they are parts of one book. The cover and other extra files still come along with the copy ABM takes. When the download's folder also holds audio from another book, only extra files named after the imported audio come along.
 
+With **Remove from Client** on, a torrent whose client has a seed goal stays there after the import until it reaches the goal. The completed download check looks at it again and removes it then. While ABM can't read how far it has seeded, the torrent stays. So does one ABM didn't grab itself. The goal is a ratio (`seed_ratio`), a time in minutes (`seed_time`) or both, and reaching either one is enough. It works with qBittorrent, Transmission and Deluge, and is set on the client through the [API](/system/api/). A client without one has its torrents removed right after the import.
+
+If a book uses a file right where the download put it, ABM removes only the download and keeps its files, even with **Also Delete Files** on.
+
 Whether imports hardlink or copy is **Use Hardlinks instead of Copy** in [Media Management](/settings/media-management/). If the client's folder is not the same path ABM sees, add a remote path mapping.
 
 ## Remote path mappings
