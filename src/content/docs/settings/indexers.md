@@ -23,7 +23,7 @@ To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM 
 
 | Field | Applies to | Effect |
 |---|---|---|
-| Name | all | Label |
+| Name | all | Label. Required |
 | Enable RSS | all | Include in RSS sync |
 | Enable Automatic Search | all | Use for searches ABM starts |
 | Enable Interactive Search | all | Use when you search by hand |
@@ -65,6 +65,8 @@ These apply to every indexer.
 When an indexer has its own **Minimum Age**, **Retention** or **Maximum Size**, the stricter of the two limits applies. **Minimum Age** can be at most 525600 minutes, which is a year. None of the limits can be negative.
 
 The limits cover automatic searches and RSS syncs. When the wait of a [delay profile](/settings/profiles/#delay-profiles) ends, only size and retention are checked again. When a limit rules out a release that matches a book you want, the log of the search or sync names the release and the limit. A release that was too young is taken by a later RSS sync once it is old enough, as long as the indexer's feed still lists it. While a **Minimum Age** is set, a usenet release without a readable date is always skipped. The limits don't stop you from grabbing a release yourself in **Interactive Search**.
+
+After an indexer was down, the next RSS sync looks back to the last one that read its feed, so releases from the outage are still picked up as long as the feed lists them.
 
 An RSS sync stopped from [Tasks](/system/tasks/) leaves the indexer it was reading to be read again on the next sync.
 
