@@ -19,7 +19,7 @@ A field the source returns empty is left as it is. Translators come from the sou
 
 - **A cover you chose.** It is locked, and a refresh updates only the automatic cover behind it. See [The cover lock](/en-ca/metadata/cover-lock/).
 - **Tags, auto tags, monitoring, quality profile choices and the files themselves.** A refresh does not touch them.
-- **A book whose files cannot be read.** Its files are left alone. The Tasks page shows why, or the Notification Center for a single book's refresh.
+- **A book whose files cannot be read.** Its files are left alone. The Tasks page shows why, or a pop-up message for a single book's refresh.
 
 Book details such as the title, authors and description come from the source. A name the source tags as a translator is kept as a translator credit on the book, like a narrator. Other print roles (illustrator, editor, introduction and the like) are not kept, and a role-tagged name never becomes an author. ABM has no way to edit book details by hand, and none is planned. What you control is how they are kept and where they are written.
 

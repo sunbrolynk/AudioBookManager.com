@@ -26,7 +26,7 @@ Every list is an RSS feed: an **RSS Link** you supply, with an optional **Websit
 
 When the server refuses a save, the form shows its reason.
 
-**Sync Now** runs lists right away. A refused sync of a single list is recorded in the [Notification Center](/system/notifications/) with the server's reason.
+**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Items the list couldn't look up, match or add are also listed in the [Notification Center](/system/notifications/), each with its reason.
 
 ## How feed items are matched
 
