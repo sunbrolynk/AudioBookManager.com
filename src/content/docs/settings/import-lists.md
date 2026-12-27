@@ -26,7 +26,7 @@ Every list is an RSS feed: an **RSS Link** you supply, with an optional **Websit
 
 When the server refuses a save, the form shows its reason.
 
-**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Items the list couldn't look up, match or add are also listed in the [Notification Center](/system/notifications/), each with its reason.
+**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Items the list couldn't look up, match or add are also listed in the [Notification Center](/system/notifications/), each with its reason. If an Audible store other than your home store limits or refuses ABM's lookups during a sync, that store is left out for the rest of it, and the result names it.
 
 ## How feed items are matched
 
