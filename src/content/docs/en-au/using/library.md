@@ -95,7 +95,7 @@ The **Root Folder** field is hidden when you have only one root folder. The writ
 
 ## Tags
 
-Books, authors and series can carry tags. Tags steer indexers, notifications, import lists and profiles. See [Tags](/en-au/settings/tags/).
+Only books carry tags. Editing the tags of an author or series changes them on the books it already has in your library. Tags steer indexers, notifications, profiles and the calendar's iCal feed. See [Tags](/en-au/settings/tags/).
 
 ## Custom filters
 
