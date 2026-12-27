@@ -18,7 +18,7 @@ description: Log files, levels, retention and rotation.
 
 ## Reading a problem
 
-Start from the failed task's **View Related Logs**. It shows the operation from its start line to its end block. The text is redacted of secrets, but check before pasting a log in public.
+Start from the failed task's **View Related Logs**. It shows the operation from its start line to its end block. Where it names a log it started, or the log that started it, select the path to open that log. The text is redacted of secrets, but check before pasting a log in public.
 
 ## Gotchas
 
