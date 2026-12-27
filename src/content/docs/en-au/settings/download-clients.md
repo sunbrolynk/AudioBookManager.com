@@ -19,8 +19,8 @@ Which fields show depends on the client.
 | Host, Port, URL Base | Where the client listens |
 | Use SSL, Verify TLS certificate | HTTPS and whether the certificate is checked |
 | Username, Password, API Key | Credentials. A saved secret is never shown |
-| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone |
-| Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default, and a Directory overrides the category's subfolder |
+| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone. rTorrent can't take a category that starts with `$`, so ABM refuses grabs to it |
+| Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default, and a Directory overrides the category's subfolder. For rTorrent it can't start with `$` |
 | Torrent Folder or NZB Folder, Watch Folder | Blackhole: where ABM saves each release's file for the client to pick up, and where finished downloads appear |
 | Client Priority | Which client wins when several fit |
 | Remove from Client, Also Delete Files, Remove Failed | What ABM removes from the client after import or failure |
