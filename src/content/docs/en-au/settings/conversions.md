@@ -52,7 +52,7 @@ A bitrate of **Copy** skips re-encoding and every codec option, with four except
 | Chapter Naming Format | `Chapter {n}` | Names the chapters ABM has to make up. `{n}` is the number and `{title}` the source file's name. Chapter titles from the files or from Libex are kept |
 | Silence Detection | off | For a file with no chapters, ABM makes chapters at the longest pauses in the audio. It is used by Split Chapters and by Ensure Chapters on a single file when Libex has no chapters. Off, such a file can't be split |
 | Target Chapter Length | 600 s | Shown when Silence Detection is on, 60 s or more. Each chapter ends at the longest pause within half this length either side of it, or at this length if there is no pause. A short tail joins the last chapter, and the chapters cover the whole file |
-| Chapter Image Handling | Keep in file | Or remove, or extract to a folder. It decides about the other pictures in an M4B or M4A file you convert, never about its cover. Writing a cover with the tags at the end replaces them all |
+| Chapter Image Handling | Keep in file | Or remove, or extract to a folder. It decides about the other pictures in an M4B or M4A file you convert, never about its cover. From a track of chapter images, a converted file keeps the first one. Writing a cover with the tags at the end replaces them all |
 
 ## Metadata handling
 
@@ -77,4 +77,4 @@ Embed Cover Art and Cover Art Max Size apply to Convert Format, Merge Parts and 
 
 FFmpeg Path (empty finds it on PATH), Custom FFmpeg Arguments (appended to every Convert Format and Split Chapters command, not to Merge Parts; bad ones make conversions fail), Logging Level (error by default) and Keep FFmpeg Logs (off).
 
-An audio filter in Custom FFmpeg Arguments (`-af`) runs together with ABM's own, and a filter graph (`-filter_complex`) makes the new file's audio. A `-map` that picks streams puts only those into the new file, so it also decides whether an MP3, M4B, M4A or FLAC file gets a cover. A `-map` that only leaves streams out takes them away from what ABM puts in. With `-vn`, the conversion puts no cover in. With a filter graph or `-map`, a mono original made stereo can come out 3 dB quieter, and the conversion's log says so.
+An audio filter in Custom FFmpeg Arguments (`-af`) runs together with ABM's own, and a filter graph (`-filter_complex`) makes the new file's audio. A `-map` that picks streams puts only those into the new file, so it also decides whether an MP3, M4B, M4A or FLAC file gets a cover. A `-map` that only leaves streams out takes them away from what ABM puts in. With `-vn`, the conversion puts no cover in. A conversion whose arguments leave no audio fails. With a filter graph or `-map`, a mono original made stereo can come out 3 dB quieter, and the conversion's log says so.
