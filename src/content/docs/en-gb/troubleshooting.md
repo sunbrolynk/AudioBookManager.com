@@ -15,7 +15,7 @@ While any `.abmstage` file is in a book's folder, ABM refuses to import into tha
 
 To recover:
 
-1. Check the app log for the file. If it says the next start of ABM removes the files or puts them back, or tries again, restart ABM and don't move or delete them by hand. If the file is gone afterwards, go straight to step 4.
+1. Check the app log for the file or its folder. After a completed download, **Activity > History** names the file too. If either says the files are kept for the next start of ABM, or that the next start tries again, restart ABM and don't move or delete them by hand. If the file is gone afterwards, go straight to step 4.
 2. Find the `.abmstage` file named in the error.
 3. Move it back into the download, or into the book's folder under its real name. Or delete it if you do not need it. It can be the book's old copy, so check first that the files the book has now play. It can also be a copy that was cut off partway, so check that it plays before you move it back.
 4. Retry the import.
