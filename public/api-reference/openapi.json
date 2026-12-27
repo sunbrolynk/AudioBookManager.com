@@ -3844,7 +3844,7 @@
           "Library Import"
         ],
         "summary": "Retry Automatic Matching",
-        "description": "Retry automatic matching on pending_search and no_match rows, each item a\nscan row as the page holds it.\n\nA row already carrying `selectedMatch` or `best_match` comes back\nunchanged. Returns updated results with matches found and, with a\n`session_id`, the paths whose candidates were stored in that session.",
+        "description": "Retry automatic matching on pending_search and no_match rows, each item a\nscan row as the page holds it.\n\nA row already carrying `selectedMatch` or `best_match` comes back\nunchanged. Returns updated results with matches found and, with a\n`session_id`, the paths whose stored rows took their results: a match\nalready saved on a row stays, and only its candidates are refreshed.",
         "operationId": "retry_automatic_matching_api_library_import_retry_match_post",
         "requestBody": {
           "content": {
@@ -3927,7 +3927,7 @@
           "Library Import"
         ],
         "summary": "Update Import Session",
-        "description": "Update an import session (e.g., after user selects matches). A\nstatus-only write (no `results`) carries no row data to clobber, so it\nstays unordered and needs no writer/seq.",
+        "description": "Save the files and choices of `results`, take the `dropped` rows off the session, or set its status. A row in\nneither list stays. Only a write with rows needs the ordering headers.",
         "operationId": "update_import_session_api_library_import_session__session_id__put",
         "parameters": [
           {
@@ -4057,7 +4057,7 @@
           "Library Import"
         ],
         "summary": "Update Session Choices",
-        "description": "Write only the rows that changed into a session's stored rows.\n\n`rows` replaces each named row whole, for autosave; `choices` merges the\nuser's own choices only, for the pagehide beacon. Neither can add, drop,\nsplit or merge a row, which takes the full PUT. Always carries row data,\nso writer/seq are always required.",
+        "description": "Save the user's choices on rows the session holds: every choice of each of `rows`, or only the fields\n`choices` names. Adding, dropping, splitting or joining rows takes the PUT.",
         "operationId": "update_session_choices_api_library_import_session__session_id__choices_patch",
         "parameters": [
           {
@@ -4144,7 +4144,7 @@
           "Library Import"
         ],
         "summary": "Remove Import Folders",
-        "description": "Delete the session's folders named, now, whatever they hold, through the recycle bin.\nA folder that may not be deleted is reported in its own result and does not stop the rest.",
+        "description": "Delete the session's folders named, now, whatever they hold, through the recycle bin. A row holding a file the\nrequest doesn't name stops it all with a 422; any other that may not be deleted is reported in its own result.",
         "operationId": "remove_import_folders_api_library_import_session__session_id__remove_folders_post",
         "parameters": [
           {
@@ -38263,26 +38263,49 @@
           "removed"
         ],
         "title": "RemoveFolderResult",
-        "description": "`removed` means the folder is no longer there, whether this call took it or it was already gone."
+        "description": "`removed` means the folder is no longer there, whether this call took it or it was already gone. A row that\ngained files while its own were being deleted is not `removed` and stays in the session."
       },
       "RemoveFoldersRequest": {
         "properties": {
+          "rows": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/RowFiles"
+                },
+                "type": "array",
+                "maxItems": 5000,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows",
+            "description": "Rows with the files each one holds."
+          },
           "paths": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "maxItems": 5000,
-            "minItems": 1,
-            "title": "Paths"
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5000,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paths",
+            "description": "Rows by path alone, each taken only while its stored row holds just that path's own files."
           }
         },
         "additionalProperties": false,
         "type": "object",
-        "required": [
-          "paths"
-        ],
-        "title": "RemoveFoldersRequest"
+        "title": "RemoveFoldersRequest",
+        "description": "The rows to take off the session, in `rows`, in `paths`, or in both. Nothing is done when one is refused because\nits stored row holds a file the request doesn't name."
       },
       "RemoveFoldersResponse": {
         "properties": {
@@ -38512,7 +38535,7 @@
         },
         "type": "object",
         "title": "RetryMatchRequest",
-        "description": "Rows to search again, as the page holds them. With `session_id`, each row's path must be\none the session's scan covered, and each searched row's candidates are stored in that session."
+        "description": "Rows to search again, as the page holds them. With `session_id`, each row's path must be\none the session's scan covered, and its stored row takes what is found; a match already saved on it stays."
       },
       "RetryMatchResponse": {
         "properties": {
@@ -38537,7 +38560,8 @@
               "type": "string"
             },
             "type": "array",
-            "title": "Candidates Saved"
+            "title": "Candidates Saved",
+            "description": "Paths whose stored rows took their result. A row joined or split but not yet saved takes it with that save."
           }
         },
         "type": "object",
@@ -39216,6 +39240,53 @@
         ],
         "title": "RowExtrasResponse"
       },
+      "RowFiles": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Path"
+          },
+          "audio_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Files"
+          },
+          "source_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Files"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "title": "RowFiles",
+        "description": "A row's path and the files the page shows it holding."
+      },
       "RunningItem": {
         "properties": {
           "key": {
@@ -39369,6 +39440,36 @@
             "maxLength": 4096,
             "minLength": 1,
             "title": "Path"
+          },
+          "audio_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Files"
+          },
+          "source_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Files"
           },
           "folder_name": {
             "anyOf": [
@@ -39597,21 +39698,6 @@
             "title": "Match Confidence",
             "default": 0.0
           },
-          "audio_files": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array",
-                "maxItems": 5000
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Audio Files"
-          },
           "file_count": {
             "anyOf": [
               {
@@ -39653,21 +39739,6 @@
             ],
             "title": "Matched Runtime Length Min"
           },
-          "source_files": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array",
-                "maxItems": 5000
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Files"
-          },
           "keyed_by_file": {
             "anyOf": [
               {
@@ -39695,6 +39766,18 @@
               }
             ],
             "title": "Selectedmatch"
+          },
+          "matchPickedByHand": {
+            "type": "boolean",
+            "title": "Matchpickedbyhand",
+            "description": "Whether the user chose `selectedMatch` over the match the row started on.",
+            "default": false
+          },
+          "matchChoiceSaved": {
+            "type": "boolean",
+            "title": "Matchchoicesaved",
+            "description": "Whether an earlier save already took this pick or confirmation of `selectedMatch`, so it doesn't replace a match saved since.",
+            "default": false
           },
           "monitor": {
             "anyOf": [
@@ -39817,7 +39900,7 @@
           "path"
         ],
         "title": "ScanResultRow",
-        "description": "One autosaved Workbench row: the scan's own wire fields plus the\nuser's choices. `extra='forbid'` is deliberate: a field-name mismatch\nmust surface as a 422, not a choice silently failing to save."
+        "description": "One Workbench row. A save reads its files and the user's choices, and accepts the rest unread.\n`extra='forbid'` makes a mismatched field name a 422, not a choice that silently never saves."
       },
       "SearchRequest": {
         "properties": {
@@ -40984,7 +41067,7 @@
         "additionalProperties": false,
         "type": "object",
         "title": "UpdateChoicesRequest",
-        "description": "PATCH body for /session/{id}/choices: the rows that changed, whole, and\nthe choices that changed on others. At least one of the two is required."
+        "description": "PATCH body for /session/{id}/choices: whole rows whose choices changed, and single choices changed on others.\nAt least one of the two is required."
       },
       "UpdateSessionRequest": {
         "properties": {
@@ -41003,6 +41086,15 @@
             ],
             "title": "Results"
           },
+          "dropped": {
+            "items": {
+              "$ref": "#/components/schemas/RowFiles"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "title": "Dropped",
+            "description": "Rows to take off the session: imported, joined into another row or split. Name the files each one held; it is refused when the stored row holds audio neither it nor a row in `results` names. A path with no row is ignored."
+          },
           "status": {
             "anyOf": [
               {
@@ -41018,7 +41110,7 @@
         "additionalProperties": false,
         "type": "object",
         "title": "UpdateSessionRequest",
-        "description": "PUT body for an import session: results and/or a status change."
+        "description": "PUT body for an import session: rows to save, rows to take off it, and/or a status change."
       },
       "ValidationError": {
         "properties": {
