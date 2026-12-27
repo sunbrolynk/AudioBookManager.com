@@ -149,7 +149,7 @@ ABM puts a book's files in one order wherever it names, numbers, tags, joins or 
 2. Disc folders, such as `CD1`, `Disc 2` or `Part Three`: one after the other, with the files in each ordered by these rules.
 3. Numbers that count from 1 in the same place in every name, such as `01 Intro` and `02 Area 51`, or with a leading zero at the end, such as `Zeal 01` and `Arrakis 02`. Titles that count down, such as `3 Days`, `2 Days` and `1 Day`, give way to part numbers or tags that run the other way.
 4. The disc and track numbers in the files' tags, when they give every file its own place, gaps or not. On a single disc, one file without a track number takes the only place left, unless it's an intro or prologue.
-5. Numbers without a leading zero, such as `Zeal (Part 2)` or `Zeal 2`, then any other numbers that give each file its own place. Otherwise the names from A to Z, an intro or prologue first.
+5. Numbers without a leading zero, such as `Zeal (Part 2)` or `Zeal 2`, then any other numbers that give each file its own place. Otherwise the names from A to Z, an intro or prologue first. Files with track tags keep their order, and files without go around them.
 
 The list of files on a book's page goes by the file and folder names only, so it can differ when the tags decide.
 
