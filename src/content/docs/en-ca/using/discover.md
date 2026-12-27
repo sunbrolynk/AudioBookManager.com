@@ -19,7 +19,7 @@ A custom filter can use Title, Author, Narrator, Series Name, Series Position, Y
 
 ## Keeping it fresh
 
-Refresh schedules and limits live in [Discover settings](/en-ca/settings/discover/). If a catalogue is empty, the page can refresh it for you once Libex is reachable.
+Refresh schedules and limits live in [Discover settings](/en-ca/settings/discover/). If a catalogue is empty, refresh it there once Libex is reachable.
 
 ## Gotchas
 
