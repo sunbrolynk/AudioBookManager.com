@@ -41,6 +41,8 @@ A backup made on an older version is upgraded to the current schema as part of t
 
 After a restore, the restored schedules for the ABM backup and the Local Storage backup take effect right away, with no restart.
 
+Books, series and authors you add after a restore get higher numbers than any used before it, so the number in a page's address can jump by 100,000 or more. That way, a delete still queued from before the restore, or a page you left open, can't act on something you add afterwards.
+
 A backup is refused, with nothing changed, if it holds unexpected entries, is not a valid SQLite database, or is a legacy backup from before the SQLite move.
 
 ## Local Storage backups

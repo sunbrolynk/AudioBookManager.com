@@ -23,7 +23,7 @@ Each entry has one category, and the Activity Log filters by them: Authors, Book
 
 ## Privacy
 
-Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw error text from a client or service. Objects are named by the name you gave them. Saves of ABM's own settings list which settings changed, not their values. The one exception is the [Audiobookshelf settings ABM keeps](/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf): those entries show each setting's old and new value, which is on or off, or for the metadata order, what was wrong with it and that it went back to the default.
+Entries never contain URLs, hosts, usernames, passwords, keys, tokens or raw error text from a client or service. Objects are named by the name you gave them. Saves of ABM's own settings list which settings changed, not their values. There are two exceptions. The first is the [Audiobookshelf settings ABM keeps](/settings/audiobookshelf/#settings-abm-keeps-in-audiobookshelf): those entries show each setting's old and new value, which is on or off, or for the metadata order, what was wrong with it and that it went back to the default. The second is a delete that [left files on disk](#files-a-delete-left-on-disk): those entries give full folder and file paths and why each stayed, which can include the user ABM runs as. Read them before you share them.
 
 ## Quiet by design
 
@@ -45,7 +45,7 @@ A run you start is always recorded, and so is any run you stop. A scheduled run 
 
 A scheduled run that did nothing writes nothing. Cover caching is never recorded, and [Tasks](/system/tasks/) lists those runs. Audible downloads, conversions, catalog population and Organize Books write their own entries, so their task adds one only when it failed before writing its own. When an interrupted Organize Books resumes, its task adds a **task resumed** entry as well.
 
-A conversion job writes its own entry when it fails, when it is cancelled or restarted, and when it is paused, held or resumed. A failed conversion's entry names the operation and the book. A conversion whose steps after the import failed names those steps, such as Auto-tagging, without the reason. One that couldn't remove every original it was set to delete says so, and a book **Auto-Reformat on Import** couldn't convert gets an entry with the reason. Other failure entries work the same way: a failed grab, Audible download, series or author catalog, or start-up step says what failed, and the reason is in [Log Files](/system/logs/).
+A conversion job writes its own entry when it fails, when it is cancelled or restarted, and when it is paused, held or resumed. A failed conversion's entry names the operation and the book. A conversion whose steps after the import failed names those steps, such as Auto-tagging, without the reason. One that couldn't remove every original it was set to delete says so, one whose merged file isn't as long as its original files together says that, and that they were kept when **Delete Original** was on, and a book **Auto-Reformat on Import** couldn't convert gets an entry with the reason. Other failure entries work the same way: a failed grab, Audible download, series or author catalog, or start-up step says what failed, and the reason is in [Log Files](/system/logs/).
 
 ## Files a delete left on disk
 
