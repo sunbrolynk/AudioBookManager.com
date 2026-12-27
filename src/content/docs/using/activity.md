@@ -31,7 +31,7 @@ If ABM stops while it's sending a release to a download client, or before it has
 
 - **The client has it.** The grab is saved.
 - **The client doesn't have it.** A grab still waiting for a retry, or held by a delay profile, goes out by itself. Any other is listed in the [Activity Log](/system/activity-log/) as "Grab lost: ...", so grab it again if you still want it. One you cancelled, or one that expired, isn't listed.
-- **ABM can't tell.** The release is saved as grabbed, and its Activity Log and History entries say to check the client. Interactive Search and the Queue say so too when you grab or retry it there. The book counts as downloading for a day after the release was sent, so automatic searches, RSS sync and delayed grabs leave it alone. After that it's searched again, but ABM doesn't pick that same release by itself; grab it yourself to send it again. If the download shows up in the client under the release's name, ABM follows it like any other.
+- **ABM can't tell.** The release is saved as grabbed, and its Activity Log and History entries say to check the client. Interactive Search and the Queue say so too when you grab or retry it there. The book counts as downloading for a day after the release was sent, so automatic searches, RSS sync and delayed grabs leave it alone. After that it's searched again, but ABM doesn't pick that same release by itself; grab it yourself to send it again. If your own grab reaches no client either, ABM still leaves the release alone.
 
 ABM can't tell when:
 
