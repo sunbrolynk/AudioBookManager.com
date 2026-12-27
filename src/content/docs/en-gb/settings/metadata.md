@@ -77,7 +77,7 @@ Writes audio tags into the audio files themselves. Tag writing is on by default,
 
 The **Tag Fields** show once **Write Audio Tags** is on, all on by default: Title, Artist (Author), Album Artist (Author), Album (Title/Series), Genre, Year, Comment (Description), Narrator (Composer) and Cover Art.
 
-Track numbers have no setting of their own. When a book's files have none, or theirs don't follow the [listening order](/en-gb/settings/media-management/#listening-order), ABM numbers the files again the next time it writes their tags. The new numbers count through the whole book, and the files' disc numbers are removed so they can't undo the order. Numbers that already follow it stay as they are, including ones that start over on each disc.
+Track numbers have no setting of their own. Numbers that already count 1, 2, 3 and so on in the [listening order](/en-gb/settings/media-management/#listening-order) stay as they are, whether they start over on each disc or run on through them. When any file has none, or they skip a number or don't follow the order, ABM numbers all the files again the next time it writes their tags. Disc numbers that follow the listening order stay, and the new track numbers start over on each disc. If some files have no disc number, or the disc numbers go against the order, ABM removes them from all the files and the new track numbers count through the whole book.
 
 ## Gotchas
 
