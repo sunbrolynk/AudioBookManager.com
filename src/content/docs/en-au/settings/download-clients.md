@@ -19,7 +19,7 @@ Which fields show depends on the client.
 | Host, Port, URL Base | Where the client listens |
 | Use SSL, Verify TLS certificate | HTTPS and whether the certificate is checked |
 | Username, Password, API Key | Credentials. A saved secret is never shown |
-| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone |
+| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone. Only when it checks on [a grab that was cut off](/en-au/using/activity/#when-a-grab-is-cut-off) does it look at every category |
 | Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default, and a Directory overrides the category's subfolder |
 | Torrent Folder or NZB Folder, Watch Folder | Blackhole: where ABM saves each release's file for the client to pick up, and where finished downloads appear |
 | Client Priority | Which client wins when several fit |
@@ -69,5 +69,6 @@ A mapping matches whole folders only, so a mapping for `/data` does not catch `/
 - An unreadable subfolder in a finished download stops the import of that download completely. Nothing is removed from the client, and it is retried later.
 - A finished download ABM can't reach is checked again every cycle, so fixing the mount, the permissions or a mapping is enough for it to import. The completed download check says how many it skipped for that.
 - SABnzbd and NZBGet: give each download its own job folder. A finished download the client reports at a folder other downloads share is skipped with a message, and nothing in that folder is moved. ABM recognises SABnzbd's complete and category folders, a folder named after the category, and a drive root. SABnzbd categories match whatever their case.
+- qBittorrent: a torrent it already has counts as grabbed, whether ABM sends a file or a magnet link.
 - SABnzbd: create ABM's category in SABnzbd under **Config > Categories** first. A fresh SABnzbd has no `audiobooks` category. Until it exists, **Test** fails and names the missing category, grabs to that client are refused, and the client shows as unhealthy.
 - Docker: mount the downloads folder at the same path in both containers when you can. Mappings are the fallback.

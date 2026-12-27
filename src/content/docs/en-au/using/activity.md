@@ -9,13 +9,27 @@ What your download clients are working on. Row actions include **Grab now**, **I
 
 **Check for Imports** in the toolbar checks every completed download for something to import, or only the selected rows when some are selected. The result says how many of the selected downloads were not ready. A row's **Import Now** imports just that row. Import, retry, grab and remove results are recorded in the [Notification Center](/en-au/system/notifications/), a failure with the server's reason. A failed grab lists each download client it tried and why it failed. All the import buttons stay busy until the import you started has finished. In the manual import window, a failed scan, stage or import is recorded there too.
 
-If ABM stops while it's sending a release to a download client, or before it has saved the grab, it asks the client whether it has the release before sending it again. While the client can't be reached, ABM waits for up to 24 hours, and grabbing the same release again is refused in the meantime. If the client doesn't have it, a grab that was already waiting for a retry is sent. Any other grab is listed as cut off in the [Activity Log](/en-au/system/activity-log/), so grab it again yourself. When nobody can say whether it arrived, the release is saved as grabbed, with a note to check the client. That's the case for Blackhole, for a client that hasn't answered in 24 hours or has been deleted, and for a torrent ABM can't identify in the client.
-
 When the download would replace any of the book's files, **Manual Import** asks whether to keep your copy or replace it, and lists the files that would be replaced. **Replace my copy** imports it even when the quality profile ranks it lower. **Keep my copy** leaves the download in the client and says why. A download that only adds parts the book is missing imports without asking. See [Media Management](/en-au/settings/media-management/#importing).
 
 While a library scan is reading a book, or another task is writing its files, **Manual Import** to that book is refused with HTTP 409 and a message saying why. That includes a second import running at the same time into a book that shares an audio file with the first. Try again once the other work finishes. **Check for Imports** and the automatic import leave that download for the next pass and don't count it as a failure.
 
-Removing a row, from the row, a selection, a phone action sheet or the details view, always asks first. The confirmation can also remove the download from its client, and add the release to the blocklist (only when it is removed from the client). The release goes on the blocklist first, so it stays there even if the client then can't be reached or refuses the removal. A manual Remove ignores seed goals. When the removal also deletes the files, you type `delete` to confirm. The default for **Remove from download client** follows **Queue Page Remove Action** in the download client's settings: dismiss from ABM only, remove from the client and keep files, or remove from the client and delete files. See [Download Clients](/en-au/settings/download-clients/).
+Removing a row, from the row, a selection, a phone action sheet or the details view, always asks first. The confirmation can also remove the download from its client, and add the release to the blocklist (only when it is removed from the client). The release goes on the blocklist first, so it stays there even if the removal then fails, such as when the client can't be reached or its saved password can't be read. The error then says that the release is blocklisted. A manual Remove ignores seed goals. When the removal also deletes the files, you type `delete` to confirm. The default for **Remove from download client** follows **Queue Page Remove Action** in the download client's settings: dismiss from ABM only, remove from the client and keep files, or remove from the client and delete files. See [Download Clients](/en-au/settings/download-clients/).
+
+### When a grab is cut off
+
+If ABM stops while it's sending a release to a download client, or before it has saved the grab, it asks that client about it before sending it again. It looks at everything the client holds, in every category, and asks even when the client is disabled. While the client can't answer, ABM keeps asking for up to a day. A grab waiting for a retry uses up no attempts in that time, and grabbing the same release again is refused.
+
+- **The client has it.** The grab is saved.
+- **The client doesn't have it.** A grab still waiting for a retry, or held by a delay profile, goes out by itself. Any other is listed in the [Activity Log](/en-au/system/activity-log/) as "Grab lost: ...", so grab it again if you still want it. One you cancelled, or one that expired, isn't listed.
+- **ABM can't tell.** The release is saved as grabbed, and its Activity Log and History entries say to check the client. Interactive Search and the Queue say so too when you grab or retry it there.
+
+ABM can't tell when:
+
+- the client is a Blackhole folder;
+- the client has been deleted or renamed, or hasn't answered for a day;
+- it's a torrent whose hash ABM didn't have, and no download in the client clearly matches it;
+- SABnzbd or NZBGet may already have dropped it from its history;
+- the client only has a download with a similar name, or one that could be from an earlier grab of the same release.
 
 ## History
 
