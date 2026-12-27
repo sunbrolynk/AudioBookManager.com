@@ -24,7 +24,7 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 | Default Output Format | M4B (also MP3, M4A, FLAC, Opus) |
 | Default Bitrate | 128 kbps (64, 96, 128, 192, 256, or Copy, which doesn't re-encode where it can avoid it) |
 | Default Sample Rate | Auto, which keeps the file's own rate. When the new format doesn't take that rate, ABM uses the next one up that it does, or its highest. Or 22050, 44100 or 48000 Hz, which resamples, except when Copy merges lossless files. Opus only takes certain rates, so 22050 becomes 24000 and 44100 becomes 48000 (the log says so) |
-| Default Channels | Auto, which keeps the source layout. Mono mixes down to one channel for smaller files. Stereo forces two |
+| Default Channels | Auto, which keeps the source layout. Mono mixes down to one channel for smaller files. Stereo forces two, and a mono original stays as loud as it was |
 
 **Default Sample Rate** and **Default Channels** only accept the choices on the page. A bad saved value loads as Auto.
 
@@ -52,7 +52,7 @@ A bitrate of **Copy** skips re-encoding and every codec option, with four except
 | Chapter Naming Format | `Chapter {n}` | Names the chapters ABM has to make up. `{n}` is the number and `{title}` the source file's name. Chapter titles from the files or from Libex are kept |
 | Silence Detection | off | For a file with no chapters, ABM makes chapters at the longest pauses in the audio. It is used by Split Chapters and by Ensure Chapters on a single file when Libex has no chapters. Off, such a file can't be split |
 | Target Chapter Length | 600 s | Shown when Silence Detection is on, 60 s or more. Each chapter ends at the longest pause within half this length either side of it, or at this length if there is no pause. A short tail joins the last chapter, and the chapters cover the whole file |
-| Chapter Image Handling | Keep in file | Or remove, or extract to a folder |
+| Chapter Image Handling | Keep in file | Or remove, or extract to a folder. The cover always stays in the file |
 
 ## Metadata handling
 
@@ -62,7 +62,7 @@ A bitrate of **Copy** skips re-encoding and every codec option, with four except
 | Embed Cover Art | on (JPEG only, for Audiobookshelf) |
 | Cover Art Max Size | 1000x1000 |
 
-Embed Cover Art and Cover Art Max Size apply to Convert Format and Split Chapters. With Embed Cover Art on, the new files get the book's cover, made smaller when it is over the maximum size. With it off, Split Chapters keeps the original's own front cover on every MP3, M4B, M4A or FLAC file. For both, when ABM writes tags at the end of the job with the Cover Art tag field in [Metadata settings](/settings/metadata/) on, as it is by default, the book's cover then goes into every file it can tag at full size.
+Embed Cover Art and Cover Art Max Size apply to Convert Format, Merge Parts and Split Chapters. With Embed Cover Art on, the new files get the book's cover, made smaller when it is over the maximum size. With it off, or when the book has no cover, the new files keep the original's own. A merged file gets the one in the first original that has one. In both cases, when ABM writes tags at the end of the job with the Cover Art tag field in [Metadata settings](/settings/metadata/) on, as it is by default, the book's cover then goes into every file it can tag at full size.
 
 ## File management
 
@@ -75,4 +75,4 @@ Embed Cover Art and Cover Art Max Size apply to Convert Format and Split Chapter
 
 ## Advanced FFmpeg
 
-FFmpeg Path (empty finds it on PATH), Custom FFmpeg Arguments (appended to every command; bad ones make conversions fail), Logging Level (error by default) and Keep FFmpeg Logs (off).
+FFmpeg Path (empty finds it on PATH), Custom FFmpeg Arguments (appended to every Convert Format and Split Chapters command, not to Merge Parts; bad ones make conversions fail), Logging Level (error by default) and Keep FFmpeg Logs (off).
