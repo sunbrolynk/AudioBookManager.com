@@ -32,7 +32,7 @@ When the server refuses a save, the form shows its reason.
 
 A feed item titled `Title By Author` is read that way. Any other title is read as a release name, author first: `Maren Ashcombe - The Ashen Court 01 - Bound by Salt [M4B]` is Bound by Salt by Maren Ashcombe, with tags such as `[M4B]`, `(Unabridged)`, `(2021)` and `64kbps` dropped.
 
-ABM looks each item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". A sync ends with a warning when a book was added but its series or author catalog couldn't be filled, and names the book and the reason.
+ABM looks each item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". When a book was added but its series or author catalog couldn't be filled, the sync names the book and the reason.
 
 ## Options
 
