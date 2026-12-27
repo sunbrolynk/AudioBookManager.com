@@ -64,7 +64,7 @@ Under **Files to Create**, all on by default: **Cover image** (`cover.jpg`), **B
 
 ### Audio File Tag Writing
 
-Writes audio tags into the audio files themselves. Tag writing is on by default, so an import writes the tags unless you turn it off.
+Writes audio tags into the audio files themselves. Tag writing is on by default, so an import writes the tags unless you turn it off. If ABM can't read **Write Audio Tags**, **Write Audio Tags on Import** or one of the **Tag Fields**, it writes no tags until these settings are saved again.
 
 | Setting | Default |
 |---|---|

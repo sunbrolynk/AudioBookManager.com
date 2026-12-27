@@ -14910,7 +14910,7 @@
           "Settings"
         ],
         "summary": "Get Media Management Settings",
-        "description": "Get media management settings.",
+        "description": "Get media management settings. `unreadableSettings` names the ones that could not be read:\nthose show the built-in value until the settings are saved again.",
         "operationId": "get_media_management_settings_api_settings_media_management_get",
         "responses": {
           "200": {
@@ -14918,7 +14918,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MediaManagementSettings"
+                  "$ref": "#/components/schemas/MediaManagementSettingsResponse"
                 }
               }
             }
@@ -35146,6 +35146,214 @@
         },
         "type": "object",
         "title": "MediaManagementSettings"
+      },
+      "MediaManagementSettingsResponse": {
+        "properties": {
+          "renameBooks": {
+            "type": "boolean",
+            "title": "Renamebooks",
+            "default": true
+          },
+          "replaceIllegalCharacters": {
+            "type": "boolean",
+            "title": "Replaceillegalcharacters",
+            "default": true
+          },
+          "colonReplacement": {
+            "type": "string",
+            "enum": [
+              "delete",
+              "dash",
+              "spaceDash",
+              "spaceDashSpace",
+              "smart",
+              "custom"
+            ],
+            "title": "Colonreplacement",
+            "default": "smart"
+          },
+          "customColonReplacement": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Customcolonreplacement",
+            "default": ""
+          },
+          "standardBookFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Standardbookformat",
+            "default": "{Book Title}{ - (Part part:00)}{ - (Book Year)}{ - (Quality Title)}"
+          },
+          "authorFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Authorfolderformat",
+            "default": "{Author Name}"
+          },
+          "seriesFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Seriesfolderformat",
+            "default": "{Series Title}"
+          },
+          "standaloneFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Standalonefolderformat",
+            "default": ""
+          },
+          "bookFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Bookfolderformat",
+            "default": "{Vol position:00 - }{Book Year - }{Book Title}{ [ASIN]}"
+          },
+          "createEmptyBookFolders": {
+            "type": "boolean",
+            "title": "Createemptybookfolders",
+            "default": false
+          },
+          "deleteEmptyFolders": {
+            "type": "boolean",
+            "title": "Deleteemptyfolders",
+            "default": false
+          },
+          "deleteEmptyFoldersWholeRoot": {
+            "type": "boolean",
+            "title": "Deleteemptyfolderswholeroot",
+            "default": false
+          },
+          "skipFreeSpaceCheck": {
+            "type": "boolean",
+            "title": "Skipfreespacecheck",
+            "default": false
+          },
+          "minimumFreeSpace": {
+            "type": "integer",
+            "title": "Minimumfreespace",
+            "default": 100
+          },
+          "useHardlinks": {
+            "type": "boolean",
+            "title": "Usehardlinks",
+            "default": true
+          },
+          "libraryImportMode": {
+            "type": "string",
+            "enum": [
+              "copy",
+              "move",
+              "hardlink"
+            ],
+            "title": "Libraryimportmode",
+            "default": "copy"
+          },
+          "importExtraFiles": {
+            "type": "boolean",
+            "title": "Importextrafiles",
+            "default": true
+          },
+          "extraFileTypes": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Extrafiletypes",
+            "default": {}
+          },
+          "extraFileExtensions": {
+            "type": "string",
+            "title": "Extrafileextensions",
+            "default": ""
+          },
+          "preferredCover": {
+            "type": "string",
+            "enum": [
+              "matched",
+              "files"
+            ],
+            "title": "Preferredcover",
+            "default": "matched"
+          },
+          "unmonitorDeletedBooks": {
+            "type": "boolean",
+            "title": "Unmonitordeletedbooks",
+            "default": false
+          },
+          "changeFileDate": {
+            "type": "string",
+            "title": "Changefiledate",
+            "default": "None"
+          },
+          "recycleBinEnabled": {
+            "type": "boolean",
+            "title": "Recyclebinenabled",
+            "default": true
+          },
+          "recycleBinPath": {
+            "type": "string",
+            "title": "Recyclebinpath",
+            "default": ""
+          },
+          "recycleBinCleanup": {
+            "type": "integer",
+            "title": "Recyclebincleanup",
+            "default": 7
+          },
+          "setPermissions": {
+            "type": "boolean",
+            "title": "Setpermissions",
+            "default": false
+          },
+          "chmodFolder": {
+            "type": "string",
+            "title": "Chmodfolder",
+            "default": "755"
+          },
+          "chownGroup": {
+            "type": "string",
+            "title": "Chowngroup",
+            "default": ""
+          },
+          "scanIntervalHours": {
+            "type": "integer",
+            "title": "Scanintervalhours",
+            "default": 24
+          },
+          "watchForChanges": {
+            "type": "boolean",
+            "title": "Watchforchanges",
+            "default": true
+          },
+          "upgradeSweepEnabled": {
+            "type": "boolean",
+            "title": "Upgradesweepenabled",
+            "default": true
+          },
+          "upgradeSweepIntervalHours": {
+            "type": "integer",
+            "title": "Upgradesweepintervalhours",
+            "default": 24
+          },
+          "coverBackfillWorkers": {
+            "type": "integer",
+            "title": "Coverbackfillworkers",
+            "default": 4
+          },
+          "unreadableSettings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadablesettings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unreadableSettings"
+        ],
+        "title": "MediaManagementSettingsResponse",
+        "description": "The settings, with the names of those that could not be read and show the built-in value instead."
       },
       "MetadataMode": {
         "type": "string",
