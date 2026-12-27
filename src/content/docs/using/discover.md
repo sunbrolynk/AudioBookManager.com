@@ -11,6 +11,12 @@ description: "Browse Audible catalogs ABM collects: coming soon, new releases, b
 
 From any page you can add a book to the library. Recommended uses different genres each time it refreshes.
 
+## Filtering
+
+**Filter** offers All, Not in Library and In Library, plus your own saved filters. A filter covers the whole catalog, so the book count and the pages are for the books it shows. When nothing fits, the page says "No books match this filter."
+
+A custom filter can use Title, Author, Narrator, Series Name, Series Position, Year, Language, Publisher, Genres, Audible Rating, Runtime, Release Date, Released, Virtual Voice and Plans. A book has to match every condition. They work the same as on the [Library page](/using/library/#custom-filters): capitals and accents don't matter, each author, narrator, genre and plan is matched on its own, and a book with no value for a field counts as "is not". A saved filter with a condition on any other field shows no books.
+
 ## Keeping it fresh
 
 Refresh schedules and limits live in [Discover settings](/settings/discover/). If a catalog is empty, the page can refresh it for you once Libex is reachable.
