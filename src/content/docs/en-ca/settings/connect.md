@@ -35,6 +35,10 @@ A custom message rewrites the text for an event. Pick a **Format**, a **Cover** 
 
 `{description}` is the book's full description as plain text on one line, cut to 500 characters. A book without a full description sends its short one. A message in the Email format also carries a plain-text copy for mail apps that don't show HTML, which keeps its lines, list items and table cells apart.
 
+Any other variable with several lines, such as a long `{error_message}`, keeps them in the message body. In a title, an email subject and the separate fields sent to webhooks and scripts, a space takes the place of each line break.
+
+`{region}` is the code of the book's Audible store, such as `us`. A book with no store saved sends ABM's default, `us`.
+
 ## Gotchas
 
 - Secrets such as tokens are stored encrypted, blank on edit, and kept when left blank. Changing the destination needs them re-entered.
