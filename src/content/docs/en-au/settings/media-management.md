@@ -137,7 +137,7 @@ Picking a new folder, in the folder browser or by typing a path, asks right away
 
 ## File names
 
-Rename Files, Organize, Library Import, Manual Import, Audible downloads and Merge Parts all name a book's audio files from the Standard Book format in [Book Naming](#book-naming), so they agree. The other conversions name theirs after the original (see [Where the new files go](/en-au/using/conversions/#where-the-new-files-go)). With the default format a file is named `Title - (Part 01) - (2020) - (MP3).mp3`. A one-file book has no part. A multi-file book gets `Part 01`, `Part 02` and so on in [listening order](#listening-order), padded to at least the width of the file count, and the extension is lowercase. A rename where files trade names, or shift by one, goes through without losing any. A book whose file names don't match the format, or that has an upper-case extension, shows as needing a rename the next time Rename runs.
+Rename Files, Organize, Library Import, Manual Import, Audible downloads and Merge Parts all name a book's audio files from the Standard Book format in [Book Naming](#book-naming), so they agree. The other conversions name theirs after the original (see [Where the new files go](/en-au/using/conversions/#where-the-new-files-go)). With the default format a file is named `Title - (Part 01) - (2020) - (MP3).mp3`. A one-file book has no part. A multi-file book gets `Part 01`, `Part 02` and so on in [listening order](#listening-order), padded to at least the width of the file count, and the extension is lowercase. When Manual Import brings several files that aren't joining parts the book already has, they keep the numbers that put them in order, unless two files share one, so parts 5 to 7 become `Part 05` to `Part 07`. A rename where files trade names, or shift by one, goes through without losing any. A book whose file names don't match the format, or that has an upper-case extension, shows as needing a rename the next time Rename runs.
 
 Names are cut to fit the 255-byte filename limit. Only the book title and subtitle are shortened, never the part number, the extension or anything else the format adds, and folder names, split chapter files and sidecars named after the audio get the same treatment, so a folder keeps its ` [ASIN]` tag.
 
@@ -145,11 +145,11 @@ Names are cut to fit the 255-byte filename limit. Only the book title and subtit
 
 ABM puts a book's files in one order wherever it names, numbers, tags, joins or lists them. The first of these that settles it decides:
 
-1. A part number in brackets in every name, such as `Title - (Part 02).mp3`.
-2. Disc folders, such as `CD1`, `Disc 2` or `Part Three`: one after the other, with the files in each ordered by the rules below.
-3. A number in the same place in every name, such as `01 Intro` and `02 Area 51`. If those numbers have a gap and the files' tags number them without one, the tags decide.
-4. The disc and track numbers in the files' tags.
-5. Any other number in the names that gives each file its own place, else the names from A to Z, with an intro or prologue first.
+1. Part numbers in brackets with a leading zero, such as `Title - (Part 02).mp3`. If every name also starts with a number, those count from 1 and they disagree, the starting numbers win.
+2. Disc folders, such as `CD1`, `Disc 2` or `Part Three`: one after the other, with the files in each ordered by these rules.
+3. Numbers that count from 1 in the same place in every name, such as `01 Intro` and `02 Area 51`, or with a leading zero at the end, such as `Zeal 01` and `Arrakis 02`. Titles that count down, such as `3 Days`, `2 Days` and `1 Day`, give way to part numbers or tags that run the other way.
+4. The disc and track numbers in the files' tags, when they give every file its own place, gaps or not. On a single disc, one file without a track number takes the only place left, unless it's an intro or prologue.
+5. Numbers without a leading zero, such as `(Part 2)` or `Zeal 2`, then any other numbers that give each file its own place. Otherwise the names from A to Z, an intro or prologue first.
 
 The list of files on a book's page goes by the file and folder names only, so it can differ when the tags decide.
 
