@@ -33,8 +33,8 @@ Clicking a notification expands it in place, inside the panel on a desktop and i
 
 Its buttons take you further:
 
-- **Open**, or a more specific label, goes to what the notification is about. A task's notification opens that task on [Tasks](/en-au/system/tasks/), expanded and marked, even when it is on another page of the list. A failed import, download, Audible download or conversion opens its log on [Log Files](/en-au/system/logs/) with the failing line marked.
-- **View Related Logs** opens the log of the task that wrote the notification, when it has one.
+- **Open**, or a more specific label, goes to what the notification is about. A task's notification opens that task on [Tasks](/en-au/system/tasks/), expanded and marked, even when it is on another page of the list. A failed import or download opens **Activity > History**, a failed conversion opens **Library > Conversions**, and a failed Audible download opens the [Activity Log](/en-au/system/activity-log/).
+- **View Related Logs** opens the log behind the notification on [Log Files](/en-au/system/logs/), when there is one. Tasks and import list syncs have it, and so does a failed import, download, Audible download or conversion, where the log opens with the failing line marked.
 - An item that needs attention also has its button here, such as **Search again**.
 
 Following a link closes the Notification Center.

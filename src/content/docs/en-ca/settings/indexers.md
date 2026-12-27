@@ -23,7 +23,7 @@ To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM 
 
 | Field | Applies to | Effect |
 |---|---|---|
-| Name | all | Label |
+| Name | all | Label. Required |
 | Enable RSS | all | Include in RSS sync |
 | Enable Automatic Search | all | Use for searches ABM starts |
 | Enable Interactive Search | all | Use when you search by hand |
@@ -59,6 +59,8 @@ These apply to every indexer, so follow each indexer's own rules.
 | Retention | 0 (days) | Ignore releases older than this. 0 is no limit |
 | Maximum Size | 0 (MB) | 0 is no limit |
 | RSS Sync Interval | 15 (minutes) | How often RSS is polled |
+
+After an indexer was down, the next RSS sync looks back to the last one that read its feed, so releases from the outage are still picked up as long as the feed lists them.
 
 An RSS sync stopped from [Tasks](/en-ca/system/tasks/) leaves the indexer it was reading to be read again on the next sync.
 
