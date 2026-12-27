@@ -77,6 +77,8 @@ Writes audio tags into the audio files themselves. Tag writing is on by default,
 
 The **Tag Fields** show once **Write Audio Tags** is on, all on by default: Title, Artist (Author), Album Artist (Author), Album (Title/Series), Genre, Year, Comment (Description), Narrator (Composer) and Cover Art.
 
+Track numbers have no setting of their own. When a book's files have none, or theirs don't follow the [listening order](/en-gb/settings/media-management/#listening-order), ABM numbers the files again the next time it writes their tags. Numbers that already follow it stay as they are, including ones that start over on each disc.
+
 ## Gotchas
 
 - Tag writing changes the audio files, and Audiobookshelf sees them as modified. A file that already has every tag and the cover is left as it is, so Audiobookshelf sees no change, and it still counts as written.
