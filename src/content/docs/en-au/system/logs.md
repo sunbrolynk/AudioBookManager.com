@@ -9,7 +9,7 @@ description: Log files, levels, retention and rotation.
 
 - Open a log and turn on **Live** to follow it: the view keeps scrolling to the newest line, and scrolling up pauses that and scrolling back to the bottom resumes it. The whole file is always shown.
 - Tasks and conversions write their own log. The Tasks page links each one.
-- A failure in the [Notification Center](/en-au/system/notifications/) links to its log once you expand it, and the log opens here scrolled to the failing line and marked. A task's notification has **View Related Logs** for that task's log.
+- Notifications in the [Notification Center](/en-au/system/notifications/) that came with a log have **View Related Logs** once you expand them. For a failed import, download, Audible download or conversion, the log opens here scrolled to the failing line and marked.
 - [Activity Log and Events](/en-au/system/activity-log/#view-related-logs) entries that came with a log have **View Related Logs**, which opens the log here at that entry's line.
 - **Back** on a log opened from another page, such as through **View Related Logs**, returns to that page. A log opened from this list, or from a pasted link, goes back to the list.
 - The main log is `app.log`. It rolls at start-up, at least hourly and at 10 MiB. Old files are kept for **Log File Retention** (30 days by default).
