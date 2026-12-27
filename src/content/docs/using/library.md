@@ -95,7 +95,7 @@ The **Root Folder** field is hidden when you have only one root folder. The writ
 
 ## Tags
 
-Books, authors and series can carry tags. Tags steer indexers, notifications, import lists and profiles. See [Tags](/settings/tags/).
+Books can carry tags. Tags steer indexers, notifications and profiles, and an import list can tag the books it adds. See [Tags](/settings/tags/).
 
 ## Custom filters
 
