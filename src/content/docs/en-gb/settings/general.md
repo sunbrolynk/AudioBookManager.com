@@ -47,13 +47,15 @@ See [Logs](/en-gb/system/logs/) and the [Activity Log](/en-gb/system/activity-lo
 
 | Setting | Default | Effect |
 |---|---|---|
-| Backup Folder | `/config/backups` | Where backups go. If the saved folder can't be created, such as on an unmounted share, backups go to the default folder and the log says why. A system folder, ABM's data folder or a folder holding it, or a folder that is, holds or sits inside a recycle bin or root folder is refused with the reason |
+| Backup Folder | `/config/backups` | Where backups go. If the saved folder can't be created, such as on an unmounted share, backups go to the default folder and the log says why. A system folder, ABM's data folder or a folder holding it, a folder that is, holds or sits inside a recycle bin or root folder, or one that is, or sits inside, a Blackhole client's folder is refused with the reason. The Local Storage backup folder is checked too when it follows this one, and so is the default folder when you clear the field. The folder already in use isn't checked again when you save other backup settings |
 | Automatic Backups | off | Scheduled backups |
 | Schedule Frequency | Daily | Daily, weekly or monthly, with day and time. Or Use Cron Expression. Day of Week is 0 to 6 from Sunday (a cron `0` is Sunday too) and Day of Month is 1 to 28; anything else is refused with HTTP 422. A schedule or cron expression ABM cannot build is refused with HTTP 400 that names the field, and nothing is saved |
 | Backup Retention | 28 days | 0 keeps forever |
 | Auto-Export on Backup | on | After each manual or scheduled backup, send it to export targets marked Auto |
 | Export Targets | none | Remote destinations: SFTP, SCP, FTPS, FTP, S3 or rclone. Saving a new target, or one that now sends backups somewhere else, asks for your current password. Deleting an rclone remote asks you to type `delete` |
 
-If the saved backup settings can't be read, a backup fails with that reason, such as "The saved backup settings can't be read", before it writes anything, and ABM removes no folder until they can be read. See [Gotchas](/en-gb/settings/media-management/#gotchas).
+If the saved backup settings can't be read, a backup fails with that reason, such as "The saved backup settings can't be read", before it writes anything, and ABM removes no folder until they can be read. Saving the backup settings is refused too, and nothing is changed. See [Gotchas](/en-gb/settings/media-management/#gotchas).
+
+If the saved cloud storage accounts can't be read, **Connected Accounts** shows an error with the reason. A backup sent to one fails for that target only. Connecting an account then starts a new list with only that one, so connect the others again.
 
 See [Backups](/en-gb/system/backups/).
