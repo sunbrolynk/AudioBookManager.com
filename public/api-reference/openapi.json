@@ -8942,7 +8942,7 @@
           "Pending Holds"
         ],
         "summary": "Grab Pending Hold",
-        "description": "Force-grab a held release now, bypassing its remaining delay. When no\ndownload client can be reached, `success` is false and the grab waits as a\npending grab instead of a held one. `confirmed` is false when ABM can't\ntell whether the client got the release.",
+        "description": "Force-grab a held release now, bypassing its remaining delay. When no\ndownload client can be reached, `success` and `confirmed` are false and the\ngrab waits as a pending grab instead of a held one. `confirmed` is also false\nwhen ABM can't tell whether the client got the release.",
         "operationId": "grab_pending_hold_api_pending_holds__hold_id__grab_post",
         "parameters": [
           {
