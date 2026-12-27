@@ -30,7 +30,7 @@ In Docker, publish the Port Number in your compose file, and the SSL Port too wh
 | Setting | Default |
 |---|---|
 | Log Level | Info |
-| Console Log Level | Info |
+| Console Log Level | Info. What the console, or `docker logs`, shows. Follows **Log Level** until it is saved |
 | Log File Retention | 30 days, 0 keeps forever, 365 at most |
 | Activity Log Retention | 90 days, 0 keeps forever, 365 at most |
 | Book History Retention | 0 (keep), 365 at most |
@@ -38,7 +38,7 @@ In Docker, publish the Port Number in your compose file, and the SSL Port too wh
 | Security Log Retention | 30 days, 7 at least, 365 at most. Never Delete Security Logs keeps them forever |
 | Automatic Cleanup | on |
 | Cleanup Time | 03:00 |
-| SQL Logging | off. Very verbose |
+| SQL Logging | off. Very verbose. Writes each database query to `app.log`, and to the console at Info or Debug, without the values in it |
 | Parser Log Level, Matcher Log Level | Info. High volume at Debug |
 
 See [Logs](/en-ca/system/logs/) and the [Activity Log](/en-ca/system/activity-log/).
