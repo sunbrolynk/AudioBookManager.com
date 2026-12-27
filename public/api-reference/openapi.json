@@ -186,6 +186,16 @@
               }
             }
           },
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookCreateResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -24771,10 +24781,37 @@
             "title": "Monitored",
             "default": true
           },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
+          },
           "replace_existing": {
             "type": "boolean",
             "title": "Replace Existing",
             "default": false
+          },
+          "download_format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "m4b",
+                  "m4a",
+                  "chapters"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Download Format"
           }
         },
         "type": "object",
@@ -24818,6 +24855,17 @@
             "type": "boolean",
             "title": "Monitored",
             "default": true
+          },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
           }
         },
         "type": "object",
@@ -35151,6 +35199,16 @@
             "type": "integer",
             "title": "Coverbackfillworkers",
             "default": 4
+          },
+          "audibleDownloadFormat": {
+            "type": "string",
+            "enum": [
+              "m4b",
+              "m4a",
+              "chapters"
+            ],
+            "title": "Audibledownloadformat",
+            "default": "m4b"
           }
         },
         "type": "object",
@@ -40776,6 +40834,17 @@
             "title": "Monitored",
             "default": true
           },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
+          },
           "account_id": {
             "anyOf": [
               {
@@ -40791,6 +40860,22 @@
             "type": "boolean",
             "title": "Replace Existing",
             "default": false
+          },
+          "download_format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "m4b",
+                  "m4a",
+                  "chapters"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Download Format"
           }
         },
         "type": "object",
@@ -40813,6 +40898,17 @@
             "type": "boolean",
             "title": "Monitored",
             "default": true
+          },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
           }
         },
         "type": "object",

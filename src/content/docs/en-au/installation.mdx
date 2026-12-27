@@ -101,6 +101,10 @@ None of these exist yet. Each will show up on the [Updates](/en-au/updates/) pag
 
 Pull the new image and recreate the container. The [Updates](/en-au/updates/) page lists what changed in each release. In ABM, **System > Updates** lists the latest releases too and marks the one you have installed. If GitHub can't be reached, it shows the last list it got, says when that list is from, and gives the reason.
 
+If you start the new version as a separate container, stop the old one first. A container that finds another one using its database stops at startup. See [Troubleshooting](/en-au/troubleshooting/#abm-stops-at-startup-saying-another-audiobook-manager-holds-the-lock).
+
+If an update fails while it changes the database, the database is left as it was, and ABM tries the update again the next time the container starts.
+
 <Aside type="caution" title="ABM is alpha">
 Back up `/config` before you upgrade, and skim the update notes first.
 </Aside>

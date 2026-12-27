@@ -37,8 +37,9 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 | Opus | libopus | Variable bitrate (on) and Application: Audio (default), VoIP or Low Delay |
 | FLAC | FLAC | Compression level 0 to 12 (5 by default). Bitrate is ignored |
 
-A bitrate of **Copy** skips re-encoding and every codec option, with three exceptions, all for merges:
+A bitrate of **Copy** skips re-encoding and every codec option, with four exceptions:
 
+- Splitting an MP3, or a FLAC into FLAC files. An MP3 is encoded again at its own bitrate (its average when that varies), sample rate and channels. A FLAC is encoded again without loss, at the compression level above.
 - A merge to FLAC. It is encoded again at the compression level above, so the file gives the whole book's length. That loses no quality.
 - A merge whose files the new format can't hold, such as MP3s into an M4B. It re-encodes at the Default Bitrate, or 128 kbps when that is Copy too.
 - A merge whose files weren't made the same way, or where the length of one can't be measured. They are encoded alike at a quality that matches theirs. See [Conversions](/en-au/using/conversions/#where-the-new-files-go).
@@ -60,6 +61,8 @@ A bitrate of **Copy** skips re-encoding and every codec option, with three excep
 | Preserve Metadata | All metadata |
 | Embed Cover Art | on (JPEG only, for Audiobookshelf) |
 | Cover Art Max Size | 1000x1000 |
+
+Embed Cover Art and Cover Art Max Size apply to Convert Format and Split Chapters. With Embed Cover Art on, the new files get the book's cover, made smaller when it is over the maximum size. With it off, Split Chapters keeps the original's own front cover on every MP3, M4B, M4A or FLAC file. For both, when ABM writes tags at the end of the job with the Cover Art tag field in [Metadata settings](/en-au/settings/metadata/) on, as it is by default, the book's cover then goes into every file it can tag at full size.
 
 ## File management
 
