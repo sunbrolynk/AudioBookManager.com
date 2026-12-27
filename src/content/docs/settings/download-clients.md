@@ -54,7 +54,9 @@ When a finished download holds the same book more than once, in different format
 
 A torrent with a seed goal stays in the client until it reaches the goal, whether ABM removes it after an import (**Remove from Client**) or after a failure (**Remove Failed**). One that failed before it finished and never seeded is removed at once. One that fails after it has seeded for a while stays until you remove it, unless it reached the goal. ABM asks about an imported torrent again about every half hour, so it is removed within about that long after reaching the goal. If that removal fails, a later check tries again. While ABM can't read how far it has seeded, the torrent stays. So does an imported one ABM didn't grab itself, and one you removed and added again while it waited. The goal is a ratio, a time in minutes or both, and reaching either one is enough.
 
-The goal comes from **Seed Ratio** and **Seed Time** on the [indexer](/settings/indexers/) the torrent was grabbed from. If both are empty there, the client's own goal applies (`seed_ratio` and `seed_time`), which is set through the [API](/system/api/). With no goal anywhere, the torrent is removed right after the import. A torrent keeps the goal its indexer had when it was grabbed.
+The goal comes from **Seed Ratio** and **Seed Time** on the [indexer](/settings/indexers/) the torrent was grabbed from. If both are empty there, the client's own goal applies (`seed_ratio` and `seed_time`), which is set through the [API](/system/api/). With no goal anywhere, the torrent is removed right after the import. If the client can't be reached then, ABM tries again on later checks. A torrent keeps the goal its indexer had when it was grabbed.
+
+While ABM can't read a client, its downloads stay with their books: a book still counts as downloading for up to 14 days, and ABM doesn't send the same release again by itself. You can still grab it by hand.
 
 ABM also gives the client the part of the goal it can apply itself, so it stops seeding there:
 
