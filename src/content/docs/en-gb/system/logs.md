@@ -12,7 +12,7 @@ description: Log files, levels, retention and rotation.
 - A failure in the [Notification Center](/en-gb/system/notifications/) links to its log once you expand it, and the log opens here scrolled to the failing line and marked. A task's notification has **View Related Logs** for that task's log.
 - [Activity Log and Events](/en-gb/system/activity-log/#view-related-logs) entries that came with a log have **View Related Logs**, which opens the log here at that entry's line.
 - **Back** on a log opened from another page, such as through **View Related Logs**, returns to that page. A log opened from this list, or from a pasted link, goes back to the list.
-- The main log is `app.log`. It rolls at start-up, at least hourly and at 10 MiB. Old files are kept for **Log File Retention** (30 days by default).
+- The main log is `app.log`. It rolls at start-up, at least hourly and at 10 MiB. Old files are kept for **Log File Retention** (30 days by default). If ABM can't read your retention settings, the cleanup removes nothing and shows as failed. Saving the logging settings again corrects it.
 - A separate security log carries one line per sign-in attempt for fail2ban and similar tools.
 - Levels are set under **Settings > General > Logging**.
 
