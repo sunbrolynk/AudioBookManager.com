@@ -9,7 +9,7 @@ These are ABM's labels, not the details stored in your audio files.
 
 ## Tags
 
-A tag is one word: lowercase, no spaces, no commas, up to 100 characters. Entering `Sci-Fi` makes `sci-fi`. Tags go on books, authors and series, and are matched by indexers, delay and release profiles, import lists and Connect agents.
+A tag is one word: lowercase, no spaces, no commas, up to 100 characters. Entering `Sci-Fi` makes `sci-fi`. Only books carry tags: the edit dialog of an author or series tags the books it already has in your library, not ones added later. Tags are matched by the calendar's [iCal feed](/using/calendar/#ical-feed), indexers, delay and release profiles and Connect agents.
 
 If you know Sonarr: tags work the same way. A profile with a tag applies only to things carrying it.
 
@@ -19,7 +19,7 @@ An auto tag is a rule that applies tags to books that match.
 
 | Field | Effect |
 |---|---|
-| Name | Label |
+| Name | Label. Required |
 | Enable | On or off |
 | Remove Tags Automatically | When a book stops matching, take the tags off |
 | Tags | What to apply |

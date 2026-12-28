@@ -11,7 +11,7 @@ The **Security** section of **Settings > General** controls who can use ABM and 
 |---|---|---|
 | Authentication | Forms (Login Page) | None, Basic (Browser Popup), Forms (Login Page), External (Reverse Proxy) |
 | Authentication Required | Enabled (Always), unless you pick **Skip on local network** in the setup wizard | Enabled (Always), Disabled for Local Addresses, Disabled (Not Recommended) |
-| Username, New Password, Confirm New Password | | Leave the password blank to keep the current one. Setting a new password signs out every other session and closes open live connections, so a stale tab must reload and sign in again. Changing the sign-in method does the same. The tab you saved from stays signed in under Forms |
+| Username, New Password, Confirm New Password | | Leave the password blank to keep the current one. Forms and Basic need a username, and Basic can't use one with a colon. Spaces around the username are dropped. Changing the username, the password or the sign-in method signs out every other session, remembered ones included, and closes open live connections, so a stale tab must reload and sign in again. The tab you saved from stays signed in under Forms |
 | Certificate Validation | Enabled | Enabled, Disabled for Local Addresses, Disabled (Not Recommended) |
 | Local Networks | empty | Extra CIDR ranges that count as local |
 | CORS Allowed Domains | empty | Other origins allowed to call the API from a browser. Needs a restart |
