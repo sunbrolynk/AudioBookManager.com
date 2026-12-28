@@ -186,6 +186,16 @@
               }
             }
           },
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookCreateResponse"
+                }
+              }
+            },
+            "description": "OK"
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -459,6 +469,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "The folder can't move there. When a move that failed part way could not put every file back, `stranded` says where each one is."
           },
           "422": {
             "description": "Validation Error",
@@ -1093,7 +1106,7 @@
           "Books"
         ],
         "summary": "Migrate Library",
-        "description": "Move selected books into a root folder, keeping each book's path\nrelative to whichever configured root it currently sits under.\n\nA selection can span several root folders, so the source is derived from\neach book rather than supplied by the caller.",
+        "description": "Move selected books into a root folder, keeping each book's path\nrelative to whichever configured root it currently sits under. Each line of\n`errors` leads with the book's title. When a move that failed part way could\nnot put every file back, `stranded` says where each one is.\n\nA selection can span several root folders, so the source is derived from\neach book rather than supplied by the caller.",
         "operationId": "migrate_library_api_books_batch_migrate_post",
         "requestBody": {
           "content": {
@@ -1251,6 +1264,9 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "The rename failed. `stranded` says where each file that could not be put back is."
           },
           "422": {
             "description": "Validation Error",
@@ -1829,7 +1845,7 @@
           "Authors"
         ],
         "summary": "Get Author Catalog",
-        "description": "Get all books by an author from the AuthorCatalog table.\nShows full catalog with owned status for each book.",
+        "description": "Get all books by an author from the AuthorCatalog table.\nShows full catalog with owned status for each book, leaving out books not in the\nlibrary whose language the setting hides unless `include_other_languages` is set.",
         "operationId": "get_author_catalog_api_authors__author_id__catalog_get",
         "parameters": [
           {
@@ -1840,6 +1856,18 @@
               "type": "integer",
               "title": "Author Id"
             }
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -2688,7 +2716,7 @@
           "Series"
         ],
         "summary": "Get Series Catalog",
-        "description": "Get all books in a series from the local catalog, including books that\nare not in the library.",
+        "description": "Get all books in a series from the local catalog, including books that\nare not in the library, leaving out those whose language the setting hides\nunless `include_other_languages` is set.",
         "operationId": "get_series_catalog_api_series__series_id__catalog_get",
         "parameters": [
           {
@@ -2699,6 +2727,18 @@
               "type": "integer",
               "title": "Series Id"
             }
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -3030,7 +3070,7 @@
           "Series"
         ],
         "summary": "Get Series Books By Asin",
-        "description": "Get all books in a series by series ASIN, including books not yet in the\nlibrary. Fetched directly from the metadata source, so the series does\nnot need to exist locally.",
+        "description": "Get all books in a series by series ASIN, including books not yet in the\nlibrary. Fetched directly from the metadata source, so the series does\nnot need to exist locally. Books not in the library whose language the\nsetting hides are left out unless `include_other_languages` is set.",
         "operationId": "get_series_books_by_asin_api_series_asin__series_asin__books_get",
         "parameters": [
           {
@@ -3042,6 +3082,36 @@
               "pattern": "^[A-Z0-9]{10}$",
               "title": "Series Asin"
             }
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The Audible store the series is from; left out, the home store",
+              "title": "Region"
+            },
+            "description": "The Audible store the series is from; left out, the home store"
           }
         ],
         "responses": {
@@ -3844,7 +3914,7 @@
           "Library Import"
         ],
         "summary": "Retry Automatic Matching",
-        "description": "Retry automatic matching on pending_search and no_match rows, each item a\nscan row as the page holds it.\n\nA row already carrying `selectedMatch` or `best_match` comes back\nunchanged. Returns updated results with matches found and, with a\n`session_id`, the paths whose candidates were stored in that session.",
+        "description": "Retry automatic matching on pending_search and no_match rows, each item a\nscan row as the page holds it.\n\nA row already carrying `selectedMatch` or `best_match` comes back\nunchanged. Returns updated results with matches found and, with a\n`session_id`, the paths whose stored rows took their results: a match\nalready saved on a row stays, and only its candidates are refreshed.",
         "operationId": "retry_automatic_matching_api_library_import_retry_match_post",
         "requestBody": {
           "content": {
@@ -3927,7 +3997,7 @@
           "Library Import"
         ],
         "summary": "Update Import Session",
-        "description": "Update an import session (e.g., after user selects matches). A\nstatus-only write (no `results`) carries no row data to clobber, so it\nstays unordered and needs no writer/seq.",
+        "description": "Save the files and choices of `results`, take the `dropped` rows off the session, or set its status. A row in\nneither list stays. Only a write with rows needs the ordering headers.",
         "operationId": "update_import_session_api_library_import_session__session_id__put",
         "parameters": [
           {
@@ -4057,7 +4127,7 @@
           "Library Import"
         ],
         "summary": "Update Session Choices",
-        "description": "Write only the rows that changed into a session's stored rows.\n\n`rows` replaces each named row whole, for autosave; `choices` merges the\nuser's own choices only, for the pagehide beacon. Neither can add, drop,\nsplit or merge a row, which takes the full PUT. Always carries row data,\nso writer/seq are always required.",
+        "description": "Save the user's choices on rows the session holds: every choice of each of `rows`, or only the fields\n`choices` names. Adding, dropping, splitting or joining rows takes the PUT.",
         "operationId": "update_session_choices_api_library_import_session__session_id__choices_patch",
         "parameters": [
           {
@@ -4144,7 +4214,7 @@
           "Library Import"
         ],
         "summary": "Remove Import Folders",
-        "description": "Delete the session's folders named, now, whatever they hold, through the recycle bin.\nA folder that may not be deleted is reported in its own result and does not stop the rest.",
+        "description": "Delete the session's folders named, now, whatever they hold, through the recycle bin. A row holding a file the\nrequest doesn't name stops it all with a 422; any other that may not be deleted is reported in its own result.",
         "operationId": "remove_import_folders_api_library_import_session__session_id__remove_folders_post",
         "parameters": [
           {
@@ -4369,7 +4439,7 @@
           "Library Import"
         ],
         "summary": "Get Other Editions",
-        "description": "Find other editions of the book a scanned row refers to, deduplicated by\nASIN. Searches by title and author, and always includes the row's own\nASIN and its currently selected match.",
+        "description": "Find other editions of the book a scanned row refers to, deduplicated by\nASIN. Searches by title and author in every chosen store, and always includes the row's own\nASIN and its currently selected match.",
         "operationId": "get_other_editions_api_library_import_editions_post",
         "requestBody": {
           "content": {
@@ -6910,7 +6980,7 @@
           "Download Clients"
         ],
         "summary": "Add Client",
-        "description": "Add a new download client.",
+        "description": "Add a new download client. A blackhole folder that is or holds a system folder, a root folder, the\nrecycle bin or a folder ABM keeps its own files in is refused with a 422.",
         "operationId": "add_client_api_download_clients_post",
         "requestBody": {
           "content": {
@@ -6997,7 +7067,7 @@
           "Download Clients"
         ],
         "summary": "Edit Client",
-        "description": "Update an existing download client. Changing its implementation, host,\nport or TLS settings with a used credential left blank is refused with a 400.",
+        "description": "Update an existing download client. Changing its implementation, host,\nport or TLS settings with a used credential left blank is refused with a 400.\nA changed blackhole folder is checked as it is for a new client.",
         "operationId": "edit_client_api_download_clients__client_id__put",
         "parameters": [
           {
@@ -8942,7 +9012,7 @@
           "Pending Holds"
         ],
         "summary": "Grab Pending Hold",
-        "description": "Force-grab a held release now, bypassing its remaining delay.",
+        "description": "Force-grab a held release now, bypassing its remaining delay. When no\ndownload client can be reached, `success` and `confirmed` are false and the\ngrab waits as a pending grab instead of a held one. `confirmed` is also false\nwhen ABM can't tell whether the client got the release. `unanswered` is true\nwhen a client may have taken it and can't say yet; the waiting grab asks\nthat client before it sends the release again.",
         "operationId": "grab_pending_hold_api_pending_holds__hold_id__grab_post",
         "parameters": [
           {
@@ -9760,7 +9830,7 @@
           "Grab"
         ],
         "summary": "Grab From Search",
-        "description": "Grab a release from interactive search results. Send the full release\ndata from the search result. A download client is chosen, the release is\nsent to it and recorded as grabbed. Returns `success`, `message`,\n`client_name` and `client_download_id`.",
+        "description": "Grab a release from interactive search results. Send the full release\ndata from the search result. A download client is chosen, the release is\nsent to it and recorded as grabbed. Returns `success`, `message`,\n`client_name` and `client_download_id`. When an earlier send of the release\nis still downloading, or was cut off and the client has it or can't say,\nnothing is sent again and `duplicate` is true. `confirmed` is false, also\nwith `duplicate`, when ABM can't tell whether the client got it. Grabbing it\nonce more after that sends it again. `queued` is true when the grab waits\nfor a retry, and `unanswered` when a client may have the release and can't\nsay yet.",
         "operationId": "grab_from_search_api_grab_post",
         "requestBody": {
           "content": {
@@ -10183,7 +10253,7 @@
           "Queue"
         ],
         "summary": "Remove Queue Item",
-        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.",
+        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.\n\nWithout `remove_from_client`, a torrent whose client has a seed goal stays in\nthe client until the goal is met: the answer has `deferred` set to true, and\nABM doesn't repeat the request later. If the seed progress can't be read, the\ntorrent stays and the answer is a 400. With true it is removed at once, as a\ntorrent in rTorrent always is.\n\nA Blackhole entry is only files, so removing it from the client always deletes\nit. When a book uses one of its files right there, or ABM can't tell, the\nentry stays and the answer is a 400.\n\nOn any other client the id must be that of one download: one that could mean\nseveral, such as `all`, is refused with a 400.",
         "operationId": "remove_queue_item_api_queue_delete",
         "requestBody": {
           "content": {
@@ -10521,7 +10591,7 @@
           "Queue"
         ],
         "summary": "Retry Pending",
-        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired or reached\nthe attempt limit, or stays `pending`. It is `cancelled` when the grab was\ncancelled or deleted during the retry; `success` is then true if a client\nhad already taken the download. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
+        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired or reached\nthe attempt limit, or stays `pending`. It is `cancelled` when the grab was\ncancelled or deleted during the retry; `success` is then true if a client\nhad already taken the download. `confirmed` is false when ABM can't tell\nwhether the client got the release, and `unanswered` is true when the client\nmay have it and can't say yet. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
         "operationId": "retry_pending_api_queue_pending__grab_id__retry_post",
         "parameters": [
           {
@@ -11283,7 +11353,7 @@
           "Discover"
         ],
         "summary": "Get Discover Catalog",
-        "description": "Get a page of a discover catalog (`new_releases`, `coming_soon`,\n`audible_best` or `recommended`) with server-side sorting and filtering.\n`seed` keeps the order stable when `sort_key` is `random`, and `filters`\nis a JSON string of filter conditions.",
+        "description": "Get a page of a discover catalog (`new_releases`, `coming_soon`,\n`audible_best` or `recommended`) with server-side sorting and filtering.\n`seed` keeps the order stable when `sort_key` is `random`, and `filters`\nis a JSON string of filter conditions. Books not in the library whose\nlanguage the setting hides are left out and counted in `other_language_count`,\nunless `include_other_languages` is set or a Language filter is given.",
         "operationId": "get_discover_catalog_api_discover__catalog_type__get",
         "parameters": [
           {
@@ -11389,6 +11459,18 @@
               "title": "Filters"
             },
             "description": "JSON array of filter objects"
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -11511,7 +11593,7 @@
           "Metadata"
         ],
         "summary": "Search Metadata",
-        "description": "One page of Libex search results, up to 50 a page. `has_more` says whether a later page may hold more; an ASIN lookup and a phrase search have only page 0.",
+        "description": "One page of Libex search results, up to 50 a page. `has_more` says whether a later page may hold more; an ASIN lookup and a phrase search have only page 0. Unless `include_other_languages` is set, books in a language the setting hides are left out and counted in `other_language_count`, so a page can be empty while `has_more` is true. An ASIN lookup is never filtered, and neither is a book in the library. The home store and every extra store chosen are searched at once: page N is each store's page N, `has_more` is true while any store has more, and a store that fails is named in `store_errors`.",
         "operationId": "search_metadata_api_metadata_search_get",
         "parameters": [
           {
@@ -11591,6 +11673,18 @@
               "title": "Page"
             },
             "description": "Results page, 50 results to a page"
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -11623,7 +11717,7 @@
           "Metadata"
         ],
         "summary": "Search Authors",
-        "description": "Authors matching a name, each marked with whether it is already in the library.",
+        "description": "Authors matching a name in every chosen store, each marked with whether it is already in the library.",
         "operationId": "search_authors_api_metadata_search_authors_get",
         "parameters": [
           {
@@ -11670,7 +11764,7 @@
           "Metadata"
         ],
         "summary": "Search Series",
-        "description": "Series matching a name, each marked with whether it is already in the library.",
+        "description": "Series matching a name in every chosen store, each marked with whether it is already in the library.",
         "operationId": "search_series_api_metadata_search_series_get",
         "parameters": [
           {
@@ -12328,16 +12422,17 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "pattern": "^$|[^,\\s]"
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "Filter by tags (comma-separated)",
+              "description": "Only library books with at least one of these tags. Tag names, not ids, separated by commas or spaces; case is ignored. A name no tag has matches nothing. Series and author catalog releases have no tags, so they are left out. Omitted or empty, the feed is not filtered by tag.",
               "title": "Tags"
             },
-            "description": "Filter by tags (comma-separated)"
+            "description": "Only library books with at least one of these tags. Tag names, not ids, separated by commas or spaces; case is ignored. A name no tag has matches nothing. Series and author catalog releases have no tags, so they are left out. Omitted or empty, the feed is not filtered by tag."
           }
         ],
         "responses": {
@@ -14744,6 +14839,68 @@
         }
       }
     },
+    "/api/settings/locale": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Get Locale",
+        "description": "The home language and store, the extra ones, and every choice offered.",
+        "operationId": "get_locale_api_settings_locale_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocaleSettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Save Locale",
+        "description": "Save the extra languages shown and the extra stores searched.",
+        "operationId": "save_locale_api_settings_locale_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocaleIncludes"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocaleSettingsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/settings/media-management/extra-file-types": {
       "get": {
         "tags": [
@@ -15488,7 +15645,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MetadataStoreBackupSettings"
+                  "$ref": "#/components/schemas/MetadataStoreBackupSettingsResponse"
                 }
               }
             }
@@ -15500,7 +15657,7 @@
           "Settings"
         ],
         "summary": "Update Backup Settings",
-        "description": "Save the Local Storage backup settings and apply the schedule.",
+        "description": "Save the Local Storage backup settings and apply the schedule. Saved settings that can't be read are replaced.",
         "operationId": "update_backup_settings_api_settings_metadata_storage_backup_put",
         "requestBody": {
           "content": {
@@ -15913,9 +16070,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Update Backup Settings Api Settings General Backup Put"
+                  "$ref": "#/components/schemas/SettingsSaved"
                 }
               }
             }
@@ -16401,7 +16556,7 @@
           "Settings"
         ],
         "summary": "Save Security Settings",
-        "description": "Save security settings once the current password is confirmed.\nPassword is hashed before storage. Send password only when changing it.\nChanging it, or the auth method, signs out every other session; the caller\ngets a fresh session cookie only when the resulting method is Forms.",
+        "description": "Save security settings once the current password is confirmed.\nPassword is hashed before storage. Send password only when changing it.\nChanging it, the username or the auth method signs out every other session;\nthe caller gets a fresh session cookie only when the resulting method is\nForms. Forms and Basic need a username and a password.",
         "operationId": "save_security_settings_api_settings_general_security_put",
         "requestBody": {
           "content": {
@@ -16573,7 +16728,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LoggingSettings"
+                  "$ref": "#/components/schemas/LoggingSettingsResponse"
                 }
               }
             }
@@ -16591,7 +16746,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/LoggingSettings"
+                "$ref": "#/components/schemas/LoggingSettingsUpdate"
               }
             }
           },
@@ -17499,7 +17654,7 @@
           "System"
         ],
         "summary": "Scheduler Status",
-        "description": "Get scheduler status and scheduled jobs, including disabled ones",
+        "description": "Get scheduler status and scheduled jobs, including disabled ones; `schedule_failed` marks a job that is not running because scheduling it failed",
         "operationId": "scheduler_status_api_system_scheduler_get",
         "responses": {
           "200": {
@@ -17785,12 +17940,16 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Get Releases Api System Releases Get"
+                  "$ref": "#/components/schemas/ReleaseList"
                 }
               }
             }
+          },
+          "502": {
+            "description": "GitHub failed and there is no earlier list to show."
+          },
+          "503": {
+            "description": "ABM's network settings refused the request and there is no earlier list to show."
           }
         }
       }
@@ -22249,6 +22408,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
           "enabled": {
@@ -22341,7 +22501,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -24150,6 +24311,18 @@
           "has_more": {
             "type": "boolean",
             "title": "Has More"
+          },
+          "other_language_count": {
+            "type": "integer",
+            "title": "Other Language Count",
+            "description": "Results on this page left out for their language"
+          },
+          "store_errors": {
+            "items": {
+              "$ref": "#/components/schemas/StoreError"
+            },
+            "type": "array",
+            "title": "Store Errors"
           }
         },
         "type": "object",
@@ -24159,7 +24332,8 @@
           "query",
           "search_type",
           "page",
-          "has_more"
+          "has_more",
+          "other_language_count"
         ],
         "title": "BookSearchResponse",
         "description": "One page of a Libex book search."
@@ -24777,10 +24951,37 @@
             "title": "Monitored",
             "default": true
           },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
+          },
           "replace_existing": {
             "type": "boolean",
             "title": "Replace Existing",
             "default": false
+          },
+          "download_format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "m4b",
+                  "m4a",
+                  "chapters"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Download Format"
           }
         },
         "type": "object",
@@ -24824,6 +25025,17 @@
             "type": "boolean",
             "title": "Monitored",
             "default": true
+          },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
           }
         },
         "type": "object",
@@ -25144,6 +25356,10 @@
             "type": "integer",
             "title": "Book Id"
           },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
           "error": {
             "type": "string",
             "title": "Error"
@@ -25152,6 +25368,7 @@
         "type": "object",
         "required": [
           "book_id",
+          "title",
           "error"
         ],
         "title": "BulkConversionError",
@@ -25883,6 +26100,10 @@
             "type": "string",
             "title": "Source"
           },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
           "cover_url": {
             "anyOf": [
               {
@@ -26089,6 +26310,7 @@
           "calendar_status",
           "monitored",
           "source",
+          "region",
           "cover_url",
           "year",
           "runtime_length_min",
@@ -26560,6 +26782,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
           "implementation": {
@@ -27123,7 +27346,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -27382,6 +27606,88 @@
         "title": "ClientUpdate",
         "description": "Fields to update on a download client. All fields are optional."
       },
+      "ComparedRelease": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "tag": {
+            "type": "string",
+            "title": "Tag"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "prerelease": {
+            "type": "boolean",
+            "title": "Prerelease"
+          },
+          "html_url": {
+            "type": "string",
+            "title": "Html Url"
+          },
+          "installed": {
+            "type": "boolean",
+            "title": "Installed"
+          },
+          "newer_than_installed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newer Than Installed",
+            "description": "Null when the two versions can't be compared."
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "tag",
+          "name",
+          "body",
+          "published_at",
+          "prerelease",
+          "html_url",
+          "installed",
+          "newer_than_installed"
+        ],
+        "title": "ComparedRelease"
+      },
       "ConditionTypeInfo": {
         "properties": {
           "type": {
@@ -27583,6 +27889,17 @@
               }
             ],
             "title": "Root Folder Id"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
           },
           "confirmedAsin": {
             "anyOf": [
@@ -30028,6 +30345,17 @@
                 "type": "null"
               }
             ]
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
           }
         },
         "type": "object",
@@ -30210,6 +30538,17 @@
               }
             ],
             "title": "Selected Asin"
+          },
+          "selected_region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Region"
           }
         },
         "type": "object",
@@ -30242,6 +30581,13 @@
           "total": {
             "type": "integer",
             "title": "Total"
+          },
+          "store_errors": {
+            "items": {
+              "$ref": "#/components/schemas/StoreError"
+            },
+            "type": "array",
+            "title": "Store Errors"
           }
         },
         "type": "object",
@@ -30318,6 +30664,13 @@
           "query": {
             "type": "string",
             "title": "Query"
+          },
+          "store_errors": {
+            "items": {
+              "$ref": "#/components/schemas/StoreError"
+            },
+            "type": "array",
+            "title": "Store Errors"
           }
         },
         "type": "object",
@@ -31806,6 +32159,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name",
             "default": "RSS List"
           },
@@ -31917,7 +32271,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -32092,7 +32447,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -33018,6 +33374,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
           "implementation": {
@@ -33175,7 +33532,8 @@
           "min_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33186,7 +33544,8 @@
           "max_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33197,7 +33556,9 @@
           "min_age_minutes": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 525600.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33208,7 +33569,8 @@
           "retention_days": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33247,16 +33609,20 @@
         "properties": {
           "minimum_age": {
             "type": "integer",
+            "maximum": 525600.0,
+            "minimum": 0.0,
             "title": "Minimum Age",
             "default": 0
           },
           "retention": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Retention",
             "default": 0
           },
           "maximum_size": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Maximum Size",
             "default": 0
           },
@@ -33706,7 +34072,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -33923,7 +34290,8 @@
           "min_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33934,7 +34302,8 @@
           "max_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33945,7 +34314,9 @@
           "min_age_minutes": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 525600.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33956,7 +34327,8 @@
           "retention_days": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -34281,6 +34653,86 @@
         "title": "LocalStorageMarker",
         "description": "Marks a lookup result answered from Local Storage because the source could not give it."
       },
+      "LocaleIncludes": {
+        "properties": {
+          "extra_languages": {
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Extra Languages"
+          },
+          "extra_regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Extra Regions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "extra_languages",
+          "extra_regions"
+        ],
+        "title": "LocaleIncludes",
+        "description": "The languages shown and the stores searched besides the home ones."
+      },
+      "LocaleSettingsResponse": {
+        "properties": {
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "extra_languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extra Languages"
+          },
+          "extra_regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extra Regions"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/RegionOption"
+            },
+            "type": "array",
+            "title": "Regions"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "language",
+          "region",
+          "extra_languages",
+          "extra_regions",
+          "regions",
+          "languages"
+        ],
+        "title": "LocaleSettingsResponse",
+        "description": "The home language and store, the extra ones shown and searched, and every choice offered."
+      },
       "LogContentResponse": {
         "properties": {
           "path": {
@@ -34396,7 +34848,7 @@
         "title": "LogListResponse",
         "description": "Response for all logs listing"
       },
-      "LoggingSettings": {
+      "LoggingSettingsResponse": {
         "properties": {
           "log_level": {
             "type": "string",
@@ -34471,6 +34923,12 @@
             "type": "integer",
             "title": "Cleanup Minute",
             "default": 0
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "The saved settings can't be read, so these are the defaults; saving replaces them",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -34485,7 +34943,106 @@
           "activity_retention_days",
           "history_retention_days"
         ],
-        "title": "LoggingSettings"
+        "title": "LoggingSettingsResponse",
+        "description": "The logging settings as shown."
+      },
+      "LoggingSettingsUpdate": {
+        "properties": {
+          "log_level": {
+            "type": "string",
+            "title": "Log Level"
+          },
+          "console_log_level": {
+            "type": "string",
+            "title": "Console Log Level"
+          },
+          "parser_log_level": {
+            "type": "string",
+            "title": "Parser Log Level"
+          },
+          "matcher_log_level": {
+            "type": "string",
+            "title": "Matcher Log Level"
+          },
+          "sql_logging": {
+            "type": "boolean",
+            "title": "Sql Logging"
+          },
+          "log_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Log Retention Days"
+          },
+          "activity_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Activity Retention Days"
+          },
+          "history_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "History Retention Days"
+          },
+          "releases_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Releases Retention Days",
+            "default": 30
+          },
+          "inbox_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Inbox Retention Days",
+            "default": 30
+          },
+          "security_log_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Security Log Retention Days",
+            "default": 30
+          },
+          "cleanup_enabled": {
+            "type": "boolean",
+            "title": "Cleanup Enabled",
+            "default": true
+          },
+          "cleanup_hour": {
+            "type": "integer",
+            "title": "Cleanup Hour",
+            "default": 3
+          },
+          "cleanup_minute": {
+            "type": "integer",
+            "title": "Cleanup Minute",
+            "default": 0
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "log_level",
+          "console_log_level",
+          "parser_log_level",
+          "matcher_log_level",
+          "sql_logging",
+          "log_retention_days",
+          "activity_retention_days",
+          "history_retention_days"
+        ],
+        "title": "LoggingSettingsUpdate",
+        "description": "The settings to save. A field left out keeps its saved value."
       },
       "LoginCompleteRequest": {
         "properties": {
@@ -35151,6 +35708,16 @@
             "type": "integer",
             "title": "Coverbackfillworkers",
             "default": 4
+          },
+          "audibleDownloadFormat": {
+            "type": "string",
+            "enum": [
+              "m4b",
+              "m4a",
+              "chapters"
+            ],
+            "title": "Audibledownloadformat",
+            "default": "m4b"
           }
         },
         "type": "object",
@@ -35536,7 +36103,7 @@
         ],
         "title": "MetadataStorageStatus"
       },
-      "MetadataStoreBackupSettings": {
+      "MetadataStoreBackupSettingsResponse": {
         "properties": {
           "backup_folder": {
             "type": "string",
@@ -35616,12 +36183,18 @@
             "type": "array",
             "title": "Export Target Ids",
             "description": "Targets to export to; empty means every target that takes automatic exports"
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "The saved settings can't be read, so these are the defaults; saving replaces them",
+            "default": false
           }
         },
         "additionalProperties": false,
         "type": "object",
-        "title": "MetadataStoreBackupSettings",
-        "description": "Backup settings for the local metadata store; export targets are the ones saved under General > Backups."
+        "title": "MetadataStoreBackupSettingsResponse",
+        "description": "The Local Storage backup settings as shown."
       },
       "MetadataStoreBackupSettingsUpdate": {
         "properties": {
@@ -35714,6 +36287,12 @@
               }
             ],
             "title": "Current Password"
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -35947,6 +36526,7 @@
         "properties": {
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
           "implementation": {
@@ -36327,7 +36907,8 @@
           "name": {
             "anyOf": [
               {
-                "type": "string"
+                "type": "string",
+                "minLength": 1
               },
               {
                 "type": "null"
@@ -38104,6 +38685,79 @@
         ],
         "title": "RegionCounts"
       },
+      "RegionOption": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "language"
+        ],
+        "title": "RegionOption",
+        "description": "An Audible store and the language it sells in."
+      },
+      "ReleaseList": {
+        "properties": {
+          "current_version": {
+            "type": "string",
+            "title": "Current Version"
+          },
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "fetched_at": {
+            "type": "string",
+            "title": "Fetched At"
+          },
+          "releases": {
+            "items": {
+              "$ref": "#/components/schemas/ComparedRelease"
+            },
+            "type": "array",
+            "title": "Releases"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale",
+            "description": "GitHub failed, so this is the last list it sent."
+          },
+          "stale_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "current_version",
+          "repo",
+          "fetched_at",
+          "releases",
+          "stale",
+          "stale_reason"
+        ],
+        "title": "ReleaseList"
+      },
       "ReleaseProfileCreate": {
         "properties": {
           "name": {
@@ -38315,26 +38969,49 @@
           "removed"
         ],
         "title": "RemoveFolderResult",
-        "description": "`removed` means the folder is no longer there, whether this call took it or it was already gone."
+        "description": "`removed` means the folder is no longer there, whether this call took it or it was already gone. A row that\ngained files while its own were being deleted is not `removed` and stays in the session."
       },
       "RemoveFoldersRequest": {
         "properties": {
+          "rows": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/RowFiles"
+                },
+                "type": "array",
+                "maxItems": 5000,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rows",
+            "description": "Rows with the files each one holds."
+          },
           "paths": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "maxItems": 5000,
-            "minItems": 1,
-            "title": "Paths"
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5000,
+                "minItems": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Paths",
+            "description": "Rows by path alone, each taken only while its stored row holds just that path's own files."
           }
         },
         "additionalProperties": false,
         "type": "object",
-        "required": [
-          "paths"
-        ],
-        "title": "RemoveFoldersRequest"
+        "title": "RemoveFoldersRequest",
+        "description": "The rows to take off the session, in `rows`, in `paths`, or in both. Nothing is done when one is refused because\nits stored row holds a file the request doesn't name."
       },
       "RemoveFoldersResponse": {
         "properties": {
@@ -38564,7 +39241,7 @@
         },
         "type": "object",
         "title": "RetryMatchRequest",
-        "description": "Rows to search again, as the page holds them. With `session_id`, each row's path must be\none the session's scan covered, and each searched row's candidates are stored in that session."
+        "description": "Rows to search again, as the page holds them. With `session_id`, each row's path must be\none the session's scan covered, and its stored row takes what is found; a match already saved on it stays."
       },
       "RetryMatchResponse": {
         "properties": {
@@ -38589,7 +39266,8 @@
               "type": "string"
             },
             "type": "array",
-            "title": "Candidates Saved"
+            "title": "Candidates Saved",
+            "description": "Paths whose stored rows took their result. A row joined or split but not yet saved takes it with that save."
           }
         },
         "type": "object",
@@ -39268,6 +39946,53 @@
         ],
         "title": "RowExtrasResponse"
       },
+      "RowFiles": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "maxLength": 4096,
+            "minLength": 1,
+            "title": "Path"
+          },
+          "audio_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Files"
+          },
+          "source_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Files"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "path"
+        ],
+        "title": "RowFiles",
+        "description": "A row's path and the files the page shows it holding."
+      },
       "RunningItem": {
         "properties": {
           "key": {
@@ -39421,6 +40146,36 @@
             "maxLength": 4096,
             "minLength": 1,
             "title": "Path"
+          },
+          "audio_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Audio Files"
+          },
+          "source_files": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Files"
           },
           "folder_name": {
             "anyOf": [
@@ -39649,21 +40404,6 @@
             "title": "Match Confidence",
             "default": 0.0
           },
-          "audio_files": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array",
-                "maxItems": 5000
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Audio Files"
-          },
           "file_count": {
             "anyOf": [
               {
@@ -39705,21 +40445,6 @@
             ],
             "title": "Matched Runtime Length Min"
           },
-          "source_files": {
-            "anyOf": [
-              {
-                "items": {
-                  "type": "string"
-                },
-                "type": "array",
-                "maxItems": 5000
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Source Files"
-          },
           "keyed_by_file": {
             "anyOf": [
               {
@@ -39747,6 +40472,18 @@
               }
             ],
             "title": "Selectedmatch"
+          },
+          "matchPickedByHand": {
+            "type": "boolean",
+            "title": "Matchpickedbyhand",
+            "description": "Whether the user chose `selectedMatch` over the match the row started on.",
+            "default": false
+          },
+          "matchChoiceSaved": {
+            "type": "boolean",
+            "title": "Matchchoicesaved",
+            "description": "Whether an earlier save already took this pick or confirmation of `selectedMatch`, so it doesn't replace a match saved since.",
+            "default": false
           },
           "monitor": {
             "anyOf": [
@@ -39869,7 +40606,7 @@
           "path"
         ],
         "title": "ScanResultRow",
-        "description": "One autosaved Workbench row: the scan's own wire fields plus the\nuser's choices. `extra='forbid'` is deliberate: a field-name mismatch\nmust surface as a 422, not a choice silently failing to save."
+        "description": "One Workbench row. A save reads its files and the user's choices, and accepts the rest unread.\n`extra='forbid'` makes a mismatched field name a 422, not a choice that silently never saves."
       },
       "SearchRequest": {
         "properties": {
@@ -40550,6 +41287,37 @@
         "type": "object",
         "title": "SessionSummaryCounts"
       },
+      "SettingsSaved": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "success"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning",
+            "description": "Present when a follow-up change could not be made"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "SettingsSaved",
+        "description": "The settings were saved."
+      },
       "SetupProgress": {
         "properties": {
           "finished": {
@@ -40643,16 +41411,6 @@
       },
       "SetupRequest": {
         "properties": {
-          "username": {
-            "type": "string",
-            "minLength": 1,
-            "title": "Username"
-          },
-          "password": {
-            "type": "string",
-            "minLength": 8,
-            "title": "Password"
-          },
           "auth_method": {
             "type": "string",
             "enum": [
@@ -40668,14 +41426,23 @@
               "local_disabled"
             ],
             "title": "Auth Required"
+          },
+          "username": {
+            "type": "string",
+            "title": "Username"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "title": "Password"
           }
         },
         "type": "object",
         "required": [
-          "username",
-          "password",
           "auth_method",
-          "auth_required"
+          "auth_required",
+          "username",
+          "password"
         ],
         "title": "SetupRequest",
         "description": "Initial admin account creation. Only valid on a genuinely fresh install."
@@ -40735,6 +41502,17 @@
             "title": "Monitored",
             "default": true
           },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
+          },
           "account_id": {
             "anyOf": [
               {
@@ -40750,6 +41528,22 @@
             "type": "boolean",
             "title": "Replace Existing",
             "default": false
+          },
+          "download_format": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "m4b",
+                  "m4a",
+                  "chapters"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Download Format"
           }
         },
         "type": "object",
@@ -40772,6 +41566,17 @@
             "type": "boolean",
             "title": "Monitored",
             "default": true
+          },
+          "preference_profile_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preference Profile Id"
           }
         },
         "type": "object",
@@ -40805,6 +41610,25 @@
           "reason"
         ],
         "title": "SkippedBook"
+      },
+      "StoreError": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "error": {
+            "type": "string",
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "error"
+        ],
+        "title": "StoreError",
+        "description": "An Audible store whose results may be incomplete, and why."
       },
       "SuccessResponse": {
         "properties": {
@@ -41036,7 +41860,7 @@
         "additionalProperties": false,
         "type": "object",
         "title": "UpdateChoicesRequest",
-        "description": "PATCH body for /session/{id}/choices: the rows that changed, whole, and\nthe choices that changed on others. At least one of the two is required."
+        "description": "PATCH body for /session/{id}/choices: whole rows whose choices changed, and single choices changed on others.\nAt least one of the two is required."
       },
       "UpdateSessionRequest": {
         "properties": {
@@ -41055,6 +41879,15 @@
             ],
             "title": "Results"
           },
+          "dropped": {
+            "items": {
+              "$ref": "#/components/schemas/RowFiles"
+            },
+            "type": "array",
+            "maxItems": 20000,
+            "title": "Dropped",
+            "description": "Rows to take off the session: imported, joined into another row or split. Name the files each one held; it is refused when the stored row holds audio neither it nor a row in `results` names. A path with no row is ignored."
+          },
           "status": {
             "anyOf": [
               {
@@ -41070,7 +41903,7 @@
         "additionalProperties": false,
         "type": "object",
         "title": "UpdateSessionRequest",
-        "description": "PUT body for an import session: results and/or a status change."
+        "description": "PUT body for an import session: rows to save, rows to take off it, and/or a status change."
       },
       "ValidationError": {
         "properties": {

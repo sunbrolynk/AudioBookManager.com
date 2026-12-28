@@ -9,15 +9,15 @@ description: Log files, levels, retention and rotation.
 
 - Open a log and turn on **Live** to follow it: the view keeps scrolling to the newest line, and scrolling up pauses that and scrolling back to the bottom resumes it. The whole file is always shown.
 - Tasks and conversions write their own log. The Tasks page links each one.
-- A failure in the [Notification Center](/system/notifications/) links to its log once you expand it, and the log opens here scrolled to the failing line and marked. A task's notification has **View Related Logs** for that task's log.
+- Notifications in the [Notification Center](/system/notifications/) that came with a log have **View Related Logs** once you expand them. For a failed import, download, Audible download or conversion, the log opens here scrolled to the failing line and marked.
 - [Activity Log and Events](/system/activity-log/#view-related-logs) entries that came with a log have **View Related Logs**, which opens the log here at that entry's line.
 - **Back** on a log opened from another page, such as through **View Related Logs**, returns to that page. A log opened from this list, or from a pasted link, goes back to the list.
-- The main log is `app.log`. It rolls at start-up, at least hourly and at 10 MiB. Old files are kept for **Log File Retention** (30 days by default).
+- The main log is `app.log`. It rolls at start-up, at least hourly and at 10 MiB. Old files are kept for **Log File Retention** (30 days by default). If the [logging settings](/settings/general/#logging) can't be read, the cleanup removes nothing and shows as failed until you save them again.
 - A separate security log carries one line per sign-in attempt for fail2ban and similar tools. It also records:
   - sign-outs, password confirmations, rejected API keys and refused requests;
   - first-run setup and every save of the [Security](/settings/security/) settings;
   - an API key that was regenerated, replaced or restored;
-  - [backup settings that couldn't be read](/settings/general/#backups) being replaced;
+  - [backup settings](/settings/general/#backups) that couldn't be read being replaced, the ones for [Local Storage](/settings/metadata/#storage-backups) included, and a damaged list of export targets being replaced;
   - every session being signed out, after a new password, another sign-in method or a restore that brought back the backup's security settings;
   - the host key of an SFTP or SCP export target being trusted, refused or forgotten;
   - reverse proxies being detected or cleared;
@@ -34,4 +34,5 @@ Start from the failed task's **View Related Logs**. It shows the operation from 
 
 - SQL Logging and Debug levels are verbose. Turn them off when done.
 - Deleting a log, or clearing them all, asks you to type `delete` to confirm.
+- If **Clear All** can't delete a file, it still clears the rest and shows a warning naming that file. When there are several, the [Notification Center](/system/notifications/) lists them.
 - Deleting a log keeps the **View Related Logs** link on the entries that point to it. Opening one says "This log no longer exists. It may have been deleted or cleaned up."

@@ -30,7 +30,7 @@ In Docker, publish the Port Number in your compose file, and the SSL Port too wh
 | Setting | Default |
 |---|---|
 | Log Level | Info |
-| Console Log Level | Info |
+| Console Log Level | Info. What the console, or `docker logs`, shows |
 | Log File Retention | 30 days, 0 keeps forever, 365 at most |
 | Activity Log Retention | 90 days, 0 keeps forever, 365 at most |
 | Book History Retention | 0 (keep), 365 at most |
@@ -38,8 +38,10 @@ In Docker, publish the Port Number in your compose file, and the SSL Port too wh
 | Security Log Retention | 30 days, 7 at least, 365 at most. Never Delete Security Logs keeps them forever |
 | Automatic Cleanup | on |
 | Cleanup Time | 03:00 |
-| SQL Logging | off. Very verbose |
+| SQL Logging | off. Very verbose. Writes each database query to `app.log`, and to the console at Info or Debug, without the values in it |
 | Parser Log Level, Matcher Log Level | Info. High volume at Debug |
+
+If the saved logging settings can't be read, this section says so and shows the defaults. Old logs and history aren't removed until you save. Set what you want, how long each is kept included, and save. You can save the defaults as they are too. If you've only changed another section, the first save covers just that one, so save again for the logging settings.
 
 See [Logs](/en-ca/system/logs/) and the [Activity Log](/en-ca/system/activity-log/).
 
@@ -47,7 +49,7 @@ See [Logs](/en-ca/system/logs/) and the [Activity Log](/en-ca/system/activity-lo
 
 | Setting | Default | Effect |
 |---|---|---|
-| Backup Folder | `/config/backups` | Where backups go. If the saved folder can't be created, such as on an unmounted share, backups go to the default folder and the log says why. A system folder, ABM's data folder or a folder holding it, or a folder that is, holds or sits inside a recycle bin or root folder is refused with the reason |
+| Backup Folder | `/config/backups` | Where backups go. If the saved folder can't be created, such as on an unmounted share, backups go to the default folder and the log says why. A system folder, ABM's data folder or a folder holding it, a folder that is, holds or sits inside a recycle bin or root folder, or one that is, or sits inside, a Blackhole client's folder is refused with the reason. The Local Storage backup folder is checked too when it follows this one, and so is the default folder when you clear the field. The folder already in use isn't checked again when you save other backup settings |
 | Automatic Backups | off | Scheduled backups |
 | Schedule Frequency | Daily | Daily, weekly or monthly, with day and time. Or Use Cron Expression. Day of Week is 0 to 6 from Sunday (a cron `0` is Sunday too) and Day of Month is 1 to 28; anything else is refused with HTTP 422. A schedule or cron expression ABM cannot build is refused with HTTP 400 that names the field, and nothing is saved |
 | Backup Retention | 28 days | 0 keeps forever |
@@ -58,8 +60,10 @@ If the saved backup settings can't be read, this section says so and shows the d
 
 To repair them, set what you want, the backup folder included, add your export targets again with their passwords, and save. That replaces everything saved before, export targets and their stored passwords and keys included. You can save the defaults as they are too. If you've only changed another section, the first save covers just that one, so save again for the backup settings. If you picked targets for your Local Storage backups, those picks are cleared and their export turns off. Pick the targets again and turn **Auto-Export on Backup** back on under [Storage Backups](/en-ca/settings/metadata/#storage-backups).
 
-If the Local Storage backup settings can't be updated during a save here, your backup settings are still saved. A warning says that deleted export targets couldn't be taken out of the Local Storage ones.
+If the Local Storage backup settings can't be updated during a save here, your backup settings are still saved. A warning says that the Local Storage ones couldn't be updated, so they may still name deleted export targets.
 
 Connecting or deleting a cloud storage account can work while ABM can't update its rclone config file, such as when the disk is full. The message then says what was done and that the file is behind. ABM removes the outdated file and writes a new one the next time it uses rclone. If it can't remove it either, the file still holds what was saved before, a deleted account's access included, until ABM next uses rclone or starts and can update it. You don't have to connect or delete the account again.
+
+If the saved cloud storage accounts can't be read, **Connected Accounts** shows an error with the reason. A backup sent to one fails for that target only. Connecting an account then starts a new list with only that one, so connect the others again.
 
 See [Backups](/en-ca/system/backups/).

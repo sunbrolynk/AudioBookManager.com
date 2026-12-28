@@ -35,7 +35,7 @@ Shown while Local Storage is on. These backups are separate from the ABM backups
 
 | Setting | Default | Effect |
 |---|---|---|
-| Backup Folder | blank | Where they are kept. Blank uses the default folder inside the backup folder, and so does a saved folder that can't be created, with a warning in the log. The same folders are refused as for the [ABM backup folder](/en-ca/settings/general/#backups) |
+| Backup Folder | blank | Where they are kept. Blank uses the default folder inside the backup folder, and so does a saved folder that can't be created, with a warning in the log. The same folders are refused as for the [ABM backup folder](/en-ca/settings/general/#backups), and a blank field is checked where it falls back to |
 | Automatic Backups, schedule | off, daily | Work like the schedule under [General](/en-ca/settings/general/#backups) |
 | Backup Retention | 28 days | Age at which automatic backups are removed. 0 keeps them forever. Manual backups are kept |
 | Auto-Export on Backup | on | Send each backup to the export targets after it is made |
@@ -44,6 +44,8 @@ Shown while Local Storage is on. These backups are separate from the ABM backups
 The targets are the ones saved under General > Backups. If every target you picked is deleted, the export turns off instead of going to all of them.
 
 **Backup Now** runs one straight away while Local Storage can be read. The list shows each backup with **Download**, **Export**, **Restore** and **Delete**. **Restore**, beside **Backup Now**, takes a backup file you upload. Delete always asks you to confirm. Restore asks for your account password when one is set. A restore that fails leaves the current Local Storage as it was. If a backup is already gone, or an export can't reach its target, the action reports the reason instead of failing quietly, and nothing else is touched. If the backup folder can't be read, the page still opens and shows the last backup as never.
+
+If the saved Storage Backups settings can't be read, this section says so and shows the defaults. No Local Storage backup is made until you save, and ABM removes no folder in that time either. Saving replaces them, even when you change nothing, so set the backup folder and schedule you want and pick your export targets again. If you've changed something else on the page, the first save covers just that, so save again for these. The [General backup settings](/en-ca/settings/general/#backups) have to be readable for this save, so repair those first if they're damaged too.
 
 The Tasks page shows the job as **Local Storage Backup**. An ABM backup carries the Local Storage switch and its backup schedule, not the stored lookups, so restoring one turns Local Storage back on without bringing the lookups back.
 
@@ -76,6 +78,8 @@ Writes audio tags into the audio files themselves. Tag writing is on by default,
 **Write Audio Tags to Hardlinked Files** shows once tag writing is on and covers an audio file hardlinked to your download client. Off, ABM writes no tags or cover into those files and leaves them as they are. On, ABM gives each one its own copy before writing, so the book uses its full size on disk a second time. See [Sidecar files](/en-ca/using/sidecars/#hardlinks).
 
 The **Tag Fields** show once **Write Audio Tags** is on, all on by default: Title, Artist (Author), Album Artist (Author), Album (Title/Series), Genre, Year, Comment (Description), Narrator (Composer) and Cover Art.
+
+Files split by chapter keep their chapter's name as the title when ABM tags them at the end of the split, whether they came from [Split Chapters](/en-ca/using/conversions/#split-chapters) or an [Audible download](/en-ca/audible/#adding-and-downloading). A split that makes only one file gets the book's title. Any tag write after that gives every file the book's title, unless the **Title** field is off.
 
 ## Gotchas
 
