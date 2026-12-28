@@ -26,7 +26,7 @@ While any `.abmstage` file is in a book's folder, ABM refuses to import into tha
 To recover:
 
 1. Check the app log for the file or its folder. After a completed download, **Activity > History** names the file too. If either says the files are kept for the next start of ABM, or that the next start tries again, restart ABM and don't move or delete them by hand. If the file is gone afterwards, go straight to step 4. If it is still there and every folder and share it needs is available, ABM can't put it back by itself, so carry on with step 2 even if the log says it will try again.
-2. Find the `.abmstage` file named in the error.
+2. Find the file named in the error. If it kept its real name instead of ending in `.abmstage`, check that it plays and copy it somewhere outside the book's folder before you delete or import anything, because it can be the only copy. Then go to step 4.
 3. Move it back into the download, or into the book's folder under its real name. Or delete it if you do not need it. It can be the book's old copy, so check first that the files the book has now play. It can also be a copy that was cut off partway, so check that it plays before you move it back.
 4. Retry the import.
 
@@ -75,7 +75,7 @@ Raise `MAX_REQUEST_BODY_BYTES`. A reverse proxy can also enforce a lower limit a
 
 ## The metadata source is unavailable
 
-Adds, searches, refreshes and Discover need the metadata source. When ABM can't get an answer, the error names the source and the real reason, for example that the VPN is down, instead of showing an empty list. Causes: the source is down, or ABM's connection can't reach it. A refresh, import or sync over many items stops when the source can't be reached or refuses ABM, with one notification per kind of outage, and a single timeout only skips that item.
+Adds, searches, refreshes and Discover need the metadata source. When ABM can't get an answer, the error names the source and the real reason, for example that the VPN is down, instead of showing an empty list. Causes: the source is down, or ABM's connection can't reach it. A refresh, import or sync over many items stops when ABM has no usable connection to the source, or your home store limits or refuses its lookups, with one notification per kind of outage. In a refresh or sync, a single timeout only skips that item. In an import, once a store times out or is too busy to answer one book's own lookup, its other rows get no lookup of their own, so any still without details fail too. In a refresh, import or sync, any other Audible store that limits or refuses ABM's lookups costs only its own books, series, authors and Audible accounts. See [What a refresh changes](/en-gb/metadata/control/#what-a-refresh-changes).
 
 1. Check the [ABM status page](https://status.audiobookmanager.com) and the [Libex status page](https://status.libexdb.com) to see whether it is down for everyone.
 2. Check that the container can reach the internet, and that a connection is chosen under **Settings > Network**, and that the proxy there is right if you use one.
