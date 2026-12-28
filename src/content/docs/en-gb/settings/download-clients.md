@@ -19,18 +19,20 @@ Which fields show depends on the client.
 | Host, Port, URL Base | Where the client listens |
 | Use SSL, Verify TLS certificate | HTTPS and whether the certificate is checked |
 | Username, Password, API Key | Credentials. A saved secret is never shown |
-| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone. Only when it checks on [a grab that was cut off](/en-gb/using/activity/#when-a-grab-is-cut-off) does it look at every category. rTorrent can't take a category that starts with `$`, so ABM refuses grabs to it |
-| Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default, and a Directory overrides the category's subfolder. For rTorrent it can't start with `$` |
+| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back the downloads in it, and any it sent itself that the client holds elsewhere, and leaves other apps' downloads alone. If you change the category in qBittorrent or SABnzbd while a download is running, ABM loses sight of that download. When ABM checks on [a grab that was cut off](/en-gb/using/activity/#when-a-grab-is-cut-off), it looks at every category. rTorrent can't take a category that starts with `$`, so ABM refuses grabs to it |
+| Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default folder, and in Transmission a subfolder of it named after the category. A Directory is used as it is, without that subfolder. For rTorrent it can't start with `$` |
 | Torrent Folder or NZB Folder, Watch Folder | Blackhole: where ABM saves each release's file for the client to pick up, and where finished downloads appear. Enter the full path |
 | Client Priority | Which client wins when several fit |
 | Remove from Client, Also Delete Files, Remove Failed | What ABM removes from the client after import or failure. Of the failed downloads, ABM only handles the ones it sent to the client itself. One that you or another app added stays there, and ABM doesn't blocklist it or search for a replacement |
 | Queue Page Remove Action | What removing a row on the Queue page does: dismiss from ABM only, remove from the client and keep files, or remove and delete files |
 
-Without a category ABM sees every download in the client, so set one when other apps use it too.
+By itself ABM imports what it sent to the client, and any other download in the category set for that client. Without a category it only imports what it sent, but the Queue lists every download in the client, so set one when other apps use it too. A qBittorrent subcategory doesn't count as the category, and neither does `*` in SABnzbd.
+
+ABM's regular check skips the clients while it has nothing of its own to follow up. A download you added yourself can then wait until ABM's next grab, or until you use **Check for Imports** on the [Queue](/en-gb/using/activity/#queue).
 
 **Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off. A grab waits up to a day when no enabled client for it can be reached; see [Activity](/en-gb/using/activity/#when-no-download-client-can-be-reached).
 
-For Blackhole, removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`) or one that is itself a root folder, the recycle bin, a backup folder or another folder ABM keeps its own files in, and an entry that is, or holds, one of those is never deleted. An entry also stays, whole, when a book uses one of its files where it lies, or when ABM can't tell whether one does. Removing it on the Queue page is refused, and the message says why.
+For Blackhole, everything that lands in the watch folder counts as ABM's, so a file you put there yourself is imported when it clearly matches a wanted book. Removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`) or one that is itself a root folder, the recycle bin, a backup folder or another folder ABM keeps its own files in, and an entry that is, or holds, one of those is never deleted. An entry also stays, whole, when a book uses one of its files where it lies, or when ABM can't tell whether one does. Removing it on the Queue page is refused, and the message says why.
 
 **Test** and **Save** refuse a Torrent, NZB or Watch folder that is, or holds, a system folder, a root folder, the recycle bin, a backup folder, the [Conversion Folder](/en-gb/settings/conversions/#general) or another folder ABM keeps its own files in. A folder inside a system folder is refused too, and so is a relative one, such as `watch`. The message names the folder and says why. Use a folder that holds only downloads. If a saved client already has such a folder, you can still save its other settings, but **Test** fails and names the folder.
 
@@ -38,7 +40,7 @@ Test also checks that ABM can see the folder the client saves to. That is the Di
 
 - qBittorrent: with automatic torrent management on and a Category set, the category's save path, or a folder named after the category in the default save path when the category has none. Otherwise the default save path.
 - Deluge: the move-completed folder when moving completed downloads is on, otherwise the download folder.
-- Transmission and rTorrent: the default download folder.
+- Transmission and rTorrent: the default download folder. In Transmission with a category, downloads go into a subfolder of it, which Test doesn't check.
 
 The path goes through your remote path mappings once before ABM looks for it. If the folder still can't be found, Test warns without failing. The warning names the path the client uses, and where your mapping sent it when one applied. When no saved mapping covers the path and ABM can work one out from its own mounted folders, the warning suggests it, and **Add this mapping** adds it. When a saved mapping already covers the path, including one that maps a path to itself, there is no suggestion: correct that mapping instead.
 
