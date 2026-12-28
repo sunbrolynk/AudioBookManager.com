@@ -43,7 +43,7 @@ ABM can't tell when:
 
 ## History
 
-Grabs, imports, failures, upgrades, deletes, renames and Organize moves. A failed grab says which clients were tried. A download that fails in the client gets its own row with the client's reason.
+Grabs, imports, failures, upgrades, deletes, renames and Organize moves. A failed grab says which clients were tried. A download ABM sent that fails in the client gets its own row with the client's reason.
 
 The filter has All, Grabbed, Imported, Failed, Deleted, Renamed, Organized and Ignored. Imported includes upgrades and files added to a book. Failed includes an import refused because the folder belongs to another book, and a step after adding or importing a book that failed, such as writing a sidecar.
 
@@ -51,7 +51,7 @@ The filter has All, Grabbed, Imported, Failed, Deleted, Renamed, Organized and I
 
 ## Blocklist
 
-Releases ABM will not grab again, usually because they failed. **Remove from Blocklist** lets one back in. A download that fails in the client is added here even when **Redownload Failed** is off. That setting only decides whether ABM searches for another release. See [Download Clients](/en-au/settings/download-clients/#completed-download-handling).
+Releases ABM will not grab again, usually because they failed. **Remove from Blocklist** lets one back in. A download ABM sent that fails in the client is added here even when **Redownload Failed** is off. That setting only decides whether ABM searches for another release. See [Download Clients](/en-au/settings/download-clients/#completed-download-handling).
 
 ## Not the same as Events
 
