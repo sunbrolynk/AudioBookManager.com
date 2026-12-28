@@ -47,7 +47,7 @@ The targets are the ones saved under General > Backups. If every target you pick
 
 If the saved Storage Backups settings can't be read, this section says so and shows the defaults. No Local Storage backup is made until you save, and ABM removes no folder in that time either. Saving replaces them, even when you change nothing, so set the backup folder and schedule you want and pick your export targets again. If you've changed something else on the page, the first save covers just that, so save again for these. If you pick export targets, the [General backup settings](/en-ca/settings/general/#backups) have to be readable for this save, so repair those first if they're damaged too.
 
-The same notice appears when only the picked targets or **Auto-Export on Backup** can't be read. Backups are still made, but they don't go to every target you picked. Check the picks before you save, because saving with none picked uses every **Auto** target.
+The same notice appears when only the picked targets or **Auto-Export on Backup** can't be read. Backups are still made, but they don't go to every target you picked. Check the picks before you save, because saving with none picked uses every **Auto** target. An Auto-Export on Backup that can't be read is shown as off, so turn it back on too.
 
 If only the saved **Backup Retention** can't be read, or is below 0, backups are still made but no old backup is removed, and the backup's result says so. Set it again and save.
 

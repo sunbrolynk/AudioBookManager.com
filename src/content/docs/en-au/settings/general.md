@@ -68,7 +68,7 @@ If only the saved **Backup Retention** can't be read, or is below 0, backups are
 
 If only some of the saved export targets are damaged, backups are still made and the other targets still get them. Any export meant for all your **Auto** targets shows as failed for the damaged ones. Set the damaged targets up again here and save, and if you had picked one for your Local Storage backups, pick it again there. A target whose saved type or port can't be used fails on its own, and the error asks you to set it again. ABM may ask for that target's password again too.
 
-If **Auto-Export on Backup**, or a target's **Auto** mark or on/off setting, can't be read, it counts as off for automatic exports, and the backup's result says so. Set it again and save.
+If **Auto-Export on Backup**, or a target's **Auto** mark or on/off setting, can't be read, it counts as off for automatic exports, and the backup's result says so. This page shows it as off, without a notice, so turn it back on before you save. A certificate check that can't be read stays on.
 
 Connecting or deleting a cloud storage account can work while ABM can't update its rclone config file, such as when the disk is full. The message then says what was done and that the file is behind. ABM removes the outdated file and writes a new one the next time it uses rclone. If it can't remove it either, the file still holds what was saved before, a deleted account's access included, until ABM next uses rclone or starts and can update it. You don't have to connect or delete the account again.
 
