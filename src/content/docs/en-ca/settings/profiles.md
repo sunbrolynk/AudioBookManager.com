@@ -11,7 +11,7 @@ description: Quality profiles, delay profiles and release profiles.
 
 ## Quality profiles
 
-A quality profile is a ladder of formats, worst at the bottom to best at the top. A rung is a format (M4B, M4A, MP3, FLAC, OGG, Opus, AAC, WMA) in either a single-file or multi-file form. Rungs can be grouped so they rank equally, and a rung can be switched off.
+A quality profile is a ladder of formats, worst at the bottom to best at the top. A rung is a format (M4B, M4A, MP3, FLAC, OGG, Opus, AAC, WMA) in either a single-file or multi-file form. Rungs can be grouped so they rank equally, and a rung can be switched off. A quality profile needs a name.
 
 | Setting | Meaning |
 |---|---|
@@ -39,6 +39,8 @@ A delay profile holds a release back before grabbing, to give a better release t
 | Preferred Protocol | Which to prefer when both find a match |
 | Bypass if Highest Quality | Skip the delay when a release already meets the profile's cutoff |
 | Tags | The profile applies only to items with a matching tag |
+
+When the delay is over, ABM checks the held releases against the size and retention [limits](/en-ca/settings/indexers/#options) again, and grabs the best one that is still within them. A usenet release that is still younger than the **Minimum Age** is left out and keeps waiting, unless ABM grabs another one for the book first.
 
 Delay profiles are shown as a table, as in Sonarr.
 

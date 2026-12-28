@@ -17,22 +17,22 @@ Every list is an RSS feed: an **RSS Link** you supply, with an optional **Websit
 
 | Field | Effect |
 |---|---|
-| Name | Label |
+| Name | Label. Required |
 | Monitor | Whether books it adds are Monitored (the default) or Unmonitored |
 | Auto-Download on Sync | On by default. Each sync searches for the books the list just added and sends what it finds to your download client. Only for a list that adds books monitored |
 | Root Folder | Where they go. A new list starts on the default root folder. Must be one of your configured root folders. Picking any other folder with Browse Folders says so and keeps the root folder that was there. Refresh reloads your root folders and keeps the list's root folder while it is still one of them |
 | Quality Profile | A profile, or Inherit (use default) |
-| Tags | Applied to everything the list adds |
+| Tags | Has no effect yet. ABM saves the tags but doesn't put them on the books the list adds |
 
 When the server refuses a save, the form shows its reason.
 
-**Sync Now** runs lists right away. A refused sync of a single list is recorded in the [Notification Center](/en-ca/system/notifications/) with the server's reason.
+**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Items the list couldn't look up, match or add are also listed in the [Notification Center](/en-ca/system/notifications/), each with its reason. If an Audible store other than your home store limits or refuses ABM's lookups during a sync, that store is left out for the rest of it, and the result names it.
 
 ## How feed items are matched
 
 A feed item titled `Title By Author` is read that way. Any other title is read as a release name, author first: `Maren Ashcombe - The Ashen Court 01 - Bound by Salt [M4B]` is Bound by Salt by Maren Ashcombe, with tags such as `[M4B]`, `(Unabridged)`, `(2021)` and `64kbps` dropped.
 
-ABM looks each item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match".
+ABM looks each item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". When a book was added but its series or author catalogue couldn't be filled, the sync names the book and the reason.
 
 ## Options
 
@@ -45,7 +45,7 @@ Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, R
 
 ## Exclusions
 
-**Import List Exclusions** keeps a book out of everything ABM adds on its own. Each entry has an **ASIN**, **Title** and **Year**. Use **Lookup ASIN** to fill them in. Only the ASIN is matched, so another book with the same title still comes in.
+**Import List Exclusions** keeps a book out of everything ABM adds on its own. Each entry has an **ASIN**, **Title** and **Year**. Use **Lookup ASIN** to fill them in. It searches the home store and every extra store you chose under [Languages and Regions](/en-ca/settings/media-management/#languages-and-regions). If none of them has the book, it says when one of them couldn't be checked. Only the ASIN is matched, so another book with the same title still comes in.
 
 An excluded book is left out of:
 
@@ -65,7 +65,7 @@ Adding an excluded book yourself still works and takes it off the list. That cov
 
 - A root folder a list adds books to can't be removed while the list uses it. Move the list to another root folder first. See [Root Folders](/en-ca/settings/media-management/#root-folders).
 - A list whose folder is no longer one of your root folders says so on its card and in its edit form. The edit form starts with no root folder and can't be saved until you pick one. If the list adds books automatically, its sync skips it before fetching the feed, adds nothing and writes **List skipped** with the reason to the sync's log. While it is also enabled, the Notification Center raises one **Import list needs a root folder** item with an **Edit list** button that opens the list's edit form, and [System Status](/en-ca/system/status/) lists it as an error. The item clears when you pick a root folder, turn the list or its automatic adding off, delete the list or add that folder as a root folder. The list never falls back to the default root.
-- A saved cookie is never shown again. Leave the Cookie field blank on edit to keep it. Changing the RSS link requires entering the cookie again, so it cannot be sent to a new address by accident. A saved RSS link shows only its site, like `https://tracker.example.com/***`, because the rest of the link can carry your passkey. Leave it as it is to keep the saved link, or enter the full link to replace it. A partly edited one is refused. If the app key changes and the link can't be read, the list says so and you enter the link again.
+- A saved cookie is never shown again. Leave the Cookie field blank on edit to keep it. Changing the RSS link requires entering the cookie again, so it cannot be sent to a new address by accident. If the feed redirects to another address, the cookie isn't sent there or on any redirect after it. A saved RSS link shows only its site, like `https://tracker.example.com/***`, because the rest of the link can carry your passkey. Leave it as it is to keep the saved link, or enter the full link to replace it. A partly edited one is refused. If the app key changes and the link can't be read, the list says so and you enter the link again.
 - MyAnonamouse feeds aren't supported. Saving a list whose RSS link or website is on MyAnonamouse is refused, and a feed that redirects there is refused when it syncs. When ABM starts or restores a backup, it deletes any RSS list whose link or website is on MyAnonamouse and writes each one it deletes to the [Activity Log](/en-ca/system/activity-log/). A list whose RSS link can't be read, such as after the app key changes, and whose website isn't on MyAnonamouse can't be checked, so ABM keeps it and notes that in the [logs](/en-ca/system/logs/). Once the link can be read again, the next start deletes it if it is on MyAnonamouse. Add MyAnonamouse in Prowlarr instead. See [Indexers](/en-ca/settings/indexers/#prowlarr).
 - RSS links are stored encrypted.
 - The API accepts only `monitored` or `unmonitored` for Monitor.

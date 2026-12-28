@@ -5,17 +5,30 @@ description: Fixes for the problems you are most likely to hit.
 
 ## Files left by an interrupted import (.abmstage)
 
-An import first stages every file next to its final name, then swaps them in once all of them have arrived. If something fails, ABM puts back what it moved. If it cannot put a part back, that part stays in the book's folder as a hidden file ending in `.abmstage`. It can be the only copy, so ABM keeps it and the error names it.
+An import first stages every file next to its final name, then swaps them in once all of them have arrived. If something fails, ABM puts back what it moved. If it cannot put a part back, that part stays in the book's folder as a hidden file ending in `.abmstage`. It can be the only copy, so ABM keeps it and the error names it. A new file can also stay under its real name, such as when Manual Import or Library Import copied it and the file it was copied from is already gone. The error names that one too.
 
-While any `.abmstage` file is in a book's folder, imports into that folder stop with:
+If ABM is stopped, crashes or loses power while it replaces a book's files, the next start finishes the job before any import runs. The app log names every file it could not settle. What happens depends on how far the replace got:
 
-> Files left by an interrupted import are in the way. Recover or remove them, then retry.
+- **The new copy was already saved to the library.** It is kept, and the old files go to the recycle bin, or are deleted for good when the bin is off. If an old file can't be removed, or the recycle bin is on but can't be used, the old file is kept and ABM tries again at the next start.
+- **A new file is missing, or isn't the size the library recorded.** The old files are kept. Any that were already moved aside stay as `.abmstage` files you recover as below.
+- **The new copy was not saved to the library.** The old files go back on their own names, and the new files go back where they came from. New files that were copies whose original is still there, or an Audible download, are removed.
+- **A file can't go back.** An old file stays as an `.abmstage` file. A new file is kept when its old place now holds a different file, or one ABM can't check, as an `.abmstage` file if ABM had already taken it off its name. ABM tries again at each start, or you recover the file as below. The same goes for a replace that fails while ABM is running, as long as the record of that replace was saved; the log says which.
+- **A new file is in neither its old place nor its new one.** It is named in the log, unless it was an Audible download.
+- **A file changed since then,** such as one a later import put on the same name. It is left alone.
+- **A folder is missing at start,** such as a share that isn't mounted yet, or the drive or ABM's database reports an error. ABM leaves that replace alone and tries again at the next start.
+- **The drive can't save the library's record of an import.** The old files stay as `.abmstage` files until ABM next starts. That start removes them, or puts them back if the record was lost.
+- **The record of a replace is damaged.** It is named in the log at every start and kept in `/config/swap-journal` with a `.failed` ending.
+
+While any `.abmstage` file is in a book's folder, ABM refuses to import into that folder, so a later import can't be undone when ABM next starts. That covers completed downloads, Audible downloads, Manual Import, and Library Import adding files to a book you already have. In a Manual Import only that book's files fail, and the rest carry on. An empty `.abmstage` name ABM reserved and never filled doesn't count, and neither do the files of an import that is still running. The import stops with this message, followed by the names of the files in the way:
+
+> Files left by an interrupted import are in the way. Recover or remove them, then retry:
 
 To recover:
 
-1. Find the `.abmstage` file named in the error.
-2. Move it back into the download, or into the book's folder under its real name. Or delete it if you do not need it.
-3. Retry the import.
+1. Check the app log for the file or its folder. After a completed download, **Activity > History** names the file too. If either says the files are kept for the next start of ABM, or that the next start tries again, restart ABM and don't move or delete them by hand. If the file is gone afterwards, go straight to step 4. If it is still there and every folder and share it needs is available, ABM can't put it back by itself, so carry on with step 2 even if the log says it will try again.
+2. Find the file named in the error. If it kept its real name instead of ending in `.abmstage`, check that it plays and copy it somewhere outside the book's folder before you delete or import anything, because it can be the only copy. Then go to step 4.
+3. Move it back into the download, or into the book's folder under its real name. Or delete it if you do not need it. It can be the book's old copy, so check first that the files the book has now play. It can also be a copy that was cut off partway, so check that it plays before you move it back.
+4. Retry the import.
 
 ## Everyone is asked to sign in behind a reverse proxy
 
@@ -62,7 +75,7 @@ Raise `MAX_REQUEST_BODY_BYTES`. A reverse proxy can also enforce a lower limit a
 
 ## The metadata source is unavailable
 
-Adds, searches, refreshes and Discover need the metadata source. When ABM can't get an answer, the error names the source and the real reason, for example that the VPN is down, instead of showing an empty list. Causes: the source is down, or ABM's connection can't reach it. A refresh, import or sync over many items stops when the source can't be reached or refuses ABM, with one notification per kind of outage, and a single timeout only skips that item.
+Adds, searches, refreshes and Discover need the metadata source. When ABM can't get an answer, the error names the source and the real reason, for example that the VPN is down, instead of showing an empty list. Causes: the source is down, or ABM's connection can't reach it. A refresh, import or sync over many items stops when ABM has no usable connection to the source, or your home store limits or refuses its lookups, with one notification per kind of outage. In a refresh or sync, a single timeout only skips that item. In an import, once a store times out or is too busy to answer one book's own lookup, its other rows get no lookup of their own, so any still without details fail too. In a refresh, import or sync, any other Audible store that limits or refuses ABM's lookups costs only its own books, series, authors and Audible accounts. See [What a refresh changes](/en-au/metadata/control/#what-a-refresh-changes).
 
 1. Check the [ABM status page](https://status.audiobookmanager.com) and the [Libex status page](https://status.libexdb.com) to see whether it is down for everyone.
 2. Check that the container can reach the internet, and that a connection is chosen under **Settings > Network**, and that the proxy there is right if you use one.
@@ -111,7 +124,7 @@ You started an older version of ABM against a database a newer version had alrea
 
 ## ABM stops at startup saying another Audiobook Manager holds the lock
 
-Another copy of ABM is already running on the same database. ABM keeps a lock file next to the database, `abm.db.lock` in `/config` by default, and a second copy that finds it held stops before it touches any tasks, so it never marks the running copy's tasks as interrupted. The container log names the lock file and the database. Stop the other copy, or point this one at its own `/config`. The lock ends when the copy holding it exits, even after a crash, so there is never a stale lock to delete and the file is safe to leave in place. It isn't part of a backup, and a restore doesn't need it. On a network share that refuses file locks, ABM logs a warning and starts without this check.
+Another copy of ABM is already running on the same database. ABM keeps a lock file next to the database, `abm.db.lock` in `/config` by default, and a second copy that finds it held stops before it upgrades the database or touches any tasks, so it never marks the running copy's tasks as interrupted. The container log names the lock file and the database. Stop the other copy, or point this one at its own `/config`. The lock ends when the copy holding it exits, even after a crash, so there is never a stale lock to delete and the file is safe to leave in place. It isn't part of a backup, and a restore doesn't need it. On a network share that refuses file locks, ABM logs a warning and starts without this check.
 
 ## Still stuck
 

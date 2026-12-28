@@ -35,7 +35,7 @@ Shown while Local Storage is on. These backups are separate from the ABM backups
 
 | Setting | Default | Effect |
 |---|---|---|
-| Backup Folder | blank | Where they are kept. Blank uses the default folder inside the backup folder, and so does a saved folder that can't be created, with a warning in the log. The same folders are refused as for the [ABM backup folder](/en-gb/settings/general/#backups) |
+| Backup Folder | blank | Where they are kept. Blank uses the default folder inside the backup folder, and so does a saved folder that can't be created, with a warning in the log. The same folders are refused as for the [ABM backup folder](/en-gb/settings/general/#backups), and a blank field is checked where it falls back to |
 | Automatic Backups, schedule | off, daily | Work like the schedule under [General](/en-gb/settings/general/#backups) |
 | Backup Retention | 28 days | Age at which automatic backups are removed. 0 keeps them forever. Manual backups are kept |
 | Auto-Export on Backup | on | Send each backup to the export targets after it is made |
@@ -43,7 +43,7 @@ Shown while Local Storage is on. These backups are separate from the ABM backups
 
 The targets are the ones saved under General > Backups. If every target you picked is deleted, the export turns off instead of going to all of them.
 
-**Backup Now** runs one straight away while Local Storage can be read. The list shows each backup with **Download**, **Export**, **Restore** and **Delete**. **Restore**, beside **Backup Now**, takes a backup file you upload. Delete always asks you to confirm. Restore asks for your account password when one is set. A restore that fails leaves the current Local Storage as it was. If a backup is already gone, or an export can't reach its target, the action reports the reason instead of failing quietly, and nothing else is touched. If the backup folder can't be read, the page still opens and shows the last backup as never.
+**Backup Now** runs one straight away while Local Storage can be read. The list shows each backup with **Download**, **Export**, **Restore** and **Delete**. **Restore**, beside **Backup Now**, takes a backup file you upload. Delete always asks you to confirm. Restore asks for your account password when one is set. A restore that fails leaves the current Local Storage as it was. If a backup is already gone, or an export can't reach its target, the action reports the reason instead of failing quietly, and nothing else is touched. If the backup folder can't be read, the page still opens and shows the last backup as never. If the saved Storage Backups settings can't be read, the page shows an error, and saving them is refused with that reason and changes nothing.
 
 The Tasks page shows the job as **Local Storage Backup**. An ABM backup carries the Local Storage switch and its backup schedule, not the stored lookups, so restoring one turns Local Storage back on without bringing the lookups back.
 
@@ -77,10 +77,14 @@ Writes audio tags into the audio files themselves. Tag writing is on by default,
 
 The **Tag Fields** show once **Write Audio Tags** is on, all on by default: Title, Artist (Author), Album Artist (Author), Album (Title/Series), Genre, Year, Comment (Description), Narrator (Composer) and Cover Art.
 
+Track numbers have no setting of their own. A book whose files have none is numbered in [listening order](/en-gb/settings/media-management/#listening-order) the next time ABM writes its tags. When some files already have track or disc numbers, ABM numbers them all again only if a number is missing, repeated or out of order, and the names, the disc folders or the tags of every file make the order certain. It counts from 1, or from 0 when the opening is tagged track 0, on each disc when the disc numbers follow the order, otherwise through the whole book with the disc numbers removed. When the order isn't certain, the numbers already there stay, and a file without one gets a number only if all the others already match their places. When a file is missing, can't be read, or is a bare AAC or WMA file, no number is changed or added unless the order is certain and the numbers already there go against it. The other tags are still written.
+
+Files split by chapter keep their chapter's name as the title when ABM tags them at the end of the split, whether they came from [Split Chapters](/en-gb/using/conversions/#split-chapters) or an [Audible download](/en-gb/audible/#adding-and-downloading). A split that makes only one file gets the book's title. Any tag write after that gives every file the book's title, unless the **Title** field is off.
+
 ## Gotchas
 
 - Tag writing changes the audio files, and Audiobookshelf sees them as modified. A file that already has every tag and the cover is left as it is, so Audiobookshelf sees no change, and it still counts as written.
 - M4B, M4A, MP4, MP3, FLAC, OGG and Opus files take tags and a cover. A bare AAC or a WMA file can't, so **Write Audio Tags** and **Embed Cover** leave it as it is and say so, instead of failing it.
 - If metadata or a cover cannot be fetched during tag writing, the call returns warnings instead of failing.
 - When a cover could not be embedded because the connection refused it, the book page and the edit dialog show a warning instead of plain success.
-- The **Write Audio Tags** action follows the **Cover Art** tag field, and so do the tag writes ABM does on its own. In the Edit dialog and the series or author edit, the cover goes into the audio files only when **Embed cover** is ticked. **Write All** always embeds it, in the same pass as the tags, and a book with no cover gets the warning "No cover available to embed".
+- The **Write Audio Tags** action follows the **Cover Art** tag field, and so do the tag writes ABM does on its own. In the Edit dialog and the series or author edit, the cover goes into the audio files only when **Embed cover** is ticked. **Write All** always embeds it, in the same pass as the tags, and a book with no cover gets the warning "No cover available to embed". When the book has a cover that could not be loaded, the warning gives the reason instead.

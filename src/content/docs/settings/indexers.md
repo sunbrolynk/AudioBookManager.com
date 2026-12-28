@@ -23,14 +23,17 @@ To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM 
 
 | Field | Applies to | Effect |
 |---|---|---|
-| Name | all | Label |
+| Name | all | Label. Required |
 | Enable RSS | all | Include in RSS sync |
 | Enable Automatic Search | all | Use for searches ABM starts |
 | Enable Interactive Search | all | Use when you search by hand |
 | URL, API Path, API Key | Newznab, Torznab | Where and how to connect. Credentials go in the field, never in the URL |
 | Categories | Newznab, Torznab | Which categories to search. Blank searches every category |
-| Minimum Seeders, Seed Ratio, Seed Time, Minimum Size | torrent | Release limits and seeding goals |
-| Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins |
+| Minimum Seeders | torrent | Skip this indexer's releases with fewer seeders |
+| Seed Ratio, Seed Time (minutes) | torrent | How long ABM keeps a torrent from this indexer in the download client. Reaching either one is enough, and 0 counts as reached. See [Download Clients](/settings/download-clients/) |
+| Minimum Size, Maximum Size | all | Skip this indexer's releases outside these sizes, in MB. Blank or 0 is no limit |
+| Minimum Age, Retention | Newznab | Skip this indexer's releases younger than this many minutes, or older than this many days. Blank or 0 is no limit |
+| Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases that are otherwise equal, and then the title does, from A to Z |
 | Download Client | all | Send grabs from this indexer to one client. (Any) uses any |
 | Tags | all | Use this indexer only for books with a matching tag, in RSS grabs, automatic search and a book's interactive search. An indexer with no tags is used for every book |
 
@@ -51,14 +54,24 @@ After a failure, ABM leaves an indexer alone for a while. Another failure during
 
 ## Options
 
-These apply to every indexer, so follow each indexer's own rules.
+These apply to every indexer.
 
 | Setting | Default | Effect |
 |---|---|---|
-| Minimum Age | 0 (minutes) | Ignore usenet releases younger than this |
-| Retention | 0 (days) | Ignore releases older than this. 0 is no limit |
-| Maximum Size | 0 (MB) | 0 is no limit |
-| RSS Sync Interval | 15 (minutes) | How often RSS is polled |
+| Minimum Age | 0 (minutes) | Skip usenet releases younger than this. 0 is no limit |
+| Retention | 0 (days) | Skip usenet releases older than this. 0 is no limit |
+| Maximum Size | 0 (MB) | Skip usenet and torrent releases larger than this. 0 is no limit |
+| RSS Sync Interval | 15 (minutes) | How often RSS is polled. 0 turns RSS sync off. Follow each indexer's own rules |
+
+When an indexer has its own **Minimum Age**, **Retention** or **Maximum Size**, the stricter of the two limits applies. **Minimum Age** can be at most 525600 minutes, which is a year. None of the limits can be negative.
+
+The limits cover automatic searches and RSS syncs. When the wait of a [delay profile](/settings/profiles/#delay-profiles) ends, size, retention and the Minimum Age are checked again. When a limit rules out a release that matches a book you want, the log of the search or sync names the release and the limit. When an RSS sync finds a release for a wanted book that is too young, it waits in the Queue and is grabbed once it is old enough, even if the feed no longer lists it. If you raise the Minimum Age while it waits, it waits until it reaches the new one. Lowering it doesn't shorten the wait. When a delay profile applies too, the longer of the two waits counts. An automatic search skips a release that is too young instead. While a **Minimum Age** is set, a usenet release without a readable date is always skipped. The limits don't stop you from grabbing a release yourself in **Interactive Search**.
+
+After a break, such as an outage, an RSS sync reads each feed back to the last sync, up to 10 pages for each indexer. Each page counts as one request toward the indexer's limit. When it can't get that far, the task and its log name the period that may have been missed, so you can search for your wanted books. When a later page fails, the next sync tries again. A feed without dates is read only one page deep, so nothing tells you when releases were missed. An indexer's first sync also reads only the newest page and grabs nothing from it.
+
+When an RSS sync finds a release for a book while ABM is sending another one for it, the new one waits in the Queue. ABM grabs it if the other one fails, and drops it if the other one goes through. While ABM [can't tell](/using/activity/#when-a-grab-is-cut-off) whether the other one arrived, it stays in the Queue.
+
+After an indexer was down, the next RSS sync looks back to the last one that read its feed, so releases from the outage are still picked up as long as the feed lists them.
 
 An RSS sync stopped from [Tasks](/system/tasks/) leaves the indexer it was reading to be read again on the next sync.
 
