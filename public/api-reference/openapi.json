@@ -16121,7 +16121,7 @@
           "Settings"
         ],
         "summary": "Create Backup",
-        "description": "Create a new manual backup and queue its export to the targets that take automatic exports.\n\n\"export_task_id\" names the queued backup_export task; it is absent when no\ntarget is eligible, and \"export_error\" replaces it when queuing failed.",
+        "description": "Create a new manual backup and queue its export to the targets that take automatic exports.\n\n\"export_task_id\" names the queued backup_export task; it is absent when no\ntarget is eligible or queuing failed. \"export_error\" says what won't be exported.",
         "operationId": "create_backup_api_settings_general_backup_create_post",
         "responses": {
           "200": {
@@ -16740,7 +16740,7 @@
           "Settings"
         ],
         "summary": "Save Logging Settings",
-        "description": "Save logging settings. Changes take effect immediately for new log entries.",
+        "description": "Save logging settings. Changes take effect immediately for new log entries.\n\nA retention field left out keeps its saved value. When that value, or all the saved settings, can't be read,\nleaving it out answers 422 and nothing is saved.",
         "operationId": "save_logging_settings_api_settings_general_logging_put",
         "requestBody": {
           "content": {
@@ -35042,7 +35042,7 @@
           "history_retention_days"
         ],
         "title": "LoggingSettingsUpdate",
-        "description": "The settings to save. A field left out keeps its saved value."
+        "description": "The settings to save. A field left out keeps its saved value. How long something is kept can only be left out\nwhile its saved value can be used: otherwise the save is refused, so a default never decides what is deleted."
       },
       "LoginCompleteRequest": {
         "properties": {

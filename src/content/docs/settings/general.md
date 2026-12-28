@@ -43,6 +43,8 @@ In Docker, publish the Port Number in your compose file, and the SSL Port too wh
 
 If the saved logging settings can't be read, this section says so and shows the defaults. Old logs and history aren't removed until you save. Set what you want, how long each is kept included, and save. You can save the defaults as they are too. If you've only changed another section, the first save covers just that one, so save again for the logging settings.
 
+If only one retention value can't be read, the cleanup keeps everything of that kind, cleans the rest, and its result names the value to set again. The field shows its default until then. Check it before you change any other logging setting, because saving stores the number shown.
+
 See [Logs](/system/logs/) and the [Activity Log](/system/activity-log/).
 
 ## Backups
@@ -61,6 +63,8 @@ If the saved backup settings can't be read, this section says so and shows the d
 To repair them, set what you want, the backup folder included, add your export targets again with their passwords, and save. That replaces everything saved before, export targets and their stored passwords and keys included. You can save the defaults as they are too. If you've only changed another section, the first save covers just that one, so save again for the backup settings. If you picked targets for your Local Storage backups, those picks are cleared and their export turns off. Pick the targets again and turn **Auto-Export on Backup** back on under [Storage Backups](/settings/metadata/#storage-backups).
 
 If the Local Storage backup settings can't be updated during a save here, your backup settings are still saved. A warning says that the Local Storage ones couldn't be updated, so they may still name deleted export targets.
+
+If only some of the saved export targets are damaged, backups are still made and the other targets still get them. A backup that may have missed a damaged target shows a failed export. Set the damaged targets up again here and save, and if you had picked one for your Local Storage backups, pick it again there. A target whose saved port can't be used fails on its own, and the error asks you to enter the port again. ABM may ask for that target's password again too.
 
 Connecting or deleting a cloud storage account can work while ABM can't update its rclone config file, such as when the disk is full. The message then says what was done and that the file is behind. ABM removes the outdated file and writes a new one the next time it uses rclone. If it can't remove it either, the file still holds what was saved before, a deleted account's access included, until ABM next uses rclone or starts and can update it. You don't have to connect or delete the account again.
 
