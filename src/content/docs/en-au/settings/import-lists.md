@@ -22,7 +22,7 @@ Every list is an RSS feed: an **RSS Link** you supply, with an optional **Websit
 | Auto-Download on Sync | On by default. Each sync searches for the books the list just added and sends what it finds to your download client. Only for a list that adds books monitored |
 | Root Folder | Where they go. A new list starts on the default root folder. Must be one of your configured root folders. Picking any other folder with Browse Folders says so and keeps the root folder that was there. Refresh reloads your root folders and keeps the list's root folder while it is still one of them |
 | Quality Profile | A profile, or Inherit (use default) |
-| Tags | Has no effect yet. ABM saves the tags but doesn't put them on the books the list adds |
+| Tags | Put on every book the list adds, before its first search and notification. A new name becomes a tag when you save. A book already in your library keeps its own tags |
 
 When the server refuses a save, the form shows its reason.
 
@@ -70,3 +70,4 @@ Adding an excluded book yourself still works and takes it off the list. That cov
 - RSS links are stored encrypted.
 - The API accepts only `monitored` or `unmonitored` for Monitor.
 - Lists fire the notifications On Import List Synced and On Import List New Items. See [Connect](/en-au/settings/connect/).
+- A list ignores a tag you have deleted and still adds its books. The sync's log names the tag. Saving the list with that tag still on it creates the tag again.
