@@ -21,7 +21,7 @@ Together with the folder layout, these are the files Audiobookshelf reads for a 
 
 ## When they are written
 
-`metadata.json` and the `.nfo` are written every time a book is added, imported or refreshed, whatever the settings say. That covers a finished download, an upgrade, a manual import, Library Import and a finished conversion. The `.opf` and `.nfo` leave out genres so a cleared genre stays cleared; genres are in `metadata.json` only. Books already in the library get these files on their next import or refresh.
+`metadata.json` and the `.nfo` are written every time a book is added, imported or refreshed, whatever the settings say. That covers a finished download, an upgrade, a manual import, Library Import and a finished conversion. The `.opf` and `.nfo` leave out genres so a cleared genre stays cleared; genres are in `metadata.json` only. Books already in the library get these files on their next import or refresh. Once you have [taken over](/en-ca/settings/audiobookshelf/#take-over) an Audiobookshelf server, ABM also checks linked books' `metadata.json` every night and [puts it back](/en-ca/settings/audiobookshelf/#putting-metadatajson-back) when it is missing or changed.
 
 `cover.jpg`, the `.opf`, `desc.txt` and `reader.txt` each have a setting under **Settings > Metadata > Files to Create**, all on by default. They are written only when the matching trigger is on as well: **Create on Book Add** (off), **Create on Import** (on, which covers downloads, Library Import and Audible downloads) and **Create on Refresh** (off). **Overwrite Existing** is off, so a file that is already there stays. Nothing is written until the book's folder exists.
 
