@@ -177,7 +177,7 @@ The task's log says how many files were put back. The task's result says how man
 
 Files ABM leaves alone for any other reason are not in that number.
 
-Files that could not be written, and a check held back because Store metadata with item isn't confirmed off, also show in the [Activity Log](/en-au/system/activity-log/). A nightly check that repeats the same problem as the check before it adds no new entry.
+Files that could not be written, and a check held back because Store metadata with item isn't confirmed off, also show in the [Activity Log](/en-au/system/activity-log/). A nightly check that only repeats the same problem as the check before it, and changed nothing, adds no new entry.
 
 ## Telling Audiobookshelf about changed files
 
