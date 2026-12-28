@@ -84,7 +84,7 @@ Before a Manual Import, the conflict check shows which names are already taken i
 
 A Manual Import where every file was refused or failed ends as failed and lists each file with its reason. Adding files to a book already in the library fails when none of them could be added, and the book is left as it was.
 
-Manual Import doesn't list a file whose name isn't valid text, as a very old archive can leave. The log names it. If a part of a book is missing from the list, rename that file and scan the folder again.
+Manual Import doesn't list a file whose name isn't valid text, as a very old archive can leave. It says how many files it left out: on the page when you import from a book, otherwise in the Notification Center. The log names them. Rename such a file and scan the folder again to import it.
 
 A Manual Import stopped from [Tasks](/system/tasks/) brings no extra files along. Set to **Move Files**, it leaves a part-imported book's cover and other extra files in the source folder.
 

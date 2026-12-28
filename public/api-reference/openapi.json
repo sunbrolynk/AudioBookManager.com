@@ -6920,7 +6920,7 @@
           "Download Clients"
         ],
         "summary": "Add Client",
-        "description": "Add a new download client. A blackhole folder that is or holds a system folder, a root folder, the\nrecycle bin or a folder ABM keeps its own files in is refused with a 422.",
+        "description": "Add a new download client. A blackhole folder that is or holds a system folder, a root folder, the\nrecycle bin or a folder ABM keeps its own files in is refused with a 422, and so is an rTorrent folder or\ncategory that starts with $ or holds a character rTorrent can't be sent.",
         "operationId": "add_client_api_download_clients_post",
         "requestBody": {
           "content": {
@@ -38552,6 +38552,10 @@
             "type": "integer",
             "title": "Left Out"
           },
+          "left_out_for_name": {
+            "type": "integer",
+            "title": "Left Out For Name"
+          },
           "results": {
             "items": {
               "additionalProperties": true,
@@ -38588,6 +38592,7 @@
           "session_id",
           "added",
           "left_out",
+          "left_out_for_name",
           "results",
           "format_copies"
         ],
