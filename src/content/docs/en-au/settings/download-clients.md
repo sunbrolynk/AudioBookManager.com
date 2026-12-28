@@ -21,7 +21,7 @@ Which fields show depends on the client.
 | Username, Password, API Key | Credentials. A saved secret is never shown |
 | Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone. Only when it checks on [a grab that was cut off](/en-au/using/activity/#when-a-grab-is-cut-off) does it look at every category. rTorrent can't take a category that starts with `$`, so ABM refuses grabs to it |
 | Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default, and a Directory overrides the category's subfolder. For rTorrent it can't start with `$` |
-| Torrent Folder or NZB Folder, Watch Folder | Blackhole: where ABM saves each release's file for the client to pick up, and where finished downloads appear |
+| Torrent Folder or NZB Folder, Watch Folder | Blackhole: where ABM saves each release's file for the client to pick up, and where finished downloads appear. Enter the full path |
 | Client Priority | Which client wins when several fit |
 | Remove from Client, Also Delete Files, Remove Failed | What ABM removes from the client after import or failure |
 | Queue Page Remove Action | What removing a row on the Queue page does: dismiss from ABM only, remove from the client and keep files, or remove and delete files |
