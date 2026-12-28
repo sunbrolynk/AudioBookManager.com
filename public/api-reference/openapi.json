@@ -470,6 +470,9 @@
               }
             }
           },
+          "400": {
+            "description": "The folder can't move there. When a move that failed part way could not put every file back, `stranded` says where each one is."
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -1103,7 +1106,7 @@
           "Books"
         ],
         "summary": "Migrate Library",
-        "description": "Move selected books into a root folder, keeping each book's path\nrelative to whichever configured root it currently sits under.\n\nA selection can span several root folders, so the source is derived from\neach book rather than supplied by the caller.",
+        "description": "Move selected books into a root folder, keeping each book's path\nrelative to whichever configured root it currently sits under. Each line of\n`errors` leads with the book's title. When a move that failed part way could\nnot put every file back, `stranded` says where each one is.\n\nA selection can span several root folders, so the source is derived from\neach book rather than supplied by the caller.",
         "operationId": "migrate_library_api_books_batch_migrate_post",
         "requestBody": {
           "content": {
@@ -1261,6 +1264,9 @@
                 }
               }
             }
+          },
+          "500": {
+            "description": "The rename failed. `stranded` says where each file that could not be put back is."
           },
           "422": {
             "description": "Validation Error",
@@ -1839,7 +1845,7 @@
           "Authors"
         ],
         "summary": "Get Author Catalog",
-        "description": "Get all books by an author from the AuthorCatalog table.\nShows full catalog with owned status for each book.",
+        "description": "Get all books by an author from the AuthorCatalog table.\nShows full catalog with owned status for each book, leaving out books not in the\nlibrary whose language the setting hides unless `include_other_languages` is set.",
         "operationId": "get_author_catalog_api_authors__author_id__catalog_get",
         "parameters": [
           {
@@ -1850,6 +1856,18 @@
               "type": "integer",
               "title": "Author Id"
             }
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -2698,7 +2716,7 @@
           "Series"
         ],
         "summary": "Get Series Catalog",
-        "description": "Get all books in a series from the local catalog, including books that\nare not in the library.",
+        "description": "Get all books in a series from the local catalog, including books that\nare not in the library, leaving out those whose language the setting hides\nunless `include_other_languages` is set.",
         "operationId": "get_series_catalog_api_series__series_id__catalog_get",
         "parameters": [
           {
@@ -2709,6 +2727,18 @@
               "type": "integer",
               "title": "Series Id"
             }
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -3040,7 +3070,7 @@
           "Series"
         ],
         "summary": "Get Series Books By Asin",
-        "description": "Get all books in a series by series ASIN, including books not yet in the\nlibrary. Fetched directly from the metadata source, so the series does\nnot need to exist locally.",
+        "description": "Get all books in a series by series ASIN, including books not yet in the\nlibrary. Fetched directly from the metadata source, so the series does\nnot need to exist locally. Books not in the library whose language the\nsetting hides are left out unless `include_other_languages` is set.",
         "operationId": "get_series_books_by_asin_api_series_asin__series_asin__books_get",
         "parameters": [
           {
@@ -3052,6 +3082,36 @@
               "pattern": "^[A-Z0-9]{10}$",
               "title": "Series Asin"
             }
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The Audible store the series is from; left out, the home store",
+              "title": "Region"
+            },
+            "description": "The Audible store the series is from; left out, the home store"
           }
         ],
         "responses": {
@@ -4379,7 +4439,7 @@
           "Library Import"
         ],
         "summary": "Get Other Editions",
-        "description": "Find other editions of the book a scanned row refers to, deduplicated by\nASIN. Searches by title and author, and always includes the row's own\nASIN and its currently selected match.",
+        "description": "Find other editions of the book a scanned row refers to, deduplicated by\nASIN. Searches by title and author in every chosen store, and always includes the row's own\nASIN and its currently selected match.",
         "operationId": "get_other_editions_api_library_import_editions_post",
         "requestBody": {
           "content": {
@@ -11293,7 +11353,7 @@
           "Discover"
         ],
         "summary": "Get Discover Catalog",
-        "description": "Get a page of a discover catalog (`new_releases`, `coming_soon`,\n`audible_best` or `recommended`) with server-side sorting and filtering.\n`seed` keeps the order stable when `sort_key` is `random`, and `filters`\nis a JSON string of filter conditions.",
+        "description": "Get a page of a discover catalog (`new_releases`, `coming_soon`,\n`audible_best` or `recommended`) with server-side sorting and filtering.\n`seed` keeps the order stable when `sort_key` is `random`, and `filters`\nis a JSON string of filter conditions. Books not in the library whose\nlanguage the setting hides are left out and counted in `other_language_count`,\nunless `include_other_languages` is set or a Language filter is given.",
         "operationId": "get_discover_catalog_api_discover__catalog_type__get",
         "parameters": [
           {
@@ -11399,6 +11459,18 @@
               "title": "Filters"
             },
             "description": "JSON array of filter objects"
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -11521,7 +11593,7 @@
           "Metadata"
         ],
         "summary": "Search Metadata",
-        "description": "One page of Libex search results, up to 50 a page. `has_more` says whether a later page may hold more; an ASIN lookup and a phrase search have only page 0.",
+        "description": "One page of Libex search results, up to 50 a page. `has_more` says whether a later page may hold more; an ASIN lookup and a phrase search have only page 0. Unless `include_other_languages` is set, books in a language the setting hides are left out and counted in `other_language_count`, so a page can be empty while `has_more` is true. An ASIN lookup is never filtered, and neither is a book in the library. The home store and every extra store chosen are searched at once: page N is each store's page N, `has_more` is true while any store has more, and a store that fails is named in `store_errors`.",
         "operationId": "search_metadata_api_metadata_search_get",
         "parameters": [
           {
@@ -11601,6 +11673,18 @@
               "title": "Page"
             },
             "description": "Results page, 50 results to a page"
+          },
+          {
+            "name": "include_other_languages",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "description": "Also return books in the languages the setting hides",
+              "default": false,
+              "title": "Include Other Languages"
+            },
+            "description": "Also return books in the languages the setting hides"
           }
         ],
         "responses": {
@@ -11633,7 +11717,7 @@
           "Metadata"
         ],
         "summary": "Search Authors",
-        "description": "Authors matching a name, each marked with whether it is already in the library.",
+        "description": "Authors matching a name in every chosen store, each marked with whether it is already in the library.",
         "operationId": "search_authors_api_metadata_search_authors_get",
         "parameters": [
           {
@@ -11680,7 +11764,7 @@
           "Metadata"
         ],
         "summary": "Search Series",
-        "description": "Series matching a name, each marked with whether it is already in the library.",
+        "description": "Series matching a name in every chosen store, each marked with whether it is already in the library.",
         "operationId": "search_series_api_metadata_search_series_get",
         "parameters": [
           {
@@ -14738,6 +14822,68 @@
                     }
                   ],
                   "title": "Response Get Default Root Folder Api Settings Root Folders Default Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/settings/locale": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Get Locale",
+        "description": "The home language and store, the extra ones, and every choice offered.",
+        "operationId": "get_locale_api_settings_locale_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocaleSettingsResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Save Locale",
+        "description": "Save the extra languages shown and the extra stores searched.",
+        "operationId": "save_locale_api_settings_locale_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocaleIncludes"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocaleSettingsResponse"
                 }
               }
             }
@@ -24159,6 +24305,18 @@
           "has_more": {
             "type": "boolean",
             "title": "Has More"
+          },
+          "other_language_count": {
+            "type": "integer",
+            "title": "Other Language Count",
+            "description": "Results on this page left out for their language"
+          },
+          "store_errors": {
+            "items": {
+              "$ref": "#/components/schemas/StoreError"
+            },
+            "type": "array",
+            "title": "Store Errors"
           }
         },
         "type": "object",
@@ -24168,7 +24326,8 @@
           "query",
           "search_type",
           "page",
-          "has_more"
+          "has_more",
+          "other_language_count"
         ],
         "title": "BookSearchResponse",
         "description": "One page of a Libex book search."
@@ -25191,6 +25350,10 @@
             "type": "integer",
             "title": "Book Id"
           },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
           "error": {
             "type": "string",
             "title": "Error"
@@ -25199,6 +25362,7 @@
         "type": "object",
         "required": [
           "book_id",
+          "title",
           "error"
         ],
         "title": "BulkConversionError",
@@ -25930,6 +26094,10 @@
             "type": "string",
             "title": "Source"
           },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
           "cover_url": {
             "anyOf": [
               {
@@ -26136,6 +26304,7 @@
           "calendar_status",
           "monitored",
           "source",
+          "region",
           "cover_url",
           "year",
           "runtime_length_min",
@@ -27714,6 +27883,17 @@
               }
             ],
             "title": "Root Folder Id"
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
           },
           "confirmedAsin": {
             "anyOf": [
@@ -30158,6 +30338,17 @@
                 "type": "null"
               }
             ]
+          },
+          "region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Region"
           }
         },
         "type": "object",
@@ -30340,6 +30531,17 @@
               }
             ],
             "title": "Selected Asin"
+          },
+          "selected_region": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selected Region"
           }
         },
         "type": "object",
@@ -30372,6 +30574,13 @@
           "total": {
             "type": "integer",
             "title": "Total"
+          },
+          "store_errors": {
+            "items": {
+              "$ref": "#/components/schemas/StoreError"
+            },
+            "type": "array",
+            "title": "Store Errors"
           }
         },
         "type": "object",
@@ -30448,6 +30657,13 @@
           "query": {
             "type": "string",
             "title": "Query"
+          },
+          "store_errors": {
+            "items": {
+              "$ref": "#/components/schemas/StoreError"
+            },
+            "type": "array",
+            "title": "Store Errors"
           }
         },
         "type": "object",
@@ -34416,6 +34632,86 @@
         "title": "LocalStorageMarker",
         "description": "Marks a lookup result answered from Local Storage because the source could not give it."
       },
+      "LocaleIncludes": {
+        "properties": {
+          "extra_languages": {
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Extra Languages"
+          },
+          "extra_regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Extra Regions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "extra_languages",
+          "extra_regions"
+        ],
+        "title": "LocaleIncludes",
+        "description": "The languages shown and the stores searched besides the home ones."
+      },
+      "LocaleSettingsResponse": {
+        "properties": {
+          "language": {
+            "type": "string",
+            "title": "Language"
+          },
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "extra_languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extra Languages"
+          },
+          "extra_regions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Extra Regions"
+          },
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/RegionOption"
+            },
+            "type": "array",
+            "title": "Regions"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Languages"
+          }
+        },
+        "type": "object",
+        "required": [
+          "language",
+          "region",
+          "extra_languages",
+          "extra_regions",
+          "regions",
+          "languages"
+        ],
+        "title": "LocaleSettingsResponse",
+        "description": "The home language and store, the extra ones shown and searched, and every choice offered."
+      },
       "LogContentResponse": {
         "properties": {
           "path": {
@@ -38251,6 +38547,30 @@
         ],
         "title": "RegionCounts"
       },
+      "RegionOption": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "language": {
+            "type": "string",
+            "title": "Language"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "language"
+        ],
+        "title": "RegionOption",
+        "description": "An Audible store and the language it sells in."
+      },
       "ReleaseList": {
         "properties": {
           "current_version": {
@@ -41078,6 +41398,25 @@
           "reason"
         ],
         "title": "SkippedBook"
+      },
+      "StoreError": {
+        "properties": {
+          "region": {
+            "type": "string",
+            "title": "Region"
+          },
+          "error": {
+            "type": "string",
+            "title": "Error"
+          }
+        },
+        "type": "object",
+        "required": [
+          "region",
+          "error"
+        ],
+        "title": "StoreError",
+        "description": "An Audible store whose results may be incomplete, and why."
       },
       "SuccessResponse": {
         "properties": {
