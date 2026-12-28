@@ -164,9 +164,9 @@ A missing `metadata.json` also waits while Audiobookshelf [still uses an old nam
 
 If Audiobookshelf still lists a book at another folder, ABM leaves its `metadata.json` alone until Audiobookshelf lists the book where it is now. If the book moved into a folder inside its old one, that takes a library scan in Audiobookshelf. When books share a folder, the `metadata.json` there belongs to the one Audiobookshelf lists.
 
-After 10 failed writes in one root folder, the rest of it waits for a later check. A folder ABM can see it can't write to doesn't count toward the 10. After 10 failed reads of author and series names in one check, the missing files not asked about yet wait too, and a second failure in a row ends the check. If time runs out, the next check carries on from there, so a big library can take several nights.
+After 10 failed writes in one root folder, the rest of it waits for a later check. A folder ABM can see it can't write to doesn't count toward the 10. After 10 failed reads of author and series names in one check, the missing files not asked about yet wait too, and a second failure in a row ends the check. Files that are only damaged or different are still written among the books it was looking at, and the next check starts after those books. If time runs out, the next check carries on from there, so a big library can take several nights.
 
-The task's log says how many files were put back and how many could not be written. The task's result says how many were left for later, with a number for each reason:
+The task's log says how many files were put back. The task's result says how many could not be written, and how many were left for later, with a number for each reason:
 
 - the run was stopped or ran out of time;
 - Store metadata with item is on or could not be confirmed off;
@@ -176,6 +176,8 @@ The task's log says how many files were put back and how many could not be writt
 - Audiobookshelf's list of the folder was not read in full.
 
 Files ABM leaves alone for any other reason are not in that number.
+
+Files that could not be written, and a check held back because Store metadata with item isn't confirmed off, also show in the [Activity Log](/en-ca/system/activity-log/). A nightly check that repeats the same problem as the check before it adds no new entry.
 
 ## Telling Audiobookshelf about changed files
 
