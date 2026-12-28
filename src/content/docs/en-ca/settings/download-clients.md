@@ -15,20 +15,22 @@ Which fields show depends on the client.
 
 | Field | Effect |
 |---|---|
-| Name | Label |
+| Name | Label. Required |
 | Host, Port, URL Base | Where the client listens |
 | Use SSL, Verify TLS certificate | HTTPS and whether the certificate is checked |
 | Username, Password, API Key | Credentials. A saved secret is never shown |
-| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone |
-| Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default, and a Directory overrides the category's subfolder |
+| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone. Only when it checks on [a grab that was cut off](/en-ca/using/activity/#when-a-grab-is-cut-off) does it look at every category. rTorrent can't take a category that starts with `$`, so ABM refuses grabs to it |
+| Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default, and a Directory overrides the category's subfolder. For rTorrent it can't start with `$` |
 | Torrent Folder or NZB Folder, Watch Folder | Blackhole: where ABM saves each release's file for the client to pick up, and where finished downloads appear |
 | Client Priority | Which client wins when several fit |
 | Remove from Client, Also Delete Files, Remove Failed | What ABM removes from the client after import or failure |
 | Queue Page Remove Action | What removing a row on the Queue page does: dismiss from ABM only, remove from the client and keep files, or remove and delete files |
 
-**Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off.
+**Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off. A grab waits up to a day when no enabled client for it can be reached; see [Activity](/en-ca/using/activity/#when-no-download-client-can-be-reached).
 
-For Blackhole, removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`), and an entry that is, or holds, a root folder, the recycle bin, a backup folder or ABM's own data is never deleted. An entry also stays, whole, when a book uses one of its files where it lies, or when ABM can't tell whether one does. Removing it on the Queue page is refused, and the message says why.
+For Blackhole, removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`) or one that is itself a root folder, the recycle bin, a backup folder or another folder ABM keeps its own files in, and an entry that is, or holds, one of those is never deleted. An entry also stays, whole, when a book uses one of its files where it lies, or when ABM can't tell whether one does. Removing it on the Queue page is refused, and the message says why.
+
+**Test** and **Save** refuse a Torrent, NZB or Watch folder that is, or holds, a system folder, a root folder, the recycle bin, a backup folder, the [Conversion Folder](/en-ca/settings/conversions/#general) or another folder ABM keeps its own files in. A folder inside a system folder is refused too. The message names the folder and says why. Use a folder that holds only downloads. If a saved client already has such a folder, you can still save its other settings, but **Test** fails and names the folder.
 
 Test also checks that ABM can see the folder the client saves to. That is the Directory as you entered it when one is set, otherwise the save path the client reports:
 
@@ -43,10 +45,12 @@ The path goes through your remote path mappings once before ABM looks for it. If
 | Setting | Default | Effect |
 |---|---|---|
 | Enable | on | Import finished downloads automatically |
-| Redownload Failed | on | Blocklist a failed release and search again, for a monitored book that isn't downloaded and has no other download in progress |
-| Redownload Failed from Interactive Search | on | Same, for releases you picked by hand |
+| Redownload Failed | on | When a download fails, search for another release, for a monitored book that isn't downloaded and has no other download in progress |
+| Redownload Failed from Interactive Search | on | The same for a release you picked yourself in Interactive Search. Turn it off and ABM doesn't search for another one. It only applies while Redownload Failed is on |
 
-When a replacement search fails with an error, or no indexer answers it, ABM keeps it and tries again after about 5 minutes, then less often, at most about an hour apart. It is dropped if the book has been unmonitored, downloaded or grabbed again by then.
+While **Enable** is on, a failed release goes on the [Blocklist](/en-ca/using/activity/#blocklist) whichever way the two redownload settings are set.
+
+When a replacement search fails with an error, or no indexer answers it, ABM keeps it and tries again after about 5 minutes, then less often, at most about an hour apart. A replacement search that hasn't run yet because ABM restarted, or because of an error before the search, is kept too and runs at the next check. The result of the Completed Download Check says how many replacement searches are waiting. A kept search is dropped if by then the book has been deleted, unmonitored, downloaded or grabbed again, or Redownload Failed has been turned off. While [a grab that was cut off](/en-ca/using/activity/#when-a-grab-is-cut-off) may still be on its way for that book, the search waits instead.
 
 A torrent that finished downloading is imported even when its tracker reports a problem. One its client is still checking waits until the check is done. An unfinished torrent ABM grabbed counts as failed once it has received nothing for 60 minutes while qBittorrent calls it stalled, or while Transmission or rTorrent reports a tracker error. The time is `stall_timeout_minutes`, which is set through the [API](/en-ca/system/api/). A finished torrent whose files Deluge couldn't move to another folder isn't counted as failed, and is imported once the error is cleared in Deluge.
 
@@ -54,7 +58,7 @@ When a finished download holds the same book more than once, in different format
 
 While a client is offline, paused after a failure or disabled, its downloads stay with their books: a book counts as downloading until ABM hasn't seen its download for 14 days, and ABM doesn't send the same release again by itself. You can still grab it by hand. When you delete a client, its books stop counting as downloading after about 15 minutes. With no client enabled, ABM only checks this when you open the Queue page.
 
-A torrent with a seed goal stays in the client until it reaches the goal, whether ABM removes it after an import (**Remove from Client**) or after a failure (**Remove Failed**). One that failed before it finished and never seeded is removed at once. One that fails after it has seeded for a while stays until you remove it, unless it reached the goal. ABM asks about an imported torrent again about every half hour, so it is removed within about that long after reaching the goal. If that removal fails, a later check tries again. While ABM can't read how far it has seeded, the torrent stays. So does an imported one ABM didn't grab itself, and one you removed and added again while it waited. The goal is a ratio, a time in minutes or both, and reaching either one is enough.
+A torrent with a seed goal stays in the client until it reaches the goal, whether ABM removes it after an import (**Remove from Client**) or after a failure (**Remove Failed**). One that failed before it finished and never seeded is removed at once. One that fails after it has seeded for a while stays until you remove it, unless it reached the goal. ABM asks about an imported torrent again about every half hour, so it is removed within about that long after reaching the goal. If that removal fails, a later check tries again. While ABM can't read how far it has seeded, the torrent stays. So does an imported one ABM didn't grab itself, and one you removed and added again while it waited. An imported one also stays while a grab of it is not finished yet, for example when it was grabbed again. The goal is a ratio, a time in minutes or both, and reaching either one is enough.
 
 The goal comes from **Seed Ratio** and **Seed Time** on the [indexer](/en-ca/settings/indexers/) the torrent was grabbed from. If both are empty there, the client's own goal applies (`seed_ratio` and `seed_time`), which is set through the [API](/en-ca/system/api/). With no goal anywhere, the torrent is removed right after the import. If the client can't be reached then, ABM tries again on later checks, but only for a torrent it grabbed itself. A torrent keeps the goal its indexer had when it was grabbed.
 
@@ -66,7 +70,9 @@ ABM also gives the client the part of the goal it can apply itself, so it stops 
 - **rTorrent** gets no goal. ABM waits for both itself.
 - **qBittorrent 4** gets one only when its own action for a reached limit is to pause the torrent or to turn on super seeding. If it would remove the torrent, or ABM can't read the setting, ABM sends no goal and waits itself.
 
-When ABM removes a download after an import or a failure and a book uses one of its files where it lies, or ABM can't tell whether one does, the download leaves the client but all its files stay, even with **Also Delete Files** on. A download ABM grabbed that failed before it finished and was never imported is removed as the client is set. Any other failed download keeps its files when ABM can't find them or can't read all of them, for example without a [remote path mapping](#remote-path-mappings). NZBGet is different: it deletes a failed download's files itself when the download is removed, whatever **Also Delete Files** says. So when the files must stay, ABM leaves a failed download in NZBGet, even one marked good later. For Blackhole the whole entry stays.
+When ABM removes a download after an import or a failure and a book uses one of its files where it lies, even one the import moved or renamed inside the download's folder, or ABM can't tell whether one does, the download leaves the client but all its files stay, even with **Also Delete Files** on. A download ABM grabbed that failed before it finished and was never imported is removed as the client is set. Any other failed download keeps its files when ABM can't find them or can't read all of them, for example without a [remote path mapping](#remote-path-mappings). NZBGet is different: it deletes a failed download's files itself when the download is removed, whatever **Also Delete Files** says. So when the files must stay, ABM leaves a failed download in NZBGet, even one marked good later. For Blackhole the whole entry stays.
+
+ABM can't have rTorrent delete a torrent's files, or SABnzbd or NZBGet the files of a download that finished. They stay on disk when the download is removed, even with **Also Delete Files** on, until you delete them yourself.
 
 Whether imports hardlink or copy is **Use Hardlinks instead of Copy** in [Media Management](/en-ca/settings/media-management/). If the client's folder is not the same path ABM sees, add a remote path mapping.
 
@@ -87,5 +93,7 @@ A mapping matches whole folders only, so a mapping for `/data` does not catch `/
 - An unreadable subfolder in a finished download stops the import of that download completely. Nothing is removed from the client, and it is retried later.
 - A finished download ABM can't reach is checked again every cycle, so fixing the mount, the permissions or a mapping is enough for it to import. The completed download check says how many it skipped for that.
 - SABnzbd and NZBGet: give each download its own job folder. A finished download the client reports at a folder other downloads share is skipped with a message, and nothing in that folder is moved. ABM recognizes SABnzbd's complete and category folders, a folder named after the category, and a drive root. SABnzbd categories match whatever their case.
+- qBittorrent: a torrent it already has counts as grabbed, whether ABM sends a file or a magnet link.
 - SABnzbd: create ABM's category in SABnzbd under **Config > Categories** first. A fresh SABnzbd has no `audiobooks` category. Until it exists, **Test** fails and names the missing category, grabs to that client are refused, and the client shows as unhealthy.
+- A release whose download address is not an http or https link or a complete magnet link is refused at once, whichever client it goes to and even while that client can't be reached. The failed grab says "The release's download address is not a web or magnet link ABM can send". That comes from the indexer, so pick another release. A link with a parent folder (`..`) in it gets the same message, unless ABM could download the torrent file from it first. The log names the release and says what is wrong with its address.
 - Docker: mount the downloads folder at the same path in both containers when you can. Mappings are the fallback.
