@@ -21,7 +21,7 @@ Turning it on starts keeping lookups once you save. **Download a Copy** saves Lo
 
 Turning it off opens a **Turn Off Local Storage** dialog with three optional checkboxes:
 
-- **Export to backup targets first.** Sends Local Storage to your export targets. If a damaged target may have been missed, the export fails.
+- **Export to backup targets first.** Sends Local Storage to your export targets. If a damaged target may have been missed, the export fails, even with **Auto-Export on Backup** off.
 - **Download a copy first.** Saves Local Storage as a SQLite file.
 - **Delete Local Storage.** Deleted Local Storage can't be recovered unless you made a copy.
 
@@ -46,6 +46,8 @@ The targets are the ones saved under General > Backups. If every target you pick
 **Backup Now** runs one straight away while Local Storage can be read. The list shows each backup with **Download**, **Export**, **Restore** and **Delete**. **Restore**, beside **Backup Now**, takes a backup file you upload. Delete always asks you to confirm. Restore asks for your account password when one is set. A restore that fails leaves the current Local Storage as it was. If a backup is already gone, or an export can't reach its target, the action reports the reason instead of failing quietly, and nothing else is touched. If the backup folder can't be read, the page still opens and shows the last backup as never.
 
 If the saved Storage Backups settings can't be read, this section says so and shows the defaults. No Local Storage backup is made until you save, and ABM removes no folder in that time either. Saving replaces them, even when you change nothing, so set the backup folder and schedule you want and pick your export targets again. If you've changed something else on the page, the first save covers just that, so save again for these. If you pick export targets, the [General backup settings](/en-au/settings/general/#backups) have to be readable for this save, so repair those first if they're damaged too.
+
+If only the saved **Backup Retention** can't be read, or is below 0, backups are still made but no old backup is removed, and the backup's result says so. Set it again and save.
 
 The Tasks page shows the job as **Local Storage Backup**. An ABM backup carries the Local Storage switch and its backup schedule, not the stored lookups, so restoring one turns Local Storage back on without bringing the lookups back.
 
@@ -89,4 +91,4 @@ Files split by chapter keep their chapter's name as the title when ABM tags them
 - M4B, M4A, MP4, MP3, FLAC, OGG and Opus files take tags and a cover. A bare AAC or a WMA file can't, so **Write Audio Tags** and **Embed Cover** leave it as it is and say so, instead of failing it.
 - If metadata or a cover cannot be fetched during tag writing, the call returns warnings instead of failing.
 - When a cover could not be embedded because the connection refused it, the book page and the edit dialog show a warning instead of plain success.
-- The **Write Audio Tags** action follows the **Cover Art** tag field, and so do the tag writes ABM does on its own. In the Edit dialog and the series or author edit, the cover goes into the audio files only when **Embed cover** is ticked. **Write All** always embeds it, in the same pass as the tags, and a book with no cover gets the warning "No cover available to embed".
+- The **Write Audio Tags** action follows the **Cover Art** tag field, and so do the tag writes ABM does on its own. In the Edit dialog and the series or author edit, the cover goes into the audio files only when **Embed cover** is ticked. **Write All** always embeds it, in the same pass as the tags, and a book with no cover gets the warning "No cover available to embed". When the book has a cover that could not be loaded, the warning gives the reason instead.
