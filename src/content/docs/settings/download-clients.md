@@ -70,6 +70,8 @@ ABM also gives the client the part of the goal it can apply itself, so it stops 
 
 When ABM removes a download after an import or a failure and a book uses one of its files where it lies, or ABM can't tell whether one does, the download leaves the client but all its files stay, even with **Also Delete Files** on. A download ABM grabbed that failed before it finished and was never imported is removed as the client is set. Any other failed download keeps its files when ABM can't find them or can't read all of them, for example without a [remote path mapping](#remote-path-mappings). NZBGet is different: it deletes a failed download's files itself when the download is removed, whatever **Also Delete Files** says. So when the files must stay, ABM leaves a failed download in NZBGet, even one marked good later. For Blackhole the whole entry stays.
 
+ABM can't have rTorrent delete a torrent's files, or NZBGet the files of a download that finished. They stay on disk when the download is removed, even with **Also Delete Files** on, until you delete them yourself.
+
 Whether imports hardlink or copy is **Use Hardlinks instead of Copy** in [Media Management](/settings/media-management/). If the client's folder is not the same path ABM sees, add a remote path mapping.
 
 ## Remote path mappings
