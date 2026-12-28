@@ -9012,7 +9012,7 @@
           "Pending Holds"
         ],
         "summary": "Grab Pending Hold",
-        "description": "Force-grab a held release now, bypassing its remaining delay.",
+        "description": "Force-grab a held release now, bypassing its remaining delay. When no\ndownload client can be reached, `success` and `confirmed` are false and the\ngrab waits as a pending grab instead of a held one. `confirmed` is also false\nwhen ABM can't tell whether the client got the release. `unanswered` is true\nwhen a client may have taken it and can't say yet; the waiting grab asks\nthat client before it sends the release again.",
         "operationId": "grab_pending_hold_api_pending_holds__hold_id__grab_post",
         "parameters": [
           {
@@ -9830,7 +9830,7 @@
           "Grab"
         ],
         "summary": "Grab From Search",
-        "description": "Grab a release from interactive search results. Send the full release\ndata from the search result. A download client is chosen, the release is\nsent to it and recorded as grabbed. Returns `success`, `message`,\n`client_name` and `client_download_id`.",
+        "description": "Grab a release from interactive search results. Send the full release\ndata from the search result. A download client is chosen, the release is\nsent to it and recorded as grabbed. Returns `success`, `message`,\n`client_name` and `client_download_id`. When an earlier send of the release\nis still downloading, or was cut off and the client has it or can't say,\nnothing is sent again and `duplicate` is true. `confirmed` is false, also\nwith `duplicate`, when ABM can't tell whether the client got it. Grabbing it\nonce more after that sends it again. `queued` is true when the grab waits\nfor a retry, and `unanswered` when a client may have the release and can't\nsay yet.",
         "operationId": "grab_from_search_api_grab_post",
         "requestBody": {
           "content": {
@@ -10253,7 +10253,7 @@
           "Queue"
         ],
         "summary": "Remove Queue Item",
-        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.",
+        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.\n\nWithout `remove_from_client`, a torrent whose client has a seed goal stays in\nthe client until the goal is met: the answer has `deferred` set to true, and\nABM doesn't repeat the request later. If the seed progress can't be read, the\ntorrent stays and the answer is a 400. With true it is removed at once, as a\ntorrent in rTorrent always is.\n\nA Blackhole entry is only files, so removing it from the client always deletes\nit. When a book uses one of its files right there, or ABM can't tell, the\nentry stays and the answer is a 400.\n\nOn any other client the id must be that of one download: one that could mean\nseveral, such as `all`, is refused with a 400.",
         "operationId": "remove_queue_item_api_queue_delete",
         "requestBody": {
           "content": {
@@ -10591,7 +10591,7 @@
           "Queue"
         ],
         "summary": "Retry Pending",
-        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired or reached\nthe attempt limit, or stays `pending`. It is `cancelled` when the grab was\ncancelled or deleted during the retry; `success` is then true if a client\nhad already taken the download. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
+        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired or reached\nthe attempt limit, or stays `pending`. It is `cancelled` when the grab was\ncancelled or deleted during the retry; `success` is then true if a client\nhad already taken the download. `confirmed` is false when ABM can't tell\nwhether the client got the release, and `unanswered` is true when the client\nmay have it and can't say yet. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
         "operationId": "retry_pending_api_queue_pending__grab_id__retry_post",
         "parameters": [
           {
@@ -12422,16 +12422,17 @@
             "schema": {
               "anyOf": [
                 {
-                  "type": "string"
+                  "type": "string",
+                  "pattern": "^$|[^,\\s]"
                 },
                 {
                   "type": "null"
                 }
               ],
-              "description": "Filter by tags (comma-separated)",
+              "description": "Only library books with at least one of these tags. Tag names, not ids, separated by commas or spaces; case is ignored. A name no tag has matches nothing. Series and author catalog releases have no tags, so they are left out. Omitted or empty, the feed is not filtered by tag.",
               "title": "Tags"
             },
-            "description": "Filter by tags (comma-separated)"
+            "description": "Only library books with at least one of these tags. Tag names, not ids, separated by commas or spaces; case is ignored. A name no tag has matches nothing. Series and author catalog releases have no tags, so they are left out. Omitted or empty, the feed is not filtered by tag."
           }
         ],
         "responses": {
@@ -17655,7 +17656,7 @@
           "System"
         ],
         "summary": "Scheduler Status",
-        "description": "Get scheduler status and scheduled jobs, including disabled ones",
+        "description": "Get scheduler status and scheduled jobs, including disabled ones; `schedule_failed` marks a job that is not running because scheduling it failed",
         "operationId": "scheduler_status_api_system_scheduler_get",
         "responses": {
           "200": {
@@ -17941,12 +17942,16 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Get Releases Api System Releases Get"
+                  "$ref": "#/components/schemas/ReleaseList"
                 }
               }
             }
+          },
+          "502": {
+            "description": "GitHub failed and there is no earlier list to show."
+          },
+          "503": {
+            "description": "ABM's network settings refused the request and there is no earlier list to show."
           }
         }
       }
@@ -27595,6 +27600,88 @@
         "title": "ClientUpdate",
         "description": "Fields to update on a download client. All fields are optional."
       },
+      "ComparedRelease": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "tag": {
+            "type": "string",
+            "title": "Tag"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "prerelease": {
+            "type": "boolean",
+            "title": "Prerelease"
+          },
+          "html_url": {
+            "type": "string",
+            "title": "Html Url"
+          },
+          "installed": {
+            "type": "boolean",
+            "title": "Installed"
+          },
+          "newer_than_installed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newer Than Installed",
+            "description": "Null when the two versions can't be compared."
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "tag",
+          "name",
+          "body",
+          "published_at",
+          "prerelease",
+          "html_url",
+          "installed",
+          "newer_than_installed"
+        ],
+        "title": "ComparedRelease"
+      },
       "ConditionTypeInfo": {
         "properties": {
           "type": {
@@ -33438,7 +33525,8 @@
           "min_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33449,7 +33537,8 @@
           "max_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33460,7 +33549,9 @@
           "min_age_minutes": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 525600.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33471,7 +33562,8 @@
           "retention_days": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33510,16 +33602,20 @@
         "properties": {
           "minimum_age": {
             "type": "integer",
+            "maximum": 525600.0,
+            "minimum": 0.0,
             "title": "Minimum Age",
             "default": 0
           },
           "retention": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Retention",
             "default": 0
           },
           "maximum_size": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Maximum Size",
             "default": 0
           },
@@ -34187,7 +34283,8 @@
           "min_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -34198,7 +34295,8 @@
           "max_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -34209,7 +34307,9 @@
           "min_age_minutes": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 525600.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -34220,7 +34320,8 @@
           "retention_days": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -38483,6 +38584,55 @@
         ],
         "title": "RegionOption",
         "description": "An Audible store and the language it sells in."
+      },
+      "ReleaseList": {
+        "properties": {
+          "current_version": {
+            "type": "string",
+            "title": "Current Version"
+          },
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "fetched_at": {
+            "type": "string",
+            "title": "Fetched At"
+          },
+          "releases": {
+            "items": {
+              "$ref": "#/components/schemas/ComparedRelease"
+            },
+            "type": "array",
+            "title": "Releases"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale",
+            "description": "GitHub failed, so this is the last list it sent."
+          },
+          "stale_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "current_version",
+          "repo",
+          "fetched_at",
+          "releases",
+          "stale",
+          "stale_reason"
+        ],
+        "title": "ReleaseList"
       },
       "ReleaseProfileCreate": {
         "properties": {

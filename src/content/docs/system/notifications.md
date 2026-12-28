@@ -27,14 +27,16 @@ When all three are empty, the panel says you are all caught up.
 
 The footer has **Mark all read** and a link to the [Activity Log](/system/activity-log/). **Clear all** is in the menu next to the panel title, or a button at the top of the phone sheet. It removes every notification straight away, except the ones that still need attention. Those stay until you resolve or dismiss them.
 
+The Updates page says whether a new version is available or you have the latest one, and says neither when the two versions can't be compared. For what it shows when GitHub can't be reached, see [Updating](/installation/#updating).
+
 ## Notification details
 
 Clicking a notification expands it in place, inside the panel on a desktop and inside the sheet on a phone. Only one is expanded at a time, and clicking it again folds it back. It shows the full title and message, whether it is a success, information, a warning or an error, and when it happened. When there is more behind the message, such as each file or each download client that failed, every line is listed below it. A long list is cut to 50 lines, the last one saying how many more there were.
 
 Its buttons take you further:
 
-- **Open**, or a more specific label, goes to what the notification is about. A task's notification opens that task on [Tasks](/system/tasks/), expanded and marked, even when it is on another page of the list. A failed import, download, Audible download or conversion opens its log on [Log Files](/system/logs/) with the failing line marked.
-- **View Related Logs** opens the log of the task that wrote the notification, when it has one. When removing a root folder left files behind, or a **Rescan** of an import folder left folders out, it opens [Log Files](/system/logs/), where the logs name them.
+- **Open**, or a more specific label, goes to what the notification is about. A task's notification opens that task on [Tasks](/system/tasks/), expanded and marked, even when it is on another page of the list. A failed import or download opens **Activity > History**, a failed conversion opens **Library > Conversions**, and a failed Audible download opens the [Activity Log](/system/activity-log/).
+- **View Related Logs** opens the log behind the notification on [Log Files](/system/logs/), when there is one. Tasks and import list syncs have it, and so does a failed import, download, Audible download or conversion, where the log opens with the failing line marked. When removing a root folder left files behind, or a **Rescan** of an import folder left folders out, it opens the list of logs, and the log there names them.
 - An item that needs attention also has its button here, such as **Search again**.
 
 Following a link closes the Notification Center.

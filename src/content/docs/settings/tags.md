@@ -9,7 +9,7 @@ These are ABM's labels, not the details stored in your audio files.
 
 ## Tags
 
-A tag is one word: lowercase, no spaces, no commas, up to 100 characters. Entering `Sci-Fi` makes `sci-fi`. Tags go on books. Indexers, delay and release profiles and Connect agents use them to decide which books they apply to, and an import list puts its tags on the books it adds.
+A tag is one word: lowercase, no spaces, no commas, up to 100 characters. Entering `Sci-Fi` makes `sci-fi`. Only books carry tags: the edit dialog of an author or series tags the books it already has in your library, not ones added later. Tags are matched by the calendar's [iCal feed](/using/calendar/#ical-feed), indexers, delay and release profiles and Connect agents. An [import list](/settings/import-lists/) puts its tags on the books it adds.
 
 If you know Sonarr: tags work the same way. A profile with a tag applies only to things carrying it.
 
