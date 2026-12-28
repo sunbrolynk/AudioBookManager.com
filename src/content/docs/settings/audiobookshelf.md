@@ -141,7 +141,7 @@ One run gets 10 minutes for everything it does: reading every paired library, th
 
 ### Moved books
 
-When a book moved to another folder inside the same root folder and Audiobookshelf still lists it at the old one, for example because Audiobookshelf was off, the nightly check and Run Now queue one of its audio files from the new folder. The next [Audiobookshelf Sync](#telling-audiobookshelf-about-changed-files) sends it. For a renamed folder, this keeps the book's progress in Audiobookshelf. It works before [Take over](#take-over) too.
+When a book moved to another folder inside the same root folder and Audiobookshelf still lists it at the old one, for example because Audiobookshelf was off, the nightly check and Run Now queue one of its audio files from the new folder. The next [Audiobookshelf Sync](#telling-audiobookshelf-about-changed-files) sends it. For a folder that was renamed or moved, this keeps the book's progress in Audiobookshelf. It works before [Take over](#take-over) too.
 
 Nothing is queued when the new folder is inside one Audiobookshelf already lists, or while another file of the book is still waiting for Audiobookshelf. Moving the files up out of their folder can still cost the progress. Each move is queued once, and again only if Audiobookshelf then lists the book at another path or changes whether it is missing. The queued file is sent and retried like any other.
 
@@ -158,7 +158,7 @@ ABM leaves the file alone:
 - while another file in the folder is still waiting for Audiobookshelf;
 - when the check didn't read the paired folder in full, or Audiobookshelf marks the book as missing.
 
-No `metadata.json` is checked unless Store metadata with item is confirmed off.
+No `metadata.json` is checked unless Store metadata with item is confirmed off, or while the connection's last check shows [**Settings not applied** or **Settings set back**](#enforce-now).
 
 A missing `metadata.json` also waits while Audiobookshelf [still uses an old name](#renamed-authors-and-series) of the book's author or series, or when ABM can't read those names, because Audiobookshelf reads a book again by itself when it gets its first one. A file that is there but damaged or different is still written. If Audiobookshelf answers the names check with something ABM can't use, missing files are written without it.
 
