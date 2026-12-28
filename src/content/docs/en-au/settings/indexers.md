@@ -29,7 +29,8 @@ To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM 
 | Enable Interactive Search | all | Use when you search by hand |
 | URL, API Path, API Key | Newznab, Torznab | Where and how to connect. Credentials go in the field, never in the URL |
 | Categories | Newznab, Torznab | Which categories to search. Blank searches every category |
-| Minimum Seeders, Seed Ratio, Seed Time | torrent | Release limits and seeding goals |
+| Minimum Seeders | torrent | Skip this indexer's releases with fewer seeders |
+| Seed Ratio, Seed Time (minutes) | torrent | How long ABM keeps a torrent from this indexer in the download client. Reaching either one is enough, and 0 counts as reached. See [Download Clients](/en-au/settings/download-clients/) |
 | Minimum Size, Maximum Size | all | Skip this indexer's releases outside these sizes, in MB. Blank or 0 is no limit |
 | Minimum Age, Retention | Newznab | Skip this indexer's releases younger than this many minutes, or older than this many days. Blank or 0 is no limit |
 | Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases that are otherwise equal, and then the title does, from A to Z |
