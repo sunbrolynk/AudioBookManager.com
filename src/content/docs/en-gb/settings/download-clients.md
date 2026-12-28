@@ -15,20 +15,22 @@ Which fields show depends on the client.
 
 | Field | Effect |
 |---|---|
-| Name | Label |
+| Name | Label. Required |
 | Host, Port, URL Base | Where the client listens |
 | Use SSL, Verify TLS certificate | HTTPS and whether the certificate is checked |
 | Username, Password, API Key | Credentials. A saved secret is never shown |
-| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone |
+| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone. Only when it checks on [a grab that was cut off](/en-gb/using/activity/#when-a-grab-is-cut-off) does it look at every category |
 | Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default, and a Directory overrides the category's subfolder |
 | Torrent Folder or NZB Folder, Watch Folder | Blackhole: where ABM saves each release's file for the client to pick up, and where finished downloads appear |
 | Client Priority | Which client wins when several fit |
 | Remove from Client, Also Delete Files, Remove Failed | What ABM removes from the client after import or failure |
 | Queue Page Remove Action | What removing a row on the Queue page does: dismiss from ABM only, remove from the client and keep files, or remove and delete files |
 
-**Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off.
+**Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off. A grab waits up to a day when no enabled client for it can be reached; see [Activity](/en-gb/using/activity/#when-no-download-client-can-be-reached).
 
-For Blackhole, removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`), and an entry that is, or holds, a root folder, the recycle bin, a backup folder or ABM's own data is never deleted.
+For Blackhole, removing a download deletes its entry from the watch folder. Only an entry directly in the watch folder is removed, never a path inside one or an entry that links out of the watch folder. Nothing is removed from a watch folder at the top of the filesystem (`/`) or one that is itself a root folder, the recycle bin, a backup folder or another folder ABM keeps its own files in, and an entry that is, or holds, one of those is never deleted.
+
+**Test** and **Save** refuse a Torrent, NZB or Watch folder that is, or holds, a system folder, a root folder, the recycle bin, a backup folder, the [Conversion Folder](/en-gb/settings/conversions/#general) or another folder ABM keeps its own files in. A folder inside a system folder is refused too. The message names the folder and says why. Use a folder that holds only downloads. If a saved client already has such a folder, you can still save its other settings, but **Test** fails and names the folder.
 
 Test also checks that ABM can see the folder the client saves to. That is the Directory as you entered it when one is set, otherwise the save path the client reports:
 
@@ -43,10 +45,12 @@ The path goes through your remote path mappings once before ABM looks for it. If
 | Setting | Default | Effect |
 |---|---|---|
 | Enable | on | Import finished downloads automatically |
-| Redownload Failed | on | Blocklist a failed release and search again, for a monitored book that isn't downloaded and has no other download in progress |
-| Redownload Failed from Interactive Search | on | Same, for releases you picked by hand |
+| Redownload Failed | on | When a download fails, search for another release, for a monitored book that isn't downloaded and has no other download in progress |
+| Redownload Failed from Interactive Search | on | The same for a release you picked yourself in Interactive Search. Turn it off and ABM doesn't search for another one. It only applies while Redownload Failed is on |
 
-When a replacement search fails with an error, or no indexer answers it, ABM keeps it and tries again after about 5 minutes, then less often, at most about an hour apart. It is dropped if the book has been unmonitored, downloaded or grabbed again by then.
+While **Enable** is on, a failed release goes on the [Blocklist](/en-gb/using/activity/#blocklist) whichever way the two redownload settings are set.
+
+When a replacement search fails with an error, or no indexer answers it, ABM keeps it and tries again after about 5 minutes, then less often, at most about an hour apart. A replacement search that hasn't run yet because ABM restarted, or because of an error before the search, is kept too and runs at the next check. The result of the Completed Download Check says how many replacement searches are waiting. A kept search is dropped if by then the book has been deleted, unmonitored, downloaded or grabbed again, or Redownload Failed has been turned off. While [a grab that was cut off](/en-gb/using/activity/#when-a-grab-is-cut-off) may still be on its way for that book, the search waits instead.
 
 When a finished download holds the same book more than once, in different formats, ABM imports only one copy: the format the book's quality profile ranks highest, then a single file over one split into several, then the higher bitrate, then the bigger copy, then the order M4B, M4A, MP3, FLAC, OGG, Opus, AAC, WMA. A step is skipped when it isn't known for every copy. Matching the download to a book measures one copy too, picked the same way with the default quality profile. Library Import picks between copies in a folder by the same order. ABM leaves the other copies in the download; they are deleted only if **Also Delete Files** removes the download after import. A single file beside a set of parts counts as a second copy only when their runtimes agree; otherwise they are parts of one book. The cover and other extra files still come along with the copy ABM takes. When the download's folder also holds audio from another book, only extra files named after the imported audio come along.
 
@@ -69,5 +73,6 @@ A mapping matches whole folders only, so a mapping for `/data` does not catch `/
 - An unreadable subfolder in a finished download stops the import of that download completely. Nothing is removed from the client, and it is retried later.
 - A finished download ABM can't reach is checked again every cycle, so fixing the mount, the permissions or a mapping is enough for it to import. The completed download check says how many it skipped for that.
 - SABnzbd and NZBGet: give each download its own job folder. A finished download the client reports at a folder other downloads share is skipped with a message, and nothing in that folder is moved. ABM recognises SABnzbd's complete and category folders, a folder named after the category, and a drive root. SABnzbd categories match whatever their case.
+- qBittorrent: a torrent it already has counts as grabbed, whether ABM sends a file or a magnet link.
 - SABnzbd: create ABM's category in SABnzbd under **Config > Categories** first. A fresh SABnzbd has no `audiobooks` category. Until it exists, **Test** fails and names the missing category, grabs to that client are refused, and the client shows as unhealthy.
 - Docker: mount the downloads folder at the same path in both containers when you can. Mappings are the fallback.
