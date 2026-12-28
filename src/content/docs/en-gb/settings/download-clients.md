@@ -19,11 +19,11 @@ Which fields show depends on the client.
 | Host, Port, URL Base | Where the client listens |
 | Use SSL, Verify TLS certificate | HTTPS and whether the certificate is checked |
 | Username, Password, API Key | Credentials. A saved secret is never shown |
-| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone. Only when it checks on [a grab that was cut off](/en-gb/using/activity/#when-a-grab-is-cut-off) does it look at every category. rTorrent can't take a category that starts with `$`, so ABM refuses grabs to it |
+| Category | Category or label ABM puts on its downloads, for example `audiobooks`. When it is set, ABM reads back only downloads in it and leaves other apps' downloads alone. Without a category ABM sees every download in the client, so set one when other apps use it too. Only when it checks on [a grab that was cut off](/en-gb/using/activity/#when-a-grab-is-cut-off) does it look at every category. rTorrent can't take a category that starts with `$`, so ABM refuses grabs to it |
 | Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default, and a Directory overrides the category's subfolder. For rTorrent it can't start with `$` |
 | Torrent Folder or NZB Folder, Watch Folder | Blackhole: where ABM saves each release's file for the client to pick up, and where finished downloads appear |
 | Client Priority | Which client wins when several fit |
-| Remove from Client, Also Delete Files, Remove Failed | What ABM removes from the client after import or failure |
+| Remove from Client, Also Delete Files, Remove Failed | What ABM removes from the client after import or failure. Of the failed downloads, ABM only handles the ones it sent to the client itself. One that you or another app added stays there, and ABM doesn't blocklist it or search for a replacement |
 | Queue Page Remove Action | What removing a row on the Queue page does: dismiss from ABM only, remove from the client and keep files, or remove and delete files |
 
 **Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off. A grab waits up to a day when no enabled client for it can be reached; see [Activity](/en-gb/using/activity/#when-no-download-client-can-be-reached).
