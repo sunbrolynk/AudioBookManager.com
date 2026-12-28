@@ -17796,12 +17796,16 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Get Releases Api System Releases Get"
+                  "$ref": "#/components/schemas/ReleaseList"
                 }
               }
             }
+          },
+          "502": {
+            "description": "GitHub failed and there is no earlier list to show."
+          },
+          "503": {
+            "description": "ABM's network settings refused the request and there is no earlier list to show."
           }
         }
       }
@@ -27426,6 +27430,88 @@
         "type": "object",
         "title": "ClientUpdate",
         "description": "Fields to update on a download client. All fields are optional."
+      },
+      "ComparedRelease": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "tag": {
+            "type": "string",
+            "title": "Tag"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "body": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Body"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "prerelease": {
+            "type": "boolean",
+            "title": "Prerelease"
+          },
+          "html_url": {
+            "type": "string",
+            "title": "Html Url"
+          },
+          "installed": {
+            "type": "boolean",
+            "title": "Installed"
+          },
+          "newer_than_installed": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Newer Than Installed",
+            "description": "Null when the two versions can't be compared."
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "tag",
+          "name",
+          "body",
+          "published_at",
+          "prerelease",
+          "html_url",
+          "installed",
+          "newer_than_installed"
+        ],
+        "title": "ComparedRelease"
       },
       "ConditionTypeInfo": {
         "properties": {
@@ -38164,6 +38250,55 @@
           "authors"
         ],
         "title": "RegionCounts"
+      },
+      "ReleaseList": {
+        "properties": {
+          "current_version": {
+            "type": "string",
+            "title": "Current Version"
+          },
+          "repo": {
+            "type": "string",
+            "title": "Repo"
+          },
+          "fetched_at": {
+            "type": "string",
+            "title": "Fetched At"
+          },
+          "releases": {
+            "items": {
+              "$ref": "#/components/schemas/ComparedRelease"
+            },
+            "type": "array",
+            "title": "Releases"
+          },
+          "stale": {
+            "type": "boolean",
+            "title": "Stale",
+            "description": "GitHub failed, so this is the last list it sent."
+          },
+          "stale_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Stale Reason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "current_version",
+          "repo",
+          "fetched_at",
+          "releases",
+          "stale",
+          "stale_reason"
+        ],
+        "title": "ReleaseList"
       },
       "ReleaseProfileCreate": {
         "properties": {
