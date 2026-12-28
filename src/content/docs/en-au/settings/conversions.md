@@ -52,7 +52,7 @@ A bitrate of **Copy** skips re-encoding and every codec option, with four except
 | Chapter Naming Format | `Chapter {n}` | Names the chapters ABM has to make up. `{n}` is the number and `{title}` the source file's name. Chapter titles from the files or from Libex are kept |
 | Silence Detection | off | For a file with no chapters, ABM makes chapters at the longest pauses in the audio. It is used by Split Chapters and by Ensure Chapters on a single file when Libex has no chapters. Off, such a file can't be split |
 | Target Chapter Length | 600 s | Shown when Silence Detection is on, 60 s or more. Each chapter ends at the longest pause within half this length either side of it, or at this length if there is no pause. A short tail joins the last chapter, and the chapters cover the whole file |
-| Chapter Image Handling | Keep in file | Or remove, or extract to a folder. It decides about the other pictures in an M4B or M4A file you convert, never about its cover. From a track of chapter images, a converted file keeps the first one. Writing a cover with the tags at the end replaces them all |
+| Chapter Image Handling | Keep in file | Or remove, or extract to a folder. It decides about the other pictures in an M4B or M4A file you convert, never about its cover. From a track of chapter images, a converted file keeps the first one. Extracted pictures go to a `chapter_images` folder beside the original, named after the file they came from. If they can't be extracted, **Delete Original** keeps all the originals. Writing a cover with the tags at the end replaces them all |
 
 ## Metadata handling
 
@@ -69,7 +69,7 @@ Embed Cover Art and Cover Art Max Size apply to Convert Format, Merge Parts and 
 | Setting | Default | Effect |
 |---|---|---|
 | Delete Original | off | Default for each job, overridable. Originals go to the conversions folder of the [recycle bin](/en-au/settings/media-management/#recycle-bin), or are deleted for good when recycling is off |
-| Update Library Paths | on | Book records follow the converted files. Off, the book keeps listing its original files, unless the job has **Delete Original** on: its records follow the new files then, even when ABM keeps the originals because audio or a video track is missing or can't be counted, or a merged file's length is off |
+| Update Library Paths | on | Book records follow the converted files. Off, the book keeps listing its original files, unless the job has **Delete Original** on: its records follow the new files then, even when ABM keeps the originals because audio or a video track is missing or can't be counted, the pictures couldn't be extracted, or a merged file's length is off |
 | Auto-Reformat on Import | off | Converts newly imported books that arrive in another format, using the defaults above. A book it can't convert is skipped, such as one with some files already in that format, or one whose new file would have a name that's [already taken](/en-au/using/conversions/#where-the-new-files-go). The Activity Log and the book's History say why |
 | Backup Original Metadata | off | Before converting, writes a JSON file to a `.metadata_backup` folder inside the book's folder. It lists each original file's name, format and size, plus the tags and chapters embedded in it |
 
