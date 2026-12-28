@@ -151,9 +151,9 @@ Names are cut to fit the 255-byte filename limit. Only the book title and subtit
 
 ABM puts a book's files in one order wherever it names, numbers, tags, joins or lists them. The first of these that settles it decides:
 
-1. Part numbers in brackets with leading zeros and all the same number of digits, such as `Title - (Part 02).mp3`. If every name also starts with a number, those count from 0 or 1 and they disagree, the starting numbers win.
+1. Part numbers in brackets with leading zeros and none shorter than the others, such as `Title - (Part 02).mp3`. If every name also starts with a number, those count from 0 or 1 and they disagree, the starting numbers win.
 2. Disc folders, such as `CD1`, `Disc 2` or `Part Three`: one after the other, with the files in each ordered by these rules.
-3. Numbers in the same place in every name that count from 0 or 1, such as `01 Intro` and `02 Area 51`, or that have leading zeros and all the same number of digits, even with gaps, such as `00 Opening`, `01 Zeal` and `03 Paul`. A single `0` is not a leading zero. Numbers with leading zeros at the end count too, such as `Zeal 01` and `Arrakis 02`. Titles that count down, such as `3 Days`, `2 Days` and `1 Day`, give way to part numbers or tags that run the other way.
+3. Numbers in the same place in every name that count from 0 or 1, such as `01 Intro` and `02 Area 51`, or that have leading zeros and none shorter than the others, even with gaps, such as `00 Opening`, `01 Zeal` and `03 Paul`. A single `0` is not a leading zero. Numbers with leading zeros at the end count too, such as `Zeal 01` and `Arrakis 02`. Titles that count down, such as `3 Days`, `2 Days` and `1 Day`, give way to part numbers or tags that run the other way.
 4. The disc and track numbers in the files' tags, when they give every file its own place, gaps or not. Files without a track number follow numbers in the names that run on from each other where those fit. Otherwise they take the places left open when there is one for each, not counting an intro or prologue.
 5. Numbers without leading zeros or of different lengths, such as `Zeal (Part 2)` or `Zeal 2`, then any other numbers that give each file its own place. Otherwise the names from A to Z, an intro or prologue first. Files with track tags keep their order. Of the others, an intro or prologue goes first and the rest last.
 
