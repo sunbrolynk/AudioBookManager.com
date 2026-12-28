@@ -10381,6 +10381,9 @@
               }
             }
           },
+          "503": {
+            "description": "The download client can't be read right now, so ABM can't tell whether it has the download."
+          },
           "422": {
             "description": "Validation Error",
             "content": {
@@ -10422,6 +10425,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "The download client can't be read right now, so ABM can't tell whether it has the download."
           },
           "422": {
             "description": "Validation Error",
@@ -10466,6 +10472,9 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "The download client can't be read right now, so ABM can't tell whether it has the download."
           },
           "422": {
             "description": "Validation Error",
