@@ -6980,7 +6980,7 @@
           "Download Clients"
         ],
         "summary": "Add Client",
-        "description": "Add a new download client. A blackhole folder that is or holds a system folder, a root folder, the\nrecycle bin or a folder ABM keeps its own files in is refused with a 422.",
+        "description": "Add a new download client. A blackhole folder that is or holds a system folder, a root folder, the\nrecycle bin or a folder ABM keeps its own files in is refused with a 422, and so is an rTorrent folder or\ncategory that starts with $ or holds a character rTorrent can't be sent.",
         "operationId": "add_client_api_download_clients_post",
         "requestBody": {
           "content": {
@@ -36191,7 +36191,7 @@
           "settings_unreadable": {
             "type": "boolean",
             "title": "Settings Unreadable",
-            "description": "The saved settings can't be read, so these are the defaults; saving replaces them",
+            "description": "The saved settings, or where the backups are exported to, can't be read, so defaults are shown in their place; saving replaces them",
             "default": false
           }
         },
@@ -39180,6 +39180,10 @@
             "type": "integer",
             "title": "Left Out"
           },
+          "left_out_for_name": {
+            "type": "integer",
+            "title": "Left Out For Name"
+          },
           "results": {
             "items": {
               "additionalProperties": true,
@@ -39216,6 +39220,7 @@
           "session_id",
           "added",
           "left_out",
+          "left_out_for_name",
           "results",
           "format_copies"
         ],

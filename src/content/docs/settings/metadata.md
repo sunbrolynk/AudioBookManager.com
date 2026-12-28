@@ -41,11 +41,13 @@ Shown while Local Storage is on. These backups are separate from the ABM backups
 | Auto-Export on Backup | on | Send each backup to the export targets after it is made |
 | Export Targets | none picked | Pick the saved targets to use. With none picked, every target marked **Auto** is used. Saving with a target picked that wasn't before asks for your current password |
 
-The targets are the ones saved under General > Backups. If every target you picked is deleted, the export turns off instead of going to all of them.
+The targets are the ones saved under General > Backups. If every target you picked is deleted, the export turns off instead of going to all of them. If your saved picks can't be read, only the ones ABM can still read are used. With none left, nothing is sent.
 
 **Backup Now** runs one straight away while Local Storage can be read. The list shows each backup with **Download**, **Export**, **Restore** and **Delete**. **Restore**, beside **Backup Now**, takes a backup file you upload. Delete always asks you to confirm. Restore asks for your account password when one is set. A restore that fails leaves the current Local Storage as it was. If a backup is already gone, or an export can't reach its target, the action reports the reason instead of failing quietly, and nothing else is touched. If the backup folder can't be read, the page still opens and shows the last backup as never.
 
 If the saved Storage Backups settings can't be read, this section says so and shows the defaults. No Local Storage backup is made until you save, and ABM removes no folder in that time either. Saving replaces them, even when you change nothing, so set the backup folder and schedule you want and pick your export targets again. If you've changed something else on the page, the first save covers just that, so save again for these. If you pick export targets, the [General backup settings](/settings/general/#backups) have to be readable for this save, so repair those first if they're damaged too.
+
+The same notice appears when only the picked targets or **Auto-Export on Backup** can't be read. Backups are still made, but they don't go to every target you picked. Check the picks before you save, because saving with none picked uses every **Auto** target.
 
 If only the saved **Backup Retention** can't be read, or is below 0, backups are still made but no old backup is removed, and the backup's result says so. Set it again and save.
 
