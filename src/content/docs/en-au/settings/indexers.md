@@ -68,7 +68,7 @@ The limits cover automatic searches and RSS syncs. When the wait of a [delay pro
 
 After a break, such as an outage, an RSS sync reads each feed back to the last sync, up to 10 pages for each indexer. Each page counts as one request toward the indexer's limit. When it can't get that far, the task and its log name the period that may have been missed, so you can search for your wanted books. When a later page fails, the next sync tries again. A feed without dates is read only one page deep, so nothing tells you when releases were missed. An indexer's first sync also reads only the newest page and grabs nothing from it.
 
-When an RSS sync finds a release for a book while ABM is sending another one for it, the new one waits in the Queue. ABM grabs it if the other one fails, and drops it if the other one goes through.
+When an RSS sync finds a release for a book while ABM is sending another one for it, the new one waits in the Queue. ABM grabs it if the other one fails, and drops it if the other one goes through. While ABM [can't tell](/en-au/using/activity/#when-a-grab-is-cut-off) whether the other one arrived, it stays in the Queue.
 
 After an indexer was down, the next RSS sync looks back to the last one that read its feed, so releases from the outage are still picked up as long as the feed lists them.
 
