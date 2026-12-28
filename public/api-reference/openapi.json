@@ -3,7 +3,7 @@
   "info": {
     "title": "Audiobook Manager API",
     "description": "The API behind Audiobook Manager: manage your audiobook library, metadata, downloads and automation.",
-    "version": "0.37.0",
+    "version": "0.38.0",
     "x-logo": {
       "url": "/brand/banner-dark.svg",
       "altText": "AudioBook Manager"
@@ -9012,7 +9012,7 @@
           "Pending Holds"
         ],
         "summary": "Grab Pending Hold",
-        "description": "Force-grab a held release now, bypassing its remaining delay. When no\ndownload client can be reached, `success` and `confirmed` are false and the\ngrab waits as a pending grab instead of a held one. `confirmed` is also false\nwhen ABM can't tell whether the client got the release. `unanswered` is true\nwhen a client may have taken it and can't say yet; the waiting grab asks\nthat client before it sends the release again.",
+        "description": "Force-grab a held release now, bypassing its remaining delay. When no\ndownload client can be reached, `success` and `confirmed` are false and the\ngrab waits as a pending grab instead of a held one. `confirmed` is also false\nwhen ABM can't tell whether the client got the release. `unanswered` is true\nwhen a client may have taken it and can't say yet; ABM asks that client\nbefore it sends the release again.",
         "operationId": "grab_pending_hold_api_pending_holds__hold_id__grab_post",
         "parameters": [
           {
@@ -10253,7 +10253,7 @@
           "Queue"
         ],
         "summary": "Remove Queue Item",
-        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.\n\nWithout `remove_from_client`, a torrent whose client has a seed goal stays in\nthe client until the goal is met: the answer has `deferred` set to true, and\nABM doesn't repeat the request later. If the seed progress can't be read, the\ntorrent stays and the answer is a 400. With true it is removed at once, as a\ntorrent in rTorrent always is.\n\nA Blackhole entry is only files, so removing it from the client always deletes\nit. When a book uses one of its files right there, or ABM can't tell, the\nentry stays and the answer is a 400.\n\nOn any other client the id must be that of one download: one that could mean\nseveral, such as `all`, is refused with a 400.",
+        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.\n\nWithout `remove_from_client`, a torrent with a seed goal, its indexer's or else\nits client's, stays in the client until the goal is met: the answer has\n`deferred` set to true, and ABM doesn't repeat the request later. If the seed\nprogress can't be read, the torrent stays and the answer is a 400. With true it\nis removed at once.\n\nA Blackhole entry is only files, so removing it from the client always deletes\nit. When a book uses one of its files right there, or ABM can't tell, the\nentry stays and the answer is a 400.\n\nOn any other client the id must be that of one download: one that could mean\nseveral, such as `all`, is refused with a 400.",
         "operationId": "remove_queue_item_api_queue_delete",
         "requestBody": {
           "content": {
@@ -37984,7 +37984,7 @@
           "path_mapping_suggestion"
         ],
         "title": "QueueItemResponse",
-        "description": "One queue row: an active client download, a job from the client's\nhistory (SABnzbd/NZBGet: finished, failed or post-processing), a pending\ngrab or a delay-profile hold. Fields that do not apply to a row's kind\nare null."
+        "description": "One queue row: an active client download, a job from the client's\nhistory (SABnzbd/NZBGet: finished, failed or post-processing), a pending\ngrab or a held release. Fields that do not apply to a row's kind\nare null."
       },
       "QueuePollErrorResponse": {
         "properties": {
@@ -38054,7 +38054,7 @@
           "reconciled"
         ],
         "title": "QueueResponse",
-        "description": "The queue: client downloads, pending grabs and delay-profile holds."
+        "description": "The queue: client downloads, pending grabs and held releases."
       },
       "QueueStatsResponse": {
         "properties": {
