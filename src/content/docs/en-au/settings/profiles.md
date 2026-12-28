@@ -40,6 +40,8 @@ A delay profile holds a release back before grabbing, to give a better release t
 | Bypass if Highest Quality | Skip the delay when a release already meets the profile's cutoff |
 | Tags | The profile applies only to items with a matching tag |
 
+When the delay is over, ABM checks the held releases against the size and retention [limits](/en-au/settings/indexers/#options) again, and grabs the best one that is still within them.
+
 Delay profiles are shown as a table, as in Sonarr.
 
 ## Release profiles

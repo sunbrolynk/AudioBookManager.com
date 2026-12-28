@@ -77,6 +77,8 @@ Writes audio tags into the audio files themselves. Tag writing is on by default,
 
 The **Tag Fields** show once **Write Audio Tags** is on, all on by default: Title, Artist (Author), Album Artist (Author), Album (Title/Series), Genre, Year, Comment (Description), Narrator (Composer) and Cover Art.
 
+Track numbers have no setting of their own. A book whose files have none is numbered in [listening order](/en-gb/settings/media-management/#listening-order) the next time ABM writes its tags. When some files already have track or disc numbers, ABM numbers them all again only if a number is missing, repeated or out of order, and the names, the disc folders or the tags of every file make the order certain. It counts from 1, or from 0 when the opening is tagged track 0, on each disc when the disc numbers follow the order, otherwise through the whole book with the disc numbers removed. When the order isn't certain, the numbers already there stay, and a file without one gets a number only if all the others already match their places. When a file is missing, can't be read, or is a bare AAC or WMA file, no number is changed or added unless the order is certain and the numbers already there go against it. The other tags are still written.
+
 Files split by chapter keep their chapter's name as the title when ABM tags them at the end of the split, whether they came from [Split Chapters](/en-gb/using/conversions/#split-chapters) or an [Audible download](/en-gb/audible/#adding-and-downloading). A split that makes only one file gets the book's title. Any tag write after that gives every file the book's title, unless the **Title** field is off.
 
 ## Gotchas
