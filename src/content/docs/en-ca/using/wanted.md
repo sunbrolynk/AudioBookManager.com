@@ -11,7 +11,7 @@ Monitored books with no files. A book goes on Missing or Cutoff Unmet by its fil
 
 ![Wanted, Missing: monitored books that have no files yet](../../../../assets/docs/wanted-missing.jpg)
 
-- Auto Search asks every enabled indexer whose [tags](/en-ca/settings/indexers/) allow the book and grabs the best release the profiles allow.
+- Auto Search asks every enabled indexer whose [tags](/en-ca/settings/indexers/) allow the book and grabs the best release that the profiles and the [indexer limits](/en-ca/settings/indexers/#options) allow.
 - Interactive Search lists releases from the indexers whose tags allow the book, so you choose. When tags rule out every indexer, it says so instead of showing no releases. A pick from here counts as a manual grab.
 - Manual Import points ABM at files you already have.
 
