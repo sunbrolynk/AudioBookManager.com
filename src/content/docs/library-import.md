@@ -98,7 +98,7 @@ After Add, a dialog that counts them, such as "Delete the 2 extra copies?", list
 - When the files have no ASIN or runtime to confirm the edition, the folder details say so.
 - **Rescan** picks up folders added since the scan and keeps your choices.
 - A folder whose files lead into a system folder is left out of the scan results. A scan records how many folders it left out in the [Notification Center](/system/notifications/), and its entry on System > Tasks gives the count too. A **Rescan** gives the count in a pop-up message. It is also recorded in the Notification Center, where **View Related Logs** opens [Log Files](/system/logs/), and the log there names the folders. A folder whose files link to another ordinary folder is still offered.
-- A folder or audio file whose name isn't valid text, as a very old archive can leave, is left out too. The count is recorded in the same places, and the scan's log names it. Rename it and rescan. A book with one such part is left out whole.
+- A folder or audio file whose name isn't valid text, as a very old archive can leave, is left out too. That goes for everything in a folder with such a name as well. The count is recorded in the same places, and the scan's log names it. Rename it and rescan. A book with one such part is left out whole. If such a file turns up after the scan, the import refuses that book before it touches any file.
 
 An ASIN found in a comment or description is only a hint. It counts as a match only when the title also agrees with the folder name. Only the dedicated ASIN tag counts on its own.
 
