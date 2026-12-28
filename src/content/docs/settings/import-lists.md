@@ -26,13 +26,13 @@ Every list is an RSS feed: an **RSS Link** you supply, with an optional **Websit
 
 When the server refuses a save, the form shows its reason.
 
-**Sync Now** runs lists right away. A refused sync of a single list is recorded in the [Notification Center](/system/notifications/) with the server's reason.
+**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Items the list couldn't look up, match or add are also listed in the [Notification Center](/system/notifications/), each with its reason. If an Audible store other than your home store limits or refuses ABM's lookups during a sync, that store is left out for the rest of it, and the result names it.
 
 ## How feed items are matched
 
 A feed item titled `Title By Author` is read that way. Any other title is read as a release name, author first: `Maren Ashcombe - The Ashen Court 01 - Bound by Salt [M4B]` is Bound by Salt by Maren Ashcombe, with tags such as `[M4B]`, `(Unabridged)`, `(2021)` and `64kbps` dropped.
 
-ABM looks each item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match".
+ABM looks each item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". When a book was added but its series or author catalog couldn't be filled, the sync names the book and the reason.
 
 ## Options
 
@@ -45,7 +45,7 @@ Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, R
 
 ## Exclusions
 
-**Import List Exclusions** keeps a book out of everything ABM adds on its own. Each entry has an **ASIN**, **Title** and **Year**. Use **Lookup ASIN** to fill them in. Only the ASIN is matched, so another book with the same title still comes in.
+**Import List Exclusions** keeps a book out of everything ABM adds on its own. Each entry has an **ASIN**, **Title** and **Year**. Use **Lookup ASIN** to fill them in. It searches the home store and every extra store you chose under [Languages and Regions](/settings/media-management/#languages-and-regions). If none of them has the book, it says when one of them couldn't be checked. Only the ASIN is matched, so another book with the same title still comes in.
 
 An excluded book is left out of:
 

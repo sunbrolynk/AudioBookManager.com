@@ -29,7 +29,7 @@ With these two, ABM asks a Libex server and the server talks to Audible. A self-
 
 ## When the source can't be reached
 
-If the source is unreachable or refuses ABM, a refresh, import or sync over many items stops instead of failing every book, and a single timeout only skips that item. You get one notification per kind of outage. Error messages name the source and the real reason, for example that the VPN is down.
+A refresh, import or sync over many items stops, instead of failing every book, when ABM has no usable connection to the source or your home Audible store limits or refuses its lookups. Any other Audible store that limits or refuses them costs only its own books, series, authors and Audible accounts. In a refresh or sync, a single timeout only skips that item. In an import, once a store times out or is too busy to answer one book's own lookup, its other rows get no lookup of their own, so any still without details fail too. You get one notification per kind of outage. Error messages name the source and the real reason, for example that the VPN is down.
 
 When Libex asks ABM to slow down, a search you are waiting on gives up after about 10 seconds, and a background task waits up to 2 minutes.
 
