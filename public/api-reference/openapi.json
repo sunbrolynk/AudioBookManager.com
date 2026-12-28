@@ -33309,7 +33309,8 @@
           "min_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33320,7 +33321,8 @@
           "max_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33331,7 +33333,9 @@
           "min_age_minutes": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 525600.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33342,7 +33346,8 @@
           "retention_days": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -33381,16 +33386,20 @@
         "properties": {
           "minimum_age": {
             "type": "integer",
+            "maximum": 525600.0,
+            "minimum": 0.0,
             "title": "Minimum Age",
             "default": 0
           },
           "retention": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Retention",
             "default": 0
           },
           "maximum_size": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Maximum Size",
             "default": 0
           },
@@ -34058,7 +34067,8 @@
           "min_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -34069,7 +34079,8 @@
           "max_size_mb": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -34080,7 +34091,9 @@
           "min_age_minutes": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 525600.0,
+                "minimum": 0.0
               },
               {
                 "type": "null"
@@ -34091,7 +34104,8 @@
           "retention_days": {
             "anyOf": [
               {
-                "type": "integer"
+                "type": "integer",
+                "minimum": 0.0
               },
               {
                 "type": "null"
