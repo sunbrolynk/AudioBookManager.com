@@ -19,7 +19,7 @@ Removing a row, from the row, a selection, a phone action sheet or the details v
 
 When every enabled client for a release is offline, times out, answers with a server error or is paused after failing, the grab waits in the Queue for up to a day. ABM checks about every minute, but asks a client, and the indexer, only once a client's pause is over. These checks use up no attempts. **Retry Now** checks straight away, but doesn't end a pause. A Deluge whose daemon is down waits too, and so does a Blackhole grab whose indexer can't be reached.
 
-If any client refuses a new grab, because of its login, its certificate or the release itself, the grab fails at once with the reason. It also fails at once when every client is paused and all of them are paused because of their login, certificate, address, category, saved password or Blackhole folder. If at least one is paused for another reason, the grab waits. Saving a corrected setting ends that client's pause, and so does a successful **Test**.
+If any client refuses a new grab, because of its login, its certificate or the release itself, the grab fails at once with the reason. It also fails at once when every client is paused and all of them are paused because of their login, certificate, address, category, saved password or Blackhole folder. If at least one is paused for another reason, the grab waits. A release whose download address ABM can't send fails at once either way. Saving a corrected setting ends that client's pause, and so does a successful **Test**.
 
 When a waiting grab is refused, that uses up one of its 50 attempts. The [Activity Log](/system/activity-log/) reports it once for each reason, and again when ABM gives up.
 
