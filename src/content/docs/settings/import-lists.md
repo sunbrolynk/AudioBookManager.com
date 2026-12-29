@@ -30,7 +30,7 @@ When the server refuses a save, the form shows its reason.
 
 A feed item titled `Title By Author` is read that way. Any other title is read as a release name, author first: `Maren Ashcombe - The Ashen Court 01 - Bound by Salt [M4B]` is Bound by Salt by Maren Ashcombe, with tags such as `[M4B]`, `(Unabridged)`, `(2021)` and `64kbps` dropped.
 
-An item is skipped when your library already has a book with that title by the same author. When the item or the book names no author, the title is enough. ABM looks every other item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". When a book was added but its series or author catalog couldn't be filled, the sync names the book and the reason.
+An item is skipped when your library already has a book with that title by the same author. When the item or the book names no author, the title is enough. ABM looks every other item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. A title in a script other than Latin, such as Japanese or Russian, matches a book with exactly the same title. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". When a book was added but its series or author catalog couldn't be filled, the sync names the book and the reason.
 
 ## Options
 
@@ -52,7 +52,7 @@ Nothing is cleaned when you stop the sync, or when an enabled list:
 - had a search that failed, or couldn't add any of its books;
 - was enabled, or given another feed link, while the sync was going.
 
-The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped names none. If the cleaning itself fails partway, the books the sync added stay, and the books it had already cleaned stay cleaned. The sync's result and the log show the error and how many books it had handled.
+The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped names none. If the cleaning itself fails partway, the books the sync added stay, and the books it had already cleaned stay cleaned. The sync's result and the log show the error, the book it stopped at and how many it had handled.
 
 ## Exclusions
 
