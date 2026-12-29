@@ -40,7 +40,7 @@ Test also checks that ABM can see the folder the client saves to. That is the Di
 - Deluge: the move-completed folder when moving completed downloads is on, otherwise the download folder.
 - Transmission and rTorrent: the default download folder.
 
-The path goes through your remote path mappings once before ABM looks for it. If the folder still can't be found, Test warns without failing. The warning names the path the client uses, and where your mapping sent it when one applied. When no saved mapping covers the path and ABM can work one out from its own mounted folders, the warning suggests it, and **Add this mapping** adds it. When a saved mapping already covers the path, including one that maps a path to itself, there is no suggestion: correct that mapping instead.
+The path goes through your remote path mappings once before ABM looks for it. If the folder still can't be found, Test warns without failing. The warning names the path the client uses, and where your mapping sent it when one applied. When no saved mapping covers the path and ABM can work one out from its own mounted folders, the warning suggests it, and **Add this mapping** adds it. For example, when the client saves to `/downloads/audiobooks` and ABM has that folder as `/data/downloads/audiobooks`, it suggests mapping `/downloads` to `/data/downloads`. When a saved mapping already covers the path, including one that maps a path to itself, there is no suggestion: correct that mapping instead.
 
 ## Completed download handling
 
@@ -86,7 +86,7 @@ Whether imports hardlink or copy is **Use Hardlinks instead of Copy** in [Media 
 
 ## Remote path mappings
 
-When the client reports `/downloads/audiobooks` and ABM sees it as `/data/audiobooks`, add a mapping.
+When the client reports `/downloads/audiobooks` and ABM sees it as `/data/downloads/audiobooks`, add a mapping. You don't need one when both have the folder under the same path.
 
 | Field | Effect |
 |---|---|
