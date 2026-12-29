@@ -80,7 +80,12 @@ You can **Skip for now** and add a client later under **Settings > Download Clie
 
 ## 8. Indexer (optional)
 
-Choose an indexer type or preset, fill it in, then **Test** and **Save**, the same way as the download client. The step counts as done once one indexer is saved. You can **Skip for now** and add indexers later under **Settings > Indexers**. See [Indexers](/en-au/settings/indexers/).
+The step first asks where your indexers come from: **Prowlarr** or **Add indexers yourself**.
+
+- **Prowlarr**: add ABM as an app in Prowlarr, and Prowlarr sends ABM your indexers. The step lists what to do there: open **Settings > Apps**, press **+** and pick **Readarr**. In **Prowlarr Server**, replace `http://localhost:9696` with Prowlarr's own network address, such as `http://192.168.1.20:9696`: ABM connects back to it, and `localhost` would point ABM at itself. Paste the **ABM URL** into **Readarr Server** and the **API Key** into **API Key**, then press **Test** and **Save**. The ABM URL and API Key each have a copy button. The ABM URL is the address you opened ABM at. If Prowlarr can't reach ABM there, enter one it can reach. If you opened ABM at `localhost`, put the network address of the machine ABM runs on in its place, as the step tells you. Prowlarr only sends indexers that have audiobook or book categories. The step checks every few seconds, and once Prowlarr's indexers arrive it says how many Prowlarr has sent and lists them. Only indexers from Prowlarr are counted there.
+- **Add indexers yourself**: **Add an indexer** opens the form. Choose an indexer type or preset, fill it in, then **Test** and **Save**, the same way as the download client. **Refresh** reloads the list. Prowlarr isn't one of the presets here; use the Prowlarr choice for it.
+
+When you come back to the step, it opens on the choice your indexers came from. The step counts as done once ABM has an indexer, from either choice. You can **Skip for now** and add indexers later under **Settings > Indexers**. See [Indexers](/en-au/settings/indexers/).
 
 ## 9. Finish
 

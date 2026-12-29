@@ -70,7 +70,12 @@ Je kunt **Skip for now** kiezen en later een client toevoegen via **Settings > D
 
 ## 7. Indexer (optioneel)
 
-Kies een indexertype of preset, vul hem in en druk op **Test** en **Save**, net als bij de downloadclient. De stap telt als klaar zodra er één indexer is opgeslagen. Je kunt **Skip for now** kiezen en later indexers toevoegen via **Settings > Indexers**. Zie [Indexers](/nl/settings/indexers/).
+De stap vraagt eerst waar je indexers vandaan komen: **Prowlarr** of **Add indexers yourself**.
+
+- **Prowlarr**: je voegt ABM als app toe in Prowlarr, en Prowlarr stuurt ABM je indexers. De stap laat zien wat je in Prowlarr doet: open **Settings > Apps**, druk op **+** en kies **Readarr**. Plak de **ABM URL** in **Readarr Server** en de **API Key** in **API Key**, en laat **Prowlarr Server** staan op het adres waarop ABM Prowlarr bereikt. Druk dan op **Test** en **Save**. De ABM URL en de API Key hebben elk een kopieerknop. De ABM URL is het adres waarop je ABM open hebt. Draait Prowlarr in een andere container of op een andere machine, gebruik dan het adres waarop Prowlarr ABM bereikt. De stap kijkt om de paar seconden, en zodra de indexers van Prowlarr binnen zijn, zegt hij hoeveel Prowlarr er heeft gestuurd en zet ze in een lijst. Daar tellen alleen indexers uit Prowlarr mee.
+- **Add indexers yourself**: **Add an indexer** opent het formulier. Kies een indexertype of preset, vul hem in en druk op **Test** en **Save**, net als bij de downloadclient. **Refresh** laadt de lijst opnieuw. Prowlarr staat hier niet bij de presets; gebruik daarvoor de keuze Prowlarr.
+
+Kom je terug bij de stap, dan opent hij op de keuze waar je indexers vandaan kwamen. De stap telt als klaar zodra ABM een indexer heeft, via welke keuze dan ook. Je kunt **Skip for now** kiezen en later indexers toevoegen via **Settings > Indexers**. Zie [Indexers](/nl/settings/indexers/).
 
 ## 8. Afronden (Finish)
 
