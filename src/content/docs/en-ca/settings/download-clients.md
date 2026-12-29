@@ -30,7 +30,7 @@ By itself ABM imports what it sent to the client, and any other download in the 
 
 A finished download you added to a client yourself is imported within about a minute when it counts as in the category and clearly matches a wanted book. With no category set, ABM leaves it in the [Queue](/en-ca/using/activity/#queue) for you to import. One that matches no book is named in the log once, and ABM tries it again when the download or your library changes.
 
-When you delete a book's files, the torrent they came from isn't imported again while it stays in the client, not by itself and not by a plain **Check for Imports**. To have the book back, use **Import Now** or **Manual Import** on that download in the Queue.
+When you delete a book's files, or delete the book and add it again later, the torrent they came from isn't imported again while it stays in the client, not by itself and not by a plain **Check for Imports**. To have the book back, use **Import Now** or **Manual Import** on that download in the Queue.
 
 **Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off. A grab waits up to a day when no enabled client for it can be reached; see [Activity](/en-ca/using/activity/#when-no-download-client-can-be-reached).
 

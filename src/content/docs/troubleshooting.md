@@ -113,7 +113,7 @@ ABM also leaves a finished download alone when:
 
 - You or another app added it to a client with no category, or outside the client's category. Set the category on the client in ABM and on the download, and it is imported within about a minute when it clearly matches a wanted book. With no category set, you can import it by hand from the [Queue](/using/activity/#queue).
 - **Enable** is off under [Completed download handling](/settings/download-clients/#completed-download-handling). Import it by hand from the Queue.
-- It is a torrent ABM imported before, and you deleted the book's files since. Use **Import Now** or **Manual Import** on it in the Queue to have the book back.
+- It is a torrent ABM imported before, and you deleted the book or its files since. Use **Import Now** or **Manual Import** on it in the Queue to have the book back.
 
 ## Docker cannot reach the metadata source or indexers
 
