@@ -33,7 +33,7 @@ ABM fetches the release's file from the indexer before it asks a download client
 
 - **The indexer is away or busy.** It doesn't answer, has a server error, or says its request or download limit is reached. The grab waits in the Queue for up to a day and uses up no attempts. ABM also [pauses the indexer](/settings/indexers/#testing-an-indexer) for a while, for searches and RSS too, and tries the grab again after that. **Retry Now**, and **Grab now** on a held release, ask the indexer straight away.
 - **There is no usable file.** The release is gone, or its file is [too large](/settings/download-clients/#fields) or can't be read. A new grab fails, and one that was already waiting ends at once.
-- **Anything else,** such as a login page, a refused API key, a certificate problem or an indexer that is switched off in Prowlarr. A new grab fails at once. One that was already waiting is tried again, up to 50 times.
+- **Anything else,** such as a login page, a refused API key, a certificate problem or an indexer that is switched off or removed in Prowlarr. A new grab fails at once. One that was already waiting is tried again, up to 50 times.
 
 When ABM picked the release itself and the grab doesn't wait, it goes on to another one. See [Fetching releases](/settings/indexers/#fetching-releases).
 
