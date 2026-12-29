@@ -3070,7 +3070,7 @@
           "Series"
         ],
         "summary": "Get Series Books By Asin",
-        "description": "Get all books in a series by series ASIN, including books not yet in the\nlibrary. Fetched directly from the metadata source, so the series does\nnot need to exist locally. Books not in the library whose language the\nsetting hides are left out unless `include_other_languages` is set. A store\nwithout the series passes it on to the other stores. `partial` says the books\ncame from Local Storage, which may not hold them all.",
+        "description": "Get all books in a series by series ASIN, including books not yet in the\nlibrary. Fetched directly from the metadata source, so the series does\nnot need to exist locally. Books not in the library whose language the\nsetting hides are left out unless `include_other_languages` is set. A store\nwithout the series passes it on to the other stores. `partial` says books may\nbe missing: some could not be loaded, or the list came from Local Storage.",
         "operationId": "get_series_books_by_asin_api_series_asin__series_asin__books_get",
         "parameters": [
           {
