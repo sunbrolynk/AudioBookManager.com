@@ -21,9 +21,9 @@ Prowlarr can only change or delete the indexers it added. When you rename one in
 
 Some private trackers restrict automation or AI-written apps, even through Prowlarr. Check your tracker's rules before you connect it. You're responsible for what ABM does with your account.
 
-Many also want each torrent seeded for a set time or ratio. Set **Seed Ratio** or **Seed Time** on the indexer to at least what your tracker asks for. Reaching either one is enough, so if your tracker has only a time rule, fill in **Seed Time** alone. **Remove from Client** on the [download client](/settings/download-clients/) then removes a torrent only once it has reached that goal. With both empty, the torrent stays until qBittorrent, Transmission or Deluge has stopped it at a seed limit of its own. If the client has no limit, ABM never removes it.
+Many also want each torrent seeded for a set time or ratio. Set **Seed Ratio** or **Seed Time** on the indexer to at least what your tracker asks for. Reaching either one is enough, so if your tracker has only a time rule, fill in **Seed Time** alone. **Remove from Client** on the [download client](/settings/download-clients/) then removes a torrent only once it has reached that goal. With both empty, a goal set on the download client through the API applies. Without one, the torrent stays until qBittorrent, Transmission or Deluge has stopped it at a seed limit of its own, and if the client has no limit either, ABM never removes it.
 
-ABM can't wait for a ratio and a time together. If your tracker requires both, leave both fields empty, turn **Remove from Client** and **Remove Failed** off, and remove the torrent yourself once it has met them.
+ABM can't wait for a ratio and a time together. If your tracker requires both, leave both fields empty, turn **Remove from Client** and **Remove Failed** off, and remove the torrent yourself once it has met them. Check the seed limits in the client's own settings too: a client that stops at a lower one keeps the torrent but no longer seeds it.
 
 A Seed Ratio or Seed Time of 0, with the other one empty, lets a torrent go right after the import, so don't use it for a private tracker. On an indexer synced from Prowlarr, 0 counts as empty.
 
@@ -38,7 +38,7 @@ A Seed Ratio or Seed Time of 0, with the other one empty, lets a torrent go righ
 | URL, API Path, API Key | Newznab, Torznab | Where and how to connect. Credentials go in the field, never in the URL |
 | Categories | Newznab, Torznab | Which categories to search. Blank searches every category |
 | Minimum Seeders | torrent | Skip this indexer's releases with fewer seeders |
-| Seed Ratio, Seed Time (minutes) | torrent | How long ABM keeps a torrent from this indexer in the download client. Reaching either one is enough. With both empty, the download client's own seed limit decides, and without one the torrent stays. See [Download Clients](/settings/download-clients/) |
+| Seed Ratio, Seed Time (minutes) | torrent | How long ABM keeps a torrent from this indexer in the download client. Reaching either one is enough. With both empty, a goal set on the download client through the API applies, then the client's own seed limit. Without either, the torrent stays. See [Download Clients](/settings/download-clients/) |
 | Minimum Size, Maximum Size | all | Skip this indexer's releases outside these sizes, in MB. Blank or 0 is no limit |
 | Minimum Age, Retention | Newznab | Skip this indexer's releases younger than this many minutes, or older than this many days. Blank or 0 is no limit |
 | Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases that are otherwise equal, and then the title does, from A to Z |
