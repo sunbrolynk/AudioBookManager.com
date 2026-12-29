@@ -39,7 +39,7 @@ An item is skipped when your library already has a book with that title by the s
 | RSS Sync Interval | 12 (hours) | How often lists sync. 0 turns syncing off |
 | Clean Library Level | Disabled | What happens to a book a list added once it is on none of your lists |
 
-Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, Remove Audiobook and Keep Files, Remove Audiobook and Delete Files. The last one deletes files. Pick it only if you mean it. Files it can't remove are named in an [Activity Log](/en-au/system/activity-log/#files-a-delete-left-on-disk) entry. If this clean-up fails, for example because ABM has to delete files and can't read its [Media Management settings](/en-au/settings/media-management/#gotchas), the sync fails with "Cleanup stopped", the reason and how many books were already removed. Books the sync added stay added.
+Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, Remove Audiobook and Keep Files, Remove Audiobook and Delete Files. The last one deletes files. Pick it only if you mean it. Files it can't remove are named in an [Activity Log](/en-au/system/activity-log/#files-a-delete-left-on-disk) entry.
 
 Cleaning only touches books that an enabled list added. A book you added yourself, or one from a list you disabled or deleted, is left alone. It runs once, at the end of a sync of every enabled list: the scheduled one, **Run Now** on [Tasks](/en-au/system/tasks/), or **Import List RSS Sync** on the [Library](/en-au/using/library/) or the [Calendar](/en-au/using/calendar/). **Sync Now** on one list never cleans.
 
@@ -54,7 +54,7 @@ Nothing is cleaned when you stop the sync before the cleaning begins, or when an
 - had a search that failed, or couldn't add any of its books;
 - was enabled, or given another feed link, while the sync was going.
 
-The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped before the cleaning names none. If the cleaning itself fails partway, the books the sync added stay, and the books it had already cleaned stay cleaned. The sync's log shows the error, how many books it had handled and, if it failed on one, that book. So does the sync's result on [Tasks](/en-au/system/tasks/) for a scheduled sync, or its [Activity Log](/en-au/system/activity-log/) entry for one you started on the Library or the Calendar, whose pop-up message doesn't mention it.
+The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped before the cleaning names none. If the cleaning itself fails partway, the books the sync added stay, and the books it had already cleaned stay cleaned. With Remove Audiobook and Delete Files, the cleaning also stops, and deletes nothing more, when ABM can't read its [Media Management settings](/en-au/settings/media-management/#gotchas). The sync's log shows the error, how many books it had handled and, if it failed on one, that book. So does the sync's result on [Tasks](/en-au/system/tasks/) for a scheduled sync, or its [Activity Log](/en-au/system/activity-log/) entry for one you started on the Library or the Calendar, whose pop-up message doesn't mention it.
 
 The result of a scheduled sync, or one you start with **Run Now** on Tasks, also says how many books it cleaned, such as "2 books cleaned". With Log Only it counts none, since nothing changed.
 
