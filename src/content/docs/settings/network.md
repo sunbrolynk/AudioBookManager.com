@@ -51,7 +51,7 @@ Routing is shown with **Show Advanced**.
 
 An rclone remote ABM doesn't recognize is blocked rather than guessed at. A cover or metadata lookup blocked by these rules is tried again later, when a connection allows it, and shows that it was blocked instead of looking missing.
 
-ABM fetches every torrent and NZB file itself, so a tracker that only your download client's VPN can reach doesn't work until ABM can reach it too.
+ABM fetches torrent and NZB files itself, so a tracker that only your download client's VPN can reach doesn't work until ABM can reach it too. The exception is a torrent that Prowlarr [redirects](/settings/indexers/#fetching-releases): your download client opens that link itself, over its own connection.
 
 ## Public IP
 

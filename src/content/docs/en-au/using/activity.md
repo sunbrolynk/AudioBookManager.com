@@ -23,7 +23,7 @@ When every enabled client for a release can't be connected to, answers with a se
 
 If any client refuses a new grab, because of its login, its certificate or the release itself, the grab fails at once with the reason. It also fails at once when every client is paused and all of them are paused because of their login, certificate, address, category, saved password or Blackhole folder. If at least one is paused for another reason, the grab waits. A magnet link ABM can't send fails at once either way. Saving a corrected setting ends that client's pause, and so does a successful **Test**.
 
-Before it sends a waiting grab it picked itself, ABM checks the book again. If the book needs no release any more, the grab is cancelled and the Activity Log says why.
+Before it sends a waiting grab it picked itself, ABM checks the book again. If the book needs no release any more, the grab is cancelled and the Activity Log says why. A release you picked is still sent, and so is any grab you send with **Retry Now**, unless its book was deleted.
 
 When a waiting grab is refused, that uses up one of its 50 attempts. The [Activity Log](/en-au/system/activity-log/) reports it once for each reason, and again when ABM gives up.
 
