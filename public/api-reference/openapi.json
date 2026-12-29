@@ -31828,7 +31828,7 @@
                 "type": "null"
               }
             ],
-            "description": "As the search result has it. Without it ABM knows of no minimum, and only the seed goal counts."
+            "description": "As the search result has it. Without it ABM knows of no minimum, unless it has already saved one for this release."
           }
         },
         "type": "object",
