@@ -36,6 +36,7 @@ The database is a SQLite file in `/config`, so there is no database service to s
          TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
        volumes:
          - /path/to/library:/audiobooks
+         # Use the same container path as your download client, or add a Remote Path Mapping in ABM.
          - /path/to/downloads:/downloads
          - /path/to/config:/config
    ```
