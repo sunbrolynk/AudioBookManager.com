@@ -47,7 +47,7 @@ Test also checks that ABM can see the folder the client saves to. That is the Di
 
 For Blackhole, Test checks that both folders exist and that ABM can write to them.
 
-The path goes through your remote path mappings once before ABM looks for it. If the folder still can't be found, Test warns without failing. The warning names the path the client uses, and where your mapping sent it when one applied. When no saved mapping covers the path and ABM can work one out from its own mounted folders, the warning suggests it, and **Add this mapping** adds it. When a saved mapping already covers the path, including one that maps a path to itself, there is no suggestion: correct that mapping instead. When the folder is there but ABM can't read it, the warning says that, and a mapping won't help: fix the permissions or the disk.
+The path goes through your remote path mappings once before ABM looks for it. If the folder still can't be found, Test warns without failing. The warning names the path the client uses, and where your mapping sent it when one applied. When no saved mapping covers the path and ABM can work one out from its own mounted folders, the warning suggests it, and **Add this mapping** adds it. For example, when the client saves to `/downloads/audiobooks` and ABM has that folder as `/data/downloads/audiobooks`, it suggests mapping `/downloads` to `/data/downloads`. When a saved mapping already covers the path, including one that maps a path to itself, there is no suggestion: correct that mapping instead. When the folder is there but ABM can't read it, the warning says that, and a mapping won't help: fix the permissions or the disk.
 
 ## Completed download handling
 
@@ -93,7 +93,7 @@ Whether imports hardlink or copy is **Use Hardlinks instead of Copy** in [Media 
 
 ## Remote path mappings
 
-When the client reports `/downloads/audiobooks` and ABM sees it as `/data/audiobooks`, add a mapping.
+When the client reports `/downloads/audiobooks` and ABM sees it as `/data/downloads/audiobooks`, add a mapping. You don't need one when both have the folder under the same path.
 
 | Field | Effect |
 |---|---|

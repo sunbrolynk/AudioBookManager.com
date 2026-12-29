@@ -1,6 +1,6 @@
 ---
 title: Install ABM
-description: One container, three folders, one command. This page is the whole install.
+description: One container, two folders, one command. This page is the whole install.
 ---
 
 import { Aside, Steps } from '@astrojs/starlight/components';
@@ -10,8 +10,7 @@ The database is a SQLite file in `/config`, so there is no database service to s
 **You'll need:**
 
 - Docker with Compose
-- A folder for your audiobook library
-- The folder your download client puts finished downloads in
+- One folder that holds both your audiobook library and your finished downloads, for example in `media/audiobooks` and `torrents`
 - A folder for ABM's own data
 
 ## Install
@@ -35,19 +34,18 @@ The database is a SQLite file in `/config`, so there is no database service to s
          LOCAL_NETWORKS: ${LOCAL_NETWORKS:-}
          TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
        volumes:
-         - /path/to/library:/audiobooks
-         # Use the same container path as your download client, or add a Remote Path Mapping in ABM.
-         - /path/to/downloads:/downloads
+         - /path/to/data:/data
          - /path/to/config:/config
    ```
 
-2. **Point it at your folders.** Change the left side of each volume to a real folder on your machine. Leave the right side alone, except for the downloads folder: give it the path your download client uses for that folder.
+2. **Point it at your folders.** Change the left side of each volume to a real folder on your machine. Keep `/config` on the right side as it is. `/data` is only an example, so name that one as you like.
 
    | Host path | Container path | What goes there |
    |---|---|---|
-   | `/path/to/library` | `/audiobooks` | Your audiobook library. Required. |
-   | `/path/to/downloads` | `/downloads` | Where your download client puts finished downloads. Use the path the client itself uses as the container path. Required. |
+   | `/path/to/data` | `/data` | One folder that holds your audiobook library and your finished downloads. Required. |
    | `/path/to/config` | `/config` | The SQLite database, backups, logs, recycle bins, saved covers and the generated app secret. Keep it. |
+
+   One volume for both lets ABM hardlink a finished torrent into your library, so it keeps seeding without taking the space twice. Linux can't hardlink between two volumes, even on the same disk. Two separate volumes, such as `/audiobooks` and `/downloads`, work too, but ABM then copies each torrent. To change that later, see [Moving from two volumes to one](/en-au/guides/moving-a-library-in/#moving-from-two-volumes-to-one).
 
    Saved covers are kept in `/config/MediaCover` and are removed when their book or author is deleted. To keep them on another disk, mount a folder there as `/config/MediaCover` by adding a line under `volumes:`, below the `/config` line:
 
@@ -68,9 +66,9 @@ The database is a SQLite file in `/config`, so there is no database service to s
 </Steps>
 
 <Aside type="tip" title="Downloads in another container?">
-ABM looks for a finished download at the path your download client gives it. So mount the downloads folder in ABM at the same container path the client uses. If the client saves to `/data/torrents`, use `/path/to/downloads:/data/torrents`.
+If your download client runs in its own container, give it the downloads folder under the same path ABM has, for example `/path/to/data/torrents:/data/torrents`. If the paths differ, add a remote path mapping under **Settings > Download Clients**.
 
-A client in an LXC container or on another machine works the same way: make its downloads folder available on the machine that runs ABM, then mount it at the client's path. When the paths can't match, add a [remote path mapping](/en-au/settings/download-clients/#remote-path-mappings).
+A client in an LXC container or on another machine works the same way: make its downloads folder available on the machine that runs ABM, inside the folder you give ABM. When the paths can't match, add a [remote path mapping](/en-au/settings/download-clients/#remote-path-mappings).
 </Aside>
 
 ## First run
