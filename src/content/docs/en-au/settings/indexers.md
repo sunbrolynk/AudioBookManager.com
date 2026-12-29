@@ -47,7 +47,7 @@ Not every indexer passes this on, so still set a goal that fits your tracker's r
 | Seed Ratio, Seed Time (minutes) | torrent | How long ABM keeps a torrent from this indexer in the download client. Reaching either one is enough. With both empty, a goal set on the download client through the API applies, then the client's own seed limit. Without either, the torrent stays. See [Download Clients](/en-au/settings/download-clients/) |
 | Minimum Size, Maximum Size | all | Skip this indexer's releases outside these sizes, in MB. Blank or 0 is no limit |
 | Minimum Age, Retention | Newznab | Skip this indexer's releases younger than this many minutes, or older than this many days. Blank or 0 is no limit |
-| Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases that are otherwise equal, and then the title does, from A to Z |
+| Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases with the same quality, **Preferred** score and protocol, before seeders, age and size |
 | Download Client | all | Send grabs from this indexer to one client. (Any) uses any |
 | Tags | all | Use this indexer only for books with a matching tag, in RSS grabs, automatic search and a book's interactive search. An indexer with no tags is used for every book |
 

@@ -37,6 +37,7 @@ I recommend managing tags in ABM only. If you also keep tags in Audiobookshelf, 
 
 ## Gotchas
 
+- A tag can't be deleted through the API while an import list, indexer, notification, release profile or delay profile uses it. The answer names what does.
 - Deleting a tag or removing a root folder also deletes every auto-tag condition that names it. A rule with other conditions keeps running on those. A rule left with no conditions, or with no tags to apply, is deleted too.
 - A rule that still refers to a tag or root folder that no longer exists is skipped entirely, in both directions, so a broken rule never mistags or strips tags.
 - **Remove Tags Automatically** takes off only the tags the rule itself applies, including one you or an import list put on the book.
