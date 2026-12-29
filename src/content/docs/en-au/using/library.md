@@ -89,7 +89,7 @@ Changing a book's **Path**, or the **Root Folder** of a selection, asks whether 
 The same dialog opens for series and authors and applies to each of their books. For an author or series it also has:
 
 - **Root Folder**: the root folder new books go to (see [Media Management](/en-au/settings/media-management/#where-new-books-go)). A series can pick **Inherit from author** to use the author's. This only affects books added from now on and never moves existing ones.
-- **Move Books To**: moves the books they already have to another root folder, and asks the same move-files question.
+- **Move Books To**: moves the books they already have to another root folder, and asks the same move-files question. Each book keeps its folder path below the new root folder.
 
 The **Root Folder** field is hidden when you have only one root folder. The write options run when you save. For each book the folder files are written first, then the audio tags. When **Embed cover** is ticked as well, the cover goes in with the tags in the same pass, so each audio file is rewritten once. Left unticked, the cover stays out of the audio files, whatever the **Cover Art** tag field says. A file the book has nothing to put in (no description, no narrator, no cover) is skipped, not treated as an error. For one book or a selection of books you see it as a warning when you save. For a series or an author there is no warning, but the task's log lists each skipped or failed file write. Values are checked before anything is queued, so a bad one is refused at once instead of failing later. Each book is saved as it goes, so one book that fails doesn't undo the others, and audio tag errors are listed per book in the task's errors on the Tasks page.
 

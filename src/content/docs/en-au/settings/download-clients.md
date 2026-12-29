@@ -40,7 +40,7 @@ Test also checks that ABM can see the folder the client saves to. That is the Di
 - Deluge: the move-completed folder when moving completed downloads is on, otherwise the download folder.
 - Transmission and rTorrent: the default download folder.
 
-The path goes through your remote path mappings once before ABM looks for it. If the folder still can't be found, Test warns without failing. The warning names the path the client uses, and where your mapping sent it when one applied. When no saved mapping covers the path and ABM can work one out from its own mounted folders, the warning suggests it, and **Add this mapping** adds it. When a saved mapping already covers the path, including one that maps a path to itself, there is no suggestion: correct that mapping instead.
+The path goes through your remote path mappings once before ABM looks for it. If the folder still can't be found, Test warns without failing. The warning names the path the client uses, and where your mapping sent it when one applied. When no saved mapping covers the path and ABM can work one out from its own mounted folders, the warning suggests it, and **Add this mapping** adds it. For example, when the client saves to `/downloads/audiobooks` and ABM has that folder as `/data/downloads/audiobooks`, it suggests mapping `/downloads` to `/data/downloads`. When a saved mapping already covers the path, including one that maps a path to itself, there is no suggestion: correct that mapping instead.
 
 ## Completed download handling
 
@@ -62,7 +62,7 @@ While a client is offline, paused after a failure or disabled, its downloads sta
 
 A torrent with a seed goal stays in the client until it reaches the goal, whether ABM removes it after an import (**Remove from Client**) or after a failure (**Remove Failed**). One that failed before it finished and never seeded is removed at once. One that fails after it has seeded for a while stays until it reaches the goal or you remove it. ABM asks about a waiting torrent again about every half hour, so it is removed within about that long after reaching the goal. If that removal fails, a later check tries again. While ABM can't read how far it has seeded, the torrent stays. So does an imported one ABM didn't grab itself, and one you removed and added again while it waited. An imported one also stays while a grab of it is not finished yet, for example when it was grabbed again. The goal is a ratio, a time in minutes or both, and reaching either one is enough.
 
-The goal comes from **Seed Ratio** and **Seed Time** on the [indexer](/en-au/settings/indexers/) the torrent was grabbed from. If both are empty there, the client's own goal applies (`seed_ratio` and `seed_time`), which is set through the [API](/en-au/system/api/). With no goal anywhere, the torrent is removed right after the import. If the client can't be reached then, ABM tries again on later checks, but only for a torrent it grabbed itself. A torrent keeps the goal its indexer had when it was grabbed. When an indexer has a Seed Ratio or a Seed Time, only that goal counts for its torrents. A field left blank there means no limit, not the download client's own limit.
+The goal comes from **Seed Ratio** and **Seed Time** on the [indexer](/en-au/settings/indexers/) the torrent was grabbed from. If both are empty there, the client's own goal applies (`seed_ratio` and `seed_time`), which is set through the [API](/en-au/system/api/). With no goal anywhere, the client's own seed limit decides: ABM removes the torrent once qBittorrent, Transmission or Deluge has stopped it at that limit. qBittorrent's inactive seeding limit doesn't count, because its time runs on while you have a torrent paused. With qBittorrent 5.3 or later, every limit of a torrent has to be reached unless qBittorrent says that one is enough. If there is no limit, or the client is rTorrent, the torrent stays. A goal of 0 on its own lets a torrent go right after the import, except on an indexer synced from Prowlarr, where 0 counts as empty. If the client can't be reached, ABM tries again on later checks, but only for a torrent it grabbed itself. A torrent keeps the goal its indexer had when it was grabbed. When an indexer has a Seed Ratio or a Seed Time, only that goal counts for its torrents. A field left blank there means no limit, not the download client's own limit.
 
 In qBittorrent, Transmission and Deluge, seeding time stands still while a torrent is stopped. One stopped before its goal stays until you start it again and it reaches the goal, or until you remove it.
 
@@ -76,13 +76,15 @@ ABM also gives the client the part of the goal it can apply itself, so it stops 
 
 When ABM removes a download after an import or a failure and a book uses one of its files where it lies, even one moved or renamed inside the download's folder since, or ABM can't tell whether one does, the download leaves the client but all its files stay, even with **Also Delete Files** on. A download ABM grabbed that failed before it finished and was never imported is removed as the client is set. Any other failed download keeps its files when ABM can't find them or can't read all of them, for example without a [remote path mapping](#remote-path-mappings). NZBGet is different: it deletes a failed download's files itself when the download is removed, whatever **Also Delete Files** says. So when the files must stay, ABM leaves a failed download in NZBGet, even one marked good later. For Blackhole the whole entry stays.
 
+On Torrent Blackhole, ABM can't tell how long a torrent has seeded. **Remove from Client** leaves its files in the watch folder, whatever the seed goal, unless the goal is 0 on its own. You can still remove it on the Queue page.
+
 ABM can't have rTorrent delete a torrent's files, or SABnzbd or NZBGet the files of a download that finished. They stay on disk when the download is removed, even with **Also Delete Files** on, until you delete them yourself.
 
 Whether imports hardlink or copy is **Use Hardlinks instead of Copy** in [Media Management](/en-au/settings/media-management/). If the client's folder is not the same path ABM sees, add a remote path mapping.
 
 ## Remote path mappings
 
-When the client reports `/downloads/audiobooks` and ABM sees it as `/data/audiobooks`, add a mapping.
+When the client reports `/downloads/audiobooks` and ABM sees it as `/data/downloads/audiobooks`, add a mapping. You don't need one when both have the folder under the same path.
 
 | Field | Effect |
 |---|---|
