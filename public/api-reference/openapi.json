@@ -5162,6 +5162,9 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "Another import list sync is still running."
           }
         }
       }
@@ -5197,6 +5200,9 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "Another import list sync is still running."
           },
           "422": {
             "description": "Validation Error",
@@ -15119,7 +15125,7 @@
           "Settings"
         ],
         "summary": "Get Media Management Settings",
-        "description": "Get media management settings.",
+        "description": "Get media management settings. `unreadableSettings` names the ones that could not be read:\nthose show the built-in value until the settings are saved again.",
         "operationId": "get_media_management_settings_api_settings_media_management_get",
         "responses": {
           "200": {
@@ -15127,7 +15133,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MediaManagementSettings"
+                  "$ref": "#/components/schemas/MediaManagementSettingsResponse"
                 }
               }
             }
@@ -15709,7 +15715,7 @@
           "Settings"
         ],
         "summary": "Update Backup Settings",
-        "description": "Save the Local Storage backup settings and apply the schedule. Saved settings that can't be read are replaced.",
+        "description": "Save the Local Storage backup settings and apply the schedule. Saved settings that can't be read are replaced.\nWhen the saved retention can't be read, leaving out backup_retention_days answers 422 and nothing is saved.",
         "operationId": "update_backup_settings_api_settings_metadata_storage_backup_put",
         "requestBody": {
           "content": {
@@ -16104,7 +16110,7 @@
           "Settings"
         ],
         "summary": "Update Backup Settings",
-        "description": "Update backup configuration settings.\n\nA blank remote_password/s3_secret_key keeps the secret saved under the\nsame target id; a new target must supply the one its export type uses.\nSaved settings that can't be read are replaced.",
+        "description": "Update backup configuration settings.\n\nA blank remote_password/s3_secret_key keeps the secret saved under the\nsame target id; a new target must supply the one its export type uses.\nSaved settings that can't be read are replaced. When the saved retention\ncan't be read, leaving out backup_retention_days answers 422 and nothing is saved.",
         "operationId": "update_backup_settings_api_settings_general_backup_put",
         "requestBody": {
           "content": {
@@ -16792,7 +16798,7 @@
           "Settings"
         ],
         "summary": "Save Logging Settings",
-        "description": "Save logging settings. Changes take effect immediately for new log entries.\n\nA retention field left out keeps its saved value. When that value, or all the saved settings, can't be read,\nleaving it out answers 422 and nothing is saved.",
+        "description": "Save logging settings. Changes take effect immediately for new log entries.\n\nA retention or cleanup field that may be left out keeps its saved value. When that value, or all the saved settings, can't be read,\nleaving it out answers 422 and nothing is saved.",
         "operationId": "save_logging_settings_api_settings_general_logging_put",
         "requestBody": {
           "content": {
@@ -22714,6 +22720,15 @@
             "title": "Settings Unreadable",
             "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "Accepted so an answer can be sent back, and never stored",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -22800,8 +22815,17 @@
           "settings_unreadable": {
             "type": "boolean",
             "title": "Settings Unreadable",
-            "description": "The saved settings can't be read, so these are the defaults; saving replaces them",
+            "description": "The saved settings, or some that decide what is deleted or where backups are sent, can't be read, so defaults are shown in their place; saving replaces them",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "backup_retention_days when only that can't be read, and every setting when none can. No old backup is removed until the settings are saved again",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -34997,19 +35021,32 @@
           },
           "cleanup_hour": {
             "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Cleanup Hour",
             "default": 3
           },
           "cleanup_minute": {
             "type": "integer",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Cleanup Minute",
             "default": 0
           },
           "settings_unreadable": {
             "type": "boolean",
             "title": "Settings Unreadable",
-            "description": "The saved settings, or how long one kind of record is kept, can't be read, so defaults are shown in their place; saving replaces them",
+            "description": "The saved settings, or some that decide what is deleted or where backups are sent, can't be read, so defaults are shown in their place; saving replaces them",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "Which of the retention and cleanup settings can't be read. Until they are saved again, nothing is removed because of a retention or cleanup_enabled named here, and cleanup runs at the time shown",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -35095,11 +35132,15 @@
           },
           "cleanup_hour": {
             "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Cleanup Hour",
             "default": 3
           },
           "cleanup_minute": {
             "type": "integer",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Cleanup Minute",
             "default": 0
           },
@@ -35108,6 +35149,15 @@
             "title": "Settings Unreadable",
             "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "Accepted so an answer can be sent back, and never stored",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -35123,7 +35173,7 @@
           "history_retention_days"
         ],
         "title": "LoggingSettingsUpdate",
-        "description": "The settings to save. A field left out keeps its saved value. How long something is kept can only be left out\nwhile its saved value can be used: otherwise the save is refused, so a default never decides what is deleted."
+        "description": "The settings to save. A field that has a default can be left out and keeps its saved value; every other field is\nrequired. How long something is kept, and when and whether cleanup runs, can only be left out while the saved value\ncan be used: otherwise the save is refused, so a default never decides what is deleted."
       },
       "LoginCompleteRequest": {
         "properties": {
@@ -35804,6 +35854,224 @@
         "type": "object",
         "title": "MediaManagementSettings"
       },
+      "MediaManagementSettingsResponse": {
+        "properties": {
+          "renameBooks": {
+            "type": "boolean",
+            "title": "Renamebooks",
+            "default": true
+          },
+          "replaceIllegalCharacters": {
+            "type": "boolean",
+            "title": "Replaceillegalcharacters",
+            "default": true
+          },
+          "colonReplacement": {
+            "type": "string",
+            "enum": [
+              "delete",
+              "dash",
+              "spaceDash",
+              "spaceDashSpace",
+              "smart",
+              "custom"
+            ],
+            "title": "Colonreplacement",
+            "default": "smart"
+          },
+          "customColonReplacement": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Customcolonreplacement",
+            "default": ""
+          },
+          "standardBookFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Standardbookformat",
+            "default": "{Book Title}{ - (Part part:00)}{ - (Book Year)}{ - (Quality Title)}"
+          },
+          "authorFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Authorfolderformat",
+            "default": "{Author Name}"
+          },
+          "seriesFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Seriesfolderformat",
+            "default": "{Series Title}"
+          },
+          "standaloneFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Standalonefolderformat",
+            "default": ""
+          },
+          "bookFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Bookfolderformat",
+            "default": "{Vol position:00 - }{Book Year - }{Book Title}{ [ASIN]}"
+          },
+          "createEmptyBookFolders": {
+            "type": "boolean",
+            "title": "Createemptybookfolders",
+            "default": false
+          },
+          "deleteEmptyFolders": {
+            "type": "boolean",
+            "title": "Deleteemptyfolders",
+            "default": false
+          },
+          "deleteEmptyFoldersWholeRoot": {
+            "type": "boolean",
+            "title": "Deleteemptyfolderswholeroot",
+            "default": false
+          },
+          "skipFreeSpaceCheck": {
+            "type": "boolean",
+            "title": "Skipfreespacecheck",
+            "default": false
+          },
+          "minimumFreeSpace": {
+            "type": "integer",
+            "title": "Minimumfreespace",
+            "default": 100
+          },
+          "useHardlinks": {
+            "type": "boolean",
+            "title": "Usehardlinks",
+            "default": true
+          },
+          "libraryImportMode": {
+            "type": "string",
+            "enum": [
+              "copy",
+              "move",
+              "hardlink"
+            ],
+            "title": "Libraryimportmode",
+            "default": "copy"
+          },
+          "importExtraFiles": {
+            "type": "boolean",
+            "title": "Importextrafiles",
+            "default": true
+          },
+          "extraFileTypes": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Extrafiletypes",
+            "default": {}
+          },
+          "extraFileExtensions": {
+            "type": "string",
+            "title": "Extrafileextensions",
+            "default": ""
+          },
+          "preferredCover": {
+            "type": "string",
+            "enum": [
+              "matched",
+              "files"
+            ],
+            "title": "Preferredcover",
+            "default": "matched"
+          },
+          "unmonitorDeletedBooks": {
+            "type": "boolean",
+            "title": "Unmonitordeletedbooks",
+            "default": false
+          },
+          "changeFileDate": {
+            "type": "string",
+            "title": "Changefiledate",
+            "default": "None"
+          },
+          "recycleBinEnabled": {
+            "type": "boolean",
+            "title": "Recyclebinenabled",
+            "default": true
+          },
+          "recycleBinPath": {
+            "type": "string",
+            "title": "Recyclebinpath",
+            "default": ""
+          },
+          "recycleBinCleanup": {
+            "type": "integer",
+            "title": "Recyclebincleanup",
+            "default": 7
+          },
+          "setPermissions": {
+            "type": "boolean",
+            "title": "Setpermissions",
+            "default": false
+          },
+          "chmodFolder": {
+            "type": "string",
+            "title": "Chmodfolder",
+            "default": "755"
+          },
+          "chownGroup": {
+            "type": "string",
+            "title": "Chowngroup",
+            "default": ""
+          },
+          "scanIntervalHours": {
+            "type": "integer",
+            "title": "Scanintervalhours",
+            "default": 24
+          },
+          "watchForChanges": {
+            "type": "boolean",
+            "title": "Watchforchanges",
+            "default": true
+          },
+          "upgradeSweepEnabled": {
+            "type": "boolean",
+            "title": "Upgradesweepenabled",
+            "default": true
+          },
+          "upgradeSweepIntervalHours": {
+            "type": "integer",
+            "title": "Upgradesweepintervalhours",
+            "default": 24
+          },
+          "coverBackfillWorkers": {
+            "type": "integer",
+            "title": "Coverbackfillworkers",
+            "default": 4
+          },
+          "audibleDownloadFormat": {
+            "type": "string",
+            "enum": [
+              "m4b",
+              "m4a",
+              "chapters"
+            ],
+            "title": "Audibledownloadformat",
+            "default": "m4b"
+          },
+          "unreadableSettings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadablesettings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unreadableSettings"
+        ],
+        "title": "MediaManagementSettingsResponse",
+        "description": "The settings, with the names of those that could not be read and show the built-in value instead."
+      },
       "MetadataMode": {
         "type": "string",
         "enum": [
@@ -36270,7 +36538,7 @@
           "settings_unreadable": {
             "type": "boolean",
             "title": "Settings Unreadable",
-            "description": "The saved settings, or where the backups are exported to, can't be read, so defaults are shown in their place; saving replaces them",
+            "description": "The saved settings, or some that decide what is deleted or where backups are sent, can't be read, so defaults are shown in their place; saving replaces them",
             "default": false
           }
         },
