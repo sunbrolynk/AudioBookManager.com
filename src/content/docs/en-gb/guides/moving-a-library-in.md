@@ -7,7 +7,7 @@ description: Bring an existing collection into ABM safely.
 
 1. Back up the collection. Library Import copies by default, but plan for mistakes.
 2. Set up a root folder and a quality profile, and make sure Libex is reachable.
-3. Decide copy, move or hardlink. Copy is safest. Hardlink saves space if the library is on the same filesystem as the source. See [Media Management](/en-gb/settings/media-management/).
+3. Decide copy, move or hardlink. Copy is safest. Hardlink saves space if the library and the source are inside one volume. Between two volumes, even of the same disk, ABM copies instead. See [Media Management](/en-gb/settings/media-management/).
 
 ## The steps
 

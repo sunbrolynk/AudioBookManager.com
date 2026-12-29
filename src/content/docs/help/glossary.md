@@ -19,7 +19,7 @@ description: Terms, for new users and for people coming from the arrs.
 
 **Discover**: browseable Audible catalogs.
 
-**Hardlink**: a second name for the same file on the same filesystem. No extra space.
+**Hardlink**: a second name for the same file. No extra space. Both names have to be on the same filesystem and, in Docker, inside the same volume.
 
 **Import Workbench**: the page where Library Import shows its matches, headed Match Audiobooks.
 
