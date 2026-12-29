@@ -16767,7 +16767,7 @@
           "Settings"
         ],
         "summary": "Save Logging Settings",
-        "description": "Save logging settings. Changes take effect immediately for new log entries.\n\nA retention field left out keeps its saved value. When that value, or all the saved settings, can't be read,\nleaving it out answers 422 and nothing is saved.",
+        "description": "Save logging settings. Changes take effect immediately for new log entries.\n\nA retention field that may be left out keeps its saved value. When that value, or all the saved settings, can't be read,\nleaving it out answers 422 and nothing is saved.",
         "operationId": "save_logging_settings_api_settings_general_logging_put",
         "requestBody": {
           "content": {
@@ -22689,6 +22689,15 @@
             "title": "Settings Unreadable",
             "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "Accepted so an answer can be sent back, and never stored",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -22775,8 +22784,17 @@
           "settings_unreadable": {
             "type": "boolean",
             "title": "Settings Unreadable",
-            "description": "The saved settings can't be read, so these are the defaults; saving replaces them",
+            "description": "The saved settings, or some that decide what is deleted or where backups are sent, can't be read, so defaults are shown in their place; saving replaces them",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "backup_retention_days when only that can't be read, and every setting when none can. No old backup is removed until the settings are saved again",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -34956,8 +34974,17 @@
           "settings_unreadable": {
             "type": "boolean",
             "title": "Settings Unreadable",
-            "description": "The saved settings, or how long one kind of record is kept, can't be read, so defaults are shown in their place; saving replaces them",
+            "description": "The saved settings, or some that decide what is deleted or where backups are sent, can't be read, so defaults are shown in their place; saving replaces them",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "Which of the retention settings and cleanup_enabled can't be read. Until they are saved again, nothing is removed because of them",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -35056,6 +35083,15 @@
             "title": "Settings Unreadable",
             "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "Accepted so an answer can be sent back, and never stored",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -35071,7 +35107,7 @@
           "history_retention_days"
         ],
         "title": "LoggingSettingsUpdate",
-        "description": "The settings to save. A field left out keeps its saved value. How long something is kept can only be left out\nwhile its saved value can be used: otherwise the save is refused, so a default never decides what is deleted."
+        "description": "The settings to save. A field that has a default can be left out and keeps its saved value; every other field is\nrequired. How long something is kept can only be left out while its saved value can be used: otherwise the\nsave is refused, so a default never decides what is deleted."
       },
       "LoginCompleteRequest": {
         "properties": {
@@ -36436,7 +36472,7 @@
           "settings_unreadable": {
             "type": "boolean",
             "title": "Settings Unreadable",
-            "description": "The saved settings, or where the backups are exported to, can't be read, so defaults are shown in their place; saving replaces them",
+            "description": "The saved settings, or some that decide what is deleted or where backups are sent, can't be read, so defaults are shown in their place; saving replaces them",
             "default": false
           }
         },
