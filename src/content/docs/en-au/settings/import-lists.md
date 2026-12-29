@@ -52,7 +52,7 @@ Nothing is cleaned when you stop the sync, or when an enabled list:
 - had a search that failed, or couldn't add any of its books;
 - was enabled, or given another feed link, while the sync was going.
 
-The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped names none. If the cleaning itself fails, the books the sync added stay, and the log shows the error.
+The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped names none. If the cleaning itself fails partway, the books the sync added stay, and the books it had already cleaned stay cleaned. The sync's result and the log show the error and how many books it had handled.
 
 ## Exclusions
 
