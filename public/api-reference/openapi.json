@@ -14254,6 +14254,9 @@
               }
             }
           },
+          "409": {
+            "description": "The tag is in use; `detail` names what uses it."
+          },
           "422": {
             "description": "Validation Error",
             "content": {
