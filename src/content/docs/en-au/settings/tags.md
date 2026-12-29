@@ -9,7 +9,7 @@ These are ABM's labels, not the details stored in your audio files.
 
 ## Tags
 
-A tag is one word: lowercase, no spaces, no commas, up to 100 characters. Entering `Sci-Fi` makes `sci-fi`. Only books carry tags: the edit dialog of an author or series tags the books it already has in your library, not ones added later. Tags are matched by the calendar's [iCal feed](/en-au/using/calendar/#ical-feed), indexers, delay and release profiles and Connect agents.
+A tag is one word: lowercase, no spaces, no commas, up to 100 characters. Entering `Sci-Fi` makes `sci-fi`. Only books carry tags: the edit dialog of an author or series tags the books it already has in your library, not ones added later. Tags are matched by the calendar's [iCal feed](/en-au/using/calendar/#ical-feed), indexers, delay and release profiles and Connect agents. An [import list](/en-au/settings/import-lists/) puts its tags on the books it adds.
 
 If you know Sonarr: tags work the same way. A profile with a tag applies only to things carrying it.
 
@@ -39,4 +39,5 @@ I recommend managing tags in ABM only. If you also keep tags in Audiobookshelf, 
 
 - Deleting a tag or removing a root folder also deletes every auto-tag condition that names it. A rule with other conditions keeps running on those. A rule left with no conditions, or with no tags to apply, is deleted too.
 - A rule that still refers to a tag or root folder that no longer exists is skipped entirely, in both directions, so a broken rule never mistags or strips tags.
-- Remove Tags Automatically only removes tags that this rule would add.
+- **Remove Tags Automatically** takes off only the tags the rule itself applies, including one you or an import list put on the book.
+- Tags are renamed through the [API](/en-au/system/api/). That also renames them on the import lists, indexers and Connect agents that use it.

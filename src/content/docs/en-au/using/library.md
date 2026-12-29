@@ -95,7 +95,7 @@ The **Root Folder** field is hidden when you have only one root folder. The writ
 
 ## Tags
 
-Only books carry tags. Editing the tags of an author or series changes them on the books it already has in your library. Tags steer indexers, notifications, profiles and the calendar's iCal feed. See [Tags](/en-au/settings/tags/).
+Only books carry tags. Editing the tags of an author or series changes them on the books it already has in your library. Tags steer indexers, notifications, profiles and the calendar's iCal feed. An import list can tag the books it adds. See [Tags](/en-au/settings/tags/).
 
 ## Custom filters
 
