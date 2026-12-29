@@ -7,7 +7,7 @@ description: Newznab, Torznab and Prowlarr.
 
 ## Types
 
-Newznab (usenet), Torznab (torrent), and indexers synced from Prowlarr.
+Newznab (usenet), Torznab (torrent), and indexers synced from Prowlarr. A Newznab indexer only lists Usenet releases, so add a torrent indexer as Torznab.
 
 ## Prowlarr
 
@@ -47,6 +47,7 @@ A saved API key is never shown again. Leave the field blank on edit to keep it. 
 - The indexer refuses the API key or the account, or is limiting requests.
 - The indexer lists no categories.
 - There are no releases in the categories you chose. **Categories** still lists the ones the indexer has, so you can correct your choice.
+- A Newznab indexer lists no Usenet releases. If it is a torrent indexer, add it as Torznab.
 
 **Test All** runs the same test on every indexer, including disabled ones. Its results count for or against each indexer's health, except a test that fails for having no categories or no releases. The API's `POST /api/indexers/test-all` tests only enabled indexers. **Test** in an indexer's own window doesn't count.
 
@@ -56,7 +57,7 @@ After a failure, ABM leaves an indexer alone for a while. Another failure during
 
 ABM fetches each release's torrent or NZB file from the indexer itself, so ABM has to be able to reach the indexer, or Prowlarr for the ones it syncs. From your home network, ABM only fetches at the address in the indexer's own settings. When Prowlarr sends ABM on to another address in your home network for a usenet release, the grab fails and says so. Add that indexer to ABM directly instead.
 
-If a torrent indexer in Prowlarr has **Redirect** on, Prowlarr sends ABM to the tracker's address instead of handing over the torrent. ABM doesn't open that address. It gives Prowlarr's link to your download client, which then has to reach Prowlarr and the tracker itself. A torrent Blackhole can't open links, so turn **Redirect** off for that indexer.
+If a torrent indexer in Prowlarr has **Redirect** on, Prowlarr sends ABM to the tracker's address instead of handing over the torrent. The same goes for a Prowlarr indexer you added to ABM yourself. ABM doesn't open that address. It gives Prowlarr's link to your download client, which then has to reach Prowlarr and the tracker itself. A torrent Blackhole can't open links, so turn **Redirect** off for that indexer.
 
 An indexer that doesn't answer a fetch, has a server error or says its limit is reached is left alone for a while, for searches and RSS too. One that wants a login or no longer has the release isn't.
 

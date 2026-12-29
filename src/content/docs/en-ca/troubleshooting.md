@@ -107,7 +107,8 @@ ABM fetches the torrent or NZB file itself, so it has to reach the indexer, not 
 - ABM can't reach the indexer: check its address and the connection under **Settings > Network**. This also happens when only your download client's VPN can reach the tracker.
 - The answer is something other than a torrent or NZB file: log in on the indexer's site and check whether you've reached its download limit.
 - The address is on your home network and isn't the indexer's own: add that indexer to ABM directly.
-- Prowlarr redirects the release and your client is a torrent Blackhole: turn **Redirect** off for that indexer in Prowlarr, or use another download client.
+- The release isn't at Prowlarr's own address and your client is a torrent Blackhole: turn **Redirect** off for that indexer in Prowlarr, or use another download client.
+- Nothing shows that it is a Usenet release: a torrent indexer was added as Newznab. Add it as Torznab instead.
 
 See [When the indexer doesn't hand over a release](/en-ca/using/activity/#when-the-indexer-doesnt-hand-over-a-release).
 
