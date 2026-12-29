@@ -43,7 +43,7 @@ Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, R
 
 Cleaning only touches books that an enabled list added. A book you added yourself, or one from a list you disabled or deleted, is left alone. It runs once, at the end of a sync of every enabled list: the scheduled one, or **Import List RSS Sync** on the [Library](/en-ca/using/library/) or the [Calendar](/en-ca/using/calendar/). **Sync Now** on one list never cleans.
 
-A book is kept while any enabled list still has it. ABM goes by the book each feed item was matched to, and by the title a book had when a list added it, so renaming a book doesn't matter. When an item leads to no book that was already in your library, ABM keeps every book that could be it: a book with a similar title or the same author. An item that names no author keeps every book. Such a book is looked at again on the next sync.
+A book is kept while any enabled list still has it. ABM goes by the book each feed item was matched to, and by the title a book had when a list added it, so renaming a book doesn't matter. That title comes from the book's history, so it is lost once **Book History Retention** on the [General](/en-ca/settings/general/) page removes it. When an item leads to no book that was already in your library, ABM keeps every book that could be it: a book with a similar title or the same author. An item that names no author keeps every book. Such a book is looked at again on the next sync.
 
 Nothing is cleaned when you stop the sync, or when an enabled list:
 
