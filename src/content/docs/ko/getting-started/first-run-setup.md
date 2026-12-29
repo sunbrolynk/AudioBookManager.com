@@ -70,7 +70,12 @@ ABM이 라이브러리를 읽을 수 있도록 Audible 계정에 로그인해요
 
 ## 7. 인덱서 (선택)
 
-인덱서 종류나 프리셋을 골라 입력하고 **Test**와 **Save**를 눌러요. 다운로드 클라이언트와 같은 방식이에요. 인덱서가 하나 저장되면 이 단계는 끝난 것으로 쳐요. **Skip for now**를 눌러 두었다가 나중에 **Settings > Indexers**에서 추가해도 돼요. [인덱서](/ko/settings/indexers/)를 보세요.
+이 단계는 먼저 인덱서를 어디서 가져올지 물어요. **Prowlarr** 또는 **Add indexers yourself**예요.
+
+- **Prowlarr**: Prowlarr에 ABM을 앱으로 추가하면 Prowlarr가 인덱서를 ABM으로 보내 줘요. 단계에 Prowlarr에서 할 일이 나와요. **Settings > Apps**를 열고 **+**를 눌러 **Readarr**를 고르세요. **ABM URL**은 **Readarr Server**에, **API Key**는 **API Key**에 붙여 넣고, **Prowlarr Server**는 ABM이 Prowlarr에 닿는 주소 그대로 두세요. 그다음 **Test**와 **Save**를 눌러요. ABM URL과 API Key에는 각각 복사 버튼이 있어요. ABM URL은 지금 ABM을 열어 둔 주소예요. Prowlarr가 다른 컨테이너나 다른 기기에서 돌아가면, 대신 Prowlarr가 ABM에 닿는 주소를 쓰세요. 단계는 몇 초마다 확인하고, Prowlarr의 인덱서가 도착하면 Prowlarr가 몇 개를 보냈는지 알려 주고 목록으로 보여 줘요. 여기서는 Prowlarr에서 온 인덱서만 세요.
+- **Add indexers yourself**: **Add an indexer**를 누르면 양식이 열려요. 인덱서 종류나 프리셋을 골라 입력하고 **Test**와 **Save**를 눌러요. 다운로드 클라이언트와 같은 방식이에요. **Refresh**는 목록을 다시 불러와요. 여기 프리셋에는 Prowlarr가 없어요. Prowlarr는 Prowlarr 선택지로 연결하세요.
+
+단계로 돌아오면 인덱서를 가져온 쪽 선택지로 열려요. 어느 선택지든 ABM에 인덱서가 하나 있으면 이 단계는 끝난 것으로 쳐요. **Skip for now**를 눌러 두었다가 나중에 **Settings > Indexers**에서 추가해도 돼요. [인덱서](/ko/settings/indexers/)를 보세요.
 
 ## 8. 마무리 (Finish)
 

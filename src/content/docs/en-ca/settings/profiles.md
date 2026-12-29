@@ -40,7 +40,7 @@ A delay profile holds a release back before grabbing, to give a better release t
 | Bypass if Highest Quality | Skip the delay when a release already meets the profile's cutoff |
 | Tags | The profile applies only to items with a matching tag |
 
-When the delay is over, ABM checks the held releases against the size and retention [limits](/en-ca/settings/indexers/#options) again, and grabs the best one that is still within them. If the indexer has no file for that one or refuses it, the next best gets its turn. One that got no turn stays held for the next check. A usenet release that is still younger than the **Minimum Age** is left out and keeps waiting, unless ABM grabs another one for the book first.
+When the delay is over, ABM checks the held releases against the size and retention [limits](/en-ca/settings/indexers/#options), your release profiles and the protocols the delay profile allows again, and grabs the best one that still passes, in the same order as an automatic search. Quality decides first, then the preferred terms, then the preferred protocol, then the indexer's priority, then seeders, age and size. If the indexer has no file for that one or refuses it, the next best gets its turn. One that got no turn stays held for the next check. A usenet release that is still younger than the **Minimum Age** is left out and keeps waiting, unless ABM grabs another one for the book first.
 
 Delay profiles are shown as a table, as in Sonarr.
 

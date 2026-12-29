@@ -146,7 +146,7 @@ Books are filed into the root folder the scan sits in. When the scan is outside 
 
 **Settings > Media Management > Importing** sets the default for Library Import of books from outside your root folders: copy (the default), move or hardlink. You can pick another for each import.
 
-A hardlinked book takes no extra disk space and the original stays where it is. Hardlink needs every root folder files are placed into to support it and to be checked first. That includes the root of a library book a row adds files to. Each root is judged on its own, and a book renamed in place doesn't count, since nothing is placed for it. Otherwise the option is greyed out with the reason. A file that cannot be linked, such as one on another drive, is copied and never moved. The finished import says how many were copied.
+A hardlinked book takes no extra disk space and the original stays where it is. Hardlink needs every root folder files are placed into to support it and to be checked first. That includes the root of a library book a row adds files to. Each root is judged on its own, and a book renamed in place doesn't count, since nothing is placed for it. Otherwise the option is greyed out with the reason. A file that cannot be linked, such as one on another drive or in another volume, is copied and never moved. The finished import says how many were copied.
 
 ## Extra files
 
