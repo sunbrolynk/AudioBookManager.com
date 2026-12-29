@@ -69,7 +69,7 @@ Manual Import checks free space on each book's own root folder. When a batch goe
 | Audible download format | M4B | What an Audible download is saved as: M4B, M4A, or Split by chapter (one M4B per chapter). Lossless, the audio is never re-encoded. Add & Download can pick another for each download. See [Adding and downloading](/audible/#adding-and-downloading) |
 | Skip Free Space Check (advanced) | off | For when ABM cannot detect free space on a root |
 | Minimum Free Space (advanced) | 100 (MB) | An import that would leave less than this is refused |
-| Use Hardlinks instead of Copy (advanced) | on | For completed downloads: hardlink instead of copy, so seeding does not double the space. Needs the same volume. |
+| Use Hardlinks instead of Copy (advanced) | on | For completed downloads: hardlink instead of copy, so seeding does not double the space. Needs the download folder and the root folder inside one volume. See [When torrents are copied instead](#when-torrents-are-copied-instead). |
 | Library Import | Copy | The default for [Library Import](/library-import/): copy, hardlink or move. It only preselects the choice; the Add to Library dialog still grays Hardlink out when a root the import lands in can't use it. |
 | Import Extra Files | on | Whether non-audio files come along at all. Applies to Library Import, Manual Import and completed downloads |
 | Extra File Extensions (advanced) | empty | More file types to bring along, kept under their own names, for example `srt, lrc`. With or without the dot, separated by commas or spaces. Blocked types, such as executables and partial downloads, can't be saved. Disabled while **Import Extra Files** is off |
@@ -106,6 +106,16 @@ Manual Import doesn't list a file whose name, or a parent folder's, isn't valid 
 A Manual Import stopped from [Tasks](/system/tasks/) brings no extra files along. Set to **Move Files**, it leaves a part-imported book's cover and other extra files in the source folder.
 
 The Hardlink choice for **Library Import** is not the same as **Use Hardlinks instead of Copy**. That one is for downloads. The Library Import default is only what the Add to Library dialog preselects.
+
+### When torrents are copied instead
+
+While **Use Hardlinks instead of Copy** is on, the setting names the download folders and root folders ABM can't hardlink between, and why:
+
+- **On separate volumes of the same disk:** Linux can't hardlink between two Docker volumes, even when both are on one disk. Give ABM one volume that holds both folders, as in the [install example](/installation/#install). If ABM is already set up with two, see [Moving from two volumes to one](/guides/moving-a-library-in/#moving-from-two-volumes-to-one).
+- **On different disks or datasets:** a hardlink needs both folders on the same one.
+- **The filesystem doesn't support hardlinks:** this is about the root folder itself.
+
+ABM checks the folder each enabled torrent client's downloads were last imported from, and the watch folder of a Blackhole torrent client. A client is named after its first import that recorded its folder. Imports work either way: ABM copies the files, and the import's log says once how many and why.
 
 ## File Management
 
@@ -158,7 +168,7 @@ Picking a new folder, in the folder browser or by typing a path, asks right away
 - If you delete a book with its files and ABM can't read the book's folder or a folder inside it, or can't get into a folder above it, the book is kept and nothing changes. `DELETE /api/books/{book_id}` answers HTTP 400 naming the folder it couldn't read and the user ABM runs as, such as "Folder '/audiobooks/Author/Book' is not readable by user 'abc', so nothing was deleted". A delete of one book or several from the library lists that book as an error and deletes the rest. A root folder delete counts it as a book that could not be removed and deletes nothing else in the folder. An import list cleanup keeps it until the next sync.
 - If ABM can't read its saved backup settings, it removes no folder, since it can't tell which one holds your backups. A delete, move or cleanup that would remove a folder is refused with "the folders ABM keeps could not be read" or leaves the folder where it is. Adding a root folder and saving a new Blackhole folder are refused too. Deleting a book still deletes the book's own files, and Manual Import refuses each file with the same reason. The log says why. A backup fails the same way before it writes anything; see [Backups](/settings/general/#backups).
 - If ABM can't read its saved Media Management settings, it doesn't delete, move or import files, or rename them from your naming formats. A library scan fails with the reason, an Audible download fails before anything is downloaded, and **Automatic Upgrade Search** doesn't run until you save. The page names the settings it couldn't read, **Audible download format** included, and shows the built-in values for them, so check them and save. Until you do, the advanced settings are shown too and can't be hidden. The health check on [System > Status](/system/status/) reports it too. A finished download is tried again at the next check. When only the database is busy, ABM runs a library scan again.
-- Hardlinks only work inside one filesystem. Files that cannot be linked are copied, never moved, and counted in the import result.
+- Hardlinks only work inside one volume, not between two volumes of the same disk. Files that cannot be linked are copied, never moved. The import's log says how many and why, and Library Import also counts them in its result.
 
 ## File names
 
