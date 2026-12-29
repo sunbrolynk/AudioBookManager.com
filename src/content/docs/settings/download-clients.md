@@ -28,7 +28,7 @@ Which fields show depends on the client.
 
 Without a category ABM sees every download in the client, so set one when other apps use it too.
 
-ABM fetches the torrent or NZB file from the indexer itself and hands it to the client. The client doesn't need to reach your indexers or Prowlarr, but ABM does. A magnet link is sent as it is. ABM takes torrent files up to 10 MB and NZB files up to 40 MB, and doesn't accept a zipped NZB.
+ABM fetches the torrent or NZB file from the indexer itself and hands it to the client. The client doesn't need to reach your indexers or Prowlarr, but ABM does. The exception is a torrent that Prowlarr [redirects](/settings/indexers/#fetching-releases): the client opens that link itself. A magnet link is sent as it is. ABM takes torrent files up to 10 MB and NZB files up to 40 MB, and doesn't accept a zipped NZB.
 
 **Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off. A grab waits up to a day when no enabled client for it can be reached; see [Activity](/using/activity/#when-no-download-client-can-be-reached). It also waits when [the indexer can't be reached](/using/activity/#when-the-indexer-doesnt-hand-over-a-release).
 

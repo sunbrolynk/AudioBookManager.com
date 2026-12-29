@@ -54,7 +54,9 @@ After a failure, ABM leaves an indexer alone for a while. Another failure during
 
 ## Fetching releases
 
-ABM fetches each release's torrent or NZB file from the indexer itself, so ABM has to be able to reach the indexer, or Prowlarr for the ones it syncs. From your home network, ABM only fetches at the address in the indexer's own settings. When Prowlarr sends ABM on to another address in your home network, the grab fails and says so. Add that indexer to ABM directly instead.
+ABM fetches each release's torrent or NZB file from the indexer itself, so ABM has to be able to reach the indexer, or Prowlarr for the ones it syncs. From your home network, ABM only fetches at the address in the indexer's own settings. When Prowlarr sends ABM on to another address in your home network for a usenet release, the grab fails and says so. Add that indexer to ABM directly instead.
+
+If a torrent indexer in Prowlarr has **Redirect** on, Prowlarr sends ABM to the tracker's address instead of handing over the torrent. ABM doesn't open that address. It gives Prowlarr's link to your download client, which then has to reach Prowlarr and the tracker itself. A torrent Blackhole can't open links, so turn **Redirect** off for that indexer.
 
 An indexer that doesn't answer a fetch, has a server error or says its limit is reached is left alone for a while, for searches and RSS too. One that wants a login or no longer has the release isn't.
 
