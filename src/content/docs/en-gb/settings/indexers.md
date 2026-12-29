@@ -23,9 +23,13 @@ Some private trackers restrict automation or AI-written apps, even through Prowl
 
 Many also want each torrent seeded for a set time or ratio. Set **Seed Ratio** or **Seed Time** on the indexer to at least what your tracker asks for. Reaching either one is enough, so if your tracker has only a time rule, fill in **Seed Time** alone. **Remove from Client** on the [download client](/en-gb/settings/download-clients/) then removes a torrent only once it has reached that goal. With both empty, the torrent stays until qBittorrent, Transmission or Deluge has stopped it at a seed limit of its own. If the client has no limit, ABM never removes it.
 
-ABM can't wait for a ratio and a time together. If your tracker requires both, leave both fields empty, turn **Remove from Client** off, and remove the torrent yourself once it has met them.
+A goal can't ask for a ratio and a time together. If your tracker requires both and the indexer doesn't tell ABM so (see below), leave both fields empty, turn **Remove from Client** off, and remove the torrent yourself once it has met them.
 
 A Seed Ratio or Seed Time of 0, with the other one empty, lets a torrent go right after the import, so don't use it for a private tracker. On an indexer synced from Prowlarr, 0 counts as empty.
+
+When the indexer passes on how long or to what ratio the tracker wants a torrent seeded, ABM keeps that with the grab. **Remove from Client** then waits for it as well, whatever your Seed Ratio or Seed Time says, even a 0. If the indexer gives both a time and a ratio, ABM waits for both. Any seed limit ABM sets in the download client is raised or left out if it would stop the torrent sooner. Your client's own limits still apply. If one of them stops a torrent before the minimum, ABM leaves that torrent in the client. rTorrent doesn't report how long a torrent has seeded, so for this minimum ABM counts only from the last time the torrent was started, which includes a restart of rTorrent.
+
+Not every indexer passes this on, so still set a goal that fits your tracker's rules. You can always remove a torrent yourself on the Queue page.
 
 ## Fields
 
