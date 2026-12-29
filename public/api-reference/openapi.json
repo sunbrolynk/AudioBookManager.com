@@ -15672,7 +15672,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MetadataStoreBackupSettings"
+                  "$ref": "#/components/schemas/MetadataStoreBackupSettingsResponse"
                 }
               }
             }
@@ -15684,7 +15684,7 @@
           "Settings"
         ],
         "summary": "Update Backup Settings",
-        "description": "Save the Local Storage backup settings and apply the schedule.",
+        "description": "Save the Local Storage backup settings and apply the schedule. Saved settings that can't be read are replaced.",
         "operationId": "update_backup_settings_api_settings_metadata_storage_backup_put",
         "requestBody": {
           "content": {
@@ -16079,7 +16079,7 @@
           "Settings"
         ],
         "summary": "Update Backup Settings",
-        "description": "Update backup configuration settings.\n\nA blank remote_password/s3_secret_key keeps the secret saved under the\nsame target id; a new target must supply the one its export type uses.",
+        "description": "Update backup configuration settings.\n\nA blank remote_password/s3_secret_key keeps the secret saved under the\nsame target id; a new target must supply the one its export type uses.\nSaved settings that can't be read are replaced.",
         "operationId": "update_backup_settings_api_settings_general_backup_put",
         "requestBody": {
           "content": {
@@ -16097,9 +16097,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Update Backup Settings Api Settings General Backup Put"
+                  "$ref": "#/components/schemas/SettingsSaved"
                 }
               }
             }
@@ -16150,7 +16148,7 @@
           "Settings"
         ],
         "summary": "Create Backup",
-        "description": "Create a new manual backup and queue its export to the targets that take automatic exports.\n\n\"export_task_id\" names the queued backup_export task; it is absent when no\ntarget is eligible, and \"export_error\" replaces it when queuing failed.",
+        "description": "Create a new manual backup and queue its export to the targets that take automatic exports.\n\n\"export_task_id\" names the queued backup_export task; it is absent when no\ntarget is eligible or queuing failed. \"export_error\" says what won't be exported,\nand \"retention_error\" why no old backup was removed.",
         "operationId": "create_backup_api_settings_general_backup_create_post",
         "responses": {
           "200": {
@@ -16757,7 +16755,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/LoggingSettings"
+                  "$ref": "#/components/schemas/LoggingSettingsResponse"
                 }
               }
             }
@@ -16769,13 +16767,13 @@
           "Settings"
         ],
         "summary": "Save Logging Settings",
-        "description": "Save logging settings. Changes take effect immediately for new log entries.",
+        "description": "Save logging settings. Changes take effect immediately for new log entries.\n\nA retention field left out keeps its saved value. When that value, or all the saved settings, can't be read,\nleaving it out answers 422 and nothing is saved.",
         "operationId": "save_logging_settings_api_settings_general_logging_put",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/LoggingSettings"
+                "$ref": "#/components/schemas/LoggingSettingsUpdate"
               }
             }
           },
@@ -18944,9 +18942,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "additionalProperties": true,
-                  "type": "object",
-                  "title": "Response Complete Auth Api Settings Rclone Auth Complete Post"
+                  "$ref": "#/components/schemas/RemoteChange"
                 }
               }
             }
@@ -19034,9 +19030,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "additionalProperties": true,
-                  "title": "Response Delete Remote Api Settings Rclone Remotes  Name  Delete"
+                  "$ref": "#/components/schemas/RemoteChange"
                 }
               }
             }
@@ -22606,7 +22600,9 @@
           },
           "backup_retention_days": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Backup Retention Days",
+            "description": "0 keeps backups forever",
             "default": 28
           },
           "auto_backup_enabled": {
@@ -22687,6 +22683,12 @@
               }
             ],
             "title": "Current Password"
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -22769,6 +22771,12 @@
             "type": "array",
             "title": "Export Targets",
             "default": []
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "The saved settings can't be read, so these are the defaults; saving replaces them",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -29106,6 +29114,7 @@
           },
           "name": {
             "type": "string",
+            "minLength": 1,
             "title": "Name"
           },
           "asin": {
@@ -34868,7 +34877,7 @@
         "title": "LogListResponse",
         "description": "Response for all logs listing"
       },
-      "LoggingSettings": {
+      "LoggingSettingsResponse": {
         "properties": {
           "log_level": {
             "type": "string",
@@ -34943,6 +34952,12 @@
             "type": "integer",
             "title": "Cleanup Minute",
             "default": 0
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "The saved settings, or how long one kind of record is kept, can't be read, so defaults are shown in their place; saving replaces them",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -34957,7 +34972,106 @@
           "activity_retention_days",
           "history_retention_days"
         ],
-        "title": "LoggingSettings"
+        "title": "LoggingSettingsResponse",
+        "description": "The logging settings as shown."
+      },
+      "LoggingSettingsUpdate": {
+        "properties": {
+          "log_level": {
+            "type": "string",
+            "title": "Log Level"
+          },
+          "console_log_level": {
+            "type": "string",
+            "title": "Console Log Level"
+          },
+          "parser_log_level": {
+            "type": "string",
+            "title": "Parser Log Level"
+          },
+          "matcher_log_level": {
+            "type": "string",
+            "title": "Matcher Log Level"
+          },
+          "sql_logging": {
+            "type": "boolean",
+            "title": "Sql Logging"
+          },
+          "log_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Log Retention Days"
+          },
+          "activity_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Activity Retention Days"
+          },
+          "history_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "History Retention Days"
+          },
+          "releases_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Releases Retention Days",
+            "default": 30
+          },
+          "inbox_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Inbox Retention Days",
+            "default": 30
+          },
+          "security_log_retention_days": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 0.0,
+            "title": "Security Log Retention Days",
+            "default": 30
+          },
+          "cleanup_enabled": {
+            "type": "boolean",
+            "title": "Cleanup Enabled",
+            "default": true
+          },
+          "cleanup_hour": {
+            "type": "integer",
+            "title": "Cleanup Hour",
+            "default": 3
+          },
+          "cleanup_minute": {
+            "type": "integer",
+            "title": "Cleanup Minute",
+            "default": 0
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "log_level",
+          "console_log_level",
+          "parser_log_level",
+          "matcher_log_level",
+          "sql_logging",
+          "log_retention_days",
+          "activity_retention_days",
+          "history_retention_days"
+        ],
+        "title": "LoggingSettingsUpdate",
+        "description": "The settings to save. A field left out keeps its saved value. How long something is kept can only be left out\nwhile its saved value can be used: otherwise the save is refused, so a default never decides what is deleted."
       },
       "LoginCompleteRequest": {
         "properties": {
@@ -36018,7 +36132,7 @@
         ],
         "title": "MetadataStorageStatus"
       },
-      "MetadataStoreBackupSettings": {
+      "MetadataStoreBackupSettingsResponse": {
         "properties": {
           "backup_folder": {
             "type": "string",
@@ -36028,7 +36142,9 @@
           },
           "backup_retention_days": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Backup Retention Days",
+            "description": "0 keeps backups forever",
             "default": 28
           },
           "auto_backup_enabled": {
@@ -36098,12 +36214,18 @@
             "type": "array",
             "title": "Export Target Ids",
             "description": "Targets to export to; empty means every target that takes automatic exports"
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "The saved settings, or where the backups are exported to, can't be read, so defaults are shown in their place; saving replaces them",
+            "default": false
           }
         },
         "additionalProperties": false,
         "type": "object",
-        "title": "MetadataStoreBackupSettings",
-        "description": "Backup settings for the local metadata store; export targets are the ones saved under General > Backups."
+        "title": "MetadataStoreBackupSettingsResponse",
+        "description": "The Local Storage backup settings as shown."
       },
       "MetadataStoreBackupSettingsUpdate": {
         "properties": {
@@ -36115,7 +36237,9 @@
           },
           "backup_retention_days": {
             "type": "integer",
+            "minimum": 0.0,
             "title": "Backup Retention Days",
+            "description": "0 keeps backups forever",
             "default": 28
           },
           "auto_backup_enabled": {
@@ -36196,6 +36320,12 @@
               }
             ],
             "title": "Current Password"
+          },
+          "settings_unreadable": {
+            "type": "boolean",
+            "title": "Settings Unreadable",
+            "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -38801,6 +38931,49 @@
         "title": "ReleaseProfileUpdate",
         "description": "Fields to update on a release profile. Every field is replaced."
       },
+      "RemoteChange": {
+        "properties": {
+          "success": {
+            "type": "boolean",
+            "title": "Success"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "remote_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remote Name",
+            "description": "The connected account's name"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning",
+            "description": "Present when the change was saved but the rclone config file could not be updated"
+          }
+        },
+        "type": "object",
+        "required": [
+          "success",
+          "message"
+        ],
+        "title": "RemoteChange",
+        "description": "A cloud account that was connected or deleted."
+      },
       "RemoveFolderResult": {
         "properties": {
           "path": {
@@ -41151,6 +41324,37 @@
         },
         "type": "object",
         "title": "SessionSummaryCounts"
+      },
+      "SettingsSaved": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "default": "success"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "warning": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Warning",
+            "description": "Present when a follow-up change could not be made"
+          }
+        },
+        "type": "object",
+        "required": [
+          "message"
+        ],
+        "title": "SettingsSaved",
+        "description": "The settings were saved."
       },
       "SetupProgress": {
         "properties": {
