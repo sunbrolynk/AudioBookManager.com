@@ -17,6 +17,10 @@ Each series and author has a **Monitor New Books** choice, All or None. You set 
 
 Open a series and add its missing books. They enter as wanted with the profile and root folder you choose, and ABM searches for them like any other wanted book.
 
+When Libex can't load every book in a series, ABM keeps the ones it could load, and the series page says some may be missing. Adding the series, **Add whole series**, **Add Remaining** and **Complete Series** add the books it knows and say that some couldn't be loaded. Each refresh tries again, so add the rest later. If Libex can't be reached and the list comes only from Local Storage, they add no missing books and say so.
+
+With **Monitor New Books** on All, an old book that finally loads stays in the catalog instead of being added as a new release. A book Audible has no record of doesn't count as missing.
+
 ## Status you see
 
 The Series list shows how many of each series' books are downloaded, as `3/7 Books`, where the total counts the books in a shown language, the books with no language listed and the books in your library, with a colour for Downloading, Continuing, Complete or Missing Books. Its status and whether it's complete are counted the same way, and showing the books in other languages on the series page doesn't change them. Open a series to see each book's own status, where a downloaded book with no files on disk reads Missing Files.
