@@ -2716,7 +2716,7 @@
           "Series"
         ],
         "summary": "Get Series Catalog",
-        "description": "Get all books in a series from the local catalog, including books that\nare not in the library, leaving out those whose language the setting hides\nunless `include_other_languages` is set. `has_catalog` is false until the\nwhole list was fetched; books known only from Local Storage don't count.",
+        "description": "Get all books in a series from the local catalog, including books that\nare not in the library, leaving out those whose language the setting hides\nunless `include_other_languages` is set. `has_catalog` is false until the\nwhole list was fetched; a list some books could not be loaded for, or one\nknown only from Local Storage, doesn't count.",
         "operationId": "get_series_catalog_api_series__series_id__catalog_get",
         "parameters": [
           {
@@ -2773,7 +2773,7 @@
           "Series"
         ],
         "summary": "Get Series Books",
-        "description": "Get all books in a series from Libex, marking which are in library",
+        "description": "Get all books in a series from Libex, marking which are in library.\n`partial` says books may be missing: some could not be loaded, or the list\ncame from Local Storage.",
         "operationId": "get_series_books_api_series__series_id__books_get",
         "parameters": [
           {
@@ -3070,7 +3070,7 @@
           "Series"
         ],
         "summary": "Get Series Books By Asin",
-        "description": "Get all books in a series by series ASIN, including books not yet in the\nlibrary. Fetched directly from the metadata source, so the series does\nnot need to exist locally. Books not in the library whose language the\nsetting hides are left out unless `include_other_languages` is set. A store\nwithout the series passes it on to the other stores. `partial` says books may\nbe missing: some could not be loaded, or the list came from Local Storage.",
+        "description": "Get all books in a series by series ASIN, including books not yet in the\nlibrary. Fetched directly from the metadata source, so the series does\nnot need to exist locally. Books not in the library whose language the\nsetting hides are left out unless `include_other_languages` is set. A store\nwithout the series passes it on to the other stores. `partial` says books may\nbe missing: some could not be loaded, or the list came from Local Storage,\nwhich `from_local_storage` tells apart.",
         "operationId": "get_series_books_by_asin_api_series_asin__series_asin__books_get",
         "parameters": [
           {
