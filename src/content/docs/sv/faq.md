@@ -41,7 +41,7 @@ Nej. Den datan kommer från metadatakällan och ABM redigerar den inte för hand
 
 ## Kan ABM skriva kapitel, beskrivningar och taggar där Audiobookshelf läser dem?
 
-Den skriver `cover.jpg`, en `.opf`, `desc.txt` och `reader.txt`, och kan skriva taggar i ljudet. Kapitelsjämförelse mot den publicerade utgåvan och `.cue`-filer är planerade till en senare version. Se [Sidecar-filer](/sv/using/sidecars/).
+Den skriver `cover.jpg`, en `.opf`, `desc.txt` och `reader.txt`, och kan skriva taggar i ljudet. Se [Sidecar-filer](/sv/using/sidecars/).
 
 ## Kan jag konvertera mina filer?
 

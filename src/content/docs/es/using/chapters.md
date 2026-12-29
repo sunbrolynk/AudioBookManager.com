@@ -3,10 +3,6 @@ title: Capítulos
 description: Compara los capítulos incrustados de un libro con Libex y corrígelos.
 ---
 
-:::caution[Llega en una versión posterior]
-Todo lo de esta página, salvo los valores por defecto de las conversiones, todavía no está en ninguna versión publicada.
-:::
-
 La página de detalle de un libro muestra los capítulos que tiene Libex junto a los capítulos que de verdad están incrustados en tus archivos. Libex es la referencia. La pregunta que responde esta vista es si tus archivos llevan lo que Libex dice que deberían llevar.
 
 ## Cómo leer la comparación

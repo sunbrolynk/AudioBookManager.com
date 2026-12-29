@@ -14,6 +14,8 @@ Cada libro es una fila de resumen (Overview), un póster o una línea de tabla (
 - **Missing Files**: el libro se descargó, pero sus archivos ya no están donde ABM espera.
 - **Unmonitored**: ABM no lo toca.
 
+El filtro de Books ofrece All, Downloaded, Monitored Only, Unmonitored, Missing, Missing Files, Wanted, Upgradable y Multiple Files, en el ordenador y en el móvil. **Multiple Files** muestra los libros repartidos en más de un archivo de audio. Para cualquier otra cantidad, usa **Files** en un filtro personalizado.
+
 Abre un libro para ver su página de detalle: archivos, metadatos, historial, la calidad que midió ABM y acciones como Refresh & Scan y el diálogo de edición (ver más abajo). Consulta [Archivos auxiliares](/es/using/sidecars/).
 
 La página de detalle también puede escribir un solo archivo (OPF, NFO o metadata.json), las etiquetas de audio, la portada incrustada o **Write All**. En el móvil están en la hoja Actions, en **Write to folder and files**.

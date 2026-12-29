@@ -57,4 +57,4 @@ Lukitusta ei ole. Epäonnistuneet yritykset kirjataan lokiin, kootaan Activity L
 
 ## Salaisuudet
 
-Salasanat ja avaimet, jotka ABM tallentaa indeksoijia, asiakkaita ja yhteyksiä varten, salataan sovellussalaisuudella. Aseta `APP_SECRET`, jos haluat pitää avaimen poissa config-levyltä. Jos kumpaakaan ei ole, ABM luo tiedoston `/config/app_secret`. Välityspalvelimen ja vientikohteiden salasanat tallennetaan selkotekstinä.
+Salasanat ja avaimet, jotka ABM tallentaa indeksoijia, asiakkaita ja yhteyksiä varten, salataan sovellussalaisuudella. Aseta `APP_SECRET`, jos haluat pitää avaimen poissa config-levyltä. Jos kumpaakaan ei ole, ABM luo tiedoston `/config/app_secret`.

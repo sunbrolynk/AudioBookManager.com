@@ -57,4 +57,4 @@ Es gibt keine Sperre. Fehlgeschlagene Versuche werden geloggt, im Aktivitätspro
 
 ## Secrets
 
-Passwörter und Keys, die ABM für Indexer, Clients und Verbindungen speichert, werden mit einem App-Secret verschlüsselt. Setz `APP_SECRET`, wenn der Schlüssel nicht auf der Config-Platte liegen soll. Gibt es keins von beiden, generiert ABM `/config/app_secret`. Passwörter für Proxys und Exportziele werden im Klartext gespeichert.
+Passwörter und Keys, die ABM für Indexer, Clients und Verbindungen speichert, werden mit einem App-Secret verschlüsselt. Setz `APP_SECRET`, wenn der Schlüssel nicht auf der Config-Platte liegen soll. Gibt es keins von beiden, generiert ABM `/config/app_secret`.

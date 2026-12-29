@@ -118,7 +118,7 @@
       ],
       [
         "One container. No database server.",
-        "Everything lives in one SQLite file under <code>/config</code>. Back that folder up and you have backed up ABM."
+        "Your library and settings live in one SQLite file under <code>/config</code>. Back that folder up and you have backed up ABM."
       ]
     ],
     "works": [
@@ -164,15 +164,15 @@
       ],
       [
         "Where does the metadata come from?",
-        "Libex, an open metadata service for Audible data. ABM refreshes it on a schedule, and a cover you picked yourself can be locked so a refresh leaves it alone."
+        "Libex, an open metadata service for Audible data. ABM refreshes it on a schedule, and a cover you picked yourself is locked, so a refresh leaves it alone."
       ],
       [
         "Do I need a separate database?",
-        "No. ABM keeps everything in one SQLite file in <code>/config</code>. There is nothing else to run."
+        "No. ABM keeps your library and settings in one SQLite file in <code>/config</code>. There is nothing else to run."
       ],
       [
         "Can I reach it from outside my network?",
-        "Yes, on 0.17.0 or later, but I don't recommend putting ABM on the internet, the same advice the Servarr apps give. A VPN such as WireGuard or Tailscale is the safer way in. By default, anything from outside your local network has to sign in, and setting Authentication Required to Enabled makes everyone sign in, your own LAN included. Behind nginx, Traefik or Caddy, set <code>TRUSTED_PROXIES</code> to the proxy's address. Stored credentials are encrypted."
+        "Yes, on 0.17.0 or later, but I don't recommend putting ABM on the internet, the same advice the Servarr apps give. A VPN such as WireGuard or Tailscale is the safer way in. Every API call needs the API key, from anywhere. The web interface asks for sign-in from every address, unless you chose Skip on local network in the setup wizard. Setting Authentication Required to Enabled makes everyone sign in, your own LAN included. Behind nginx, Traefik or Caddy, set <code>TRUSTED_PROXIES</code> to the proxy's address. Stored credentials are encrypted."
       ],
       [
         "What happened to Readarr?",
@@ -349,7 +349,7 @@
       ],
       [
         "Mirror the whole thing",
-        "Turn mirroring on and every book you buy gets added and downloaded after each sync, a batch at a time. Plus Catalog titles and rentals are left out, and a book that leaves your Audible account stays in ABM."
+        "Mirroring is on by default: every book you buy gets added and downloaded after a sync, a batch at a time. Plus Catalog titles and rentals are left out, and a book that leaves your Audible account stays in ABM."
       ],
       [
         "Untouched M4B",
@@ -485,7 +485,7 @@
       ],
       [
         "One container. No database server.",
-        "Everything lives in one SQLite file under <code>/config</code>. Back that folder up and you have backed up ABM."
+        "Your library and settings live in one SQLite file under <code>/config</code>. Back that folder up and you have backed up ABM."
       ]
     ],
     "works": [
@@ -531,15 +531,15 @@
       ],
       [
         "Where does the metadata come from?",
-        "Libex, an open metadata service for Audible data. ABM refreshes it on a schedule, and a cover you picked yourself can be locked so a refresh leaves it alone."
+        "Libex, an open metadata service for Audible data. ABM refreshes it on a schedule, and a cover you picked yourself is locked, so a refresh leaves it alone."
       ],
       [
         "Do I need a separate database?",
-        "No. ABM keeps everything in one SQLite file in <code>/config</code>. There is nothing else to run."
+        "No. ABM keeps your library and settings in one SQLite file in <code>/config</code>. There is nothing else to run."
       ],
       [
         "Can I reach it from outside my network?",
-        "Yes, on 0.17.0 or later, but I don't recommend putting ABM on the internet, the same advice the Servarr apps give. A VPN such as WireGuard or Tailscale is the safer way in. By default, anything from outside your local network has to sign in, and setting Authentication Required to Enabled makes everyone sign in, your own LAN included. Behind nginx, Traefik or Caddy, set <code>TRUSTED_PROXIES</code> to the proxy's address. Stored credentials are encrypted."
+        "Yes, on 0.17.0 or later, but I don't recommend putting ABM on the internet, the same advice the Servarr apps give. A VPN such as WireGuard or Tailscale is the safer way in. Every API call needs the API key, from anywhere. The web interface asks for sign-in from every address, unless you chose Skip on local network in the setup wizard. Setting Authentication Required to Enabled makes everyone sign in, your own LAN included. Behind nginx, Traefik or Caddy, set <code>TRUSTED_PROXIES</code> to the proxy's address. Stored credentials are encrypted."
       ],
       [
         "What happened to Readarr?",
@@ -716,7 +716,7 @@
       ],
       [
         "Mirror the whole thing",
-        "Turn mirroring on and every book you buy gets added and downloaded after each sync, a batch at a time. Plus Catalog titles and rentals are left out, and a book that leaves your Audible account stays in ABM."
+        "Mirroring is on by default: every book you buy gets added and downloaded after a sync, a batch at a time. Plus Catalog titles and rentals are left out, and a book that leaves your Audible account stays in ABM."
       ],
       [
         "Untouched M4B",
@@ -1220,7 +1220,7 @@
       ],
       [
         "One container. No database server.",
-        "Everything lives in one SQLite file under <code>/config</code>. Back that folder up and you have backed up ABM."
+        "Your library and settings live in one SQLite file under <code>/config</code>. Back that folder up and you have backed up ABM."
       ]
     ],
     "works": [
@@ -1266,15 +1266,15 @@
       ],
       [
         "Where does the metadata come from?",
-        "Libex, an open metadata service for Audible data. ABM refreshes it on a schedule, and a cover you picked yourself can be locked so a refresh leaves it alone."
+        "Libex, an open metadata service for Audible data. ABM refreshes it on a schedule, and a cover you picked yourself is locked, so a refresh leaves it alone."
       ],
       [
         "Do I need a separate database?",
-        "No. ABM keeps everything in one SQLite file in <code>/config</code>. There is nothing else to run."
+        "No. ABM keeps your library and settings in one SQLite file in <code>/config</code>. There is nothing else to run."
       ],
       [
         "Can I reach it from outside my network?",
-        "Yes, on 0.17.0 or later, but I don't recommend putting ABM on the internet, the same advice the Servarr apps give. A VPN such as WireGuard or Tailscale is the safer way in. By default, anything from outside your local network has to sign in, and setting Authentication Required to Enabled makes everyone sign in, your own LAN included. Behind nginx, Traefik or Caddy, set <code>TRUSTED_PROXIES</code> to the proxy's address. Stored credentials are encrypted."
+        "Yes, on 0.17.0 or later, but I don't recommend putting ABM on the internet, the same advice the Servarr apps give. A VPN such as WireGuard or Tailscale is the safer way in. Every API call needs the API key, from anywhere. The web interface asks for sign-in from every address, unless you chose Skip on local network in the setup wizard. Setting Authentication Required to Enabled makes everyone sign in, your own LAN included. Behind nginx, Traefik or Caddy, set <code>TRUSTED_PROXIES</code> to the proxy's address. Stored credentials are encrypted."
       ],
       [
         "What happened to Readarr?",
@@ -1451,7 +1451,7 @@
       ],
       [
         "Mirror the whole thing",
-        "Turn mirroring on and every book you buy gets added and downloaded after each sync, a batch at a time. Plus Catalog titles and rentals are left out, and a book that leaves your Audible account stays in ABM."
+        "Mirroring is on by default: every book you buy gets added and downloaded after a sync, a batch at a time. Plus Catalog titles and rentals are left out, and a book that leaves your Audible account stays in ABM."
       ],
       [
         "Untouched M4B",
@@ -1587,7 +1587,7 @@
       ],
       [
         "One container. No database server.",
-        "Everything lives in one SQLite file under <code>/config</code>. Back that folder up and you have backed up ABM."
+        "Your library and settings live in one SQLite file under <code>/config</code>. Back that folder up and you have backed up ABM."
       ]
     ],
     "works": [
@@ -1633,15 +1633,15 @@
       ],
       [
         "Where does the metadata come from?",
-        "Libex, an open metadata service for Audible data. ABM refreshes it on a schedule, and a cover you picked yourself can be locked so a refresh leaves it alone."
+        "Libex, an open metadata service for Audible data. ABM refreshes it on a schedule, and a cover you picked yourself is locked, so a refresh leaves it alone."
       ],
       [
         "Do I need a separate database?",
-        "No. ABM keeps everything in one SQLite file in <code>/config</code>. There is nothing else to run."
+        "No. ABM keeps your library and settings in one SQLite file in <code>/config</code>. There is nothing else to run."
       ],
       [
         "Can I reach it from outside my network?",
-        "Yes, on 0.17.0 or later, but I don't recommend putting ABM on the internet, the same advice the Servarr apps give. A VPN such as WireGuard or Tailscale is the safer way in. By default, anything from outside your local network has to sign in, and setting Authentication Required to Enabled makes everyone sign in, your own LAN included. Behind nginx, Traefik or Caddy, set <code>TRUSTED_PROXIES</code> to the proxy's address. Stored credentials are encrypted."
+        "Yes, on 0.17.0 or later, but I don't recommend putting ABM on the internet, the same advice the Servarr apps give. A VPN such as WireGuard or Tailscale is the safer way in. Every API call needs the API key, from anywhere. The web interface asks for sign-in from every address, unless you chose Skip on local network in the setup wizard. Setting Authentication Required to Enabled makes everyone sign in, your own LAN included. Behind nginx, Traefik or Caddy, set <code>TRUSTED_PROXIES</code> to the proxy's address. Stored credentials are encrypted."
       ],
       [
         "What happened to Readarr?",
@@ -1818,7 +1818,7 @@
       ],
       [
         "Mirror the whole thing",
-        "Turn mirroring on and every book you buy gets added and downloaded after each sync, a batch at a time. Plus Catalog titles and rentals are left out, and a book that leaves your Audible account stays in ABM."
+        "Mirroring is on by default: every book you buy gets added and downloaded after a sync, a batch at a time. Plus Catalog titles and rentals are left out, and a book that leaves your Audible account stays in ABM."
       ],
       [
         "Untouched M4B",

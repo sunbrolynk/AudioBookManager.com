@@ -7,7 +7,7 @@ description: Notifications, media servers and custom scripts.
 
 ## Agents
 
-**Notification agents**: Discord, Slack, Telegram, Pushover, Pushbullet, Simplepush, ntfy, Gotify, Notifiarr, Email, SendGrid, Webhook and Apprise. **Media servers**: Jellyfin and Emby. **Other**: Custom Script. Audiobookshelf is not a Connect agent.
+**Notification Agents**: Discord, Slack, Telegram, Pushover, Pushbullet, Simplepush, ntfy, Gotify, Notifiarr, Email, SendGrid, Webhook and Apprise. **Media Servers**: Jellyfin and Emby. **Other**: Custom Script. Audiobookshelf is not a Connect agent.
 
 ## Events
 
@@ -21,7 +21,7 @@ On Import fires when a completed download is imported, when Manual Import import
 
 | Field | Effect |
 |---|---|
-| Name, Enable | Label and on/off |
+| Name, Enable | Label, required, and on/off |
 | Include covers | Attach the book cover when the agent can |
 | Tags | Fire only for items with a matching tag |
 | Conditions | AND-ed rules on fields such as author or size. A malformed condition passes rather than silencing an alert |
@@ -31,7 +31,13 @@ On Import fires when a completed download is imported, when Manual Import import
 
 ## Custom messages
 
-A custom message rewrites the text for an event. Pick a **Format**, a **Cover** (Auto uses the book cover, None, or a Custom URL), write the **Title** and body, and click a variable to insert it. The default template for each event is a starting point. The preview shows the result, and you can send a test through a connection. A custom cover URL has to be a public address; one on your LAN is refused.
+A custom message rewrites the text for an event. Pick a **Format**, a **Cover** (Auto uses the book cover, None, or a Custom URL), write the **Title** and body, and click a variable to insert it. The default template for each event is a starting point. If every variable on a line of the body is empty, that line is left out, so a book with no quality won't show a bare "Quality:" line. The preview shows the result, and you can send a test through a connection. A custom cover URL has to be a public address; one on your LAN is refused.
+
+`{description}` is the book's full description as plain text on one line, cut to 500 characters. A book without a full description sends its short one. A message in the Email format also carries a plain-text copy for mail apps that don't show HTML, which keeps its lines, list items and table cells apart.
+
+Any other variable with several lines, such as a long `{error_message}`, keeps them in the message body. In a title, an email subject and the separate fields sent to webhooks and scripts, a space takes the place of each line break.
+
+`{region}` is the code of the book's Audible store, such as `us`. A book with no store saved uses your home Audible store (`us` by default), in messages and in conditions.
 
 ## Gotchas
 
