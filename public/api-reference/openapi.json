@@ -5162,6 +5162,9 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "Another import list sync is still running."
           }
         }
       }
@@ -5197,6 +5200,9 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "Another import list sync is still running."
           },
           "422": {
             "description": "Validation Error",
@@ -9012,7 +9018,7 @@
           "Pending Holds"
         ],
         "summary": "Grab Pending Hold",
-        "description": "Force-grab a held release now, bypassing its remaining delay. When no\ndownload client can be reached, `success` and `confirmed` are false and the\ngrab waits as a pending grab instead of a held one. `confirmed` is also false\nwhen ABM can't tell whether the client got the release. `unanswered` is true\nwhen a client may have taken it and can't say yet; ABM asks that client\nbefore it sends the release again.",
+        "description": "Force-grab a held release now, bypassing its remaining delay. When its\nindexer or every download client is away, `success` and `confirmed` are\nfalse and the grab waits as a pending grab instead of a held one. `confirmed` is also false\nwhen ABM can't tell whether the client got the release. `unanswered` is true\nwhen a client may have taken it and can't say yet; ABM asks that client\nbefore it sends the release again.",
         "operationId": "grab_pending_hold_api_pending_holds__hold_id__grab_post",
         "parameters": [
           {
@@ -10253,7 +10259,7 @@
           "Queue"
         ],
         "summary": "Remove Queue Item",
-        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.\n\nWithout `remove_from_client`, a torrent stays in the client until it meets its\nseed goal, its indexer's or else its client's, or with none until the client\nhas stopped it at a seed limit of its own, which rTorrent doesn't tell: the\nanswer has `deferred` set to true, and ABM doesn't repeat the request later.\nIf the seed progress can't be read, as on Torrent Blackhole, the torrent stays\nand the answer is a 400. With true it is removed at once.\n\nA Blackhole entry is only files, so removing it from the client always deletes\nit.\n\nWhen the removal would delete files a book in the library uses right where\nthe download put them, or ABM can't tell, nothing is removed and the answer\nis a 409 unless `book_files` says what to do: `keep` removes the download\nand leaves its files, and `delete` deletes them too, so the book loses its\naudio. A Blackhole entry kept this way is only hidden from the queue. A copy\nor a hardlink in the library is the book's own and is not affected. If the\nclient can't be read, nothing is removed and the answer is a 400. Neither\nanswer shortens the wait for a torrent to seed.\n\nOn any other client the id must be that of one download: one that could mean\nseveral, such as `all`, is refused with a 400.",
+        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.\n\nWithout `remove_from_client`, a torrent stays in the client until it meets its\nseed goal, its indexer's or else its client's, or with none until the client\nhas stopped it at a seed limit of its own, which rTorrent doesn't tell: the\nanswer has `deferred` set to true, and ABM doesn't repeat the request later.\nIf the seed progress can't be read, as on Torrent Blackhole, the torrent stays\nand the answer is a 400. A torrent whose indexer gave a minimum seed time or\nratio stays until it has met that too, whatever the goal. With true it is\nremoved at once.\n\nOf qBittorrent's limits, its ratio and seeding time count, not its inactive one.\n\nA Blackhole entry is only files, so removing it from the client always deletes\nit.\n\nWhen the removal would delete files a book in the library uses right where\nthe download put them, or ABM can't tell, nothing is removed and the answer\nis a 409 unless `book_files` says what to do: `keep` removes the download\nand leaves its files, and `delete` deletes them too, so the book loses its\naudio. A Blackhole entry kept this way is only hidden from the queue. A copy\nor a hardlink in the library is the book's own and is not affected. If the\nclient can't be read, nothing is removed and the answer is a 400. Neither\nanswer shortens the wait for a torrent to seed.\n\nSABnzbd and NZBGet leave a finished job's files on disk, so removing one asks\nnothing: the answer has `files_deleted` set to false and says the files stay.\n\nWhile the saved media management or download handling settings can't be read,\nno files are deleted and the answer is a 409. Removing without the files works.\n\nOutside Blackhole the id must be that of one download. One that could mean\nseveral, such as `all`, is refused with a 400, or with the 409 above first.",
         "operationId": "remove_queue_item_api_queue_delete",
         "requestBody": {
           "content": {
@@ -10279,7 +10285,7 @@
             }
           },
           "409": {
-            "description": "The removal would delete files a book uses, and `book_files` is missing."
+            "description": "The removal would delete files a book uses, and `book_files` is missing, or the settings about files can't be read."
           },
           "422": {
             "description": "Validation Error",
@@ -10661,7 +10667,7 @@
           "Queue"
         ],
         "summary": "Retry Pending",
-        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired or reached\nthe attempt limit, or stays `pending`. It is `cancelled` when the grab was\ncancelled or deleted during the retry; `success` is then true if a client\nhad already taken the download. `confirmed` is false when ABM can't tell\nwhether the client got the release, and `unanswered` is true when the client\nmay have it and can't say yet. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
+        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired, reached the\nattempt limit, or there is no usable file for the release or no indexer to\nask, or stays `pending`. It is `cancelled` when its book is gone, or when the\ngrab was cancelled or deleted during the retry; `success` is then true if a client had already\ntaken the download. `confirmed` is false when ABM can't tell\nwhether the client got the release, and `unanswered` is true when the client\nmay have it and can't say yet. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
         "operationId": "retry_pending_api_queue_pending__grab_id__retry_post",
         "parameters": [
           {
@@ -14289,7 +14295,7 @@
           "Tags"
         ],
         "summary": "Delete Tag",
-        "description": "Delete a tag. Any auto-tag rule matching on this tag can never match\nagain once it is gone, so its tag conditions are deleted along with it,\nand a rule left with no conditions at all is deleted too. Any rule that\napplies this tag on a match has the id stripped from its apply list, and\na rule left applying no tags at all is deleted too, for the same reason:\nit can only ever do nothing from here on.",
+        "description": "Delete a tag, taking it off every book. Refused with 409 while an\nimport list, indexer, notification, release profile or delay profile\nuses it. Any auto-tag rule matching on this tag can never match\nagain once it is gone, so its tag conditions are deleted along with it,\nand a rule left with no conditions at all is deleted too. Any rule that\napplies this tag on a match has the id stripped from its apply list, and\na rule left applying no tags at all is deleted too, for the same reason:\nit can only ever do nothing from here on.",
         "operationId": "delete_tag_api_tags__tag_id__delete",
         "parameters": [
           {
@@ -14314,6 +14320,9 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "The tag is in use; `detail` names what uses it."
           },
           "422": {
             "description": "Validation Error",
@@ -15177,7 +15186,7 @@
           "Settings"
         ],
         "summary": "Get Media Management Settings",
-        "description": "Get media management settings.",
+        "description": "Get media management settings. `unreadableSettings` names the ones that could not be read:\nthose show the built-in value until the settings are saved again.",
         "operationId": "get_media_management_settings_api_settings_media_management_get",
         "responses": {
           "200": {
@@ -15185,7 +15194,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MediaManagementSettings"
+                  "$ref": "#/components/schemas/MediaManagementSettingsResponse"
                 }
               }
             }
@@ -15767,7 +15776,7 @@
           "Settings"
         ],
         "summary": "Update Backup Settings",
-        "description": "Save the Local Storage backup settings and apply the schedule. Saved settings that can't be read are replaced.",
+        "description": "Save the Local Storage backup settings and apply the schedule. Saved settings that can't be read are replaced.\nWhen the saved retention can't be read, leaving out backup_retention_days answers 422 and nothing is saved.",
         "operationId": "update_backup_settings_api_settings_metadata_storage_backup_put",
         "requestBody": {
           "content": {
@@ -16162,7 +16171,7 @@
           "Settings"
         ],
         "summary": "Update Backup Settings",
-        "description": "Update backup configuration settings.\n\nA blank remote_password/s3_secret_key keeps the secret saved under the\nsame target id; a new target must supply the one its export type uses.\nSaved settings that can't be read are replaced.",
+        "description": "Update backup configuration settings.\n\nA blank remote_password/s3_secret_key keeps the secret saved under the\nsame target id; a new target must supply the one its export type uses.\nSaved settings that can't be read are replaced. When the saved retention\ncan't be read, leaving out backup_retention_days answers 422 and nothing is saved.",
         "operationId": "update_backup_settings_api_settings_general_backup_put",
         "requestBody": {
           "content": {
@@ -16850,7 +16859,7 @@
           "Settings"
         ],
         "summary": "Save Logging Settings",
-        "description": "Save logging settings. Changes take effect immediately for new log entries.\n\nA retention field left out keeps its saved value. When that value, or all the saved settings, can't be read,\nleaving it out answers 422 and nothing is saved.",
+        "description": "Save logging settings. Changes take effect immediately for new log entries.\n\nA retention or cleanup field that may be left out keeps its saved value. When that value, or all the saved settings, can't be read,\nleaving it out answers 422 and nothing is saved.",
         "operationId": "save_logging_settings_api_settings_general_logging_put",
         "requestBody": {
           "content": {
@@ -22772,6 +22781,15 @@
             "title": "Settings Unreadable",
             "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "Accepted so an answer can be sent back, and never stored",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -22858,8 +22876,17 @@
           "settings_unreadable": {
             "type": "boolean",
             "title": "Settings Unreadable",
-            "description": "The saved settings can't be read, so these are the defaults; saving replaces them",
+            "description": "The saved settings, or some that decide what is deleted or where backups are sent, can't be read, so defaults are shown in their place; saving replaces them",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "backup_retention_days when only that can't be read, and every setting when none can. No old backup is removed until the settings are saved again",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -31950,6 +31977,17 @@
               }
             ],
             "title": "Book Id"
+          },
+          "tracker_rules": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrackerRules"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "As the search result has it. Without it ABM knows of no minimum, unless it has already saved one for this release."
           }
         },
         "type": "object",
@@ -35093,19 +35131,32 @@
           },
           "cleanup_hour": {
             "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Cleanup Hour",
             "default": 3
           },
           "cleanup_minute": {
             "type": "integer",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Cleanup Minute",
             "default": 0
           },
           "settings_unreadable": {
             "type": "boolean",
             "title": "Settings Unreadable",
-            "description": "The saved settings, or how long one kind of record is kept, can't be read, so defaults are shown in their place; saving replaces them",
+            "description": "The saved settings, or some that decide what is deleted or where backups are sent, can't be read, so defaults are shown in their place; saving replaces them",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "Which of the retention and cleanup settings can't be read. Until they are saved again, nothing is removed because of a retention or cleanup_enabled named here, and cleanup runs at the time shown",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -35191,11 +35242,15 @@
           },
           "cleanup_hour": {
             "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Cleanup Hour",
             "default": 3
           },
           "cleanup_minute": {
             "type": "integer",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Cleanup Minute",
             "default": 0
           },
@@ -35204,6 +35259,15 @@
             "title": "Settings Unreadable",
             "description": "Accepted as false so an answer can be sent back, and never stored; true is refused",
             "default": false
+          },
+          "unreadable_settings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadable Settings",
+            "description": "Accepted so an answer can be sent back, and never stored",
+            "default": []
           }
         },
         "additionalProperties": false,
@@ -35219,7 +35283,7 @@
           "history_retention_days"
         ],
         "title": "LoggingSettingsUpdate",
-        "description": "The settings to save. A field left out keeps its saved value. How long something is kept can only be left out\nwhile its saved value can be used: otherwise the save is refused, so a default never decides what is deleted."
+        "description": "The settings to save. A field that has a default can be left out and keeps its saved value; every other field is\nrequired. How long something is kept, and when and whether cleanup runs, can only be left out while the saved value\ncan be used: otherwise the save is refused, so a default never decides what is deleted."
       },
       "LoginCompleteRequest": {
         "properties": {
@@ -35900,6 +35964,224 @@
         "type": "object",
         "title": "MediaManagementSettings"
       },
+      "MediaManagementSettingsResponse": {
+        "properties": {
+          "renameBooks": {
+            "type": "boolean",
+            "title": "Renamebooks",
+            "default": true
+          },
+          "replaceIllegalCharacters": {
+            "type": "boolean",
+            "title": "Replaceillegalcharacters",
+            "default": true
+          },
+          "colonReplacement": {
+            "type": "string",
+            "enum": [
+              "delete",
+              "dash",
+              "spaceDash",
+              "spaceDashSpace",
+              "smart",
+              "custom"
+            ],
+            "title": "Colonreplacement",
+            "default": "smart"
+          },
+          "customColonReplacement": {
+            "type": "string",
+            "maxLength": 16,
+            "title": "Customcolonreplacement",
+            "default": ""
+          },
+          "standardBookFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Standardbookformat",
+            "default": "{Book Title}{ - (Part part:00)}{ - (Book Year)}{ - (Quality Title)}"
+          },
+          "authorFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Authorfolderformat",
+            "default": "{Author Name}"
+          },
+          "seriesFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Seriesfolderformat",
+            "default": "{Series Title}"
+          },
+          "standaloneFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Standalonefolderformat",
+            "default": ""
+          },
+          "bookFolderFormat": {
+            "type": "string",
+            "maxLength": 1024,
+            "title": "Bookfolderformat",
+            "default": "{Vol position:00 - }{Book Year - }{Book Title}{ [ASIN]}"
+          },
+          "createEmptyBookFolders": {
+            "type": "boolean",
+            "title": "Createemptybookfolders",
+            "default": false
+          },
+          "deleteEmptyFolders": {
+            "type": "boolean",
+            "title": "Deleteemptyfolders",
+            "default": false
+          },
+          "deleteEmptyFoldersWholeRoot": {
+            "type": "boolean",
+            "title": "Deleteemptyfolderswholeroot",
+            "default": false
+          },
+          "skipFreeSpaceCheck": {
+            "type": "boolean",
+            "title": "Skipfreespacecheck",
+            "default": false
+          },
+          "minimumFreeSpace": {
+            "type": "integer",
+            "title": "Minimumfreespace",
+            "default": 100
+          },
+          "useHardlinks": {
+            "type": "boolean",
+            "title": "Usehardlinks",
+            "default": true
+          },
+          "libraryImportMode": {
+            "type": "string",
+            "enum": [
+              "copy",
+              "move",
+              "hardlink"
+            ],
+            "title": "Libraryimportmode",
+            "default": "copy"
+          },
+          "importExtraFiles": {
+            "type": "boolean",
+            "title": "Importextrafiles",
+            "default": true
+          },
+          "extraFileTypes": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object",
+            "title": "Extrafiletypes",
+            "default": {}
+          },
+          "extraFileExtensions": {
+            "type": "string",
+            "title": "Extrafileextensions",
+            "default": ""
+          },
+          "preferredCover": {
+            "type": "string",
+            "enum": [
+              "matched",
+              "files"
+            ],
+            "title": "Preferredcover",
+            "default": "matched"
+          },
+          "unmonitorDeletedBooks": {
+            "type": "boolean",
+            "title": "Unmonitordeletedbooks",
+            "default": false
+          },
+          "changeFileDate": {
+            "type": "string",
+            "title": "Changefiledate",
+            "default": "None"
+          },
+          "recycleBinEnabled": {
+            "type": "boolean",
+            "title": "Recyclebinenabled",
+            "default": true
+          },
+          "recycleBinPath": {
+            "type": "string",
+            "title": "Recyclebinpath",
+            "default": ""
+          },
+          "recycleBinCleanup": {
+            "type": "integer",
+            "title": "Recyclebincleanup",
+            "default": 7
+          },
+          "setPermissions": {
+            "type": "boolean",
+            "title": "Setpermissions",
+            "default": false
+          },
+          "chmodFolder": {
+            "type": "string",
+            "title": "Chmodfolder",
+            "default": "755"
+          },
+          "chownGroup": {
+            "type": "string",
+            "title": "Chowngroup",
+            "default": ""
+          },
+          "scanIntervalHours": {
+            "type": "integer",
+            "title": "Scanintervalhours",
+            "default": 24
+          },
+          "watchForChanges": {
+            "type": "boolean",
+            "title": "Watchforchanges",
+            "default": true
+          },
+          "upgradeSweepEnabled": {
+            "type": "boolean",
+            "title": "Upgradesweepenabled",
+            "default": true
+          },
+          "upgradeSweepIntervalHours": {
+            "type": "integer",
+            "title": "Upgradesweepintervalhours",
+            "default": 24
+          },
+          "coverBackfillWorkers": {
+            "type": "integer",
+            "title": "Coverbackfillworkers",
+            "default": 4
+          },
+          "audibleDownloadFormat": {
+            "type": "string",
+            "enum": [
+              "m4b",
+              "m4a",
+              "chapters"
+            ],
+            "title": "Audibledownloadformat",
+            "default": "m4b"
+          },
+          "unreadableSettings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Unreadablesettings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "unreadableSettings"
+        ],
+        "title": "MediaManagementSettingsResponse",
+        "description": "The settings, with the names of those that could not be read and show the built-in value instead."
+      },
       "MetadataMode": {
         "type": "string",
         "enum": [
@@ -36366,7 +36648,7 @@
           "settings_unreadable": {
             "type": "boolean",
             "title": "Settings Unreadable",
-            "description": "The saved settings, or where the backups are exported to, can't be read, so defaults are shown in their place; saving replaces them",
+            "description": "The saved settings, or some that decide what is deleted or where backups are sent, can't be read, so defaults are shown in their place; saving replaces them",
             "default": false
           }
         },
@@ -38005,7 +38287,10 @@
               "similar_grab",
               "no_book",
               "unreachable",
+              "no_folder",
+              "shared_folder",
               "no_audio",
+              "failed",
               "checking",
               "unfinished"
             ],
@@ -38070,7 +38355,7 @@
           "imports_by_itself"
         ],
         "title": "QueueExpectedBook",
-        "description": "The book ABM would import a download into that it has no grab for, or\nwhy it would pick none:\n\n- `sure`: the book is certain and has no files yet\n- `has_files`: the book is certain and already has files\n- `several`: more than one library book fits\n- `unconfirmed`: a library book has this title, but the files don't show it is that recording\n- `similar_grab`: it shares part of its title with a release ABM sent for this book\n- `no_book`: no library book fits\n- `unreachable`: ABM can't read the folder the client reports\n- `no_audio`: no audio files were found there\n- `checking`: its files are still being looked at\n- `unfinished`: it isn't ready to import\n\n`book_id` is set only when the book is certain. Without it, the title,\nauthor and series are what the release name says, or that similar grab's."
+        "description": "The book ABM would import a download into that it has no grab for, or\nwhy it would pick none:\n\n- `sure`: the book is certain and has no files yet\n- `has_files`: the book is certain and already has files\n- `several`: more than one library book fits\n- `unconfirmed`: a library book has this title, but the files don't show it is that recording\n- `similar_grab`: it shares part of its title with a release ABM sent for this book\n- `no_book`: no library book fits\n- `unreachable`: ABM can't read the folder the client reports\n- `no_folder`: the client doesn't say where the download is\n- `shared_folder`: the client reports a folder other downloads share\n- `no_audio`: no audio files were found there\n- `failed`: looking it up failed or the download handling settings can't be read, and the log says why\n- `checking`: its files are still being looked at\n- `unfinished`: it isn't ready to import\n\n`book_id` is set only when the book is certain. Without it, the title,\nauthor and series are what the release name says, or that similar grab's."
       },
       "QueueImportStatus": {
         "properties": {
@@ -42232,6 +42517,46 @@
           "name"
         ],
         "title": "TagUpdate"
+      },
+      "TrackerRules": {
+        "properties": {
+          "minimum_seed_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Seed Seconds"
+          },
+          "minimum_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Ratio"
+          },
+          "download_volume_factor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Download Volume Factor"
+          }
+        },
+        "type": "object",
+        "title": "TrackerRules",
+        "description": "What the indexer says its tracker asks of a torrent. ABM ignores a\nnegative value, and one above 10 years, a ratio of 100 or a factor of 10 counts as that."
       },
       "TunnelPhase": {
         "type": "string",

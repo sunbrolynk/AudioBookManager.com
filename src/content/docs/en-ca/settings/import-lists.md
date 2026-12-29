@@ -9,9 +9,7 @@ description: Pull wanted books in from an RSS feed.
 
 Every list is an RSS feed: an **RSS Link** you supply, with an optional **Website URL** and an optional **Cookie** for a feed that needs one. The website must be http or https.
 
-**Presets** fills in the RSS form for a tracker:
-
-- **ABT List** fills in ABT's new-uploads feed link, ready for your categories and passkey. **More Info** shows what the link looks like. It isn't a wishlist: every new upload in the categories you pick is added as a wanted book.
+With **Enable Automatic Add** on, a list adds the books in its feed that ABM can match, so pick a feed that only holds books you want.
 
 ## Per list
 
@@ -26,22 +24,39 @@ Every list is an RSS feed: an **RSS Link** you supply, with an optional **Websit
 
 When the server refuses a save, the form shows its reason.
 
-**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Items the list couldn't look up, match or add are also listed in the [Notification Center](/en-ca/system/notifications/), each with its reason. If an Audible store other than your home store limits or refuses ABM's lookups during a sync, that store is left out for the rest of it, and the result names it.
+**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Only one import list sync runs at a time: starting another is refused with "An import list sync is already running.", and a scheduled one, or one started on [Tasks](/en-ca/system/tasks/), is skipped. Items the list couldn't look up, match or add are also listed in the [Notification Center](/en-ca/system/notifications/), each with its reason. If an Audible store other than your home store limits or refuses ABM's lookups during a sync, that store is left out for the rest of it, and the result names it.
 
 ## How feed items are matched
 
 A feed item titled `Title By Author` is read that way. Any other title is read as a release name, author first: `Maren Ashcombe - The Ashen Court 01 - Bound by Salt [M4B]` is Bound by Salt by Maren Ashcombe, with tags such as `[M4B]`, `(Unabridged)`, `(2021)` and `64kbps` dropped.
 
-ABM looks each item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". When a book was added but its series or author catalogue couldn't be filled, the sync names the book and the reason.
+An item is skipped when your library already has a book with that title by the same author. When the item or the book names no author, the title is enough. ABM looks every other item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. A title in a script other than Latin, such as Japanese or Russian, matches a book with the same title and the same volume number. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". When a book was added but its series or author catalogue couldn't be filled, the sync names the book and the reason.
 
 ## Options
 
 | Setting | Default | Effect |
 |---|---|---|
 | RSS Sync Interval | 12 (hours) | How often lists sync. 0 turns syncing off |
-| Clean Library Level | Disabled | What happens to a book when it leaves the list |
+| Clean Library Level | Disabled | What happens to a book a list added once it is on none of your lists |
 
 Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, Remove Audiobook and Keep Files, Remove Audiobook and Delete Files. The last one deletes files. Pick it only if you mean it. Files it can't remove are named in an [Activity Log](/en-ca/system/activity-log/#files-a-delete-left-on-disk) entry.
+
+Cleaning only touches books that an enabled list added. A book you added yourself, or one from a list you disabled or deleted, is left alone. It runs once, at the end of a sync of every enabled list: the scheduled one, **Run Now** on [Tasks](/en-ca/system/tasks/), or **Import List RSS Sync** on the [Library](/en-ca/using/library/) or the [Calendar](/en-ca/using/calendar/). **Sync Now** on one list never cleans.
+
+A book is kept while any enabled list still has it. ABM goes by the book each feed item was matched to, and by the title a book had when a list added it, so renaming a book doesn't matter. That title comes from the book's history, so it is lost once **Book History Retention** on the [General](/en-ca/settings/general/) page removes it. ABM then keeps the book as long as any item on an enabled list has a similar title or the same author. When an item leads to no book that was already in your library, ABM keeps every book that could be it: a book with a similar title or the same author. An item that names no author keeps every book. Such a book is looked at again on the next sync.
+
+If you stop the sync during the cleaning, the books already handled stay that way and the rest are left as they are. The task's result says how many books were handled.
+
+Nothing is cleaned when you stop the sync before the cleaning begins, or when an enabled list:
+
+- couldn't be read, is waiting after earlier failures, or was skipped because its folder is no longer a root folder;
+- has no items in its feed, or an item with no title or link;
+- had a search that failed, or couldn't add any of its books;
+- was enabled, or given another feed link, while the sync was going.
+
+The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped before the cleaning names none. If the cleaning itself fails partway, the books the sync added stay, and the books it had already cleaned stay cleaned. With Remove Audiobook and Delete Files, the cleaning also stops, and deletes nothing more, when ABM can't read its [Media Management settings](/en-ca/settings/media-management/#gotchas). The sync's log shows the error, how many books it had handled and, if it failed on one, that book. So does the sync's result on [Tasks](/en-ca/system/tasks/) for a scheduled sync, or its [Activity Log](/en-ca/system/activity-log/) entry for one you started on the Library or the Calendar, whose pop-up message doesn't mention it.
+
+The result of a scheduled sync, or one you start with **Run Now** on Tasks, also says how many books it cleaned, such as "2 books cleaned". With Log Only it counts none, since nothing changed.
 
 ## Exclusions
 
@@ -70,4 +85,4 @@ Adding an excluded book yourself still works and takes it off the list. That cov
 - RSS links are stored encrypted.
 - The API accepts only `monitored` or `unmonitored` for Monitor.
 - Lists fire the notifications On Import List Synced and On Import List New Items. See [Connect](/en-ca/settings/connect/).
-- A list ignores a tag you have deleted and still adds its books. The sync's log names the tag. Saving the list with that tag still on it creates the tag again.
+- A tag can't be deleted while a list uses it. See [Tags](/en-ca/settings/tags/#gotchas).

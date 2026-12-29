@@ -11,7 +11,7 @@ description: Defaults, codec options, chapters, metadata and ffmpeg.
 
 | Setting | Default | Effect |
 |---|---|---|
-| Enable Conversions | on | Off, creating, bulk queuing or retrying a conversion is refused with HTTP 409, a job already queued fails with a message saying so, and **Auto-Reformat on Import** queues nothing |
+| Enable Conversions | on | Off, creating, bulk queuing or retrying a conversion is refused with HTTP 409, a job already queued fails with a message saying so, and **Auto-Reformat on Import** queues nothing. A saved choice ABM can't read counts as off |
 | Conversion Folder | empty | Scratch space. Empty uses `/tmp/audiobook-manager`. Pick a folder outside your library and download folders: a folder that is, or holds, this one can't be added as a root folder or used by a Blackhole client. If you move this folder while a conversion is paused, ABM keeps the finished parts, but the job starts over when you resume it. It never deletes the moved parts, so remove them yourself when the job is done |
 | Concurrent Conversions | 2 | 1 to 4. Keep this times **Threads Per Job** at or below your core count. The page warns when it's higher |
 | Threads Per Job | Auto | FFmpeg threads for each job, in Advanced view. Auto leaves two cores for ABM and splits the rest across the jobs running at once, so 8 cores and 2 concurrent jobs gives 3 threads each. Or pick a fixed count |
@@ -68,9 +68,9 @@ Embed Cover Art and Cover Art Max Size apply to Convert Format, Merge Parts and 
 
 | Setting | Default | Effect |
 |---|---|---|
-| Delete Original | off | Default for each job, overridable. Originals go to the conversions folder of the [recycle bin](/en-au/settings/media-management/#recycle-bin), or are deleted for good when recycling is off |
+| Delete Original | off | Default for each job, overridable. Originals go to the conversions folder of the [recycle bin](/en-au/settings/media-management/#recycle-bin), or are deleted for good when recycling is off. A saved choice ABM can't read counts as off |
 | Update Library Paths | on | Book records follow the converted files. Off, the book keeps listing its original files, unless the job has **Delete Original** on: its records follow the new files then, even when ABM keeps the originals because audio or a video track is missing or can't be counted, the pictures couldn't be extracted, or a merged file's length is off |
-| Auto-Reformat on Import | off | Converts newly imported books that arrive in another format, using the defaults above. A book it can't convert is skipped, such as one with some files already in that format, or one whose new file would have a name that's [already taken](/en-au/using/conversions/#where-the-new-files-go). The Activity Log and the book's History say why |
+| Auto-Reformat on Import | off | Converts newly imported books that arrive in another format, using the defaults above. A saved choice ABM can't read counts as off, and so does this one while the saved default format or bitrate can't be read. A book it can't convert is skipped, such as one with some files already in that format, or one whose new file would have a name that's [already taken](/en-au/using/conversions/#where-the-new-files-go). The Activity Log and the book's History say why |
 | Backup Original Metadata | off | Before converting, writes a JSON file to a `.metadata_backup` folder inside the book's folder. It lists each original file's name, format and size, plus the tags and chapters embedded in it |
 
 ## Advanced FFmpeg

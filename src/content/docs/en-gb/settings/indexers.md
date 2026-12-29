@@ -7,7 +7,7 @@ description: Newznab, Torznab and Prowlarr.
 
 ## Types
 
-Newznab (usenet), Torznab (torrent), and indexers synced from Prowlarr.
+Newznab (usenet), Torznab (torrent), and indexers synced from Prowlarr. A Newznab indexer only lists Usenet releases, so add a torrent indexer as Torznab.
 
 ## Prowlarr
 
@@ -25,9 +25,13 @@ Some private trackers restrict automation or AI-written apps, even through Prowl
 
 Many also want each torrent seeded for a set time or ratio. Set **Seed Ratio** or **Seed Time** on the indexer to at least what your tracker asks for. Reaching either one is enough, so if your tracker has only a time rule, fill in **Seed Time** alone. **Remove from Client** on the [download client](/en-gb/settings/download-clients/) then removes a torrent only once it has reached that goal. With both empty, a goal set on the download client through the API applies. Without one, the torrent stays until qBittorrent, Transmission or Deluge has stopped it at a seed limit of its own, and if the client has no limit either, ABM never removes it.
 
-ABM can't wait for a ratio and a time together. If your tracker requires both, leave both fields empty, turn **Remove from Client** and **Remove Failed** off, and remove the torrent yourself once it has met them. Check the seed limits in the client's own settings too: a client that stops at a lower one keeps the torrent but no longer seeds it.
+A goal can't ask for a ratio and a time together. If your tracker requires both and the indexer doesn't tell ABM so (see below), leave both fields empty, turn **Remove from Client** and **Remove Failed** off, and remove the torrent yourself once it has met them. Check the seed limits in the client's own settings too: a client that stops at a lower one keeps the torrent but no longer seeds it.
 
 A Seed Ratio or Seed Time of 0, with the other one empty, lets a torrent go right after the import, so don't use it for a private tracker. On an indexer synced from Prowlarr, 0 counts as empty.
+
+When the indexer passes on how long or to what ratio the tracker wants a torrent seeded, ABM keeps that with the grab. **Remove from Client** and **Remove Failed** then wait for it as well, whatever your Seed Ratio or Seed Time says, even a 0. If the indexer gives both a time and a ratio, ABM waits for both. Any seed limit ABM sets in the download client is raised or left out if it would stop the torrent sooner. The same goes for a torrent its client already has, when you grab it again and the indexer asks for more by then. If the client had already stopped it at the old limit and it still has to seed for the new minimum, ABM starts it again where it can tell. If that took away the torrent's last limit and neither the indexer nor the download client has a goal, ABM counts it as done once the minimum is met. When neither the indexer nor the download client has a goal in ABM, the client's own limits still apply, and in rTorrent they always do. If one of them stops a torrent before the minimum, ABM leaves that torrent in the client. rTorrent doesn't report how long a torrent has seeded, so for this minimum ABM counts only from the last time the torrent was started, which includes a restart of rTorrent.
+
+Not every indexer passes this on, so still set a goal that fits your tracker's rules. You can always remove a torrent yourself on the Queue page.
 
 ## Fields
 
@@ -43,7 +47,7 @@ A Seed Ratio or Seed Time of 0, with the other one empty, lets a torrent go righ
 | Seed Ratio, Seed Time (minutes) | torrent | How long ABM keeps a torrent from this indexer in the download client. Reaching either one is enough. With both empty, a goal set on the download client through the API applies, then the client's own seed limit. Without either, the torrent stays. See [Download Clients](/en-gb/settings/download-clients/) |
 | Minimum Size, Maximum Size | all | Skip this indexer's releases outside these sizes, in MB. Blank or 0 is no limit |
 | Minimum Age, Retention | Newznab | Skip this indexer's releases younger than this many minutes, or older than this many days. Blank or 0 is no limit |
-| Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases that are otherwise equal, and then the title does, from A to Z |
+| Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases with the same quality, **Preferred** score and protocol, before seeders, age and size |
 | Download Client | all | Send grabs from this indexer to one client. (Any) uses any |
 | Tags | all | Use this indexer only for books with a matching tag, in RSS grabs, automatic search and a book's interactive search. An indexer with no tags is used for every book |
 
@@ -57,10 +61,23 @@ A saved API key is never shown again. Leave the field blank on edit to keep it. 
 - The indexer refuses the API key or the account, or is limiting requests.
 - The indexer lists no categories.
 - There are no releases in the categories you chose. **Categories** still lists the ones the indexer has, so you can correct your choice.
+- A Newznab indexer lists no Usenet releases. If it is a torrent indexer, add it as Torznab.
 
-**Test All** runs the same test on every indexer, including disabled ones. Its results count for or against each indexer's health, except a test that fails for having no categories or no releases. The API's `POST /api/indexers/test-all` tests only enabled indexers. **Test** in an indexer's own window doesn't count.
+**Test All** runs the same test on every indexer, including disabled ones. Its results count for or against each indexer's health, except a test that fails for having no categories, no releases or no Usenet releases. The API's `POST /api/indexers/test-all` tests only enabled indexers. **Test** in an indexer's own window doesn't count.
 
 After a failure, ABM leaves an indexer alone for a while. Another failure during that time, such as a failed test, makes the wait longer only when the indexer itself asks for a longer one. A new URL, API Path, API Key or indexer type, saved in ABM or sent by Prowlarr, ends that wait, so the next search or RSS sync uses the indexer straight away.
+
+## Fetching releases
+
+ABM fetches each release's torrent or NZB file from the indexer itself, so ABM has to be able to reach the indexer, or Prowlarr for the ones it syncs. From your home network, ABM only fetches at the address in the indexer's own settings. When Prowlarr sends ABM on to another address in your home network for a usenet release, the grab fails and says so. Add that indexer to ABM directly instead.
+
+If a torrent indexer in Prowlarr has **Redirect** on, Prowlarr sends ABM to the tracker's address instead of handing over the torrent. The same goes for a Prowlarr indexer you added to ABM yourself. ABM doesn't open that address. It gives Prowlarr's link to your download client, which then has to reach Prowlarr and the tracker itself. A torrent Blackhole can't open links, so turn **Redirect** off for that indexer.
+
+An indexer that doesn't answer a fetch, has a server error or says its limit is reached is left alone for a while, for searches and RSS too. One that wants a login or no longer has the release isn't.
+
+When an indexer has no file for a release or refuses it, an automatic search, an RSS sync and held releases go on to another release. ABM tries at most three such releases from one indexer in a search, in an RSS sync, or among one book's held releases. It stops trying for a book that was grabbed another way in the meantime or that you no longer want. Automatic searches and RSS syncs then leave a release that is gone, too large or unreadable alone for a day. Saving the indexer or restarting ABM ends that day early, and a search you start yourself doesn't wait for it.
+
+What happens to the grab itself is under [Activity](/en-gb/using/activity/#when-the-indexer-doesnt-hand-over-a-release).
 
 ## Options
 
