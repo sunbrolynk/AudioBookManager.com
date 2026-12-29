@@ -59,7 +59,7 @@ If ABM cannot finish checking your sign-in, the page says why and offers **Retry
 
 ## Retention
 
-Old notifications are removed by the daily log cleanup, after **30 days** by default. Set it with **Notifications Retention** on the [General settings](/settings/general/) page, or `inbox_retention_days` in the [API](/system/api/). 0 keeps them forever. Notifications that still need attention aren't removed until you resolve them. Cleanup runs once a day at the cleanup time (03:00 by default) and does nothing when **Automatic Cleanup** is off. The note at the end of the panel shows the current number of days and is hidden when retention is 0 or **Automatic Cleanup** is off.
+Old notifications are removed by the daily log cleanup, after **30 days** by default. Set it with **Notifications Retention** on the [General settings](/settings/general/) page, or `inbox_retention_days` in the [API](/system/api/). 0 keeps them forever. Notifications that still need attention aren't removed until you resolve them. Cleanup runs once a day at the cleanup time (03:00 by default) and does nothing when **Automatic Cleanup** is off. The note at the end of the panel shows the current number of days and is hidden when retention is 0, when **Automatic Cleanup** is off, or while a saved retention value in the logging settings can't be read.
 
 ## How it differs from the Activity Log
 
