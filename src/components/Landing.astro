@@ -56,12 +56,11 @@ const compose = `services:
     ports:
       - "\${PORT:-5173}:5173"
     environment:
-      TIMEZONE: \${TIMEZONE:-UTC}
+      TZ: \${TIMEZONE:-\${TZ:-UTC}}
       LOCAL_NETWORKS: \${LOCAL_NETWORKS:-}
       TRUSTED_PROXIES: \${TRUSTED_PROXIES:-}
     volumes:
-      - /path/to/library:/audiobooks
-      - /path/to/downloads:/downloads
+      - /path/to/data:/data
       - /path/to/config:/config`;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const composeHtml = esc(compose).replace(/^(\s*)([a-z_-]+):/gm, '$1<span class="k">$2</span>:');

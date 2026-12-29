@@ -15088,6 +15088,28 @@
         }
       }
     },
+    "/api/settings/media-management/hardlink-notices": {
+      "get": {
+        "tags": [
+          "Settings"
+        ],
+        "summary": "Get Hardlink Notices",
+        "description": "Why finished torrents can't be hardlinked into the root folders, one sentence per cause. Empty when nothing is\nknown to be in the way, which includes a download client no torrent was imported from yet.",
+        "operationId": "get_hardlink_notices_api_settings_media_management_hardlink_notices_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HardlinkNotices"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/settings/media-management": {
       "get": {
         "tags": [
@@ -31843,6 +31865,22 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "HardlinkNotices": {
+        "properties": {
+          "notices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notices"
+          }
+        },
+        "type": "object",
+        "required": [
+          "notices"
+        ],
+        "title": "HardlinkNotices"
       },
       "HealthSnapshotResponse": {
         "properties": {
