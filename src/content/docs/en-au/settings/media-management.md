@@ -115,7 +115,7 @@ While **Use Hardlinks instead of Copy** is on, the setting names the download fo
 - **On different disks or datasets:** a hardlink needs both folders on the same one.
 - **The filesystem doesn't support hardlinks:** this is about the root folder itself.
 
-ABM checks the folder each enabled torrent client's downloads were last imported from, and the watch folder of a Blackhole torrent client. A client is named after its first import that recorded its folder. Imports work either way: ABM copies the files, and the import's log says once how many and why. With hardlinks on, a file that is a symbolic link is copied, so your library holds the audio and not a link to it.
+ABM checks the folder each enabled torrent client's downloads were last imported from, and the watch folder of a Blackhole torrent client. A client is named after its first import that recorded its folder. Imports work either way: ABM copies the files, and the import's log says once how many and why.
 
 ## File Management
 
