@@ -54,7 +54,7 @@ Nothing is cleaned when you stop the sync before the cleaning begins, or when an
 - had a search that failed, or couldn't add any of its books;
 - was enabled, or given another feed link, while the sync was going.
 
-The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped names none. If the cleaning itself fails partway, the books the sync added stay, and the books it had already cleaned stay cleaned. The sync's log shows the error, how many books it had handled and, if it failed on one, that book. So does the sync's result on [Tasks](/system/tasks/) for a scheduled sync, or its [Activity Log](/system/activity-log/) entry for one you started on the Library or the Calendar, whose pop-up message doesn't mention it.
+The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped before the cleaning names none. If the cleaning itself fails partway, the books the sync added stay, and the books it had already cleaned stay cleaned. The sync's log shows the error, how many books it had handled and, if it failed on one, that book. So does the sync's result on [Tasks](/system/tasks/) for a scheduled sync, or its [Activity Log](/system/activity-log/) entry for one you started on the Library or the Calendar, whose pop-up message doesn't mention it.
 
 The result of a scheduled sync, or one you start with **Run Now** on Tasks, also says how many books it cleaned, such as "2 books cleaned". With Log Only it counts none, since nothing changed.
 
