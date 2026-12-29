@@ -13,6 +13,8 @@ Newznab (usenet), Torznab (torrent), and indexers synced from Prowlarr.
 
 In Prowlarr, go to **Settings > Apps > Add > Readarr** and enter ABM's URL and the API key from **Settings > General > Security**. For **Prowlarr Server**, enter the address ABM reaches Prowlarr at: ABM connects back to it when you test or save the app, and the test fails if it can't. Prowlarr then syncs its indexers to ABM, and they are marked as managed by Prowlarr.
 
+The **Prowlarr** preset, under **Torznab** when you add an indexer, shows these steps with ABM's URL and API key to copy, and says when Prowlarr's indexers arrive. It has no form to fill in, because Prowlarr sends its indexers to ABM.
+
 If the name of one of your own indexers contains the tracker's name as whole words, in upper or lower case, ABM keeps yours and skips Prowlarr's copy. "ABC API" contains "ABC" that way, but "ABCtorrents" doesn't. The same goes when one of yours has the address Prowlarr gives that tracker. The [Activity Log](/en-ca/system/activity-log/) says which indexer was skipped and which of yours matched. To get Prowlarr's instead, rename yours, or delete it if the address is what matched. Prowlarr's arrives at its next sync if its **Sync Level** is **Full Sync**.
 
 Prowlarr can only change or delete the indexers it added. When you rename one in Prowlarr, it is renamed in ABM too if Prowlarr's **Sync Level** is **Full Sync**.

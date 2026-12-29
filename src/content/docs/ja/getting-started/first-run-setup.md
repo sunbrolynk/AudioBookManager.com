@@ -70,7 +70,12 @@ ABM がライブラリを読めるように、Audible アカウントにサイ�
 
 ## 7. インデクサー（任意）
 
-インデクサーの種類かプリセットを選んで入力し、**Test** と **Save** を押します。ダウンロードクライアントと同じ流れです。インデクサーが一つ保存されると、このステップは完了とみなされます。**Skip for now** を選んで、あとで **Settings > Indexers** から追加することもできます。[インデクサー](/ja/settings/indexers/)を参照してください。
+このステップでは、まずインデクサーをどこから用意するかを選びます。**Prowlarr** か **Add indexers yourself** です。
+
+- **Prowlarr**：Prowlarr に ABM をアプリとして追加すると、Prowlarr がインデクサーを ABM に送ります。Prowlarr でやることがステップに表示されます。**Settings > Apps** を開き、**+** を押して **Readarr** を選びます。**ABM URL** を **Readarr Server** に、**API Key** を **API Key** に貼り付け、**Prowlarr Server** は ABM が Prowlarr に届くアドレスのままにします。それから **Test** と **Save** を押します。ABM URL と API Key にはそれぞれコピーボタンがあります。ABM URL は、いま ABM を開いているアドレスです。Prowlarr が別のコンテナや別のマシンで動いている場合は、代わりに Prowlarr から ABM に届くアドレスを使います。ステップは数秒ごとに確認し、Prowlarr のインデクサーが届くと、Prowlarr がいくつ送ったかを示して一覧にします。ここで数えるのは Prowlarr から来たインデクサーだけです。
+- **Add indexers yourself**：**Add an indexer** でフォームが開きます。インデクサーの種類かプリセットを選んで入力し、**Test** と **Save** を押します。ダウンロードクライアントと同じ流れです。**Refresh** で一覧を読み込み直します。ここのプリセットに Prowlarr はありません。Prowlarr は Prowlarr の選択肢から使います。
+
+ステップに戻ると、インデクサーを用意した方の選択肢で開きます。どちらの選択肢でも、ABM にインデクサーが一つあればこのステップは完了とみなされます。**Skip for now** を選んで、あとで **Settings > Indexers** から追加することもできます。[インデクサー](/ja/settings/indexers/)を参照してください。
 
 ## 8. 完了（Finish）
 
