@@ -11391,7 +11391,7 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "maximum": 50,
+              "maximum": 100,
               "minimum": 5,
               "default": 10,
               "title": "Page Size"
@@ -11412,6 +11412,24 @@
               ],
               "title": "Seed"
             }
+          },
+          {
+            "name": "in_library",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "true for books in the library only, false for books not in it",
+              "title": "In Library"
+            },
+            "description": "true for books in the library only, false for books not in it"
           },
           {
             "name": "sort_key",
