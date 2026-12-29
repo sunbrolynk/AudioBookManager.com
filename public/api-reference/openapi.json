@@ -41912,7 +41912,7 @@
         },
         "type": "object",
         "title": "TrackerRules",
-        "description": "What the indexer says its tracker asks of a torrent. ABM ignores a value that is negative or out of reach."
+        "description": "What the indexer says its tracker asks of a torrent. ABM ignores a\nnegative value, and one above 10 years, a ratio of 100 or a factor of 10 counts as that."
       },
       "TunnelPhase": {
         "type": "string",
