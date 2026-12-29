@@ -70,4 +70,4 @@ Adding an excluded book yourself still works and takes it off the list. That cov
 - RSS links are stored encrypted.
 - The API accepts only `monitored` or `unmonitored` for Monitor.
 - Lists fire the notifications On Import List Synced and On Import List New Items. See [Connect](/en-gb/settings/connect/).
-- A list ignores a tag you have deleted and still adds its books. The sync's log names the tag. Saving the list with that tag still on it creates the tag again.
+- A tag can't be deleted while a list uses it. See [Tags](/en-gb/settings/tags/#gotchas).
