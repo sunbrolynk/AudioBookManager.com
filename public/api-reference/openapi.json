@@ -10600,7 +10600,7 @@
           "Queue"
         ],
         "summary": "Retry Pending",
-        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired, reached the\nattempt limit, or there is no usable file for the release or no indexer to\nask, or stays `pending`. It is `cancelled` when the grab was cancelled or\ndeleted during the retry; `success` is then true if a client had already\ntaken the download. `confirmed` is false when ABM can't tell\nwhether the client got the release, and `unanswered` is true when the client\nmay have it and can't say yet. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
+        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired, reached the\nattempt limit, or there is no usable file for the release or no indexer to\nask, or stays `pending`. It is `cancelled` when its book is gone, or when the\ngrab was cancelled or deleted during the retry; `success` is then true if a client had already\ntaken the download. `confirmed` is false when ABM can't tell\nwhether the client got the release, and `unanswered` is true when the client\nmay have it and can't say yet. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
         "operationId": "retry_pending_api_queue_pending__grab_id__retry_post",
         "parameters": [
           {
