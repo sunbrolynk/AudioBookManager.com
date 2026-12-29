@@ -2716,7 +2716,7 @@
           "Series"
         ],
         "summary": "Get Series Catalog",
-        "description": "Get all books in a series from the local catalog, including books that\nare not in the library, leaving out those whose language the setting hides\nunless `include_other_languages` is set. `has_catalog` is false until the\nwhole list was fetched; a list some books could not be loaded for, or one\nknown only from Local Storage, doesn't count.",
+        "description": "Get all books in a series from the local catalog, including books that\nare not in the library, leaving out those whose language the setting hides\nunless `include_other_languages` is set. `has_catalog` is false until the\nwhole list was fetched; a list some books could not be loaded for, or one\nknown only from Local Storage, doesn't count. `from_local_storage` marks each\nbook known only that way.",
         "operationId": "get_series_catalog_api_series__series_id__catalog_get",
         "parameters": [
           {
