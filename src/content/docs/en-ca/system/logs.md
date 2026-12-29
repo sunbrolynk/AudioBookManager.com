@@ -13,8 +13,19 @@ description: Log files, levels, retention and rotation.
 - [Activity Log and Events](/en-ca/system/activity-log/#view-related-logs) entries that came with a log have **View Related Logs**, which opens the log here at that entry's line.
 - **Back** on a log opened from another page, such as through **View Related Logs**, returns to that page. On a log opened from a link in another log, it returns to that log. A log opened from this list, or from a pasted link, goes back to the list.
 - An open log stays open, with **Live** still on if it was, when you refresh the page or return to it with your browser's Back button.
-- The main log is `app.log`. It rolls at start-up, at least hourly and at 10 MiB. Old files are kept for **Log File Retention** (30 days by default). If ABM can't read your retention settings, the cleanup removes nothing and shows as failed. If the saved settings are damaged, **Settings > General > Logging** shows the defaults instead of your values. Set your own retention there and save, and the next cleanup goes by what you saved.
-- A separate security log carries one line per sign-in attempt for fail2ban and similar tools.
+- The main log is `app.log`. It rolls at start-up, at least hourly and at 10 MiB. Old files are kept for **Log File Retention** (30 days by default). If the [logging settings](/en-ca/settings/general/#logging) can't be read, the cleanup removes nothing and shows as failed until you save them again. If only one retention value can't be read, the cleanup keeps everything of that kind until you save it again, cleans the rest and reports the one it skipped.
+- A separate security log carries one line per sign-in attempt for fail2ban and similar tools. It also records:
+  - sign-outs, password confirmations, rejected API keys and refused requests;
+  - first-run setup and every save of the [Security](/en-ca/settings/security/) settings;
+  - an API key that was regenerated, replaced or restored;
+  - [backup settings](/en-ca/settings/general/#backups) that couldn't be read being replaced, the ones for [Local Storage](/en-ca/settings/metadata/#storage-backups) included, and damaged export targets being replaced;
+  - [logging settings](/en-ca/settings/general/#logging) that couldn't be read being replaced;
+  - every session being signed out, after a new password, another sign-in method or a restore that brought back the backup's security settings;
+  - the host key of an SFTP or SCP export target being trusted, refused or forgotten;
+  - reverse proxies being detected or cleared;
+  - signing in to an Audible account.
+
+  A change to settings, keys or sessions is recorded once it is saved, so a save that fails leaves no line.
 - Levels are set under **Settings > General > Logging**.
 
 ## Reading a problem
