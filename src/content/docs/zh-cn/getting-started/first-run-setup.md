@@ -70,7 +70,12 @@ Network 是总开关。在你这里选好路径之前，ABM 发出的任何东�
 
 ## 7. 索引器（可选）
 
-选择索引器的类型或预设，填好之后点 **Test** 和 **Save**，和下载客户端的做法一样。只要保存了一个索引器，这一步就算完成。你可以选择 **Skip for now**，以后再到 **Settings > Indexers** 里添加索引器。见[索引器](/zh-cn/settings/indexers/)。
+这一步先问你的索引器从哪里来：**Prowlarr** 还是 **Add indexers yourself**。
+
+- **Prowlarr**：在 Prowlarr 里把 ABM 加为应用，Prowlarr 就会把你的索引器发给 ABM。这一步会列出在 Prowlarr 里要做的事：打开 **Settings > Apps**，点 **+**，选 **Readarr**。把 **ABM URL** 粘贴到 **Readarr Server**，把 **API Key** 粘贴到 **API Key**，**Prowlarr Server** 保持为 ABM 访问 Prowlarr 的地址。然后点 **Test** 和 **Save**。ABM URL 和 API Key 各有一个复制按钮。ABM URL 就是你打开 ABM 用的地址。如果 Prowlarr 跑在另一个容器或另一台机器上，就改用 Prowlarr 访问 ABM 的地址。这一步每隔几秒检查一次，Prowlarr 的索引器一到，就会显示 Prowlarr 发来了几个并列出来。这里只算来自 Prowlarr 的索引器。
+- **Add indexers yourself**：**Add an indexer** 打开表单。选择索引器的类型或预设，填好之后点 **Test** 和 **Save**，和下载客户端的做法一样。**Refresh** 重新加载列表。这里的预设里没有 Prowlarr，Prowlarr 请用 Prowlarr 这个选项。
+
+回到这一步时，它会停在你的索引器来源的那个选项上。无论选哪个，只要 ABM 有一个索引器，这一步就算完成。你可以选择 **Skip for now**，以后再到 **Settings > Indexers** 里添加索引器。见[索引器](/zh-cn/settings/indexers/)。
 
 ## 8. 完成（Finish）
 

@@ -146,7 +146,7 @@
     "installSteps": [
       [
         "Save it",
-        "Paste that into <code>docker-compose.yml</code> and change the three paths on the left to your own folders."
+        "Paste that into <code>docker-compose.yml</code> and change the two paths on the left to your own folders."
       ],
       [
         "Start it",
@@ -513,7 +513,7 @@
     "installSteps": [
       [
         "Save it",
-        "Paste that into <code>docker-compose.yml</code> and change the three paths on the left to your own folders."
+        "Paste that into <code>docker-compose.yml</code> and change the two paths on the left to your own folders."
       ],
       [
         "Start it",
@@ -880,7 +880,7 @@
     "installSteps": [
       [
         "Збережи",
-        "Встав це в <code>docker-compose.yml</code> і заміни три шляхи ліворуч на власні теки."
+        "Встав це в <code>docker-compose.yml</code> і заміни два шляхи ліворуч на власні теки."
       ],
       [
         "Запусти",
@@ -1248,7 +1248,7 @@
     "installSteps": [
       [
         "Save it",
-        "Paste that into <code>docker-compose.yml</code> and change the three paths on the left to your own folders."
+        "Paste that into <code>docker-compose.yml</code> and change the two paths on the left to your own folders."
       ],
       [
         "Start it",
@@ -1615,7 +1615,7 @@
     "installSteps": [
       [
         "Save it",
-        "Paste that into <code>docker-compose.yml</code> and change the three paths on the left to your own folders."
+        "Paste that into <code>docker-compose.yml</code> and change the two paths on the left to your own folders."
       ],
       [
         "Start it",
@@ -1982,7 +1982,7 @@
     "installSteps": [
       [
         "Enregistre-le",
-        "Colle ça dans <code>docker-compose.yml</code> et remplace les trois chemins de gauche par tes propres dossiers."
+        "Colle ça dans <code>docker-compose.yml</code> et remplace les deux chemins de gauche par tes propres dossiers."
       ],
       [
         "Démarre-le",
@@ -2350,7 +2350,7 @@
     "installSteps": [
       [
         "Speichern",
-        "Füg das in <code>docker-compose.yml</code> ein und ändere die drei Pfade links auf deine eigenen Ordner."
+        "Füg das in <code>docker-compose.yml</code> ein und ändere die beiden Pfade links auf deine eigenen Ordner."
       ],
       [
         "Starten",
@@ -2718,7 +2718,7 @@
     "installSteps": [
       [
         "Guárdalo",
-        "Pega eso en <code>docker-compose.yml</code> y cambia las tres rutas de la izquierda por tus propias carpetas."
+        "Pega eso en <code>docker-compose.yml</code> y cambia las dos rutas de la izquierda por tus propias carpetas."
       ],
       [
         "Arráncalo",
@@ -3086,7 +3086,7 @@
     "installSteps": [
       [
         "Salvalo",
-        "Incollalo in <code>docker-compose.yml</code> e cambia i tre percorsi a sinistra con le tue cartelle."
+        "Incollalo in <code>docker-compose.yml</code> e cambia i due percorsi a sinistra con le tue cartelle."
       ],
       [
         "Avvialo",
@@ -3454,7 +3454,7 @@
     "installSteps": [
       [
         "Salve",
-        "Cole isso num <code>docker-compose.yml</code> e troque os três caminhos da esquerda pelas suas pastas."
+        "Cole isso num <code>docker-compose.yml</code> e troque os dois caminhos da esquerda pelas suas pastas."
       ],
       [
         "Inicie",
@@ -3822,7 +3822,7 @@
     "installSteps": [
       [
         "保存する",
-        "上の内容を <code>docker-compose.yml</code> に貼り付けて、左側の3つのパスを自分のフォルダに変えます。"
+        "上の内容を <code>docker-compose.yml</code> に貼り付けて、左側の2つのパスを自分のフォルダに変えます。"
       ],
       [
         "起動する",
@@ -4190,7 +4190,7 @@
     "installSteps": [
       [
         "Opslaan",
-        "Plak dat in <code>docker-compose.yml</code> en verander de drie paden aan de linkerkant in je eigen mappen."
+        "Plak dat in <code>docker-compose.yml</code> en verander de twee paden aan de linkerkant in je eigen mappen."
       ],
       [
         "Starten",
@@ -4558,7 +4558,7 @@
     "installSteps": [
       [
         "Zapisz",
-        "Wklej to do <code>docker-compose.yml</code> i zmień trzy ścieżki po lewej na swoje foldery."
+        "Wklej to do <code>docker-compose.yml</code> i zmień dwie ścieżki po lewej na swoje foldery."
       ],
       [
         "Uruchom",
@@ -4926,7 +4926,7 @@
     "installSteps": [
       [
         "保存",
-        "把上面的内容粘贴到 <code>docker-compose.yml</code>，把左边的三个路径改成你自己的文件夹。"
+        "把上面的内容粘贴到 <code>docker-compose.yml</code>，把左边的两个路径改成你自己的文件夹。"
       ],
       [
         "启动",
@@ -5294,7 +5294,7 @@
     "installSteps": [
       [
         "存檔",
-        "把那段貼進 <code>docker-compose.yml</code>，把左邊的三個路徑改成你自己的資料夾。"
+        "把那段貼進 <code>docker-compose.yml</code>，把左邊的兩個路徑改成你自己的資料夾。"
       ],
       [
         "啟動",
@@ -5662,7 +5662,7 @@
     "installSteps": [
       [
         "저장하기",
-        "위 내용을 <code>docker-compose.yml</code>에 붙여 넣고, 왼쪽에 있는 경로 세 개를 내 폴더로 바꾸세요."
+        "위 내용을 <code>docker-compose.yml</code>에 붙여 넣고, 왼쪽에 있는 경로 두 개를 내 폴더로 바꾸세요."
       ],
       [
         "실행하기",
@@ -6030,7 +6030,7 @@
     "installSteps": [
       [
         "Spara den",
-        "Klistra in det i <code>docker-compose.yml</code> och byt ut de tre sökvägarna till vänster mot dina egna mappar."
+        "Klistra in det i <code>docker-compose.yml</code> och byt ut de två sökvägarna till vänster mot dina egna mappar."
       ],
       [
         "Starta den",
@@ -6398,7 +6398,7 @@
     "installSteps": [
       [
         "Ulož ho",
-        "Vlož tohle do <code>docker-compose.yml</code> a tři cesty vlevo změň na své vlastní složky."
+        "Vlož tohle do <code>docker-compose.yml</code> a dvě cesty vlevo změň na své vlastní složky."
       ],
       [
         "Spusť ho",
@@ -6766,7 +6766,7 @@
     "installSteps": [
       [
         "Gem den",
-        "Indsæt det i <code>docker-compose.yml</code>, og ret de tre stier til venstre til dine egne mapper."
+        "Indsæt det i <code>docker-compose.yml</code>, og ret de to stier til venstre til dine egne mapper."
       ],
       [
         "Start den",
@@ -7134,7 +7134,7 @@
     "installSteps": [
       [
         "Lagre den",
-        "Lim det inn i <code>docker-compose.yml</code> og bytt ut de tre stiene til venstre med dine egne mapper."
+        "Lim det inn i <code>docker-compose.yml</code> og bytt ut de to stiene til venstre med dine egne mapper."
       ],
       [
         "Start den",
@@ -7502,7 +7502,7 @@
     "installSteps": [
       [
         "Tallenna se",
-        "Liitä tuo tiedostoon <code>docker-compose.yml</code> ja vaihda vasemmalla olevat kolme polkua omiksi kansioiksesi."
+        "Liitä tuo tiedostoon <code>docker-compose.yml</code> ja vaihda vasemmalla olevat kaksi polkua omiksi kansioiksesi."
       ],
       [
         "Käynnistä se",
