@@ -21,7 +21,9 @@ Prowlarr can only change or delete the indexers it added. When you rename one in
 
 Some private trackers restrict automation or AI-written apps, even through Prowlarr. Check your tracker's rules before you connect it. You're responsible for what ABM does with your account.
 
-Many also want each torrent seeded for a set time or ratio. Set **Seed Ratio** or **Seed Time** on the indexer to at least what your tracker asks for. Reaching either one is enough, so if your tracker requires both, or has only a time rule, fill in **Seed Time** alone. **Remove from Client** on the [download client](/en-gb/settings/download-clients/) then removes a torrent only once it has reached that goal. With both empty, the torrent stays until qBittorrent, Transmission or Deluge has stopped it at a seed limit of its own. If the client has no limit, ABM never removes it.
+Many also want each torrent seeded for a set time or ratio. Set **Seed Ratio** or **Seed Time** on the indexer to at least what your tracker asks for. Reaching either one is enough, so if your tracker has only a time rule, fill in **Seed Time** alone. **Remove from Client** on the [download client](/en-gb/settings/download-clients/) then removes a torrent only once it has reached that goal. With both empty, the torrent stays until qBittorrent, Transmission or Deluge has stopped it at a seed limit of its own. If the client has no limit, ABM never removes it.
+
+ABM can't wait for a ratio and a time together. If your tracker requires both, leave both fields empty, turn **Remove from Client** off, and remove the torrent yourself once it has met them.
 
 A Seed Ratio or Seed Time of 0, with the other one empty, lets a torrent go right after the import, so don't use it for a private tracker. On an indexer synced from Prowlarr, 0 counts as empty.
 
