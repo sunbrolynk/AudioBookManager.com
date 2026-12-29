@@ -9012,7 +9012,7 @@
           "Pending Holds"
         ],
         "summary": "Grab Pending Hold",
-        "description": "Force-grab a held release now, bypassing its remaining delay. When no\ndownload client can be reached, `success` and `confirmed` are false and the\ngrab waits as a pending grab instead of a held one. `confirmed` is also false\nwhen ABM can't tell whether the client got the release. `unanswered` is true\nwhen a client may have taken it and can't say yet; ABM asks that client\nbefore it sends the release again.",
+        "description": "Force-grab a held release now, bypassing its remaining delay. When its\nindexer or every download client is away, `success` and `confirmed` are\nfalse and the grab waits as a pending grab instead of a held one. `confirmed` is also false\nwhen ABM can't tell whether the client got the release. `unanswered` is true\nwhen a client may have taken it and can't say yet; ABM asks that client\nbefore it sends the release again.",
         "operationId": "grab_pending_hold_api_pending_holds__hold_id__grab_post",
         "parameters": [
           {
@@ -10600,7 +10600,7 @@
           "Queue"
         ],
         "summary": "Retry Pending",
-        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired or reached\nthe attempt limit, or stays `pending`. It is `cancelled` when the grab was\ncancelled or deleted during the retry; `success` is then true if a client\nhad already taken the download. `confirmed` is false when ABM can't tell\nwhether the client got the release, and `unanswered` is true when the client\nmay have it and can't say yet. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
+        "description": "Retry a pending grab immediately instead of waiting for the next\nscheduled attempt. Returns the outcome in `status`: the grab becomes\n`succeeded` when a client takes it, `failed` when it expired, reached the\nattempt limit, or there is no usable file for the release or no indexer to\nask, or stays `pending`. It is `cancelled` when the grab was cancelled or\ndeleted during the retry; `success` is then true if a client had already\ntaken the download. `confirmed` is false when ABM can't tell\nwhether the client got the release, and `unanswered` is true when the client\nmay have it and can't say yet. Returns a 404 if the grab was not found,\nis not pending, or is already being retried.",
         "operationId": "retry_pending_api_queue_pending__grab_id__retry_post",
         "parameters": [
           {

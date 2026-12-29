@@ -52,6 +52,16 @@ A saved API key is never shown again. Leave the field blank on edit to keep it. 
 
 After a failure, ABM leaves an indexer alone for a while. Another failure during that time, such as a failed test, makes the wait longer only when the indexer itself asks for a longer one. A new URL, API Path, API Key or indexer type, saved in ABM or sent by Prowlarr, ends that wait, so the next search or RSS sync uses the indexer straight away.
 
+## Fetching releases
+
+ABM fetches each release's torrent or NZB file from the indexer itself, so ABM has to be able to reach the indexer, or Prowlarr for the ones it syncs. From your home network, ABM only fetches at the address in the indexer's own settings. When Prowlarr sends ABM on to another address in your home network, the grab fails and says so. Add that indexer to ABM directly instead.
+
+An indexer that doesn't answer a fetch, has a server error or says its limit is reached is left alone for a while, for searches and RSS too. One that wants a login or no longer has the release isn't.
+
+When an indexer has no file for a release or refuses it, an automatic search, an RSS sync and held releases go on to another release. ABM tries at most three such releases from one indexer in a search, in an RSS sync, or among one book's held releases. Automatic searches and RSS syncs then leave a release that is gone, too large or unreadable alone for a day. Saving the indexer or restarting ABM ends that day early, and a search you start yourself doesn't wait for it.
+
+What happens to the grab itself is under [Activity](/using/activity/#when-the-indexer-doesnt-hand-over-a-release).
+
 ## Options
 
 These apply to every indexer.

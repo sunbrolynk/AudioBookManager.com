@@ -19,13 +19,23 @@ Removing a row, from the row, a selection, a phone action sheet or the details v
 
 ### When no download client can be reached
 
-When every enabled client for a release can't be connected to, answers with a server error or is paused after failing, the grab waits in the Queue for up to a day. ABM checks about every minute, but asks a client, and the indexer, only once a client's pause is over. These checks use up no attempts. **Retry Now** checks straight away, but doesn't end a pause. A Deluge whose daemon is down waits too, and so does a Blackhole grab whose indexer can't be reached.
+When every enabled client for a release can't be connected to, answers with a server error or is paused after failing, the grab waits in the Queue for up to a day. ABM checks about every minute, but asks a client, and the indexer, only once a client's pause is over. These checks use up no attempts. **Retry Now** checks straight away, but doesn't end a pause. A Deluge whose daemon is down waits too.
 
-If any client refuses a new grab, because of its login, its certificate or the release itself, the grab fails at once with the reason. It also fails at once when every client is paused and all of them are paused because of their login, certificate, address, category, saved password or Blackhole folder. If at least one is paused for another reason, the grab waits. A release whose download address ABM can't send fails at once either way. Saving a corrected setting ends that client's pause, and so does a successful **Test**.
+If any client refuses a new grab, because of its login, its certificate or the release itself, the grab fails at once with the reason. It also fails at once when every client is paused and all of them are paused because of their login, certificate, address, category, saved password or Blackhole folder. If at least one is paused for another reason, the grab waits. A magnet link ABM can't send fails at once either way. Saving a corrected setting ends that client's pause, and so does a successful **Test**.
 
 When a waiting grab is refused, that uses up one of its 50 attempts. The [Activity Log](/en-ca/system/activity-log/) reports it once for each reason, and again when ABM gives up.
 
-**Grab now** on a held release works the same way. When no client can be reached, the release is no longer held and waits as a grab instead.
+**Grab now** on a held release works the same way. When no client can be reached, or the indexer can't, the release is no longer held and waits as a grab instead.
+
+### When the indexer doesn't hand over a release
+
+ABM fetches the release's file from the indexer before it asks a download client. When that fails, no client is asked, and the message names the indexer and what it said.
+
+- **The indexer is away or busy.** It doesn't answer, has a server error, or says its request or download limit is reached. The grab waits in the Queue for up to a day and uses up no attempts. ABM also [pauses the indexer](/en-ca/settings/indexers/#testing-an-indexer) for a while, for searches and RSS too, and tries the grab again after that. **Retry Now**, and **Grab now** on a held release, ask the indexer straight away.
+- **There is no usable file.** The release is gone, or its file is [too large](/en-ca/settings/download-clients/#fields) or can't be read. A new grab fails, and one that was already waiting ends at once.
+- **Anything else,** such as a login page, a refused API key or a certificate problem. A new grab fails at once. One that was already waiting is tried again, up to 50 times.
+
+When ABM picked the release itself and the grab doesn't wait, it goes on to another one. See [Fetching releases](/en-ca/settings/indexers/#fetching-releases).
 
 ### When a grab is cut off
 
@@ -45,7 +55,7 @@ ABM can't tell when:
 
 ## History
 
-Grabs, imports, failures, upgrades, deletes, renames and Organize moves. A failed grab says which clients were tried. A download ABM sent that fails in the client gets its own row with the client's reason.
+Grabs, imports, failures, upgrades, deletes, renames and Organize moves. A failed grab says which clients were tried, or what the indexer said when it didn't hand over the release. A download ABM sent that fails in the client gets its own row with the client's reason.
 
 The filter has All, Grabbed, Imported, Failed, Deleted, Renamed, Organized and Ignored. Imported includes upgrades and files added to a book. Failed includes an import refused because the folder belongs to another book, and a step after adding or importing a book that failed, such as writing a sidecar.
 

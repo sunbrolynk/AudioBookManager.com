@@ -100,6 +100,16 @@ See the `.abmstage` section above.
 
 Add a remote path mapping, or make ABM and the client see the folder at the same path. An unreadable subfolder blocks the whole download until its permissions are fixed. ABM checks such a download again every cycle, so it imports once the path works. **Test** on a qBittorrent, Deluge, Transmission or rTorrent client can suggest the mapping it needs. A SABnzbd or NZBGet download that says other downloads share its folder needs the client set to save each download in its own job folder. A SABnzbd client that shows as unhealthy and refuses grabs is usually missing ABM's category; add it in SABnzbd under **Config > Categories**. See [Download Clients](/settings/download-clients/).
 
+## A grab says the release couldn't be fetched
+
+ABM fetches the torrent or NZB file itself, so it has to reach the indexer, not only your download client. The message says what the indexer answered.
+
+- ABM can't reach the indexer: check its address and the connection under **Settings > Network**. This also happens when only your download client's VPN can reach the tracker.
+- The answer is something other than a torrent or NZB file: log in on the indexer's site and check whether you've reached its download limit.
+- The address is on your home network and isn't the indexer's own: add that indexer to ABM directly.
+
+See [When the indexer doesn't hand over a release](/using/activity/#when-the-indexer-doesnt-hand-over-a-release).
+
 ## Docker cannot reach the metadata source or indexers
 
 Check DNS and that a connection is chosen under **Settings > Network** before anything else. In Docker, ABM can only reach Libex and your indexers if the container can reach the internet.
