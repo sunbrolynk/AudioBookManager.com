@@ -15684,7 +15684,7 @@
           "Settings"
         ],
         "summary": "Update Backup Settings",
-        "description": "Save the Local Storage backup settings and apply the schedule. Saved settings that can't be read are replaced.",
+        "description": "Save the Local Storage backup settings and apply the schedule. Saved settings that can't be read are replaced.\nWhen the saved retention can't be read, leaving out backup_retention_days answers 422 and nothing is saved.",
         "operationId": "update_backup_settings_api_settings_metadata_storage_backup_put",
         "requestBody": {
           "content": {
@@ -16079,7 +16079,7 @@
           "Settings"
         ],
         "summary": "Update Backup Settings",
-        "description": "Update backup configuration settings.\n\nA blank remote_password/s3_secret_key keeps the secret saved under the\nsame target id; a new target must supply the one its export type uses.\nSaved settings that can't be read are replaced.",
+        "description": "Update backup configuration settings.\n\nA blank remote_password/s3_secret_key keeps the secret saved under the\nsame target id; a new target must supply the one its export type uses.\nSaved settings that can't be read are replaced. When the saved retention\ncan't be read, leaving out backup_retention_days answers 422 and nothing is saved.",
         "operationId": "update_backup_settings_api_settings_general_backup_put",
         "requestBody": {
           "content": {
@@ -16767,7 +16767,7 @@
           "Settings"
         ],
         "summary": "Save Logging Settings",
-        "description": "Save logging settings. Changes take effect immediately for new log entries.\n\nA retention field that may be left out keeps its saved value. When that value, or all the saved settings, can't be read,\nleaving it out answers 422 and nothing is saved.",
+        "description": "Save logging settings. Changes take effect immediately for new log entries.\n\nA retention or cleanup field that may be left out keeps its saved value. When that value, or all the saved settings, can't be read,\nleaving it out answers 422 and nothing is saved.",
         "operationId": "save_logging_settings_api_settings_general_logging_put",
         "requestBody": {
           "content": {
@@ -34963,11 +34963,15 @@
           },
           "cleanup_hour": {
             "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Cleanup Hour",
             "default": 3
           },
           "cleanup_minute": {
             "type": "integer",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Cleanup Minute",
             "default": 0
           },
@@ -34983,7 +34987,7 @@
             },
             "type": "array",
             "title": "Unreadable Settings",
-            "description": "Which of the retention settings and cleanup_enabled can't be read. Until they are saved again, nothing is removed because of them",
+            "description": "Which of the retention and cleanup settings can't be read. Until they are saved again, nothing is removed because of a retention or cleanup_enabled named here, and cleanup runs at the time shown",
             "default": []
           }
         },
@@ -35070,11 +35074,15 @@
           },
           "cleanup_hour": {
             "type": "integer",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Cleanup Hour",
             "default": 3
           },
           "cleanup_minute": {
             "type": "integer",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Cleanup Minute",
             "default": 0
           },
@@ -35107,7 +35115,7 @@
           "history_retention_days"
         ],
         "title": "LoggingSettingsUpdate",
-        "description": "The settings to save. A field that has a default can be left out and keeps its saved value; every other field is\nrequired. How long something is kept can only be left out while its saved value can be used: otherwise the\nsave is refused, so a default never decides what is deleted."
+        "description": "The settings to save. A field that has a default can be left out and keeps its saved value; every other field is\nrequired. How long something is kept, and when and whether cleanup runs, can only be left out while the saved value\ncan be used: otherwise the save is refused, so a default never decides what is deleted."
       },
       "LoginCompleteRequest": {
         "properties": {

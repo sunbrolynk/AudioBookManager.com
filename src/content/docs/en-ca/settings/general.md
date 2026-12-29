@@ -45,7 +45,7 @@ If the saved logging settings can't be read, this section says so and shows the 
 
 The same notice appears when only one retention value can't be read. That field shows its default, and the other retention values shown are your own. The cleanup keeps everything of that kind until you save, cleans the rest, and its result names the value to set again. Check that field first, because saving stores the number shown.
 
-If the saved **Automatic Cleanup** setting can't be read, cleanup stays off and this section says so.
+If the saved **Automatic Cleanup** setting can't be read, cleanup stays off and this section says so. The setting shows as off, so turn it back on if you want it, and save. If the saved cleanup time can't be read, this section says so too, and cleanup runs at the time shown until you save.
 
 See [Logs](/en-ca/system/logs/) and the [Activity Log](/en-ca/system/activity-log/).
 
