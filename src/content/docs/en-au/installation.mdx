@@ -40,12 +40,12 @@ The database is a SQLite file in `/config`, so there is no database service to s
          - /path/to/config:/config
    ```
 
-2. **Point it at your folders.** Change the left side of each volume to a real folder on your machine. Leave the right side alone.
+2. **Point it at your folders.** Change the left side of each volume to a real folder on your machine. Leave the right side alone, except for the downloads folder: give it the path your download client uses for that folder.
 
    | Host path | Container path | What goes there |
    |---|---|---|
    | `/path/to/library` | `/audiobooks` | Your audiobook library. Required. |
-   | `/path/to/downloads` | `/downloads` | Where your download client puts finished downloads. Required. |
+   | `/path/to/downloads` | `/downloads` | Where your download client puts finished downloads. Use the path the client itself uses as the container path. Required. |
    | `/path/to/config` | `/config` | The SQLite database, backups, logs, recycle bins, saved covers and the generated app secret. Keep it. |
 
    Saved covers are kept in `/config/MediaCover` and are removed when their book or author is deleted. To keep them on another disk, mount a folder there as `/config/MediaCover` by adding a line under `volumes:`, below the `/config` line:
@@ -67,7 +67,9 @@ The database is a SQLite file in `/config`, so there is no database service to s
 </Steps>
 
 <Aside type="tip" title="Downloads in another container?">
-If your download client runs in its own container, its downloads folder has to be the same folder ABM sees as `/downloads`. If the paths differ, add a remote path mapping under **Settings > Download Clients**.
+ABM looks for a finished download at the path your download client gives it. So mount the downloads folder in ABM at the same container path the client uses. If the client saves to `/data/torrents`, use `/path/to/downloads:/data/torrents`.
+
+A client in an LXC container or on another machine works the same way: make its downloads folder available on the machine that runs ABM, then mount it at the client's path. When the paths can't match, add a [remote path mapping](/en-au/settings/download-clients/#remote-path-mappings).
 </Aside>
 
 ## First run

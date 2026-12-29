@@ -28,7 +28,9 @@ Which fields show depends on the client.
 
 By itself ABM imports what it sent to the client, and any other download in the category set for that client. Without a category it only imports what it sent, but the Queue lists every download in the client, so set one when other apps use it too. A qBittorrent subcategory doesn't count as the category, and neither does `*` in SABnzbd. In Transmission, a torrent without a label counts only when it is in the category's subfolder of the default download folder. With a Directory set, it has to be inside that Directory, in a folder with the category's name. One that doesn't count, but has the category's name somewhere in its folder path, still shows in the Queue for you to import by hand.
 
-ABM's regular check skips the clients while it has nothing of its own to follow up. A download you added yourself can then wait until ABM's next grab, or until you use **Check for Imports** on the [Queue](/en-ca/using/activity/#queue).
+A finished download you added to a client yourself is imported within about a minute when it counts as in the category and clearly matches a wanted book. With no category set, ABM leaves it in the [Queue](/en-ca/using/activity/#queue) for you to import. One that matches no book is named in the log once, and ABM tries it again when the download or your library changes.
+
+When you delete a book's files, the torrent they came from isn't imported again by itself while it stays in the client. To have the book back, import it by hand or use **Check for Imports**.
 
 **Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off. A grab waits up to a day when no enabled client for it can be reached; see [Activity](/en-ca/using/activity/#when-no-download-client-can-be-reached).
 
@@ -41,6 +43,9 @@ Test also checks that ABM can see the folder the client saves to. That is the Di
 - qBittorrent: with automatic torrent management on and a Category set, the category's save path, or a folder named after the category in the default save path when the category has none. Otherwise the default save path.
 - Deluge: the move-completed folder when moving completed downloads is on, otherwise the download folder.
 - Transmission and rTorrent: the default download folder. In Transmission with a category, downloads go into a subfolder of it, which Test doesn't check.
+- SABnzbd and NZBGet: the folder for finished downloads. A folder set on the category itself isn't checked.
+
+For Blackhole, Test checks that both folders exist and that ABM can write to them.
 
 The path goes through your remote path mappings once before ABM looks for it. If the folder still can't be found, Test warns without failing. The warning names the path the client uses, and where your mapping sent it when one applied. When no saved mapping covers the path and ABM can work one out from its own mounted folders, the warning suggests it, and **Add this mapping** adds it. When a saved mapping already covers the path, including one that maps a path to itself, there is no suggestion: correct that mapping instead.
 
@@ -48,7 +53,7 @@ The path goes through your remote path mappings once before ABM looks for it. If
 
 | Setting | Default | Effect |
 |---|---|---|
-| Enable | on | Import finished downloads automatically. When ABM isn't sure which book a download is, the download waits in the [Queue](/en-ca/using/activity/#queue) |
+| Enable | on | Import finished downloads automatically. When ABM isn't sure which book a download is, the download waits in the [Queue](/en-ca/using/activity/#queue). While this is off, every finished download stays there until you import it, and ABM does nothing about failed ones |
 | Redownload Failed | on | When a download fails, search for another release, for a monitored book that isn't downloaded and has no other download in progress |
 | Redownload Failed from Interactive Search | on | The same for a release you picked yourself in Interactive Search. Turn it off and ABM doesn't search for another one. It only applies while Redownload Failed is on |
 
@@ -80,7 +85,7 @@ When ABM removes a download after an import or a failure and a book uses one of 
 
 ABM can't have rTorrent delete a torrent's files, or SABnzbd or NZBGet the files of a download that finished. They stay on disk when the download is removed, even with **Also Delete Files** on, until you delete them yourself.
 
-Whether imports hardlink or copy is **Use Hardlinks instead of Copy** in [Media Management](/en-ca/settings/media-management/). If the client's folder is not the same path ABM sees, add a remote path mapping.
+Whether imports hardlink or copy is **Use Hardlinks instead of Copy** in [Media Management](/en-ca/settings/media-management/). Mount the downloads folder in ABM at the container path the client uses, for example `/path/to/downloads:/data/torrents`. The same goes when the client runs in an LXC container or on another machine. When the paths can't match, add a remote path mapping.
 
 ## Remote path mappings
 
@@ -97,7 +102,7 @@ A mapping matches whole folders only, so a mapping for `/data` does not catch `/
 ## Gotchas
 
 - An unreadable subfolder in a finished download stops the import of that download completely. Nothing is removed from the client, and it is retried later.
-- A finished download ABM can't reach is checked again every cycle, so fixing the mount, the permissions or a mapping is enough for it to import. The completed download check says how many it skipped for that.
+- A finished download ABM can't reach is checked again every cycle, so fixing the mount, the permissions or a mapping is enough for it to import. The completed download check says how many it skipped for that. Until then the Queue names the folder, and [System > Status](/en-ca/system/status/) lists the client.
 - SABnzbd and NZBGet: give each download its own job folder. A finished download the client reports at a folder other downloads share is skipped with a message, and nothing in that folder is moved. ABM recognizes SABnzbd's complete and category folders, a folder named after the category, and a drive root. SABnzbd categories match whatever their case.
 - qBittorrent: a torrent it already has counts as grabbed, whether ABM sends a file or a magnet link.
 - SABnzbd: create ABM's category in SABnzbd under **Config > Categories** first. A fresh SABnzbd has no `audiobooks` category. Until it exists, **Test** fails and names the missing category, grabs to that client are refused, and the client shows as unhealthy.
