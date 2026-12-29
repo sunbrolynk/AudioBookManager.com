@@ -70,7 +70,12 @@ Du kan vælge **Skip for now** og tilføje en klient senere under **Settings > D
 
 ## 7. Indexer (valgfrit)
 
-Vælg en indexertype eller en forudindstilling, udfyld den, og tryk så på **Test** og **Save**, på samme måde som med downloadklienten. Trinnet tæller som færdigt, så snart en indexer er gemt. Du kan vælge **Skip for now** og tilføje indexere senere under **Settings > Indexers**. Se [Indeksere](/da/settings/indexers/).
+Trinnet spørger først, hvor dine indexere kommer fra: **Prowlarr** eller **Add indexers yourself**.
+
+- **Prowlarr**: du tilføjer ABM som en app i Prowlarr, og Prowlarr sender ABM dine indexere. Trinnet viser, hvad du skal gøre i Prowlarr: åbn **Settings > Apps**, tryk på **+** og vælg **Readarr**. Indsæt **ABM URL** i **Readarr Server** og **API Key** i **API Key**, og lad **Prowlarr Server** være den adresse, ABM når Prowlarr på. Tryk så på **Test** og **Save**. ABM URL og API Key har hver en kopiknap. ABM URL er den adresse, du har ABM åben på. Kører Prowlarr i en anden container eller på en anden maskine, så brug i stedet den adresse, Prowlarr når ABM på. Trinnet tjekker med få sekunders mellemrum, og når Prowlarrs indexere kommer, siger det, hvor mange Prowlarr har sendt, og viser dem. Kun indexere fra Prowlarr tælles med der.
+- **Add indexers yourself**: **Add an indexer** åbner formularen. Vælg en indexertype eller en forudindstilling, udfyld den, og tryk så på **Test** og **Save**, på samme måde som med downloadklienten. **Refresh** henter listen igen. Prowlarr er ikke en af forudindstillingerne her; brug Prowlarr-valget til det.
+
+Når du kommer tilbage til trinnet, åbner det på det valg, dine indexere kom fra. Trinnet tæller som færdigt, så snart ABM har en indexer, uanset valg. Du kan vælge **Skip for now** og tilføje indexere senere under **Settings > Indexers**. Se [Indeksere](/da/settings/indexers/).
 
 ## 8. Afslut (Finish)
 
