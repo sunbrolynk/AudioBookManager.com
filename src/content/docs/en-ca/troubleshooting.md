@@ -100,6 +100,8 @@ See the `.abmstage` section above.
 
 Add a remote path mapping, or make ABM and the client see the folder at the same path. An unreadable subfolder blocks the whole download until its permissions are fixed. ABM checks such a download again every cycle, so it imports once the path works. **Test** on a qBittorrent, Deluge, Transmission or rTorrent client can suggest the mapping it needs. A SABnzbd or NZBGet download that says other downloads share its folder needs the client set to save each download in its own job folder. A SABnzbd client that shows as unhealthy and refuses grabs is usually missing ABM's category; add it in SABnzbd under **Config > Categories**. See [Download Clients](/en-ca/settings/download-clients/).
 
+ABM also leaves a download alone when you or another app added it to a client with no category, or outside the client's category. Set the category on the client in ABM and on the download, then use **Import All** on the [Queue](/en-ca/using/activity/#queue). With no category set, you can also import it by hand from the Queue.
+
 ## Docker cannot reach the metadata source or indexers
 
 Check DNS and that a connection is chosen under **Settings > Network** before anything else. In Docker, ABM can only reach Libex and your indexers if the container can reach the internet.
