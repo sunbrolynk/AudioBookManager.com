@@ -10233,7 +10233,7 @@
           "Queue"
         ],
         "summary": "List Queue",
-        "description": "Get all queue items, polling enabled download clients live.",
+        "description": "Get all queue items, polling enabled download clients live. A download\nABM has no grab for gets an `expected` book. Its files are read after the\nanswer, so it is `checking` the first time.",
         "operationId": "list_queue_api_queue_get",
         "responses": {
           "200": {
@@ -10253,7 +10253,7 @@
           "Queue"
         ],
         "summary": "Remove Queue Item",
-        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.\n\nWithout `remove_from_client`, a torrent stays in the client until it meets its\nseed goal, its indexer's or else its client's, or with none until the client\nhas stopped it at a seed limit of its own, which rTorrent doesn't tell: the\nanswer has `deferred` set to true, and ABM doesn't repeat the request later.\nIf the seed progress can't be read, as on Torrent Blackhole, the torrent stays\nand the answer is a 400. With true it is removed at once.\n\nA Blackhole entry is only files, so removing it from the client always deletes\nit. When a book uses one of its files right there, or ABM can't tell, the\nentry stays and the answer is a 400.\n\nOn any other client the id must be that of one download: one that could mean\nseveral, such as `all`, is refused with a 400.",
+        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.\n\nWithout `remove_from_client`, a torrent stays in the client until it meets its\nseed goal, its indexer's or else its client's, or with none until the client\nhas stopped it at a seed limit of its own, which rTorrent doesn't tell: the\nanswer has `deferred` set to true, and ABM doesn't repeat the request later.\nIf the seed progress can't be read, as on Torrent Blackhole, the torrent stays\nand the answer is a 400. With true it is removed at once.\n\nA Blackhole entry is only files, so removing it from the client always deletes\nit.\n\nWhen the removal would delete files a book in the library uses right where\nthe download put them, or ABM can't tell, nothing is removed and the answer\nis a 409 unless `book_files` says what to do: `keep` removes the download\nand leaves its files, and `delete` deletes them too, so the book loses its\naudio. A Blackhole entry kept this way is only hidden from the queue. A copy\nor a hardlink in the library is the book's own and is not affected. If the\nclient can't be read, nothing is removed and the answer is a 400. Neither\nanswer shortens the wait for a torrent to seed.\n\nOn any other client the id must be that of one download: one that could mean\nseveral, such as `all`, is refused with a 400.",
         "operationId": "remove_queue_item_api_queue_delete",
         "requestBody": {
           "content": {
@@ -10277,6 +10277,9 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "The removal would delete files a book uses, and `book_files` is missing."
           },
           "422": {
             "description": "Validation Error",
@@ -10332,6 +10335,48 @@
                   "additionalProperties": true,
                   "type": "object",
                   "title": "Response Queue Downloading Api Queue Downloading Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/queue/remove/check": {
+      "post": {
+        "tags": [
+          "Queue"
+        ],
+        "summary": "Check Removal",
+        "description": "Which of these downloads can't be removed from their client without a\n`book_files` answer, because the removal would delete files a book uses,\nand which books those are. `unsure` is true when ABM can't tell whether a\nbook uses them. A download whose client can't be read is left out; its\nremoval is refused.",
+        "operationId": "check_removal_api_queue_remove_check_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RemoveCheckRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RemoveCheckResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
                 }
               }
             }
@@ -10396,7 +10441,7 @@
           "Queue"
         ],
         "summary": "Manual Import Candidates",
-        "description": "Rank library books against a queue item's parsed title to suggest\nmatches for a manual import. These are suggestions only; any book can be\nchosen regardless of rank.",
+        "description": "Rank library books against a queue item's parsed title to suggest\nmatches for a manual import. These are suggestions only; any book can be\nchosen regardless of rank. The library book with `asin`, such as one just\nadded for this download, comes first and is named by `added_book_id`.\n`read_as` is the title, author and ASIN the download gives, to search for\na book the library doesn't have.",
         "operationId": "manual_import_candidates_api_queue_manual_import_candidates_get",
         "parameters": [
           {
@@ -10425,6 +10470,22 @@
               "type": "integer",
               "default": 8,
               "title": "Limit"
+            }
+          },
+          {
+            "name": "asin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Asin"
             }
           }
         ],
@@ -24915,6 +24976,24 @@
         "title": "BookUpdateRequest",
         "description": "Fields to change; a field left out is not touched."
       },
+      "BookUsingFiles": {
+        "properties": {
+          "id": {
+            "type": "integer",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "BookUsingFiles"
+      },
       "BooksDeletePreviewRequest": {
         "properties": {
           "book_ids": {
@@ -30155,6 +30234,37 @@
           "session_closed"
         ],
         "title": "DismissFoldersResponse"
+      },
+      "DownloadFilesInUse": {
+        "properties": {
+          "download_client_id": {
+            "type": "integer",
+            "title": "Download Client Id"
+          },
+          "client_download_id": {
+            "type": "string",
+            "title": "Client Download Id"
+          },
+          "books": {
+            "items": {
+              "$ref": "#/components/schemas/BookUsingFiles"
+            },
+            "type": "array",
+            "title": "Books"
+          },
+          "unsure": {
+            "type": "boolean",
+            "title": "Unsure"
+          }
+        },
+        "type": "object",
+        "required": [
+          "download_client_id",
+          "client_download_id",
+          "books",
+          "unsure"
+        ],
+        "title": "DownloadFilesInUse"
       },
       "DownloadHandlingSettings": {
         "properties": {
@@ -37883,6 +37993,159 @@
         "title": "QualityProfileUpdate",
         "description": "Fields to update on a quality profile. Every field is replaced."
       },
+      "QueueExpectedBook": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "sure",
+              "has_files",
+              "several",
+              "unconfirmed",
+              "similar_grab",
+              "no_book",
+              "unreachable",
+              "no_audio",
+              "checking",
+              "unfinished"
+            ],
+            "title": "State"
+          },
+          "book_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Book Id"
+          },
+          "book_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Book Title"
+          },
+          "author_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author Name"
+          },
+          "series": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Series"
+          },
+          "imports_by_itself": {
+            "type": "boolean",
+            "title": "Imports By Itself"
+          }
+        },
+        "type": "object",
+        "required": [
+          "state",
+          "book_id",
+          "book_title",
+          "author_name",
+          "series",
+          "imports_by_itself"
+        ],
+        "title": "QueueExpectedBook",
+        "description": "The book ABM would import a download into that it has no grab for, or\nwhy it would pick none:\n\n- `sure`: the book is certain and has no files yet\n- `has_files`: the book is certain and already has files\n- `several`: more than one library book fits\n- `unconfirmed`: a library book has this title, but the files don't show it is that recording\n- `similar_grab`: it shares part of its title with a release ABM sent for this book\n- `no_book`: no library book fits\n- `unreachable`: ABM can't read the folder the client reports\n- `no_audio`: no audio files were found there\n- `checking`: its files are still being looked at\n- `unfinished`: it isn't ready to import\n\n`book_id` is set only when the book is certain. Without it, the title,\nauthor and series are what the release name says, or that similar grab's."
+      },
+      "QueueImportStatus": {
+        "properties": {
+          "failure_count": {
+            "type": "integer",
+            "title": "Failure Count"
+          },
+          "first_attempt_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "First Attempt At"
+          },
+          "last_attempt_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Attempt At"
+          },
+          "next_attempt_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Attempt At"
+          },
+          "last_error_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error Type"
+          },
+          "last_error_message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Error Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "failure_count",
+          "first_attempt_at",
+          "last_attempt_at",
+          "next_attempt_at",
+          "last_error_type",
+          "last_error_message"
+        ],
+        "title": "QueueImportStatus",
+        "description": "The failed import attempts of a finished download."
+      },
       "QueueItemResponse": {
         "properties": {
           "title": {
@@ -38065,6 +38328,26 @@
               }
             ],
             "title": "Path Mapping Suggestion"
+          },
+          "import_status": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QueueImportStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "expected": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QueueExpectedBook"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "from_history": {
             "anyOf": [
@@ -39012,6 +39295,40 @@
         "title": "RemoteChange",
         "description": "A cloud account that was connected or deleted."
       },
+      "RemoveCheckRequest": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ImportItemKey"
+            },
+            "type": "array",
+            "maxItems": 500,
+            "minItems": 1,
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items"
+        ],
+        "title": "RemoveCheckRequest"
+      },
+      "RemoveCheckResponse": {
+        "properties": {
+          "files_in_use": {
+            "items": {
+              "$ref": "#/components/schemas/DownloadFilesInUse"
+            },
+            "type": "array",
+            "title": "Files In Use"
+          }
+        },
+        "type": "object",
+        "required": [
+          "files_in_use"
+        ],
+        "title": "RemoveCheckResponse"
+      },
       "RemoveFolderResult": {
         "properties": {
           "path": {
@@ -39173,6 +39490,21 @@
             "type": "boolean",
             "title": "From History",
             "default": false
+          },
+          "book_files": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "keep",
+                  "delete"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Book Files"
           }
         },
         "type": "object",
