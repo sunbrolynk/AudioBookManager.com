@@ -45,7 +45,7 @@ The database is a SQLite file in `/config`, so there is no database service to s
    | `/path/to/data` | `/data` | One folder that holds your audiobook library and your finished downloads. Required. |
    | `/path/to/config` | `/config` | The SQLite database, backups, logs, recycle bins, saved covers and the generated app secret. Keep it. |
 
-   One volume for both lets ABM hardlink a finished torrent into your library, so it keeps seeding without taking the space twice. Linux can't hardlink between two volumes, even on the same disk. Two separate volumes, such as `/audiobooks` and `/downloads`, work too, but ABM then copies each torrent.
+   One volume for both lets ABM hardlink a finished torrent into your library, so it keeps seeding without taking the space twice. Linux can't hardlink between two volumes, even on the same disk. Two separate volumes, such as `/audiobooks` and `/downloads`, work too, but ABM then copies each torrent. To change that later, see [Moving from two volumes to one](/en-ca/guides/moving-a-library-in/#moving-from-two-volumes-to-one).
 
    Saved covers are kept in `/config/MediaCover` and are removed when their book or author is deleted. To keep them on another disk, mount a folder there as `/config/MediaCover` by adding a line under `volumes:`, below the `/config` line:
 

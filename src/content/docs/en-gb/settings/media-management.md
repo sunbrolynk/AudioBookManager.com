@@ -111,7 +111,7 @@ The Hardlink choice for **Library Import** is not the same as **Use Hardlinks in
 
 While **Use Hardlinks instead of Copy** is on, the setting names the download folders and root folders ABM can't hardlink between, and why:
 
-- **On separate volumes of the same disk:** Linux can't hardlink between two Docker volumes, even when both are on one disk. Give ABM one volume that holds both folders, as in the [install example](/en-gb/installation/#install).
+- **On separate volumes of the same disk:** Linux can't hardlink between two Docker volumes, even when both are on one disk. Give ABM one volume that holds both folders, as in the [install example](/en-gb/installation/#install). If ABM is already set up with two, see [Moving from two volumes to one](/en-gb/guides/moving-a-library-in/#moving-from-two-volumes-to-one).
 - **On different disks or datasets:** a hardlink needs both folders on the same one.
 - **The filesystem doesn't support hardlinks:** this is about the root folder itself.
 
