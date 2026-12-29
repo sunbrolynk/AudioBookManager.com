@@ -5162,6 +5162,9 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "Another import list sync is still running."
           }
         }
       }
@@ -5197,6 +5200,9 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "Another import list sync is still running."
           },
           "422": {
             "description": "Validation Error",

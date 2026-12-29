@@ -9,7 +9,7 @@ description: Pull wanted books in from an RSS feed.
 
 Every list is an RSS feed: an **RSS Link** you supply, with an optional **Website URL** and an optional **Cookie** for a feed that needs one. The website must be http or https.
 
-A list adds every book in its feed that ABM can match, so pick a feed that only holds books you want.
+With **Enable Automatic Add** on, a list adds the books in its feed that ABM can match, so pick a feed that only holds books you want.
 
 ## Per list
 
@@ -24,7 +24,7 @@ A list adds every book in its feed that ABM can match, so pick a feed that only 
 
 When the server refuses a save, the form shows its reason.
 
-**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Items the list couldn't look up, match or add are also listed in the [Notification Center](/system/notifications/), each with its reason. If an Audible store other than your home store limits or refuses ABM's lookups during a sync, that store is left out for the rest of it, and the result names it.
+**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Only one import list sync runs at a time: starting another is refused with "An import list sync is already running.", and a scheduled one is skipped. Items the list couldn't look up, match or add are also listed in the [Notification Center](/system/notifications/), each with its reason. If an Audible store other than your home store limits or refuses ABM's lookups during a sync, that store is left out for the rest of it, and the result names it.
 
 ## How feed items are matched
 
@@ -41,18 +41,18 @@ An item is skipped when your library already has a book with that title by the s
 
 Clean Library Level choices: Disabled, Log Only, Keep and Unmonitor Audiobook, Remove Audiobook and Keep Files, Remove Audiobook and Delete Files. The last one deletes files. Pick it only if you mean it. Files it can't remove are named in an [Activity Log](/system/activity-log/#files-a-delete-left-on-disk) entry.
 
-Cleaning only touches books that an enabled list added. A book you added yourself, or one from a list you disabled or deleted, is left alone. It runs once, at the end of a sync of every enabled list: the scheduled one, or **Import List RSS Sync** on the [Calendar](/using/calendar/). **Sync Now** on one list never cleans.
+Cleaning only touches books that an enabled list added. A book you added yourself, or one from a list you disabled or deleted, is left alone. It runs once, at the end of a sync of every enabled list: the scheduled one, or **Import List RSS Sync** on the [Library](/using/library/) or the [Calendar](/using/calendar/). **Sync Now** on one list never cleans.
 
-A book is kept while any enabled list still has it. ABM goes by the book each feed item was matched to, so a different title in your library doesn't matter. When ABM can't match an item, it keeps every book that could be it: a book with a similar title or the same author. An item that names no author keeps every book.
+A book is kept while any enabled list still has it. ABM goes by the book each feed item was matched to, and by the title a book had when a list added it, so renaming a book doesn't matter. When an item leads to no book that was already in your library, ABM keeps every book that could be it: a book with a similar title or the same author. An item that names no author keeps every book. Such a book is looked at again on the next sync.
 
-Nothing is cleaned in a sync where a list:
+Nothing is cleaned when you stop the sync, or when an enabled list:
 
 - couldn't be read, is waiting after earlier failures, or was skipped because its folder is no longer a root folder;
 - has an empty feed, or an item with no title or link;
-- had a search that failed;
-- was cut short because you stopped the sync.
+- had a search that failed, or couldn't add any of its books;
+- was enabled, or given another feed link, while the sync was going.
 
-The sync's log names the lists that held the cleaning back.
+The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped names none. If the cleaning itself fails, the books the sync added stay, and the log shows the error.
 
 ## Exclusions
 
