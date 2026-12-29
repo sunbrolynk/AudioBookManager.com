@@ -81,4 +81,4 @@ If you know Sonarr: it is the same split between RSS, automatic and interactive 
 
 ## Deleting an indexer
 
-Deleting an indexer also removes its cached releases, pending grabs and held releases. Any enabled [release profile](/en-ca/settings/profiles/#release-profiles) limited to that indexer is turned off, and the delete confirmation names those profiles. This is the same whether you delete one indexer, several at once, or Prowlarr removes it.
+Deleting an indexer also removes its releases that were never grabbed, its pending grabs and its held releases. Downloads already sent to a client keep their book. Any enabled [release profile](/en-ca/settings/profiles/#release-profiles) limited to that indexer is turned off, and the delete confirmation names those profiles. This is the same whether you delete one indexer, several at once, or Prowlarr removes it.

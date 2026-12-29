@@ -23,8 +23,10 @@ Which fields show depends on the client.
 | Directory | Transmission and rTorrent: optional folder the client saves ABM's downloads in. Blank uses the client's default, and a Directory overrides the category's subfolder. For rTorrent it can't start with `$` |
 | Torrent Folder or NZB Folder, Watch Folder | Blackhole: where ABM saves each release's file for the client to pick up, and where finished downloads appear. Enter the full path |
 | Client Priority | Which client wins when several fit |
-| Remove from Client, Also Delete Files, Remove Failed | What ABM removes from the client after import or failure |
+| Remove from Client, Also Delete Files, Remove Failed | What ABM removes from the client after import or failure. Of the failed downloads, ABM only handles the ones it sent to the client itself. One that you or another app added stays there, and ABM doesn't blocklist it or search for a replacement |
 | Queue Page Remove Action | What removing a row on the Queue page does: dismiss from ABM only, remove from the client and keep files, or remove and delete files |
+
+Without a category ABM sees every download in the client, so set one when other apps use it too.
 
 **Test** checks the connection, and for SABnzbd the API key too. A disabled client is not an unhealthy one. A failing client is retried with a back-off. A grab waits up to a day when no enabled client for it can be reached; see [Activity](/using/activity/#when-no-download-client-can-be-reached).
 
@@ -44,11 +46,11 @@ The path goes through your remote path mappings once before ABM looks for it. If
 
 | Setting | Default | Effect |
 |---|---|---|
-| Enable | on | Import finished downloads automatically |
+| Enable | on | Import finished downloads automatically. When ABM isn't sure which book a download is, the download waits in the [Queue](/using/activity/#queue) |
 | Redownload Failed | on | When a download fails, search for another release, for a monitored book that isn't downloaded and has no other download in progress |
 | Redownload Failed from Interactive Search | on | The same for a release you picked yourself in Interactive Search. Turn it off and ABM doesn't search for another one. It only applies while Redownload Failed is on |
 
-While **Enable** is on, a failed release goes on the [Blocklist](/using/activity/#blocklist) whichever way the two redownload settings are set.
+While **Enable** is on, a failed release goes on the [Blocklist](/using/activity/#blocklist) whichever way the two redownload settings are set. With **Remove Failed** on, ABM also removes it from the client. If that fails, ABM tries again about every half hour.
 
 When a replacement search fails with an error, or no indexer answers it, ABM keeps it and tries again after about 5 minutes, then less often, at most about an hour apart. A replacement search that hasn't run yet because ABM restarted, or because of an error before the search, is kept too and runs at the next check. The result of the Completed Download Check says how many replacement searches are waiting. A kept search is dropped if by then the book has been deleted, unmonitored, downloaded or grabbed again, or Redownload Failed has been turned off. While [a grab that was cut off](/using/activity/#when-a-grab-is-cut-off) may still be on its way for that book, the search waits instead.
 
@@ -58,7 +60,7 @@ When a finished download holds the same book more than once, in different format
 
 While a client is offline, paused after a failure or disabled, its downloads stay with their books: a book counts as downloading until ABM hasn't seen its download for 14 days, and ABM doesn't send the same release again by itself. You can still grab it by hand. When you delete a client, its books stop counting as downloading after about 15 minutes. With no client enabled, ABM only checks this when you open the Queue page.
 
-A torrent with a seed goal stays in the client until it reaches the goal, whether ABM removes it after an import (**Remove from Client**) or after a failure (**Remove Failed**). One that failed before it finished and never seeded is removed at once. One that fails after it has seeded for a while stays until you remove it, unless it reached the goal. ABM asks about an imported torrent again about every half hour, so it is removed within about that long after reaching the goal. If that removal fails, a later check tries again. While ABM can't read how far it has seeded, the torrent stays. So does an imported one ABM didn't grab itself, and one you removed and added again while it waited. An imported one also stays while a grab of it is not finished yet, for example when it was grabbed again. The goal is a ratio, a time in minutes or both, and reaching either one is enough.
+A torrent with a seed goal stays in the client until it reaches the goal, whether ABM removes it after an import (**Remove from Client**) or after a failure (**Remove Failed**). One that failed before it finished and never seeded is removed at once. One that fails after it has seeded for a while stays until it reaches the goal or you remove it. ABM asks about a waiting torrent again about every half hour, so it is removed within about that long after reaching the goal. If that removal fails, a later check tries again. While ABM can't read how far it has seeded, the torrent stays. So does an imported one ABM didn't grab itself, and one you removed and added again while it waited. An imported one also stays while a grab of it is not finished yet, for example when it was grabbed again. The goal is a ratio, a time in minutes or both, and reaching either one is enough.
 
 The goal comes from **Seed Ratio** and **Seed Time** on the [indexer](/settings/indexers/) the torrent was grabbed from. If both are empty there, the client's own goal applies (`seed_ratio` and `seed_time`), which is set through the [API](/system/api/). With no goal anywhere, the torrent is removed right after the import. If the client can't be reached then, ABM tries again on later checks, but only for a torrent it grabbed itself. A torrent keeps the goal its indexer had when it was grabbed. When an indexer has a Seed Ratio or a Seed Time, only that goal counts for its torrents. A field left blank there means no limit, not the download client's own limit.
 
