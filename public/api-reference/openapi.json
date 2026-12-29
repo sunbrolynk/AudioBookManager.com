@@ -10253,7 +10253,7 @@
           "Queue"
         ],
         "summary": "Remove Queue Item",
-        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.\n\nWithout `remove_from_client`, a torrent stays in the client until it meets its\nseed goal, its indexer's or else its client's, or with none until the client\nhas stopped it at a seed limit of its own, which rTorrent doesn't tell: the\nanswer has `deferred` set to true, and ABM doesn't repeat the request later.\nIf the seed progress can't be read, as on Torrent Blackhole, the torrent stays\nand the answer is a 400. It is a 400 too for a torrent nothing proves ABM sent,\nsuch as one added by hand. With true it is removed at once.\n\nA Blackhole entry is only files, so removing it from the client always deletes\nit. When a book uses one of its files right there, or ABM can't tell, the\nentry stays and the answer is a 400.\n\nOn any other client the id must be that of one download: one that could mean\nseveral, such as `all`, is refused with a 400.",
+        "description": "Remove an item from the queue. By default the client's `queue_remove_action`\nsetting decides: `dismiss` hides it in ABM and leaves it in the client,\n`remove` removes it from the client and keeps the files, and\n`remove_and_delete` removes it and deletes the files. `remove_from_client`\noverrides that choice for this request: false only dismisses it, true removes\nit from the client. Files are deleted only when the client's action is\n`remove_and_delete`, and the blocklist option applies only when removing from\nthe client.\n\nWithout `remove_from_client`, a torrent stays in the client until it meets its\nseed goal, its indexer's or else its client's, or with none until the client\nhas stopped it at a seed limit of its own, which rTorrent doesn't tell: the\nanswer has `deferred` set to true, and ABM doesn't repeat the request later.\nIf the seed progress can't be read, as on Torrent Blackhole, the torrent stays\nand the answer is a 400. It is a 400 too for a torrent nothing proves ABM sent,\nsuch as one added by hand. With true it is removed at once.\n\nA torrent whose indexer gave a minimum seed time or ratio stays until it has\nmet that too, whatever the goal.\n\nOf qBittorrent's limits, its ratio and seeding time count, not its inactive one.\n\nA Blackhole entry is only files, so removing it from the client always deletes\nit. When a book uses one of its files right there, or ABM can't tell, the\nentry stays and the answer is a 400.\n\nOn any other client the id must be that of one download: one that could mean\nseveral, such as `all`, is refused with a 400.",
         "operationId": "remove_queue_item_api_queue_delete",
         "requestBody": {
           "content": {
@@ -14228,7 +14228,7 @@
           "Tags"
         ],
         "summary": "Delete Tag",
-        "description": "Delete a tag. Any auto-tag rule matching on this tag can never match\nagain once it is gone, so its tag conditions are deleted along with it,\nand a rule left with no conditions at all is deleted too. Any rule that\napplies this tag on a match has the id stripped from its apply list, and\na rule left applying no tags at all is deleted too, for the same reason:\nit can only ever do nothing from here on.",
+        "description": "Delete a tag, taking it off every book. Refused with 409 while an\nimport list, indexer, notification, release profile or delay profile\nuses it. Any auto-tag rule matching on this tag can never match\nagain once it is gone, so its tag conditions are deleted along with it,\nand a rule left with no conditions at all is deleted too. Any rule that\napplies this tag on a match has the id stripped from its apply list, and\na rule left applying no tags at all is deleted too, for the same reason:\nit can only ever do nothing from here on.",
         "operationId": "delete_tag_api_tags__tag_id__delete",
         "parameters": [
           {
@@ -14253,6 +14253,9 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "The tag is in use; `detail` names what uses it."
           },
           "422": {
             "description": "Validation Error",
@@ -31840,6 +31843,17 @@
               }
             ],
             "title": "Book Id"
+          },
+          "tracker_rules": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/TrackerRules"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "As the search result has it. Without it ABM knows of no minimum, unless it has already saved one for this release."
           }
         },
         "type": "object",
@@ -41900,6 +41914,46 @@
           "name"
         ],
         "title": "TagUpdate"
+      },
+      "TrackerRules": {
+        "properties": {
+          "minimum_seed_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Seed Seconds"
+          },
+          "minimum_ratio": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Ratio"
+          },
+          "download_volume_factor": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Download Volume Factor"
+          }
+        },
+        "type": "object",
+        "title": "TrackerRules",
+        "description": "What the indexer says its tracker asks of a torrent. ABM ignores a\nnegative value, and one above 10 years, a ratio of 100 or a factor of 10 counts as that."
       },
       "TunnelPhase": {
         "type": "string",

@@ -73,6 +73,8 @@ The goal comes from **Seed Ratio** and **Seed Time** on the [indexer](/en-au/set
 
 ABM only removes a torrent it can prove it sent. The proof is the torrent's id, never its name. A torrent you add yourself in the client's category is still imported when it clearly matches a wanted book, but it then stays in the client until you remove it. If it fails, ABM doesn't remove it, blocklist the release or search for a replacement. Outside the category, ABM leaves it alone. When ABM can't get the torrent file and sends only its download link, qBittorrent and rTorrent don't report the id. ABM then marks the torrent and reads the id once the client lists it, so in qBittorrent you may see a tag that starts with `abm-` for a moment. qBittorrent before 4.3.2 can't take the tag. There, ABM treats such a torrent like one you added yourself, and you import an upgrade for a book that already has files with **Manual Import**.
 
+When the indexer says how long or to what ratio its tracker wants a torrent seeded, the torrent stays until it has met that too, whatever the goal, even a 0. See [Private trackers](/en-au/settings/indexers/#private-trackers), also for when ABM starts a stopped torrent again and when it removes one that has no goal and no limit left.
+
 In qBittorrent, Transmission and Deluge, seeding time stands still while a torrent is stopped. One stopped before its goal stays until you start it again and it reaches the goal, or until you remove it.
 
 ABM also gives the client the part of the goal it can apply itself, so it stops seeding there:
@@ -85,7 +87,7 @@ ABM also gives the client the part of the goal it can apply itself, so it stops 
 
 When ABM removes a download after an import or a failure and a book uses one of its files where it lies, even one moved or renamed inside the download's folder since, or ABM can't tell whether one does, the download leaves the client but all its files stay, even with **Also Delete Files** on. A download ABM grabbed that failed before it finished and was never imported is removed as the client is set. Any other failed download keeps its files when ABM can't find them or can't read all of them, for example without a [remote path mapping](#remote-path-mappings). NZBGet is different: it deletes a failed download's files itself when the download is removed, whatever **Also Delete Files** says. So when the files must stay, ABM leaves a failed download in NZBGet, even one marked good later. For Blackhole the whole entry stays.
 
-On Torrent Blackhole, ABM can't tell how long a torrent has seeded. **Remove from Client** leaves its files in the watch folder, whatever the seed goal, unless the goal is 0 on its own. You can still remove it on the Queue page.
+On Torrent Blackhole, ABM can't tell how long a torrent has seeded. **Remove from Client** leaves its files in the watch folder, whatever the seed goal, unless the goal is 0 on its own and the indexer gave no minimum for the torrent. You can still remove it on the Queue page.
 
 ABM can't have rTorrent delete a torrent's files, or SABnzbd or NZBGet the files of a download that finished. They stay on disk when the download is removed, even with **Also Delete Files** on, until you delete them yourself.
 
