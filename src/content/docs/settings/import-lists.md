@@ -24,7 +24,7 @@ With **Enable Automatic Add** on, a list adds the books in its feed that ABM can
 
 When the server refuses a save, the form shows its reason.
 
-**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Only one import list sync runs at a time: starting another is refused with "An import list sync is already running.", and a scheduled one is skipped. Items the list couldn't look up, match or add are also listed in the [Notification Center](/system/notifications/), each with its reason. If an Audible store other than your home store limits or refuses ABM's lookups during a sync, that store is left out for the rest of it, and the result names it.
+**Sync Now** on a list syncs it right away. A pop-up message says how many books it added and how many items it skipped, or gives the server's reason when the sync is refused. Only one import list sync runs at a time: starting another is refused with "An import list sync is already running.", and a scheduled one, or one started on [Tasks](/system/tasks/), is skipped. Items the list couldn't look up, match or add are also listed in the [Notification Center](/system/notifications/), each with its reason. If an Audible store other than your home store limits or refuses ABM's lookups during a sync, that store is left out for the rest of it, and the result names it.
 
 ## How feed items are matched
 
@@ -52,7 +52,7 @@ Nothing is cleaned when you stop the sync, or when an enabled list:
 - had a search that failed, or couldn't add any of its books;
 - was enabled, or given another feed link, while the sync was going.
 
-The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped names none. If the cleaning itself fails partway, the books the sync added stay, and the books it had already cleaned stay cleaned. The sync's log shows the error, the book it stopped at and how many it had handled. So does the sync's result on [Tasks](/system/tasks/) for a scheduled sync, or its [Activity Log](/system/activity-log/) entry for one you started on the Library or the Calendar, whose pop-up message doesn't mention it.
+The sync's log names each list that held the cleaning back and why, the books it kept because it wasn't sure, and the feed items behind them. A sync you stopped names none. If the cleaning itself fails partway, the books the sync added stay, and the books it had already cleaned stay cleaned. The sync's log shows the error, how many books it had handled and, if it failed on one, that book. So does the sync's result on [Tasks](/system/tasks/) for a scheduled sync, or its [Activity Log](/system/activity-log/) entry for one you started on the Library or the Calendar, whose pop-up message doesn't mention it.
 
 The result of a scheduled sync, or one you start with **Run Now** on Tasks, also says how many books it cleaned, such as "2 books cleaned". With Log Only it counts none, since nothing changed.
 
