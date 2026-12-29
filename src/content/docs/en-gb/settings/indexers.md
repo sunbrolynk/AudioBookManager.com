@@ -17,7 +17,9 @@ If the name of one of your own indexers contains the tracker's name as whole wor
 
 Prowlarr can only change or delete the indexers it added. When you rename one in Prowlarr, it is renamed in ABM too if Prowlarr's **Sync Level** is **Full Sync**.
 
-To search MyAnonamouse, add it in Prowlarr and let Prowlarr sync it to ABM. ABM has no MyAnonamouse indexer of its own.
+## Private trackers
+
+Some private trackers restrict automation or AI-written apps, even through Prowlarr. Check your tracker's rules before you connect it. You're responsible for what ABM does with your account.
 
 ## Fields
 
