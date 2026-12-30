@@ -23,7 +23,7 @@ description: Terms, for new users and for people coming from the arrs.
 
 **Import Workbench**: the page where Library Import shows its matches, headed Match Audiobooks.
 
-**Indexer**: a site ABM searches for releases.
+**Indexer**: a site ABM searches for releases, or a feed it reads them from.
 
 **Ladder**: the ordered list of formats in a quality profile.
 

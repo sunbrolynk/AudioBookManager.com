@@ -1,13 +1,16 @@
 ---
 title: Indexers
-description: Newznab, Torznab and Prowlarr.
+description: Newznab, Torznab, Torrent RSS feeds and Prowlarr.
 ---
 
 **Settings > Indexers** lists where ABM searches for releases.
 
 ## Types
 
-Newznab (usenet), Torznab (torrent), and indexers synced from Prowlarr. A Newznab indexer only lists Usenet releases, so add a torrent indexer as Torznab.
+- **Newznab** (usenet). Its presets fill in the address of a known Usenet indexer, so you only add your API key. A Newznab indexer only lists Usenet releases, so add a torrent indexer as Torznab.
+- **Torznab** (torrent).
+- **Torrent RSS Feed** (torrent). ABM reads the feed at each RSS sync and can't search it. See [Torrent RSS feeds](#torrent-rss-feeds).
+- Indexers synced from [Prowlarr](#prowlarr).
 
 ## Prowlarr
 
@@ -18,6 +21,17 @@ The **Prowlarr** preset, under **Torznab** when you add an indexer, shows these 
 If the name of one of your own indexers contains the tracker's name as whole words, in upper or lower case, ABM keeps yours and skips Prowlarr's copy. "ABC API" contains "ABC" that way, but "ABCtorrents" doesn't. The same goes when one of yours has the address Prowlarr gives that tracker. The [Activity Log](/system/activity-log/) says which indexer was skipped and which of yours matched. To get Prowlarr's instead, rename yours, or delete it if the address is what matched. Prowlarr's arrives at its next sync if its **Sync Level** is **Full Sync**.
 
 Prowlarr can only change or delete the indexers it added. When you rename one in Prowlarr, it is renamed in ABM too if Prowlarr's **Sync Level** is **Full Sync**.
+
+## Torrent RSS feeds
+
+Add **Torrent RSS Feed** for a site that lists its torrents in an RSS feed. An RSS sync grabs the wanted books in it, the same as from other indexers. Automatic and interactive searches leave it out. A private tracker belongs in Prowlarr instead.
+
+- **Feed Address** is the full address of the feed. It often holds a personal key, so ABM treats all of it as a secret. Once saved, only the site is shown, like `https://example.com/***`. Leave it as shown to keep the saved address, or enter a full new one.
+- **Cookie** is only for a site that needs a login to read the feed. A saved cookie is never shown again. Leave the field blank on edit to keep it. A new Feed Address requires entering the cookie again.
+
+ABM sends the cookie only to the feed's own address, to read the feed and to fetch torrent files from there. A torrent link to another address doesn't get it. If a request is redirected to another address, the cookie isn't sent there or on any redirect after it.
+
+ABM works out by itself where a feed keeps its torrent links, sizes and seeders. It leaves out a release without a title, a torrent file or magnet link, or a date. It also leaves out one without a size, unless **Allow Zero Size** is on. When the feed gives no seeders, **Minimum Seeders** doesn't leave the release out.
 
 ## Private trackers
 
@@ -39,12 +53,15 @@ Not every indexer passes this on, so still set a goal that fits your tracker's r
 |---|---|---|
 | Name | all | Label. Required |
 | Enable RSS | all | Include in RSS sync |
-| Enable Automatic Search | all | Use for searches ABM starts |
-| Enable Interactive Search | all | Use when you search by hand |
+| Enable Automatic Search | Newznab, Torznab | Use for searches ABM starts |
+| Enable Interactive Search | Newznab, Torznab | Use when you search by hand |
+| Feed Address, Cookie | Torrent RSS Feed | Where the feed is, and the login it needs. See [Torrent RSS feeds](#torrent-rss-feeds) |
+| Allow Zero Size | Torrent RSS Feed | Also use releases the feed gives no size for. **Maximum Size** can't be checked for those, and a **Minimum Size** on the indexer still skips them. Off by default |
 | URL, API Path, API Key | Newznab, Torznab | Where and how to connect. Credentials go in the field, never in the URL |
 | Categories | Newznab, Torznab | Which categories to search. Blank searches every category |
 | Minimum Seeders | torrent | Skip this indexer's releases with fewer seeders |
 | Seed Ratio, Seed Time (minutes) | torrent | How long ABM keeps a torrent from this indexer in the download client. Reaching either one is enough. With both empty, a goal set on the download client through the API applies, then the client's own seed limit. Without either, the torrent stays. See [Download Clients](/settings/download-clients/) |
+| Freeleech Only | Torznab | Automatic searches, RSS syncs and held releases take only releases this indexer marks as freeleech. Off by default. See [Options](#options) |
 | Minimum Size, Maximum Size | all | Skip this indexer's releases outside these sizes, in MB. Blank or 0 is no limit |
 | Minimum Age, Retention | Newznab | Skip this indexer's releases younger than this many minutes, or older than this many days. Blank or 0 is no limit |
 | Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases with the same quality, **Preferred** score and protocol, before seeders, age and size |
@@ -63,9 +80,11 @@ A saved API key is never shown again. Leave the field blank on edit to keep it. 
 - There are no releases in the categories you chose. **Categories** still lists the ones the indexer has, so you can correct your choice.
 - A Newznab indexer lists no Usenet releases. If it is a torrent indexer, add it as Torznab.
 
+For a Torrent RSS feed, **Test** reads the feed and says how many of its releases ABM can use. It fails when the feed is empty, or when ABM can use no more than half of its releases, and names the first problem.
+
 **Test All** runs the same test on every indexer, including disabled ones. Its results count for or against each indexer's health, except a test that fails for having no categories, no releases or no Usenet releases. The API's `POST /api/indexers/test-all` tests only enabled indexers. **Test** in an indexer's own window doesn't count.
 
-After a failure, ABM leaves an indexer alone for a while. Another failure during that time, such as a failed test, makes the wait longer only when the indexer itself asks for a longer one. A new URL, API Path, API Key or indexer type, saved in ABM or sent by Prowlarr, ends that wait, so the next search or RSS sync uses the indexer straight away.
+After a failure, ABM leaves an indexer alone for a while. Another failure during that time, such as a failed test, makes the wait longer only when the indexer itself asks for a longer one. A new URL, API Path, API Key, Feed Address, Cookie or indexer type, saved in ABM or sent by Prowlarr, ends that wait, so the next search or RSS sync uses the indexer straight away.
 
 ## Fetching releases
 
@@ -94,7 +113,9 @@ When an indexer has its own **Minimum Age**, **Retention** or **Maximum Size**, 
 
 The limits cover automatic searches and RSS syncs. When the wait of a [delay profile](/settings/profiles/#delay-profiles) ends, size, retention and the Minimum Age are checked again. When a limit rules out a release that matches a book you want, the log of the search or sync names the release and the limit. When an RSS sync finds a release for a wanted book that is too young, it waits in the Queue and is grabbed once it is old enough, even if the feed no longer lists it. If you raise the Minimum Age while it waits, it waits until it reaches the new one. Lowering it doesn't shorten the wait. When a delay profile applies too, the longer of the two waits counts. An automatic search skips a release that is too young instead. While a **Minimum Age** is set, a usenet release without a readable date is always skipped. The limits don't stop you from grabbing a release yourself in **Interactive Search**.
 
-After a break, such as an outage, an RSS sync reads each feed back to the last sync, up to 10 pages for each indexer. Each page counts as one request toward the indexer's limit. When it can't get that far, the task and its log name the period that may have been missed, so you can search for your wanted books. When a later page fails, the next sync tries again. A feed without dates is read only one page deep, so nothing tells you when releases were missed. An indexer's first sync also reads only the newest page and grabs nothing from it.
+**Freeleech Only** on an indexer limits automatic searches, RSS syncs and held releases to releases whose download the indexer says doesn't count. A release it says nothing about counts as not freeleech, and so does one that is only partly free. For a held release, the indexer's latest answer counts. **Interactive Search** still lists every release and grabs the one you pick. It marks the free ones **Freeleech**, whether this setting is on or not. A Prowlarr sync leaves the setting as you set it.
+
+After a break, such as an outage, an RSS sync reads each feed back to the last sync, up to 10 pages for each indexer. A Torrent RSS feed has only one page. Each page counts as one request toward the indexer's limit. When it can't get that far, the task and its log name the period that may have been missed, so you can search for your wanted books. When a later page fails, the next sync tries again. A feed without dates is read only one page deep, so nothing tells you when releases were missed. An indexer's first sync also reads only the newest page and grabs nothing from it.
 
 When an RSS sync finds a release for a book while ABM is sending another one for it, the new one waits in the Queue. ABM grabs it if the other one fails, and drops it if the other one goes through. While ABM [can't tell](/using/activity/#when-a-grab-is-cut-off) whether the other one arrived, it stays in the Queue.
 
