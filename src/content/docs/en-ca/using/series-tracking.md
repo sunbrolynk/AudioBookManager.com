@@ -11,7 +11,7 @@ A series or author page leaves out the catalogue's books in a language you haven
 
 ## Monitor New Books
 
-Each series and author has a **Monitor New Books** choice, All or None. You set it in the [Add New](/en-ca/using/add-new/) dialog when you add one, and again from the same dialog for one already in your library. It starts at All for a series and None for an author. When a refresh finds a book that was not in the catalogue before, All adds it as wanted and None leaves it. All skips a new book in a language you haven't picked. The first time a catalogue is built nothing counts as new. The choice is saved on the series or author, and refreshes apply it. The series and author pages don't show it. A book on the [Import List Exclusions](/en-ca/settings/import-lists/#exclusions) is never added this way. The books it adds go to the series' root folder, else the author's, else the default root folder; see [Media Management](/en-ca/settings/media-management/#where-new-books-go).
+Each series and author has a **Monitor New Books** choice, All or None. You set it in the [Add New](/en-ca/using/add-new/) dialog when you add one, and again from the same dialog for one already in your library. It starts at All for a series and None for an author. When a refresh finds a book that was not in the catalogue before, All adds it as wanted and None leaves it. All skips a new book in a language you haven't picked. The first time a catalogue is built nothing counts as new. In a series, a book ABM only knew from Local Storage counts as new once Libex has it, if it came out since you added the series or has no release date. The choice is saved on the series or author, and refreshes apply it. The series and author pages don't show it. A book on the [Import List Exclusions](/en-ca/settings/import-lists/#exclusions) is never added this way. The books it adds go to the series' root folder, else the author's, else the default root folder; see [Media Management](/en-ca/settings/media-management/#where-new-books-go).
 
 ## Filling gaps
 
@@ -19,7 +19,7 @@ Open a series and add its missing books. They enter as wanted with the profile a
 
 When Libex can't load every book in a series, ABM keeps the ones it could load. Until the whole list has loaded once, the series page says some may be missing, and adding the series, **Add whole series**, **Add Remaining** and **Complete Series** add the books it knows and say that some couldn't be loaded. Each refresh tries again, so add the rest later. If Libex can't be reached and the list comes only from Local Storage, they add no missing books and say so.
 
-With **Monitor New Books** on All, a book that finally loads is added as a new release only if it came out since you added the series, or has no release date. An older one stays in the catalog. A book Audible has no record of doesn't count as missing.
+With **Monitor New Books** on All, a book that finally loads is added as a new release only if it came out since you added the series, or has no release date. An older one stays in the catalogue. The same goes for the books of a series Libex had none for at first. A book Audible has no record of doesn't count as missing.
 
 ## Status you see
 

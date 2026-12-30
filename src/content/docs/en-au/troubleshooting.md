@@ -114,6 +114,13 @@ ABM also leaves a finished download alone when:
 - You or another app added it to a client with no category, or outside the client's category. Set the category on the client in ABM and on the download, and it is imported within about a minute when it clearly matches a wanted book. With no category set, you can import it by hand from the [Queue](/en-au/using/activity/#queue).
 - **Enable** is off under [Completed download handling](/en-au/settings/download-clients/#completed-download-handling). Import it by hand from the Queue.
 - It is a torrent ABM imported before, and you deleted the book or its files since. Use **Import Now** or **Manual Import** on it in the Queue to have the book back.
+- ABM isn't sure which book it is. The Import column on the Queue says why. Pick the book with **Manual Import**.
+
+## Manual Import says ABM keeps its own files there
+
+The message looks like "Can't import /data/book.m4b: the file is in /data, which holds /data/config, where ABM keeps its own files. Choose a file in another folder." ABM doesn't import a file from a folder that is, or holds, its config, database or a backup folder, or from one only ABM writes to, such as its logs or covers.
+
+Keep your downloads in a folder of their own, such as `/data/downloads` beside `/data/config`. Move the file there and import it again.
 
 ## A grab says the release couldn't be fetched
 
