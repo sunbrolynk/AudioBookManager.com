@@ -12,7 +12,10 @@ Monitored books with no files. A book goes on Missing or Cutoff Unmet by its fil
 ![Wanted, Missing: monitored books that have no files yet](../../../assets/docs/wanted-missing.jpg)
 
 - Auto Search asks every enabled indexer whose [tags](/settings/indexers/) allow the book and grabs the best release that the profiles and the [indexer limits](/settings/indexers/#options) allow.
-- Interactive Search lists releases from the indexers whose tags allow the book, so you choose. When tags rule out every indexer, it says so instead of showing no releases. A pick from here counts as a manual grab.
+- Interactive Search lists releases from the indexers whose tags allow the book, so you choose. When tags rule out every indexer, it says so instead of showing no releases. A pick from here counts as a manual grab. After you grab a release, it says where it was sent, or one of these with the reason:
+  - **Grab not sent yet**: the grab waits in the [Queue](/using/activity/#when-no-download-client-can-be-reached), or ABM is already sending that release.
+  - **Grab sent but not answered yet**: the download client may have it but [hasn't said so](/using/activity/#when-a-grab-is-cut-off). ABM keeps asking.
+  - **Failed**: the grab ended.
 - Manual Import points ABM at files you already have.
 
 ABM also searches missing books on its own. Releases are held by the delay profile before grabbing. See [Profiles](/settings/profiles/).

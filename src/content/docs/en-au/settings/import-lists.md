@@ -32,7 +32,7 @@ A feed item titled `Title By Author` is read that way. Any other title is read a
 
 ABM also reads the feed's own author field. A field made for the book's author, such as `author_name`, decides which book is added. If the title names someone else, ABM tries the field first, then the title's author. A general one, such as `author` or `dc:creator`, can hold whoever posted the item, so ABM only tries it first when the title names no author, and the title alone decides if it leads to no book. An author name with no Latin letters, such as a Japanese or Russian one, counts as a general one in either kind of field. If the feed gives an ASIN, ABM looks that up first and uses the book only when its title and author fit the item.
 
-An item is skipped when your library already has a book with that title by the same author. When the book names no author, or the item has none in its title or a book author field, the title is enough. ABM looks every other item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the title or a book author field names one. A title in a script other than Latin, such as Japanese or Russian, matches a book with the same title and the same volume number. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". When a book was added but its series or author catalogue couldn't be filled, the sync names the book and the reason.
+An item is skipped when your library already has a book with that title by the same author. When the book names no author, or the item has none in its title or a field made for the book's author, the title is enough. ABM looks every other item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the title or a field made for the book's author names one. A book found through a general field such as `author` has to be by the name in it. If there is none, the title alone is enough. A title in a script other than Latin, such as Japanese or Russian, matches a book with the same title and the same volume number. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". When a book was added but its series or author catalogue couldn't be filled, the sync names the book and the reason.
 
 ## Options
 
@@ -49,7 +49,7 @@ A book is kept while any enabled list still has it. ABM goes by the book each fe
 
 If you stop the sync during the cleaning, the books already handled stay that way and the rest are left as they are. The task's result says how many books were handled.
 
-Nothing is cleaned when you stop the sync before the cleaning begins, when Clean Library Level was off or couldn't be read as the sync began, or when an enabled list:
+Nothing is cleaned when you stop the sync before the cleaning begins, when Clean Library Level was **Disabled** or couldn't be read as the sync began, or when an enabled list:
 
 - couldn't be read, is waiting after earlier failures, or was skipped because its folder is no longer a root folder;
 - has no items in its feed, or an item with no title or link;
