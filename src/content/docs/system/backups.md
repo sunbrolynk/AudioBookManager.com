@@ -66,7 +66,7 @@ ABM trusts the server's host key the first time it connects, saves it on the tar
 ## Gotchas
 
 - A backup joins the list only once it is whole. If one is cut off, its temporary folder in the backup folder is removed the next time ABM starts or makes a backup.
-- A retention prune that can't remove one old backup carries on with the rest.
+- A retention prune that can't remove one old backup carries on with the rest. The new backup is still fine, and its result says that old backups could not be deleted.
 - A backup whose saved settings can't be read fails before it writes anything, and the error names the reason, such as "The saved backup settings can't be read". To repair them, see [General](/settings/general/#backups), or [Storage Backups](/settings/metadata/#storage-backups) for the Local Storage ones.
 - If a saved export target is damaged, the backup is still made and the other targets still get it. A scheduled backup then shows as failed, with the export as the reason. Set the target up again under [General](/settings/general/#backups).
 - If the saved choice of targets for Local Storage backups can't be read, a backup goes only to the picked targets ABM can still read, and it shows as failed. Pick them again under [Storage Backups](/settings/metadata/#storage-backups).
