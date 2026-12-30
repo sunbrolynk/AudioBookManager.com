@@ -47,9 +47,9 @@ The targets are the ones saved under General > Backups. If every target you pick
 
 If the saved Storage Backups settings can't be read, this section says so and shows the defaults. No Local Storage backup is made until you save, and ABM removes no folder in that time either. Saving replaces them, even when you change nothing, so set the backup folder and schedule you want and pick your export targets again. If you've changed something else on the page, the first save covers just that, so save again for these. If you pick export targets, the [General backup settings](/en-gb/settings/general/#backups) have to be readable for this save, so repair those first if they're damaged too.
 
-The same notice appears when only the picked targets or **Auto-Export on Backup** can't be read. Backups are still made, but they don't go to every target you picked. Check the picks before you save, because saving with none picked uses every **Auto** target. An Auto-Export on Backup that can't be read is shown as off, so turn it back on too.
+The same notice appears when only the picked targets or **Auto-Export on Backup** can't be read. Backups are still made, but they don't go to every target you picked. With none of the picks readable, **Auto-Export on Backup** is shown as off. Check the picks before you turn it back on, because with none picked it uses every **Auto** target. An Auto-Export on Backup that can't be read is shown as off, so turn it back on too.
 
-If only the saved **Backup Retention** can't be read, or is below 0, backups are still made but no old backup is removed, and the backup's result says so. Set it again and save.
+If only the saved **Backup Retention** can't be read, or is below 0, backups are still made but no old backup is removed, and the backup's result says so. The same notice appears, and the field shows 28 days. Check it before you save.
 
 The Tasks page shows the job as **Local Storage Backup**. An ABM backup carries the Local Storage switch and its backup schedule, not the stored lookups, so restoring one turns Local Storage back on without bringing the lookups back.
 
@@ -70,7 +70,7 @@ Under **Files to Create**, all on by default: **Cover image** (`cover.jpg`), **B
 
 ### Audio File Tag Writing
 
-Writes audio tags into the audio files themselves. Tag writing is on by default, so an import writes the tags unless you turn it off.
+Writes audio tags into the audio files themselves. Tag writing is on by default, so an import writes the tags unless you turn it off. If ABM can't read **Write Audio Tags**, **Write Audio Tags on Import** or one of the **Tag Fields**, it writes no tags until these settings are saved again.
 
 | Setting | Default |
 |---|---|

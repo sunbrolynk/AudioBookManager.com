@@ -17,6 +17,8 @@ On Grab, On Import, On Upgrade, On Conversion, On Health Issue, On Health Restor
 
 On Import fires when a completed download is imported, when Manual Import imports a book, when an Audible download finishes and is added, and when Library Import imports a book from outside every root folder. A joined row in Library Import fires it too when any of its files sits outside the root folder its folder is in. A completed download that replaces the book's whole copy with one that ranks higher fires On Upgrade instead. Any other replace, such as a part sent again, fires On Import. Scans never fire it, and neither does adding books that are already in a root folder. See [Library Import](/en-gb/library-import/).
 
+When several releases for a book fail in one automatic search, RSS sync or check of held releases, On Grab Failed fires once for that book. It doesn't fire when a release was grabbed for the book in the end, or when you no longer want the book by then.
+
 ## Per connection
 
 | Field | Effect |

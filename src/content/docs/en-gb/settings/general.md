@@ -45,6 +45,8 @@ If the saved logging settings can't be read, this section says so and shows the 
 
 The same notice appears when only one retention value can't be read. That field shows its default, and the other retention values shown are your own. The cleanup keeps everything of that kind until you save, cleans the rest, and its result names the value to set again. Check that field first, because saving stores the number shown.
 
+If the saved **Automatic Cleanup** setting can't be read, cleanup stays off and this section says so. The setting shows as off, so turn it back on if you want it, and save. If the saved cleanup time can't be read, this section says so too, and cleanup runs at the time shown until you save.
+
 See [Logs](/en-gb/system/logs/) and the [Activity Log](/en-gb/system/activity-log/).
 
 ## Backups
@@ -64,7 +66,7 @@ To repair them, set what you want, the backup folder included, add your export t
 
 If the Local Storage backup settings can't be updated during a save here, your backup settings are still saved. A warning says that the Local Storage ones couldn't be updated, so they may still name deleted export targets.
 
-If only the saved **Backup Retention** can't be read, or is below 0, backups are still made but no old backup is removed. A scheduled backup's result says so, and **Backup Now** on [System > Backups](/en-gb/system/backups/) shows a warning. Set it again and save.
+If only the saved **Backup Retention** can't be read, or is below 0, backups are still made but no old backup is removed. A scheduled backup's result says so, and **Backup Now** on [System > Backups](/en-gb/system/backups/) shows a warning. This section says so and shows 28 days. Set it before you save anything else here, because saving stores the number shown.
 
 If only some of the saved export targets are damaged, backups are still made and the other targets still get them. Any export meant for all your **Auto** targets shows as failed for the damaged ones. Set the damaged targets up again here and save, and if you had picked one for your Local Storage backups, pick it again there. A target whose saved type or port can't be used fails on its own, and the error asks you to set it again. ABM may ask for that target's password again too.
 
