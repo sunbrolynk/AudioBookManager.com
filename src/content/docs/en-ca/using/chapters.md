@@ -40,7 +40,7 @@ Writes a cue sheet from the Libex chapters into the book folder, named after the
 
 ## Gotchas
 
-- VBR MP3 files without a length header have an estimated length. A correct edition can look a few seconds off.
+- An MP3 or `.aac` file that doesn't record its length is measured when ABM reads the chapters, which can take a while the first time for a long book. ABM remembers the result until the file changes or ABM restarts. If a file can't be measured, its length is an estimate, and a correct edition can look like the wrong one.
 - A rewritten file looks changed to Audiobookshelf and is rescanned.
 
 ## The default chapter behaviour for conversions
