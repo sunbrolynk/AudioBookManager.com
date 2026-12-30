@@ -34,6 +34,8 @@ Merge Parts joins the files in [listening order](/en-au/settings/media-managemen
 
 Merge Parts joins the files without encoding them again in two cases: when you pick **Copy** and the new format can hold them, and when they are all AAC and go to M4B or M4A, whatever bitrate you pick. A merge to FLAC is always encoded, which loses no quality.
 
+Merging or converting a book of several files takes chapter names from Libex only when Libex lists one chapter for each file. Otherwise a merge names the chapters it makes up with the [Chapter Naming Format](/en-au/settings/conversions/#chapter-handling).
+
 The files also have to be made the same way. When they differ in codec, sample rate, channels, audio profile or bit depth, or come from different programs, ABM encodes them alike before it joins them, even when Copy is picked. It uses the highest sample rate and channel count among them that the new format takes. A sample rate or channel count set in [Conversion settings](/en-au/settings/conversions/#audio-quality-defaults) wins, except where Copy keeps lossless files lossless. With Copy, Opus files in mono that follow one in stereo count as matching.
 
 The conversion's log says why the files were encoded and to what, also when the merge fails. With Copy, it depends on what keeps them from being joined as they are:
