@@ -85,7 +85,7 @@ The folder details of a book kept in several formats have a **Formats** section 
 
 **Rescan** ranks a book's copies again when it finds a new one. A better format found on rescan hides the copy you already had, and the rescan's message says how many rows are now hidden.
 
-Deleting the copy that was kept brings back the next best one. It takes the match of another copy still in the import, or the deleted copy's library book, as above, or gets its lookup when none of them has a match and it hasn't had one.
+Deleting the copy that was kept brings back the next best one. It takes the match of another copy still in the import, or the deleted copy's library book, as above, or gets its own lookup when it takes neither and hasn't had one.
 
 When only hidden copies are left, All says so and offers a way to show them.
 
