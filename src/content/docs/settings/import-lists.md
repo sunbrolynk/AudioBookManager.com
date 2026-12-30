@@ -30,6 +30,8 @@ When the server refuses a save, the form shows its reason.
 
 A feed item titled `Title By Author` is read that way. Any other title is read as a release name, author first: `Maren Ashcombe - The Ashen Court 01 - Bound by Salt [M4B]` is Bound by Salt by Maren Ashcombe, with tags such as `[M4B]`, `(Unabridged)`, `(2021)` and `64kbps` dropped.
 
+ABM also reads the feed's own author field. A field made for the book's author, such as `author_name`, decides which book is added. A general one, such as `author` or `dc:creator`, can hold whoever posted the item, so ABM only tries it first when the title names no author, and the title alone decides if it leads to no book. If the feed gives an ASIN, ABM looks that up first.
+
 An item is skipped when your library already has a book with that title by the same author. When the item or the book names no author, the title is enough. ABM looks every other item up in the metadata source. A book is added only when the match has the same title, compared on whole words, and the same author when the feed names one. A title in a script other than Latin, such as Japanese or Russian, matches a book with the same title and the same volume number. Anything else counts as unmatched in the sync's result, such as "Added 2 of 5 items, 3 unmatched", and the list adds nothing for it. The sync's log names each one with "No confident match". When a book was added but its series or author catalog couldn't be filled, the sync names the book and the reason.
 
 ## Options
