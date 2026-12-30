@@ -10447,7 +10447,7 @@
           "Queue"
         ],
         "summary": "Manual Import Candidates",
-        "description": "Rank library books against a queue item's files and name to suggest\nmatches for a manual import. These are suggestions only; any book can be\nchosen regardless of rank. The library book with `asin`, such as one just\nadded for this download, comes first and is named by `added_book_id`.\n`read_as` is the title, author and ASIN the download gives, to search for\na book the library doesn't have.",
+        "description": "Library books that may fit a queue item's files and name, best first: suggestions, any book can be chosen.\nThe book with `asin` comes first and is named by `added_book_id`. `read_as` is the title, author and ASIN the\ndownload gives, to search for a book the library doesn't have.",
         "operationId": "manual_import_candidates_api_queue_manual_import_candidates_get",
         "parameters": [
           {
