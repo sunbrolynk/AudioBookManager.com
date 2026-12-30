@@ -11,7 +11,7 @@ Health checks also run every 6 hours in the background. Connect can notify on **
 
 A health check area, such as Libex, the root folders or Audiobookshelf, is announced once when it first has a problem, and again when it recovers. A problem that is still there at the next check is not announced again.
 
-A root folder that doesn't answer within 10 seconds shows as "Unresponsive: <path>" instead of hanging the page, and nested root folders are named. A recycle bin that is a root folder, sits inside one or contains one is named too, with the root. See [Recycle Bin](/en-gb/settings/media-management/#recycle-bin). A **Reverse Proxy** warning appears when ABM suspects a proxy that sends no forwarding headers. See [Security](/en-gb/settings/security/#reverse-proxies). **More Info** at the bottom links the home page, the Discord, the source and the metadata site.
+A root folder that doesn't answer within 10 seconds shows as "Unresponsive: <path>" instead of hanging the page, and nested root folders are named. A recycle bin that is a root folder, sits inside one or contains one is named too, with the root. See [Recycle Bin](/en-gb/settings/media-management/#recycle-bin). When ABM can't read its [Media Management settings](/en-gb/settings/media-management/#gotchas), **Root Folders** shows an error saying that files aren't deleted, moved or imported until you save those settings again. A **Reverse Proxy** warning appears when ABM suspects a proxy that sends no forwarding headers. See [Security](/en-gb/settings/security/#reverse-proxies). **More Info** at the bottom links the home page, the Discord, the source and the metadata site.
 
 If you know Sonarr: it is the same idea as System > Status plus Health on one page.
 

@@ -115,6 +115,18 @@ ABM also leaves a finished download alone when:
 - **Enable** is off under [Completed download handling](/en-gb/settings/download-clients/#completed-download-handling). Import it by hand from the Queue.
 - It is a torrent ABM imported before, and you deleted the book or its files since. Use **Import Now** or **Manual Import** on it in the Queue to have the book back.
 
+## A grab says the release couldn't be fetched
+
+ABM fetches the torrent or NZB file itself, so it has to reach the indexer, not only your download client. The message says what the indexer answered.
+
+- ABM can't reach the indexer: check its address and the connection under **Settings > Network**. This also happens when only your download client's VPN can reach the tracker.
+- The answer is something other than a torrent or NZB file: log in on the indexer's site and check whether you've reached its download limit.
+- The address is on your home network and isn't the indexer's own: add that indexer to ABM directly.
+- The release isn't at Prowlarr's own address and your client is a torrent Blackhole: turn **Redirect** off for that indexer in Prowlarr, or use another download client.
+- Nothing shows that it is a Usenet release: a torrent indexer was added as Newznab. Add it as Torznab instead.
+
+See [When the indexer doesn't hand over a release](/en-gb/using/activity/#when-the-indexer-doesnt-hand-over-a-release).
+
 ## Docker cannot reach the metadata source or indexers
 
 Check DNS and that a connection is chosen under **Settings > Network** before anything else. In Docker, ABM can only reach Libex and your indexers if the container can reach the internet.
