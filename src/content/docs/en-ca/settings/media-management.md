@@ -99,7 +99,7 @@ Another copy, such as the whole book in a different format or split differently,
 
 History, the Activity Log and the import log say how many of the book's files were kept. A part sent again replaces only that part and keeps its name (one numbered only in words does so only when all the book's parts are sent again). If it comes in another format, the name says the new one. Added parts are numbered after the parts the book already has.
 
-An extra, such as an epilogue, stays unless the new files count as another copy, or bring every part again along with an extra of the same name. When a book has only extras, a different extra is added beside them, and the same one sent again replaces its earlier copy.
+An extra, such as an epilogue, stays unless the new files count as another copy, or bring every part again along with an extra of the same name. When a book has only extras, a different extra is added beside them. The same one sent again can replace its earlier copy.
 
 A replace is all or nothing. The old files are set aside until the new copy is in place and recorded, then go to the recycle bin, or are deleted for good when the recycle bin is off. Other files named after a replaced file, such as `Part 01.nfo` or `Part 01.mp3.srt`, go with it, unless they are also named after audio that stays. The new copy's own files, the book's `metadata.json` and its covers stay. An import that can't land every file of the new copy, or fails before it is recorded, takes the new files back off and puts the old copy back as it was. Manual Import and Library Import report that as "Kept the current copy". If the recycle bin is on but can't be used, the import stops before placing anything, so the old copy is never left beside the new one.
 
