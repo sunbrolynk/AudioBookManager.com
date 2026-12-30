@@ -89,7 +89,7 @@ Deleting the copy that was kept brings back the next best one. It takes the matc
 
 When only hidden copies are left, All says so and offers a way to show them.
 
-After Add, a dialog that counts them, such as "Delete the 2 extra copies?", lists the hidden copies of the books just added, with each file it would delete. **Delete files** deletes them once you type `delete`. **Keep files** takes them off the import and leaves the files where they are. A session with hidden copies still in it stays open, and it closes on its own once every row left in it is imported.
+After Add, a dialog that counts them, such as "Delete the 2 extra copies?", lists the hidden copies of the books just added, with each file it would delete. **Delete files** deletes them once you type `delete`. **Keep files** takes them off the import and leaves the files where they are. A session with hidden copies still in it stays open, and it closes on its own once every row left in it is imported. Taking a copy off doesn't close it when that brings back another copy or gives one a library book.
 
 ## Reading the list
 
