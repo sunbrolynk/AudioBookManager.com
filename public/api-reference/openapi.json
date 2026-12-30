@@ -4587,7 +4587,7 @@
           "Manual Import"
         ],
         "summary": "Execute Import",
-        "description": "Queue files for background import across multiple books. Only audio\nfiles outside system and app-data folders are accepted. Returns\nimmediately with a `task_id` for tracking progress.",
+        "description": "Queue files for background import across multiple books. Only audio\nfiles are accepted. A file is refused when its folder is in a system folder, is or\nholds ABM's config, database or a backup folder, is or lies inside a\nfolder only ABM writes to, or is the folder of the SSL certificate or\nkey, and while the saved backup settings can't be read.\nReturns immediately with a `task_id` for tracking progress.",
         "operationId": "execute_import_api_manual_import_execute_post",
         "requestBody": {
           "content": {
@@ -4631,7 +4631,7 @@
           "Manual Import"
         ],
         "summary": "Execute Import To Book",
-        "description": "Queue files for background import to a single book. Only audio files\noutside system and app-data folders are accepted. Destination names are\ncomputed when the task runs. Returns immediately with a `task_id`.",
+        "description": "Queue files for background import to a single book. Only audio files\nare accepted. A file is refused when its folder is in a system folder, is or\nholds ABM's config, database or a backup folder, is or lies inside a\nfolder only ABM writes to, or is the folder of the SSL certificate or\nkey, and while the saved backup settings can't be read.\nDestination names are computed when the task runs. Returns immediately\nwith a `task_id`.",
         "operationId": "execute_import_to_book_api_manual_import_execute_to_book_post",
         "requestBody": {
           "content": {
@@ -6092,7 +6092,7 @@
           "Indexers"
         ],
         "summary": "Get Indexers",
-        "description": "List all configured indexers. The API key and password are never\nreturned; `has_api_key` shows whether a key is stored.\nEach indexer includes a `health` snapshot (status, last error type,\nbackoff end), or null if it has not been tested or searched yet.",
+        "description": "List all configured indexers. The API key, password and\ncookie are never returned; `has_api_key` and `has_cookie` show whether one\nis stored. Of a feed's `feed_url` only the site is shown, with the rest as\n`***`.\nEach indexer includes a `health` snapshot (status, last error type,\nbackoff end), or null if it has not been tested or searched yet.",
         "operationId": "get_indexers_api_indexers_get",
         "responses": {
           "200": {
@@ -6112,7 +6112,7 @@
           "Indexers"
         ],
         "summary": "Create Indexer",
-        "description": "Create an indexer. The `implementation` field selects the indexer type\nused when searching.",
+        "description": "Create an indexer. The `implementation` field selects the indexer type\nused when searching. A `TorrentRss` feed is read at its `feed_url`. It can't be searched, so both search\nswitches are saved as off, and so is `freeleech_only`, since a feed doesn't say what is freeleech. A feed\naddress ABM may not read is refused with a 400.",
         "operationId": "create_indexer_api_indexers_post",
         "requestBody": {
           "content": {
@@ -6156,7 +6156,7 @@
           "Indexers"
         ],
         "summary": "Update Indexer",
-        "description": "Update an indexer. Only fields present in the request are changed. A\nblank API key or password keeps the saved value. Changing the\nimplementation or base URL while leaving a used credential blank is\nrefused with a 400.",
+        "description": "Update an indexer. Only fields present in the request are changed. A\nblank API key, password or cookie keeps the saved value. Changing the\nimplementation, base URL, API path or feed URL while leaving a used\ncredential blank is refused with a 400. A `feed_url` that is null or sent\nback as it was shown keeps the saved one.",
         "operationId": "update_indexer_api_indexers__indexer_id__put",
         "parameters": [
           {
@@ -6342,7 +6342,7 @@
           "Indexers"
         ],
         "summary": "Test Indexer Unsaved",
-        "description": "Test an indexer configuration before saving it, or an existing indexer\nwhen `indexer_id` is set. With `indexer_id`, a blank API key,\nusername or password falls back to the saved value, and a kept secret\nis only sent to the saved implementation and URL. The test\nreads the indexer's capabilities, then searches the given `categories`\nwithout a query. Returns `success`, `message` and the `categories` the\nindexer offers, which are listed even when the search found no releases.",
+        "description": "Test an indexer configuration before saving it, or an existing indexer\nwhen `indexer_id` is set. With `indexer_id`, a blank API key,\nusername, password or cookie falls back to the saved value, and a kept secret\nis only sent to the saved implementation and URL. The test\nreads the indexer's capabilities, then searches the given `categories`\nwithout a query. Returns `success`, `message` and the `categories` the\nindexer offers, which are listed even when the search found no releases.\nA `TorrentRss` feed is only read, and has no categories. Its `feed_url`\nsent back as it was shown stands for the saved one.",
         "operationId": "test_indexer_unsaved_api_indexers_test_post",
         "requestBody": {
           "content": {
@@ -6455,7 +6455,7 @@
           "Indexers"
         ],
         "summary": "Search Indexer",
-        "description": "Search a specific indexer.\n\nUsed for testing search from the indexer config page,\nor when the user wants to search a specific indexer\nfrom the interactive search dialog.",
+        "description": "Search a specific indexer.\n\nUsed for testing search from the indexer config page,\nor when the user wants to search a specific indexer\nfrom the interactive search dialog. A `TorrentRss` feed can't be\nsearched, which is answered with a 400.",
         "operationId": "search_indexer_api_indexers__indexer_id__search_post",
         "parameters": [
           {
@@ -6636,7 +6636,7 @@
           "Prowlarr Compatibility"
         ],
         "summary": "Prowlarr List Indexers",
-        "description": "List all indexers in Prowlarr-compatible format. Prowlarr uses this\nduring sync to decide which indexers to add, update or remove. The id of\nan indexer that came from Prowlarr is made from its address there. It isn't\nthe id `/api/indexers` uses, and it stays the same when ABM is reset or restored.",
+        "description": "List all indexers in Prowlarr-compatible format. Prowlarr uses this\nduring sync to decide which indexers to add, update or remove. The id of\nan indexer that came from Prowlarr is made from its address there. It isn't\nthe id `/api/indexers` uses, and it stays the same when ABM is reset or restored.\nAn RSS feed that can't be searched is left out, since Prowlarr has no such type.",
         "operationId": "prowlarr_list_indexers_api_v1_indexer_get",
         "responses": {
           "200": {
@@ -9836,7 +9836,7 @@
           "Grab"
         ],
         "summary": "Grab From Search",
-        "description": "Grab a release from interactive search results. Send the full release\ndata from the search result. A download client is chosen, the release is\nsent to it and recorded as grabbed. Returns `success`, `message`,\n`client_name` and `client_download_id`. When an earlier send of the release\nis still downloading, or was cut off and the client has it or can't say,\nnothing is sent again and `duplicate` is true. `confirmed` is false, also\nwith `duplicate`, when ABM can't tell whether the client got it. Grabbing it\nonce more after that sends it again. `queued` is true when the grab waits\nfor a retry, and `unanswered` when a client may have the release and can't\nsay yet.",
+        "description": "Grab a release from interactive search results. Send the full release\ndata from the search result. A download client is chosen, the release is\nsent to it and recorded as grabbed. Returns `success`, `message`,\n`client_name` and `client_download_id`. When an earlier send of the release\nis still downloading, or was cut off and the client has it or can't say,\nnothing is sent again and `duplicate` is true. `confirmed` is false, also\nwith `duplicate`, when ABM can't tell whether the client got it. Grabbing it\nonce more after that sends it again. `queued` is true when the grab waits\nfor a retry, and `unanswered` when a client may have the release and can't\nsay yet. `busy` is true when the release is already being sent.",
         "operationId": "grab_from_search_api_grab_post",
         "requestBody": {
           "content": {
@@ -14727,7 +14727,7 @@
           "Settings"
         ],
         "summary": "Delete Root Folder",
-        "description": "Delete a root folder from ABM. ABM forgets every book recorded under the\nfolder, and the activity log keeps its entries. By default files on disk\nare not touched; set `delete_files=true` to also delete each of those\nbooks' files, as deleting the book would. The root folder itself, and\nanything in it outside every book's folder, is left on disk unless\n`delete_folder=true`, which needs `delete_files=true` and then also\ndeletes every other file in the folder, through the recycle bin when it\nis on, and the subfolders that leaves empty; the root folder itself\nstays. `delete_folder` is refused when the folder is a link, lies in a\nsystem folder, or is or holds the recycle bin, a backup folder or ABM's\nown data, and it deletes nothing else in the folder when a book's files\ncould not all be deleted. `left_in_folder` counts what it could not\nremove.\n`files_failed` counts files that could not be deleted, and\n`failed_book_count` every book not fully removed. Auto-tag rules scoped\nto this root folder are removed with it, along with any rule left with\nno conditions, and `removed_auto_tag_rules` in the response lists them.\nRefused with 409 while an import list adds books to this root folder.",
+        "description": "Delete a root folder from ABM. ABM forgets every book recorded under the\nfolder, and the activity log keeps its entries. By default files on disk\nare not touched; set `delete_files=true` to also delete each of those\nbooks' files, as deleting the book would. The root folder itself, and\nanything in it outside every book's folder, is left on disk unless\n`delete_folder=true`, which needs `delete_files=true` and then also\ndeletes every other file in the folder, through the recycle bin when it\nis on, and the subfolders that leaves empty; the root folder itself\nstays. `delete_folder` is refused when the folder is a link, is in or\nholds a system folder, or is or holds the recycle bin, a backup folder,\nthe Conversion Folder, any other folder ABM keeps its own files in or\nABM's program folder, and while the saved backup settings can't be read.\nIt deletes nothing else in the folder when a book's files could not all\nbe deleted. `left_in_folder` counts what it could not remove.\n`files_failed` counts files that could not be deleted, and\n`failed_book_count` every book not fully removed. Auto-tag rules scoped\nto this root folder are removed with it, along with any rule left with\nno conditions, and `removed_auto_tag_rules` in the response lists them.\nRefused with 409 while an import list adds books to this root folder.",
         "operationId": "delete_root_folder_api_settings_root_folders__folder_id__delete",
         "parameters": [
           {
@@ -16240,7 +16240,7 @@
           "Settings"
         ],
         "summary": "Create Backup",
-        "description": "Create a new manual backup and queue its export to the targets that take automatic exports.\n\n\"export_task_id\" names the queued backup_export task; it is absent when no\ntarget is eligible or queuing failed. \"export_error\" says what won't be exported,\nand \"retention_error\" why no old backup was removed.",
+        "description": "Create a new manual backup and queue its export to the targets that take automatic exports.\n\n\"export_task_id\" names the queued backup_export task; it is absent when no\ntarget is eligible or queuing failed. \"export_error\" says what won't be exported,\nand \"retention_error\" why old backups were not all removed.",
         "operationId": "create_backup_api_settings_general_backup_create_post",
         "responses": {
           "200": {
@@ -26582,6 +26582,55 @@
               }
             ],
             "title": "Matched Runtime Length Min"
+          },
+          "library_book_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Book Id"
+          },
+          "library_book_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Book Title"
+          },
+          "library_book_asin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Book Asin"
+          },
+          "library_has_files": {
+            "type": "boolean",
+            "title": "Library Has Files",
+            "default": false
+          },
+          "library_book_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Book Path"
           }
         },
         "type": "object",
@@ -26589,7 +26638,7 @@
           "status"
         ],
         "title": "CarriedMatch",
-        "description": "The match a newly kept copy took from another copy of its book, as its stored row now holds it."
+        "description": "The match, and any library book it belongs to, that a newly kept copy took from another copy of its book,\nas its stored row now holds it."
       },
       "CatalogAddOptions": {
         "properties": {
@@ -33596,7 +33645,8 @@
             "type": "string",
             "enum": [
               "Newznab",
-              "Torznab"
+              "Torznab",
+              "TorrentRss"
             ],
             "title": "Implementation"
           },
@@ -33666,6 +33716,28 @@
               }
             ],
             "title": "Password"
+          },
+          "feed_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feed Url"
+          },
+          "cookie": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cookie"
           },
           "enabled": {
             "type": "boolean",
@@ -33743,6 +33815,16 @@
               }
             ],
             "title": "Seed Time"
+          },
+          "allow_zero_size": {
+            "type": "boolean",
+            "title": "Allow Zero Size",
+            "default": false
+          },
+          "freeleech_only": {
+            "type": "boolean",
+            "title": "Freeleech Only",
+            "default": false
           },
           "min_size_mb": {
             "anyOf": [
@@ -33876,6 +33958,17 @@
             ],
             "title": "Base Url"
           },
+          "feed_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feed Url"
+          },
           "website_url": {
             "anyOf": [
               {
@@ -33890,6 +33983,10 @@
           "has_api_key": {
             "type": "boolean",
             "title": "Has Api Key"
+          },
+          "has_cookie": {
+            "type": "boolean",
+            "title": "Has Cookie"
           },
           "api_path": {
             "anyOf": [
@@ -34024,6 +34121,21 @@
             ],
             "title": "Seed Time"
           },
+          "allow_zero_size": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allow Zero Size"
+          },
+          "freeleech_only": {
+            "type": "boolean",
+            "title": "Freeleech Only"
+          },
           "min_size_mb": {
             "anyOf": [
               {
@@ -34148,8 +34260,10 @@
           "name",
           "implementation",
           "base_url",
+          "feed_url",
           "website_url",
           "has_api_key",
+          "has_cookie",
           "api_path",
           "username",
           "enabled",
@@ -34163,6 +34277,8 @@
           "minimum_seeders",
           "seed_ratio",
           "seed_time",
+          "allow_zero_size",
+          "freeleech_only",
           "min_size_mb",
           "max_size_mb",
           "min_age_minutes",
@@ -34176,7 +34292,7 @@
           "health"
         ],
         "title": "IndexerResponse",
-        "description": "A single indexer. Every field is always present; unset values are null.\nThe API key and password are never returned; `has_api_key` shows\nwhether a key is stored."
+        "description": "A single indexer. Every field is always present; unset values are null.\nThe API key, password and cookie are never returned; `has_api_key` and\n`has_cookie` show whether one is stored. Of `feed_url` only the site is\nshown, with the rest as `***`."
       },
       "IndexerTestRequest": {
         "properties": {
@@ -34189,7 +34305,8 @@
             "type": "string",
             "enum": [
               "Newznab",
-              "Torznab"
+              "Torznab",
+              "TorrentRss"
             ],
             "title": "Implementation"
           },
@@ -34249,6 +34366,28 @@
             ],
             "title": "Password"
           },
+          "feed_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feed Url"
+          },
+          "cookie": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cookie"
+          },
           "categories": {
             "items": {
               "type": "integer"
@@ -34261,6 +34400,11 @@
             "type": "integer",
             "title": "Minimum Seeders",
             "default": 1
+          },
+          "allow_zero_size": {
+            "type": "boolean",
+            "title": "Allow Zero Size",
+            "default": false
           },
           "indexer_id": {
             "anyOf": [
@@ -34302,7 +34446,8 @@
                 "type": "string",
                 "enum": [
                   "Newznab",
-                  "Torznab"
+                  "Torznab",
+                  "TorrentRss"
                 ]
               },
               {
@@ -34376,6 +34521,28 @@
               }
             ],
             "title": "Password"
+          },
+          "feed_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feed Url"
+          },
+          "cookie": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cookie"
           },
           "enabled": {
             "anyOf": [
@@ -34501,6 +34668,28 @@
               }
             ],
             "title": "Seed Time"
+          },
+          "allow_zero_size": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allow Zero Size"
+          },
+          "freeleech_only": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Freeleech Only"
           },
           "min_size_mb": {
             "anyOf": [
