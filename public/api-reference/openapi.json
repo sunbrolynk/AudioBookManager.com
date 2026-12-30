@@ -26582,6 +26582,55 @@
               }
             ],
             "title": "Matched Runtime Length Min"
+          },
+          "library_book_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Book Id"
+          },
+          "library_book_title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Book Title"
+          },
+          "library_book_asin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Book Asin"
+          },
+          "library_has_files": {
+            "type": "boolean",
+            "title": "Library Has Files",
+            "default": false
+          },
+          "library_book_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Library Book Path"
           }
         },
         "type": "object",
@@ -26589,7 +26638,7 @@
           "status"
         ],
         "title": "CarriedMatch",
-        "description": "The match a newly kept copy took from another copy of its book, as its stored row now holds it."
+        "description": "The match, and any library book it belongs to, that a newly kept copy took from another copy of its book,\nas its stored row now holds it."
       },
       "CatalogAddOptions": {
         "properties": {
