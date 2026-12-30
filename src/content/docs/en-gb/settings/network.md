@@ -44,12 +44,14 @@ Routing is shown with **Show Advanced**.
 
 | Setting | Default | Effect |
 |---|---|---|
-| Also route indexer searches | off | Send indexer searches, release downloads ABM fetches itself and import list feeds through the connection. Off, indexers use your own IP |
+| Also route indexer searches | off | Send indexer searches, the torrent and NZB files ABM fetches and import list feeds through the connection. Off, all of these use your own IP |
 | Also route mail, file transfer and Apprise | off | Send mail (SMTP), FTP, FTPS, SFTP, Apprise and non-HTTP rclone through the connection. A web proxy or the WireGuard tunnel can't carry them, so they're blocked unless the connection is your own VPN container or Direct |
 | Excluded Services | empty | Indexer hosts that always use your own IP, even while indexer searches are routed. A host covers its subdomains. Use it for a tracker that locks your session to one IP |
 | LAN Hosts | empty | Hosts on your LAN that ABM always reaches directly: an IP address, a private range such as `192.168.1.0/24`, or a host name. Public addresses are refused |
 
 An rclone remote ABM doesn't recognise is blocked rather than guessed at. A cover or metadata lookup blocked by these rules is tried again later, when a connection allows it, and shows that it was blocked instead of looking missing.
+
+ABM fetches torrent and NZB files itself, so a tracker that only your download client's VPN can reach doesn't work until ABM can reach it too. The exception is a torrent that Prowlarr [redirects](/en-gb/settings/indexers/#fetching-releases): your download client opens that link itself, over its own connection.
 
 ## Public IP
 
