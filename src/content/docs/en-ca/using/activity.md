@@ -51,7 +51,7 @@ If ABM stops while it's sending a release to a download client, or before it has
 
 - **The client has it.** The grab is saved.
 - **The client doesn't have it.** Right after a lost answer, ABM tries the next client. With none left, the grab waits [as above](#when-no-download-client-can-be-reached) if the answer was late or a reverse proxy gave up, and fails if the connection dropped, the answer couldn't be read or another client refused it. Later on, or after ABM stopped, a grab still waiting for a retry, or a held release, goes out by itself. Any other is listed in the [Activity Log](/en-ca/system/activity-log/) as "Grab lost: ...", so grab it again if you still want it. One you cancelled, or one that expired, isn't listed, unless you then tried to grab that release again while the client still couldn't answer. If the client did take a grab you cancelled, ABM still saves it as grabbed.
-- **ABM can't tell.** The release is saved as grabbed, and its Activity Log and History entries say to check the client. Interactive Search and the Queue say so too when you grab or retry it there. The book counts as downloading for a day after the release was sent, so automatic searches, RSS sync and delayed grabs leave it alone. After that it's searched again, but ABM doesn't pick that same release by itself; grab it yourself to send it again. If your own grab fails, ABM still doesn't pick that release by itself. Any other releases held for the book stay in the Queue for that day too. After it, ABM can grab one of them if you still want the book.
+- **ABM can't tell.** The release is saved as grabbed, and its Activity Log and History entries say to check the client. Interactive Search and the Queue say so too when you grab or retry it there. The book counts as downloading for a day after the release was sent, so automatic searches, RSS sync and delayed grabs leave it alone. After that it's searched again, but ABM doesn't pick that same release by itself, and an automatic search also leaves out the same release from another indexer. Grab it yourself to send it again. If your own grab fails, ABM still doesn't pick that release by itself. Any other releases held for the book stay in the Queue for that day too. After it, ABM can grab one of them if you still want the book.
 
 ABM can't tell when:
 
@@ -71,7 +71,7 @@ The filter has All, Grabbed, Imported, Failed, Deleted, Renamed, Organized and I
 
 ## Blocklist
 
-Releases ABM will not grab again, usually because they failed. **Remove from Blocklist** lets one back in. A download ABM sent that fails in the client is added here even when **Redownload Failed** is off. That setting only decides whether ABM searches for another release. See [Download Clients](/en-ca/settings/download-clients/#completed-download-handling).
+Releases ABM will not grab again, usually because they failed. An automatic search also leaves out the same release from another indexer. **Remove from Blocklist** lets one back in. A download ABM sent that fails in the client is added here even when **Redownload Failed** is off. That setting only decides whether ABM searches for another release. See [Download Clients](/en-ca/settings/download-clients/#completed-download-handling).
 
 ## Not the same as Events
 
