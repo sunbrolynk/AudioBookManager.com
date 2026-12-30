@@ -67,6 +67,8 @@ The database is a SQLite file in `/config`, so there is no database service to s
 
 <Aside type="tip" title="Downloads in another container?">
 If your download client runs in its own container, give it the downloads folder under the same path ABM has, for example `/path/to/data/torrents:/data/torrents`. If the paths differ, add a remote path mapping under **Settings > Download Clients**.
+
+A client in an LXC container or on another machine works the same way: make its downloads folder available on the machine that runs ABM, inside the folder you give ABM. When the paths can't match, add a [remote path mapping](/en-gb/settings/download-clients/#remote-path-mappings).
 </Aside>
 
 ## First run

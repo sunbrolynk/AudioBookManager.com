@@ -98,9 +98,22 @@ See the `.abmstage` section above.
 
 ## Downloads finish but never import
 
-Add a remote path mapping, or make ABM and the client see the folder at the same path. An unreadable subfolder blocks the whole download until its permissions are fixed. ABM checks such a download again every cycle, so it imports once the path works. **Test** on a qBittorrent, Deluge, Transmission or rTorrent client can suggest the mapping it needs. A SABnzbd or NZBGet download that says other downloads share its folder needs the client set to save each download in its own job folder. A SABnzbd client that shows as unhealthy and refuses grabs is usually missing ABM's category; add it in SABnzbd under **Config > Categories**. See [Download Clients](/en-gb/settings/download-clients/).
+The message on the import says what is wrong, and names the folder as ABM sees it:
 
-ABM also leaves a download alone when you or another app added it to a client with no category, or outside the client's category. Set the category on the client in ABM and on the download, then use **Import All** on the [Queue](/en-gb/using/activity/#queue). With no category set, you can also import it by hand from the Queue.
+- **"ABM can't reach" the folder.** ABM doesn't have it at that path. Mount the downloads folder in ABM at the same container path the client uses, for example `/path/to/downloads:/data/torrents`, or add a [remote path mapping](/en-gb/settings/download-clients/#remote-path-mappings).
+- **"ABM has no permission to read" the folder.** The folder is there. Give the user ABM runs as access to it.
+- **"ABM can't read" the folder.** The folder is there, but the disk or share it is on gives an error. Check that disk or share.
+- **"ABM can read" the folder, but the download or its files are not there.** ABM most likely sees another folder at that path than the client does. Check that the volume is the folder the client saves to, or add a mapping.
+- **"No audio files in" the download.** ABM found it, but there is no audio in it. Remove it and pick another release.
+- **"Could not read from the download client which files the download has".** ABM needs the torrent's file list from the client and didn't get it. Check that the client is running. ABM tries again by itself.
+
+An unreadable subfolder blocks the whole download until its permissions are fixed. ABM checks such a download again every cycle, so it imports once the path works. **Test** on any client except Blackhole can suggest the mapping it needs. A SABnzbd or NZBGet download that says other downloads share its folder needs the client set to save each download in its own job folder. A SABnzbd client that shows as unhealthy and refuses grabs is usually missing ABM's category; add it in SABnzbd under **Config > Categories**. See [Download Clients](/en-gb/settings/download-clients/).
+
+ABM also leaves a finished download alone when:
+
+- You or another app added it to a client with no category, or outside the client's category. Set the category on the client in ABM and on the download, and it is imported within about a minute when it clearly matches a wanted book. With no category set, you can import it by hand from the [Queue](/en-gb/using/activity/#queue).
+- **Enable** is off under [Completed download handling](/en-gb/settings/download-clients/#completed-download-handling). Import it by hand from the Queue.
+- It is a torrent ABM imported before, and you deleted the book or its files since. Use **Import Now** or **Manual Import** on it in the Queue to have the book back.
 
 ## A grab says the release couldn't be fetched
 
