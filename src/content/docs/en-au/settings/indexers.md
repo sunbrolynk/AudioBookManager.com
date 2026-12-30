@@ -56,15 +56,15 @@ Not every indexer passes this on, so still set a goal that fits your tracker's r
 | Enable Automatic Search | Newznab, Torznab | Use for searches ABM starts |
 | Enable Interactive Search | Newznab, Torznab | Use when you search by hand |
 | Feed Address, Cookie | Torrent RSS Feed | Where the feed is, and the login it needs. See [Torrent RSS feeds](#torrent-rss-feeds) |
-| Allow Zero Size | Torrent RSS Feed | Also use releases the feed gives no size for. **Maximum Size** can't be checked for those, and a **Minimum Size** on the indexer still skips them. Off by default |
+| Allow Zero Size | Torrent RSS Feed | Also use releases the feed gives no size for. No size limit applies to those. Off by default |
 | URL, API Path, API Key | Newznab, Torznab | Where and how to connect. Credentials go in the field, never in the URL |
 | Categories | Newznab, Torznab | Which categories to search. Blank searches every category |
 | Minimum Seeders | torrent | Skip this indexer's releases with fewer seeders |
 | Seed Ratio, Seed Time (minutes) | torrent | How long ABM keeps a torrent from this indexer in the download client. Reaching either one is enough. With both empty, a goal set on the download client through the API applies, then the client's own seed limit. Without either, the torrent stays. See [Download Clients](/en-au/settings/download-clients/) |
 | Freeleech Only | Torznab | Automatic searches, RSS syncs and held releases take only releases this indexer marks as freeleech. Off by default. See [Options](#options) |
-| Minimum Size, Maximum Size | all | Skip this indexer's releases outside these sizes, in MB. Blank or 0 is no limit |
+| Minimum Size, Maximum Size | all | Skip this indexer's releases outside these sizes, in MB. Blank or 0 is no limit. A release whose size the indexer doesn't give is never skipped for it |
 | Minimum Age, Retention | Newznab | Skip this indexer's releases younger than this many minutes, or older than this many days. Blank or 0 is no limit |
-| Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. In an automatic search it also decides between releases with the same quality, **Preferred** score and protocol, before seeders, age and size |
+| Indexer Priority | all | 1 (highest) to 50 (lowest), default 25. When the same release comes from two indexers, the lower number wins. An automatic search first leaves out a copy its own indexer's limits refuse. In an automatic search it also decides between releases with the same quality, **Preferred** score and protocol, before seeders, age and size |
 | Download Client | all | Send grabs from this indexer to one client. (Any) uses any |
 | Tags | all | Use this indexer only for books with a matching tag, in RSS grabs, automatic search and a book's interactive search. An indexer with no tags is used for every book |
 
@@ -84,7 +84,7 @@ For a Torrent RSS feed, **Test** reads the feed and says how many of its release
 
 **Test All** runs the same test on every indexer, including disabled ones. Its results count for or against each indexer's health, except a test that fails for having no categories, no releases or no Usenet releases. The API's `POST /api/indexers/test-all` tests only enabled indexers. **Test** in an indexer's own window doesn't count.
 
-After a failure, ABM leaves an indexer alone for a while. Another failure during that time, such as a failed test, makes the wait longer only when the indexer itself asks for a longer one. A new URL, API Path, API Key, Feed Address, Cookie or indexer type, saved in ABM or sent by Prowlarr, ends that wait, so the next search or RSS sync uses the indexer straight away.
+After a failure, ABM leaves an indexer alone for a while. Another failure during that time, such as a failed test, makes the wait longer only when the indexer itself asks for a longer one. A new URL, API Path, API Key, Feed Address, Cookie or indexer type, saved in ABM or sent by Prowlarr, ends that wait. So does turning on **Allow Zero Size**. The next search or RSS sync uses the indexer straight away.
 
 ## Fetching releases
 

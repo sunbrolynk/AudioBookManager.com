@@ -6156,7 +6156,7 @@
           "Indexers"
         ],
         "summary": "Update Indexer",
-        "description": "Update an indexer. Only fields present in the request are changed. A\nblank API key, password or cookie keeps the saved value. Changing the\nimplementation, base URL or feed URL while leaving a used credential blank\nis refused with a 400. A `feed_url` sent back as it was shown keeps the\nsaved one.",
+        "description": "Update an indexer. Only fields present in the request are changed. A\nblank API key, password or cookie keeps the saved value. Changing the\nimplementation, base URL, API path or feed URL while leaving a used\ncredential blank is refused with a 400. A `feed_url` that is null or sent\nback as it was shown keeps the saved one.",
         "operationId": "update_indexer_api_indexers__indexer_id__put",
         "parameters": [
           {
@@ -6455,7 +6455,7 @@
           "Indexers"
         ],
         "summary": "Search Indexer",
-        "description": "Search a specific indexer.\n\nUsed for testing search from the indexer config page,\nor when the user wants to search a specific indexer\nfrom the interactive search dialog.",
+        "description": "Search a specific indexer.\n\nUsed for testing search from the indexer config page,\nor when the user wants to search a specific indexer\nfrom the interactive search dialog. A `TorrentRss` feed can't be\nsearched, which is answered with a 400.",
         "operationId": "search_indexer_api_indexers__indexer_id__search_post",
         "parameters": [
           {
