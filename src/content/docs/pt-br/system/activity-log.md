@@ -31,8 +31,4 @@ Uma execução agendada que não teve nada para fazer não grava nada. Uma repet
 
 ## Ver log
 
-:::caution[Chega em uma versão futura]
-Os links de ver log nas entradas ainda não estão em nenhuma versão lançada.
-:::
-
 As entradas têm um link para o log de onde vieram e abrem ele naquela linha. Se o log já não existir, a entrada mostra "Log no longer kept".

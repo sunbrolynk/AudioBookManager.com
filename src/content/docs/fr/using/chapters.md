@@ -3,10 +3,6 @@ title: Chapitres
 description: Compare les chapitres intégrés d'un livre avec Libex et corrige-les.
 ---
 
-:::caution[Prévu pour une version ultérieure]
-Tout ce qui est sur cette page, sauf les réglages par défaut des conversions, n'est pas encore dans une version publiée.
-:::
-
 La page de détail d'un livre affiche les chapitres que Libex connaît à côté des chapitres réellement intégrés dans tes fichiers. Libex sert de référence. La question à laquelle cette vue répond, c'est : est-ce que tes fichiers contiennent ce que Libex dit qu'ils devraient contenir ?
 
 ## Lire la comparaison

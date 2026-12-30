@@ -33,7 +33,7 @@ ABM voi kirjoittaa nimen, esittäjän, albumin esittäjän, albumin, lajityypin,
 
 ## Kappaleet
 
-Tiedostoihisi upotettujen lukujen vertaaminen julkaistun painoksen lukuihin ja julkaistujen lukujen kirjoittaminen tiedostoihin on suunniteltu myöhempään julkaisuun. Katso [Luvut](/fi/using/chapters/).
+Katso [Luvut](/fi/using/chapters/).
 
 ## Sarja ja sijainti
 
