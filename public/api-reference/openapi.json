@@ -10447,7 +10447,7 @@
           "Queue"
         ],
         "summary": "Manual Import Candidates",
-        "description": "Rank library books against a queue item's parsed title to suggest\nmatches for a manual import. These are suggestions only; any book can be\nchosen regardless of rank. The library book with `asin`, such as one just\nadded for this download, comes first and is named by `added_book_id`.\n`read_as` is the title, author and ASIN the download gives, to search for\na book the library doesn't have.",
+        "description": "Rank library books against a queue item's files and name to suggest\nmatches for a manual import. These are suggestions only; any book can be\nchosen regardless of rank. The library book with `asin`, such as one just\nadded for this download, comes first and is named by `added_book_id`.\n`read_as` is the title, author and ASIN the download gives, to search for\na book the library doesn't have.",
         "operationId": "manual_import_candidates_api_queue_manual_import_candidates_get",
         "parameters": [
           {
@@ -38283,6 +38283,7 @@
               "sure",
               "has_files",
               "imported_before",
+              "second_copy",
               "several",
               "unconfirmed",
               "similar_grab",
@@ -38341,6 +38342,17 @@
             ],
             "title": "Series"
           },
+          "why": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Why"
+          },
           "imports_by_itself": {
             "type": "boolean",
             "title": "Imports By Itself"
@@ -38353,10 +38365,11 @@
           "book_title",
           "author_name",
           "series",
+          "why",
           "imports_by_itself"
         ],
         "title": "QueueExpectedBook",
-        "description": "The book ABM would import a download into that it has no grab for, or\nwhy it would pick none:\n\n- `sure`: the book is certain and has no files yet\n- `has_files`: the book is certain and already has files\n- `imported_before`: the book is certain, and ABM imported this download before but the book has no files now, so\n  only an import by hand brings it back\n- `several`: more than one library book fits\n- `unconfirmed`: a library book has this title, but the files don't show it is that recording\n- `similar_grab`: it shares part of its title with a release ABM sent for this book\n- `no_book`: no library book fits\n- `unreachable`: ABM can't read the folder the client reports\n- `no_folder`: the client doesn't say where the download is\n- `shared_folder`: the client reports a folder other downloads share\n- `no_audio`: no audio files were found there\n- `failed`: looking it up failed or the download handling settings can't be read, and the log says why\n- `checking`: its files are still being looked at\n- `unfinished`: it isn't ready to import\n\n`book_id` is set only when the book is certain. Without it, the title,\nauthor and series are what the release name says, or that similar grab's."
+        "description": "The book ABM would import a download into that it has no grab for, or\nwhy it would pick none:\n\n- `sure`: the book is certain and has no files yet\n- `has_files`: the book is certain and already has files\n- `imported_before`: the book is certain, and ABM imported this download before but the book has no files now, so\n  only an import by hand brings it back\n- `second_copy`: the book is certain, but another download in the queue goes into it first\n- `several`: more than one library book fits\n- `unconfirmed`: a library book may be the one, or it may hold several books, and `why` says what keeps ABM from being\n  sure\n- `similar_grab`: it shares part of its title with a release ABM sent for this book\n- `no_book`: no library book fits\n- `unreachable`: ABM can't read the folder the client reports\n- `no_folder`: the client doesn't say where the download is\n- `shared_folder`: the client reports a folder other downloads share\n- `no_audio`: no audio files were found there\n- `failed`: looking it up failed or the download handling settings can't be read, and the log says why\n- `checking`: its files are still being looked at\n- `unfinished`: it isn't ready to import\n\n`book_id` is set only when the book is certain. Without it, the title,\nauthor and series are what the release name says, or that similar grab's."
       },
       "QueueImportStatus": {
         "properties": {
