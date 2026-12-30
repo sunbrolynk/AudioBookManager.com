@@ -4587,7 +4587,7 @@
           "Manual Import"
         ],
         "summary": "Execute Import",
-        "description": "Queue files for background import across multiple books. Only audio\nfiles outside system and app-data folders are accepted. Returns\nimmediately with a `task_id` for tracking progress.",
+        "description": "Queue files for background import across multiple books. Only audio\nfiles are accepted. A file is refused when its folder is in a system folder, is or\nholds ABM's config, database or a backup folder, is or lies inside a\nfolder only ABM writes to, or is the folder of the SSL certificate or\nkey, and while the saved backup settings can't be read.\nReturns immediately with a `task_id` for tracking progress.",
         "operationId": "execute_import_api_manual_import_execute_post",
         "requestBody": {
           "content": {
@@ -4631,7 +4631,7 @@
           "Manual Import"
         ],
         "summary": "Execute Import To Book",
-        "description": "Queue files for background import to a single book. Only audio files\noutside system and app-data folders are accepted. Destination names are\ncomputed when the task runs. Returns immediately with a `task_id`.",
+        "description": "Queue files for background import to a single book. Only audio files\nare accepted. A file is refused when its folder is in a system folder, is or\nholds ABM's config, database or a backup folder, is or lies inside a\nfolder only ABM writes to, or is the folder of the SSL certificate or\nkey, and while the saved backup settings can't be read.\nDestination names are computed when the task runs. Returns immediately\nwith a `task_id`.",
         "operationId": "execute_import_to_book_api_manual_import_execute_to_book_post",
         "requestBody": {
           "content": {
@@ -14727,7 +14727,7 @@
           "Settings"
         ],
         "summary": "Delete Root Folder",
-        "description": "Delete a root folder from ABM. ABM forgets every book recorded under the\nfolder, and the activity log keeps its entries. By default files on disk\nare not touched; set `delete_files=true` to also delete each of those\nbooks' files, as deleting the book would. The root folder itself, and\nanything in it outside every book's folder, is left on disk unless\n`delete_folder=true`, which needs `delete_files=true` and then also\ndeletes every other file in the folder, through the recycle bin when it\nis on, and the subfolders that leaves empty; the root folder itself\nstays. `delete_folder` is refused when the folder is a link, lies in a\nsystem folder, or is or holds the recycle bin, a backup folder or ABM's\nown data, and it deletes nothing else in the folder when a book's files\ncould not all be deleted. `left_in_folder` counts what it could not\nremove.\n`files_failed` counts files that could not be deleted, and\n`failed_book_count` every book not fully removed. Auto-tag rules scoped\nto this root folder are removed with it, along with any rule left with\nno conditions, and `removed_auto_tag_rules` in the response lists them.\nRefused with 409 while an import list adds books to this root folder.",
+        "description": "Delete a root folder from ABM. ABM forgets every book recorded under the\nfolder, and the activity log keeps its entries. By default files on disk\nare not touched; set `delete_files=true` to also delete each of those\nbooks' files, as deleting the book would. The root folder itself, and\nanything in it outside every book's folder, is left on disk unless\n`delete_folder=true`, which needs `delete_files=true` and then also\ndeletes every other file in the folder, through the recycle bin when it\nis on, and the subfolders that leaves empty; the root folder itself\nstays. `delete_folder` is refused when the folder is a link, is in or\nholds a system folder, or is or holds the recycle bin, a backup folder,\nthe Conversion Folder, any other folder ABM keeps its own files in or\nABM's program folder, and while the saved backup settings can't be read.\nIt deletes nothing else in the folder when a book's files could not all\nbe deleted. `left_in_folder` counts what it could not remove.\n`files_failed` counts files that could not be deleted, and\n`failed_book_count` every book not fully removed. Auto-tag rules scoped\nto this root folder are removed with it, along with any rule left with\nno conditions, and `removed_auto_tag_rules` in the response lists them.\nRefused with 409 while an import list adds books to this root folder.",
         "operationId": "delete_root_folder_api_settings_root_folders__folder_id__delete",
         "parameters": [
           {
