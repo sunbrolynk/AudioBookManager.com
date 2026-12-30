@@ -68,7 +68,7 @@ Not every indexer passes this on, so still set a goal that fits your tracker's r
 | Download Client | all | Send grabs from this indexer to one client. (Any) uses any |
 | Tags | all | Use this indexer only for books with a matching tag, in RSS grabs, automatic search and a book's interactive search. An indexer with no tags is used for every book |
 
-A saved API key is never shown again. Leave the field blank on edit to keep it. Changing the URL requires re-entering the secret, so a key cannot be sent to a new address by accident.
+A saved API key is never shown again. Leave the field blank on edit to keep it. Changing the URL or the API Path requires re-entering the key, so it cannot be sent to a new address by accident.
 
 ## Testing an indexer
 
