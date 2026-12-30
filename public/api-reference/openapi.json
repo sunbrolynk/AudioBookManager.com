@@ -9836,7 +9836,7 @@
           "Grab"
         ],
         "summary": "Grab From Search",
-        "description": "Grab a release from interactive search results. Send the full release\ndata from the search result. A download client is chosen, the release is\nsent to it and recorded as grabbed. Returns `success`, `message`,\n`client_name` and `client_download_id`. When an earlier send of the release\nis still downloading, or was cut off and the client has it or can't say,\nnothing is sent again and `duplicate` is true. `confirmed` is false, also\nwith `duplicate`, when ABM can't tell whether the client got it. Grabbing it\nonce more after that sends it again. `queued` is true when the grab waits\nfor a retry, and `unanswered` when a client may have the release and can't\nsay yet.",
+        "description": "Grab a release from interactive search results. Send the full release\ndata from the search result. A download client is chosen, the release is\nsent to it and recorded as grabbed. Returns `success`, `message`,\n`client_name` and `client_download_id`. When an earlier send of the release\nis still downloading, or was cut off and the client has it or can't say,\nnothing is sent again and `duplicate` is true. `confirmed` is false, also\nwith `duplicate`, when ABM can't tell whether the client got it. Grabbing it\nonce more after that sends it again. `queued` is true when the grab waits\nfor a retry, and `unanswered` when a client may have the release and can't\nsay yet. `busy` is true when the release is already being sent.",
         "operationId": "grab_from_search_api_grab_post",
         "requestBody": {
           "content": {
