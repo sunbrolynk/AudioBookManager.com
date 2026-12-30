@@ -19,10 +19,10 @@ A root folder is where ABM keeps books. Add it under **Settings > Media Manageme
 
 ## 4. Add an indexer and a download client
 
-- **Settings > Indexers**: Newznab, Torznab, or Prowlarr. See [Indexers](/en-ca/settings/indexers/).
+- **Settings > Indexers**: Newznab, Torznab, or Prowlarr. A tracker that offers neither Newznab nor Torznab goes in Prowlarr. See [Indexers](/en-ca/settings/indexers/).
 - **Settings > Download Clients**: Deluge, qBittorrent, Transmission, rTorrent, SABnzbd, NZBGet or Blackhole. See [Download Clients](/en-ca/settings/download-clients/).
 
-If the client runs in another container, check that it and ABM see the downloads folder at the same path, or add a remote path mapping.
+Mount the downloads folder in ABM at the same container path the client uses, for example `/path/to/downloads:/data/torrents`. Otherwise add a [remote path mapping](/en-ca/settings/download-clients/#remote-path-mappings), or ABM can't find finished downloads.
 
 ## 5. Set a quality profile
 
